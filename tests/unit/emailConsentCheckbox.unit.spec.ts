@@ -108,6 +108,7 @@ describe('email consent checkbox', () => {
     expect(body).not.toHaveProperty('consentAt')
     expect(body).not.toHaveProperty('consentText')
     expect(body).not.toHaveProperty('consentGiven')
+    expect(body).not.toHaveProperty('consentVersion')
   })
 
   it('starts unticked on the Dutch contact quote form and does not block submit', () => {

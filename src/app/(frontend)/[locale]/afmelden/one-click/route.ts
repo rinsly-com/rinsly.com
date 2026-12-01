@@ -5,9 +5,10 @@
  */
 import type { NextRequest } from 'next/server'
 
+import { getBindings } from '@/lib/bindings'
 import { handleUnsubscribeRequest } from '@/lib/unsubscribeRequest'
+import { D1UnsubscribeStore, type UnsubscribeD1 } from '@/lib/unsubscribeD1Store'
 import { readUnsubscribeTokenSecret } from '@/lib/unsubscribeSecret'
-import { UnavailableUnsubscribeStore } from '@/lib/unsubscribeStore'
 
 export const dynamic = 'force-dynamic'
 
@@ -34,6 +35,13 @@ export async function POST(req: NextRequest, ctx: Ctx) {
   const lookup = await readUnsubscribeTokenSecret()
   const secret = lookup.state === 'present' ? lookup.secret : ''
 
+  let db: UnsubscribeD1
+  try {
+    db = ((await getBindings()) as unknown as { D1?: UnsubscribeD1 }).D1
+  } catch {
+    db = undefined
+  }
+
   const result = await handleUnsubscribeRequest({
     method: 'POST',
     token,
@@ -41,7 +49,7 @@ export async function POST(req: NextRequest, ctx: Ctx) {
     body,
     contentType,
     secret,
-    store: new UnavailableUnsubscribeStore(),
+    store: new D1UnsubscribeStore(db),
   })
   return html(result.body, result.status)
 }

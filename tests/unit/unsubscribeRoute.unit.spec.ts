@@ -401,7 +401,6 @@ describe('unsubscribe secret lookup', () => {
     for (const file of [
       'src/middleware.ts',
       'src/app/(frontend)/[locale]/afmelden/page.tsx',
-      'src/app/(frontend)/[locale]/afmelden/one-click/route.ts',
     ]) {
       const src = readFileSync(file, 'utf8')
       expect(src).toContain('readUnsubscribeTokenSecret')
@@ -409,6 +408,18 @@ describe('unsubscribe secret lookup', () => {
       expect(src).not.toContain('getBindings')
       expect(src).not.toContain('process.env')
     }
+
+    const oneClick = readFileSync(
+      'src/app/(frontend)/[locale]/afmelden/one-click/route.ts',
+      'utf8',
+    )
+    expect(oneClick).toContain('readUnsubscribeTokenSecret')
+    expect(oneClick).not.toContain('readWorkerSecrets')
+    expect(oneClick).not.toContain('process.env')
+    // Bindings open D1 for the opt-out store. The HMAC secret still goes
+    // through readUnsubscribeTokenSecret, not a raw process.env read.
+    expect(oneClick).toContain('getBindings')
+    expect(oneClick).toContain('D1UnsubscribeStore')
 
     expect(readFileSync('src/middleware.ts', 'utf8')).toContain("lookup.state === 'unknown'")
   })
@@ -545,6 +556,9 @@ describe('unsubscribe HTTP headers', () => {
       'utf8',
     )
     expect(oneClick).not.toContain('applyUnsubscribeHeaders')
+    expect(oneClick).toContain('D1UnsubscribeStore')
+    expect(oneClick).toContain('new D1UnsubscribeStore')
+    expect(oneClick).not.toContain('UnavailableUnsubscribeStore')
   })
 })
 
