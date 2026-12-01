@@ -264,7 +264,7 @@ async function withWorker({ secretPresent, bindD1 = true }, fn) {
   })
   try {
     await waitForServer(`${origin}/afmelden`, child)
-    await fn(origin)
+    await fn(origin, { configDir: tmp, persistDir, bindD1 })
   } catch (err) {
     console.error(child.output().slice(-4000))
     throw err
@@ -273,6 +273,56 @@ async function withWorker({ secretPresent, bindD1 = true }, fn) {
     await new Promise((r) => setTimeout(r, 300))
     await rm(tmp, { recursive: true, force: true })
   }
+}
+
+async function countMarketingOptouts(configDir, persistDir) {
+  const wranglerBin = path.join(ROOT, 'node_modules/.bin/wrangler')
+  const result = spawn(
+    wranglerBin,
+    [
+      'd1',
+      'execute',
+      'D1',
+      '--local',
+      '--yes',
+      '--json',
+      '--config',
+      path.join(configDir, 'wrangler.json'),
+      '--persist-to',
+      persistDir,
+      '--command',
+      'SELECT COUNT(*) AS n FROM marketing_optouts',
+    ],
+    { cwd: configDir, stdio: ['ignore', 'pipe', 'pipe'] },
+  )
+  let output = ''
+  await new Promise((resolve, reject) => {
+    result.stdout.on('data', (c) => {
+      output += c.toString()
+    })
+    result.stderr.on('data', (c) => {
+      output += c.toString()
+    })
+    result.on('error', reject)
+    result.on('close', (code) => {
+      if (code === 0) resolve()
+      else reject(new Error(`wrangler d1 execute count failed (${code}): ${output.slice(-2000)}`))
+    })
+  })
+  const start = output.indexOf('[')
+  const jsonText = start === -1 ? output : output.slice(start)
+  let parsed
+  try {
+    parsed = JSON.parse(jsonText)
+  } catch {
+    fail(`marketing_optouts count was not JSON: ${output.slice(-500)}`)
+  }
+  const rows = Array.isArray(parsed) ? parsed[0]?.results : parsed?.results
+  const n = Number(rows?.[0]?.n)
+  if (!Number.isFinite(n)) {
+    fail(`could not read marketing_optouts count from: ${output.slice(-500)}`)
+  }
+  return n
 }
 
 async function request(origin, path, init = {}) {
@@ -287,7 +337,7 @@ async function run() {
   const validToken = await mintUnsubscribeToken('person@example.com', FAKE_SECRET)
 
   console.log('======= built worker (fake secret present) =======')
-  await withWorker({ secretPresent: true }, async (origin) => {
+  await withWorker({ secretPresent: true }, async (origin, ctx) => {
     const bare = await request(origin, `/afmelden?token=${encodeURIComponent(validToken)}`)
     printHeaders('GET /afmelden?token=', bare)
     if (bare.status !== 307) fail(`GET /afmelden: expected 307, got ${bare.status}`)
@@ -381,6 +431,26 @@ async function run() {
     }
     assertUnsubscribeHeaders(oneClickValid.headers, 'POST one-click 200')
     ok('POST one-click with a valid token returns 200 when D1 and the secret are present')
+
+    const oneClickAgain = await request(
+      origin,
+      `/nl/afmelden/one-click?token=${encodeURIComponent(validToken)}`,
+      {
+        method: 'POST',
+        headers: { 'content-type': 'application/x-www-form-urlencoded' },
+        body: 'List-Unsubscribe=One-Click',
+      },
+    )
+    printHeaders('POST /nl/afmelden/one-click valid (same token again)', oneClickAgain)
+    if (oneClickAgain.status !== 200) {
+      fail(`POST one-click second time: expected 200, got ${oneClickAgain.status}`)
+    }
+    assertUnsubscribeHeaders(oneClickAgain.headers, 'POST one-click 200 (repeat)')
+    const optoutCount = await countMarketingOptouts(ctx.configDir, ctx.persistDir)
+    if (optoutCount !== 1) {
+      fail(`expected exactly 1 marketing_optouts row after two identical POSTs, got ${optoutCount}`)
+    }
+    ok('POST one-click twice with the same token leaves exactly 1 row')
   })
 
   console.log('======= built worker (fake secret absent) =======')
