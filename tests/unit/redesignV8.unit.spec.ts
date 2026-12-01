@@ -13,6 +13,7 @@ import { V8 } from '@/lib/contentRefactor/copyV8'
 import { type Obj, sameValue } from '@/lib/contentRefactor/edit'
 import { type Locale, PAGE_SLUGS, type PageDoc, type PageSlug } from '@/lib/contentRefactor/pages'
 import { V5_SLUGS, page122, v5Page } from '@/lib/contentRefactor/redesignV5'
+import { exitFaqItemId, homeDraft, runHomeExitFaq, withoutExitFaq } from '@/lib/contentRefactor/homeExitFaq'
 import { V8_SHOWCASE_FIELDS, V8_SLUGS, buildV8Page, runRedesignV8, v8Page } from '@/lib/contentRefactor/redesignV8'
 import { fromSlugRefs } from '@/lib/contentRefactor/refs'
 
@@ -304,5 +305,56 @@ describe('redesign v8 migration guards', () => {
     const again = await runRedesignV8({ payload: fake.payload, direction: 'down' })
     expect(again.written).toEqual([])
     expect(again.unchanged).toHaveLength(4)
+  })
+})
+
+const faqItems = (doc: PageDoc, l: Locale) => ((layout(doc).find((b) => b.id === `v5-20261127-${l}-home-faq`) as Obj).items as Obj[])
+
+describe('home FAQ A4 removal (Lawyer NO, 1 Dec 2026)', () => {
+  it('drops only the A4 item; no exit-amount text is left on home; the rest of the v8 home draft is unchanged', () => {
+    for (const l of LOCALES) {
+      const before = v8Page('home', l)
+      const after = homeDraft(l)
+      expect(faqItems(before, l).map((i) => i.id)).toContain(exitFaqItemId(l))
+      expect(faqItems(after, l).map((i) => i.id)).toEqual(faqItems(before, l).map((i) => i.id).filter((id) => id !== exitFaqItemId(l)))
+      expect(faqItems(after, l)).toHaveLength(1)
+      const text = JSON.stringify(after)
+      for (const banned of ['uitstapbedrag', 'als dat geldt', 'exit amount', 'if any']) expect(text).not.toContain(banned)
+      const strip = (doc: PageDoc) => ({ ...doc, layout: layout(doc).map((b) => (b.id === `v5-20261127-${l}-home-faq` ? { ...b, items: [] } : b)) })
+      expect(sameValue(strip(after), strip(before))).toBe(true)
+    }
+  })
+
+  it('throws when the A4 item is not where v8 left it', () => {
+    expect(() => withoutExitFaq(homeDraft('nl'), 'nl')).toThrow(/A4 item not found/)
+  })
+
+  it('up writes home NL + EN only, from the v8 drafts; a second up is a no-op; an edited draft is skipped', async () => {
+    const fake = fakePayload(v8State)
+    const first = await runHomeExitFaq({ payload: fake.payload, direction: 'up' })
+    expect(first.written.sort()).toEqual(['home.en (draft)', 'home.nl (draft)'])
+    expect(fake.writes.every((w) => w.startsWith(`${String(SLUG_IDS.home)}.`))).toBe(true)
+    for (const l of LOCALES) expect(sameValue(fake.draftOf('home', l)?.draft, fromSlugRefs(homeDraft(l), idBySlug))).toBe(true)
+    const second = await runHomeExitFaq({ payload: fake.payload, direction: 'up' })
+    expect(second.written).toEqual([])
+    expect(second.unchanged).toHaveLength(2)
+
+    const edited = fakePayload((slug, l) => (slug === 'home' && l === 'en' ? { ...v8Page(slug, l), meta: { title: 'edited' } } : v8State(slug, l)))
+    const report = await runHomeExitFaq({ payload: edited.payload, direction: 'up' })
+    expect(report.written).toEqual(['home.nl (draft)'])
+    expect(report.skipped.map((s) => s.split(':')[0])).toEqual(['home.en'])
+  })
+
+  it('down puts the v8 home drafts back; skips a published draft; a second down is a no-op', async () => {
+    const fake = fakePayload((slug, l) => (slug === 'home' ? homeDraft(l) : v8State(slug, l)))
+    const homeEn = fake.draftOf('home', 'en')
+    if (homeEn) homeEn.published = clone(homeEn.draft)
+    const report = await runHomeExitFaq({ payload: fake.payload, direction: 'down' })
+    expect(report.written).toEqual(['home.nl (draft)'])
+    expect(report.skipped.map((s) => s.split(':')[0])).toEqual(['home.en'])
+    expect(sameValue(fake.draftOf('home', 'nl')?.draft, fromSlugRefs(v8Page('home', 'nl'), idBySlug))).toBe(true)
+    const again = await runHomeExitFaq({ payload: fake.payload, direction: 'down' })
+    expect(again.written).toEqual([])
+    expect(again.unchanged).toEqual(['home.nl'])
   })
 })
