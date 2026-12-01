@@ -93,6 +93,6 @@ describe('legal-safe claims', () => {
     expect(seed).not.toMatch(/Van wie is de website\?|Who owns the website\?/)
     expect(seed).toContain("t(locale, 'Wat krijgt de klant mee bij beëindiging?', 'What does the client get on termination?')")
     expect(seed).not.toContain('the business whose website it is')
-    expect(checkConfig).toContain('Stopt u binnen die 36 maanden, dan betaalt u een uitstapbedrag; het staat in uw offerte (zie ook de voetnoot bij de prijs op rinsly.com/prijzen).')
+    expect(checkConfig).toContain('Stopt u binnen die 36 maanden, dan geldt artikel 9 van de algemene voorwaarden: afkoop, of u betaalt de resterende maanden en behoudt de website.')
   })
 })
