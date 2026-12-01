@@ -1,7 +1,10 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { DatabaseSync } from 'node:sqlite'
 
 import { describe, expect, it } from 'vitest'
+
+import { INSERT_OPT_OUT_SQL } from '../../src/lib/unsubscribeD1Store'
 
 const MIGRATIONS = join(process.cwd(), 'src/migrations')
 
@@ -15,7 +18,6 @@ type MigrationSnapshot = {
     }
   }
 }
-
 
 /** Payload migrations wrap SQL in sql`...` and escape backticks as \`. */
 function sqlOf(src: string): string {
@@ -44,7 +46,9 @@ function sqlOf(src: string): string {
 }
 
 function marketingMigration() {
-  const files = readdirSync(MIGRATIONS).filter((name) => name.endsWith('.ts') && name !== 'index.ts')
+  const files = readdirSync(MIGRATIONS).filter(
+    (name) => name.endsWith('.ts') && name !== 'index.ts',
+  )
   const hits = files.filter((name) =>
     readFileSync(join(MIGRATIONS, name), 'utf8').includes('marketing_optouts'),
   )
@@ -103,5 +107,51 @@ describe('marketing_optouts migration', () => {
     expect(names).toEqual(files)
     expect(files).toContain(name)
     expect(jsonName).toBe(`${name}.json`)
+  })
+})
+
+describe('marketing_optouts on real SQLite', () => {
+  it('applies up, inserts twice (second changes 0), and applies down', () => {
+    const { src } = marketingMigration()
+    const split = src.indexOf('export async function down')
+    const upSql = sqlOf(src.slice(0, split))
+    const downSql = sqlOf(src.slice(split))
+    const db = new DatabaseSync(':memory:')
+    db.exec('CREATE TABLE `offertes` (`id` INTEGER PRIMARY KEY)')
+    db.exec(upSql)
+
+    const insert = db.prepare(INSERT_OPT_OUT_SQL)
+    const first = insert.run(
+      'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+      '2026-12-01T16:00:00.000Z',
+      'one-click',
+      'nl',
+      1,
+    )
+    const second = insert.run(
+      'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+      '2026-12-01T17:00:00.000Z',
+      'confirm',
+      'nl',
+      1,
+    )
+    expect(first.changes).toBe(1)
+    expect(second.changes).toBe(0)
+    expect(db.prepare('SELECT COUNT(*) AS n FROM `marketing_optouts`').get()).toEqual({ n: 1 })
+    expect(db.prepare('SELECT `source` FROM `marketing_optouts`').get()).toEqual({
+      source: 'one-click',
+    })
+
+    const offerteColumns = db.prepare('PRAGMA table_info(`offertes`)').all() as Array<{
+      name: string
+    }>
+    expect(offerteColumns.map((column) => column.name)).toEqual(['id', 'consent_version'])
+
+    db.exec(downSql)
+    expect(
+      db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name = 'marketing_optouts'").get(),
+    ).toEqual({ n: 0 })
+    const afterDown = db.prepare('PRAGMA table_info(`offertes`)').all() as Array<{ name: string }>
+    expect(afterDown.map((column) => column.name)).toEqual(['id'])
   })
 })

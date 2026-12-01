@@ -12553,42 +12553,42 @@
       "columns": {
         "id": {
           "name": "id",
-          "type": "INTEGER",
+          "type": "integer",
           "primaryKey": true,
           "notNull": true,
           "autoincrement": true
         },
         "email_hash": {
           "name": "email_hash",
-          "type": "TEXT",
+          "type": "text",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
         "opted_out_at": {
           "name": "opted_out_at",
-          "type": "TEXT",
+          "type": "text",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
         "source": {
           "name": "source",
-          "type": "TEXT",
+          "type": "text",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false
         },
         "locale": {
           "name": "locale",
-          "type": "TEXT",
+          "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
         },
         "token_version": {
           "name": "token_version",
-          "type": "INTEGER",
+          "type": "integer",
           "primaryKey": false,
           "notNull": true,
           "autoincrement": false,

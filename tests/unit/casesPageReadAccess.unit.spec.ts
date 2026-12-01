@@ -409,7 +409,7 @@ describe('wiring', () => {
   it('applies the pages read wrapper from payload.config.ts', () => {
     expect(payloadConfigSource).toMatch(/applyCasesPageReadAccess/)
     expect(payloadConfigSource).toMatch(
-      /buildSiteConfig\([\s\S]*\)\.then\(applyCasesPageReadAccess\)/,
+      /buildSiteConfig\([\s\S]*\)\s*\.then\(applyCasesPageReadAccess\)/,
     )
   })
 

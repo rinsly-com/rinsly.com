@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import {
   D1UnsubscribeStore,
@@ -62,9 +62,9 @@ describe('D1UnsubscribeStore', () => {
     const db = new MemoryD1()
     const store = new D1UnsubscribeStore(db)
     expect(await store.record(ROW)).toBe('created')
-    expect(await store.record({ ...ROW, source: 'confirm', optedOutAt: '2026-12-01T17:00:00.000Z' })).toBe(
-      'exists',
-    )
+    expect(
+      await store.record({ ...ROW, source: 'confirm', optedOutAt: '2026-12-01T17:00:00.000Z' }),
+    ).toBe('exists')
     expect(db.rows.size).toBe(1)
     expect(db.rows.get(ROW.emailHash)).toEqual({
       email_hash: ROW.emailHash,
@@ -83,6 +83,12 @@ describe('D1UnsubscribeStore', () => {
     expect(await new D1UnsubscribeStore(null).record(ROW)).toBe('unavailable')
     const db = new MemoryD1()
     db.throwOnRun = true
+    const logged = vi.spyOn(console, 'error').mockImplementation(() => {})
     expect(await new D1UnsubscribeStore(db).record(ROW)).toBe('unavailable')
+    expect(logged).toHaveBeenCalledWith(
+      expect.stringMatching(/^\[unsubscribe\] opt-out write failed: /),
+    )
+    expect(logged.mock.calls.join(' ')).not.toContain(ROW.emailHash)
+    logged.mockRestore()
   })
 })

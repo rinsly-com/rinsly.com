@@ -2,6 +2,7 @@
  * D1 adapter for marketing opt-outs. Writes hashed identity only.
  * Missing bindings or a query failure fail closed (`unavailable`).
  */
+import { logCaught } from './logCaught'
 import type { OptOutRecord, StoreResult, UnsubscribeStore } from './unsubscribeStore'
 
 export const INSERT_OPT_OUT_SQL =
@@ -27,7 +28,8 @@ export class D1UnsubscribeStore implements UnsubscribeStore {
         .bind(row.emailHash, row.optedOutAt, row.source, row.locale, row.tokenVersion)
         .run()
       return result.meta.changes === 0 ? 'exists' : 'created'
-    } catch {
+    } catch (err) {
+      logCaught('[unsubscribe] opt-out write failed', err)
       return 'unavailable'
     }
   }

@@ -166,17 +166,17 @@ Approved by Lawyer + Marketeer on 27 Nov 2026, 23:36 (Europe/Amsterdam).
 Strings live in `src/lib/unsubscribeCopy.ts` (`approved-lawyer-marketeer`).
 Dutch uses je, not u.
 
-| Key | NL | EN |
-|---|---|---|
-| title | Afmelden | Unsubscribe |
-| confirm | Wil je geen marketingberichten van Rinsly meer ontvangen? | Do you want to stop receiving marketing messages from Rinsly? |
-| button | Ja, meld mij af | Yes, unsubscribe me |
-| cancel | Annuleren | Cancel |
-| success | Je bent afgemeld voor marketingberichten van Rinsly. | You have been unsubscribed from Rinsly marketing messages. |
+| Key               | NL                                                                                                                                            | EN                                                                                                                                      |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| title             | Afmelden                                                                                                                                      | Unsubscribe                                                                                                                             |
+| confirm           | Wil je geen marketingberichten van Rinsly meer ontvangen?                                                                                     | Do you want to stop receiving marketing messages from Rinsly?                                                                           |
+| button            | Ja, meld mij af                                                                                                                               | Yes, unsubscribe me                                                                                                                     |
+| cancel            | Annuleren                                                                                                                                     | Cancel                                                                                                                                  |
+| success           | Je bent afgemeld voor marketingberichten van Rinsly.                                                                                          | You have been unsubscribed from Rinsly marketing messages.                                                                              |
 | success follow-up | Je ontvangt alleen nog berichten die nodig zijn voor een lopende opdracht, zoals facturen. Meer informatie: rinsly.com/nl/privacy (sectie 8). | You will only receive messages needed for an ongoing assignment, such as invoices. More information: rinsly.com/en/privacy (section 8). |
-| home link | Terug naar rinsly.com | Back to rinsly.com |
-| invalid | Deze link is niet geldig. Je kunt je ook afmelden via contact@rinsly.com. | This link is not valid. You can also unsubscribe by emailing contact@rinsly.com. |
-| unavailable | Afmelden is nu niet mogelijk. Mail naar contact@rinsly.com. We lossen dit zo snel mogelijk op. | Unsubscribe is not available just now. Email contact@rinsly.com and we will fix this as soon as we can. |
+| home link         | Terug naar rinsly.com                                                                                                                         | Back to rinsly.com                                                                                                                      |
+| invalid           | Deze link is niet geldig. Je kunt je ook afmelden via contact@rinsly.com.                                                                     | This link is not valid. You can also unsubscribe by emailing contact@rinsly.com.                                                        |
+| unavailable       | Afmelden is nu niet mogelijk. Mail naar contact@rinsly.com. We lossen dit zo snel mogelijk op.                                                | Unsubscribe is not available just now. Email contact@rinsly.com and we will fix this as soon as we can.                                 |
 
 The follow-up's "rinsly.com/nl/privacy" / "rinsly.com/en/privacy" is a link
 to `/nl/privacy` or `/en/privacy`. The wording is otherwise unchanged.
@@ -187,7 +187,10 @@ automatic (Lawyer). The pending sentences are documented as a comment on
 
 ## Rollback
 
-Revert the PR. If the migration has already been applied, run its `down()`
-through the normal migrate path (it drops `marketing_optouts` and
-`offertes.consent_version` only). Secrets are not created or deleted by
-this work.
+Revert only the code (the adapter, the consent_version write, and this doc).
+After the first real opt-out, do not run this migration's `down()`. `down()`
+drops `marketing_optouts`, which erases the record that people objected
+(AVG art. 21(3)); they could then be mailed again. Export the hashes first
+and re-import them (or a replacement table) immediately afterwards, or leave
+the table in place. `down()` also drops `offertes.consent_version`. Secrets
+are not created or deleted by this work.

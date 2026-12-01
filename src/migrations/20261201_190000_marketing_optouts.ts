@@ -5,8 +5,11 @@ import { MigrateDownArgs, MigrateUpArgs, sql } from '@payloadcms/db-d1-sqlite'
  *
  * Yaron approved both on 1 Dec 2026, 17:50 (Europe/Amsterdam). The opt-out
  * table is a raw SQL table (not a Payload collection) so this migration does
- * not rewrite Payload locked-document relation tables. Hashed identity only: no email
- * or other PII. Unique on email_hash, so a repeat opt-out is a no-op.
+ * not rewrite Payload locked-document relation tables. It is registered in
+ * the Drizzle schema via `afterSchemaInit` (`src/lib/marketingOptoutsSchema.ts`)
+ * so the next `payload migrate:create` does not emit DROP TABLE. Hashed identity
+ * only: no email or other PII. Unique on email_hash, so a repeat opt-out is a
+ * no-op.
  *
  * consent_version is additive and nullable; existing offerte rows stay NULL.
  * `payload migrate:create` generated the consent_version ALTER; the opt-out
