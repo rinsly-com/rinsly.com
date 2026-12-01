@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 /**
- * Privacy statement section 8 "Zakelijke benadering" / "Business outreach".
+ * Privacy statement outreach section (now 9, after Cbw art. 8).
  * It must be on the page (NL and EN) before any outbound letter, call, DM or
  * mail, so it has to carry the facts the lawyer asked for and no leftovers from
  * the drafting stage (placeholders, bracketed notes), and the numbering and
@@ -26,27 +26,28 @@ function headings(slice: string): string[] {
 }
 
 function section8(slice: string): string {
+  // Outreach moved to 9 when art. 8 Domain name registration was inserted (Cbw, 1 Dec 2026).
   const hs = headings(slice)
-  const i = hs.findIndex((h) => h.startsWith('8. '))
-  if (i < 0) throw new Error('no section 8')
+  const i = hs.findIndex((h) => h.startsWith('9. Zakelijke') || h.startsWith('9. Business'))
+  if (i < 0) throw new Error('no outreach section 9')
   const from = slice.indexOf(hs[i])
   const to = hs[i + 1] ? slice.indexOf(hs[i + 1]) : slice.length
   return slice.slice(from, to)
 }
 
 describe.each([
-  ['nl', '8. Zakelijke benadering (acquisitie)'],
-  ['en', '8. Business outreach'],
-] as const)('privacy section 8 (%s)', (locale, title) => {
+  ['nl', '9. Zakelijke benadering (acquisitie)'],
+  ['en', '9. Business outreach'],
+] as const)('privacy section 9 outreach (%s)', (locale, title) => {
   const slice = privacySlice(locale)
 
-  it('has the outreach section as number 8, in a gapless 1..N numbering', () => {
+  it('has the outreach section as number 9, in a gapless 1..N numbering', () => {
     const hs = headings(slice)
-    expect(hs[7]).toBe(title)
+    expect(hs[8]).toBe(title)
     hs.forEach((h, i) => {
       expect(h.startsWith(`${i + 1}. `)).toBe(true)
     })
-    expect(hs.length).toBe(12)
+    expect(hs.length).toBe(13)
   })
 
   it('has no drafting leftovers', () => {
@@ -80,13 +81,13 @@ describe.each([
   it('keeps cross references pointing at the rights section', () => {
     const hs = headings(slice)
     const rights = hs.findIndex((h) => /rechten|rights/i.test(h)) + 1
-    expect(rights).toBe(10)
+    expect(rights).toBe(11)
     const ref = locale === 'nl' ? /artikel (\d+) \(inzage/ : /section (\d+) \(access/
     expect(slice.match(ref)?.[1]).toBe(String(rights))
   })
 })
 
-describe('privacy section 8 wording', () => {
+describe('privacy outreach section wording', () => {
   it('says e-mail only with consent or for clients (NL and EN)', () => {
     expect(section8(privacySlice('nl'))).toMatch(/per e-mail \*\*alleen als u daarvoor toestemming gaf\*\* of klant/)
     expect(section8(privacySlice('en'))).toMatch(/by e-mail \*\*only with your consent\*\* or if you are a client/)
@@ -104,21 +105,21 @@ function namedSection(locale: 'nl' | 'en', heading: string): string {
 }
 
 describe('privacy Lawyer review (F1–F5)', () => {
-  it('F1: §8 states non-EEA transfers as fact, points to art. 9, and offers a copy of the safeguards (NL+EN)', () => {
+  it('F1: outreach §9 states non-EEA transfers as fact, points to art. 10, and offers a copy of the safeguards (NL+EN)', () => {
     const nl = section8(privacySlice('nl'))
     const en = section8(privacySlice('en'))
     expect(nl).toContain('Sommige verwerkers zijn gevestigd buiten de Europese Economische Ruimte')
-    expect(nl).toContain('hoe u een kopie daarvan kunt krijgen, staan in artikel 9')
+    expect(nl).toContain('hoe u een kopie daarvan kunt krijgen, staan in artikel 10')
     expect(en).toContain('Some processors are established outside the European Economic Area')
-    expect(en).toContain('how you can obtain a copy of them, are set out in section 9')
+    expect(en).toContain('how you can obtain a copy of them, are set out in section 10')
     expect(nl).not.toMatch(/Zit een verwerker/)
     expect(en).not.toMatch(/If a processor is outside/)
   })
 
-  it('F2: §9 covers the §8 AI and storage category, DPF if certified else SCCs/art. 46, and how to get a copy', () => {
-    const nl = namedSection('nl', '9. Doorgifte buiten de EER')
-    const en = namedSection('en', '9. Transfers outside the EEA')
-    expect(nl).toContain('AI- en opslagdiensten van artikel 8')
+  it('F2: §10 covers the outreach §9 AI and storage category, DPF if certified else SCCs/art. 46, and how to get a copy', () => {
+    const nl = namedSection('nl', '10. Doorgifte buiten de EER')
+    const en = namedSection('en', '10. Transfers outside the EEA')
+    expect(nl).toContain('AI- en opslagdiensten van artikel 9')
     expect(nl).toContain('EU-VS Data Privacy Framework')
     expect(nl).toContain('voor zover de betreffende verwerker daarvoor is gecertificeerd')
     expect(nl).toContain('modelcontractbepalingen')
@@ -127,7 +128,7 @@ describe('privacy Lawyer review (F1–F5)', () => {
     expect(nl).toContain('Cloudflare, Inc.')
     expect(nl).toContain('Anthropic, PBC')
     expect(nl).toContain('alleen de websitebeoordelingen van artikel 7')
-    expect(en).toContain('AI and storage services in section 8')
+    expect(en).toContain('AI and storage services in section 9')
     expect(en).toContain('EU-US Data Privacy Framework')
     expect(en).toContain('to the extent the relevant processor is certified under it')
     expect(en).toContain('Standard Contractual Clauses')
@@ -148,7 +149,7 @@ describe('privacy Lawyer review (F1–F5)', () => {
     expect(en).not.toMatch(/\balways\b/i)
   })
 
-  it('F4: §1 covers all processing in the statement; §6 points to artikel/section 8', () => {
+  it('F4: §1 covers all processing in the statement; §6 points to artikel/section 9', () => {
     const nl1 = namedSection('nl', '1. Verwerkingsverantwoordelijke')
     const en1 = namedSection('en', '1. Controller')
     const nl6 = namedSection('nl', '6. Verwerkers en derden')
@@ -157,8 +158,8 @@ describe('privacy Lawyer review (F1–F5)', () => {
     expect(nl1).not.toContain('via deze website')
     expect(en1).toContain('for the processing of personal data described in this policy')
     expect(en1).not.toContain('through this website')
-    expect(nl6).toContain('Voor de verwerkers die wij inzetten bij zakelijke benadering, zie artikel 8')
-    expect(en6).toContain('For the processors we use in business outreach, see section 8')
+    expect(nl6).toContain('Voor de verwerkers die wij inzetten bij zakelijke benadering, zie artikel 9')
+    expect(en6).toContain('For the processors we use in business outreach, see section 9')
   })
 
   it('F5: legal basis names the partner programme (NL+EN)', () => {

@@ -42,7 +42,7 @@ export const LOCALES = ['nl', 'en']
 export const PAGE_SCALARS = ['meta.title', 'meta.description']
 
 /** Legal pages: never add these slugs to PINNED_BLOCKS. */
-export const LEGAL_SLUGS = ['privacy', 'voorwaarden']
+export const LEGAL_SLUGS = ['privacy', 'voorwaarden', 'domeinnaamregistratie']
 
 /** Array fields that a spec may expand into per-row pins, or descend into with `pick`. */
 const ROW_FIELDS = new Set(['cards', 'items', 'tiers', 'features', 'buttons', 'menuItems'])

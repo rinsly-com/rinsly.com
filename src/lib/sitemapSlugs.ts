@@ -3,7 +3,8 @@
  *
  * /nl/privacy, /en/privacy, /nl/voorwaarden and /en/voorwaarden are live with
  * noindex,nofollow. The slug is shared across locales, so dropping these two
- * slugs removes exactly those four URLs.
+ * slugs removes exactly those four URLs. /domeinnaamregistratie is a public
+ * legal page (Cbw); it is not noindex and is not excluded from the sitemap.
  *
  * Placeholder slugs in PLACEHOLDER_NOINDEX_SLUGS stay noindex and omitted
  * from the sitemap until Yaron decides otherwise. The seed only writes
