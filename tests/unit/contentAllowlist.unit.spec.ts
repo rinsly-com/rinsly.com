@@ -1376,7 +1376,8 @@ describe('page ownership of the pinned ids (accp snapshot, depth 0)', () => {
     expect(IDS.privacy).toEqual({ nl: real.nl.privacy, en: real.en.privacy })
     expect(IDS.voorwaarden).toEqual({ nl: real.nl.voorwaarden, en: real.en.voorwaarden })
     for (const locale of locales) {
-      for (const slug of LEGAL_SLUGS as readonly ('privacy' | 'voorwaarden')[]) {
+      const fixtureLegal = ['privacy', 'voorwaarden'] as const
+      for (const slug of fixtureLegal) {
         const doc = snaps[locale].docs.find((candidate) => candidate.slug === slug)
         const ids = doc?.layout.map((block) => block.id)
         expect(ids, `${locale} ${slug}`).toEqual([real[locale][slug]])

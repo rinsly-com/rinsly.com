@@ -1,9 +1,9 @@
 /**
  * Published slugs that stay on the site but are omitted from sitemap.xml.
  *
- * /nl/privacy, /en/privacy, /nl/voorwaarden and /en/voorwaarden are live with
- * noindex,nofollow. The slug is shared across locales, so dropping these two
- * slugs removes exactly those four URLs.
+ * /nl/privacy, /en/privacy, /nl/voorwaarden, /en/voorwaarden, /nl/domeinnaamregistratie and /en/domeinnaamregistratie are live with
+ * noindex,nofollow. The slug is shared across locales, so dropping these three
+ * slugs removes exactly those six URLs.
  *
  * Placeholder slugs in PLACEHOLDER_NOINDEX_SLUGS stay noindex and omitted
  * from the sitemap until Yaron decides otherwise. The seed only writes
@@ -17,6 +17,7 @@ export const PLACEHOLDER_NOINDEX_SLUGS = new Set(['cases', 'website-laten-maken-
 export const SITEMAP_EXCLUDED_SLUGS = new Set([
   'privacy',
   'voorwaarden',
+  'domeinnaamregistratie',
   ...PLACEHOLDER_NOINDEX_SLUGS,
 ])
 
