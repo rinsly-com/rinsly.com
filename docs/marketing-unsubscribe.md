@@ -71,6 +71,19 @@ Plus a visible afmeldlink in the body (the helper under the offerte tick
 already promises one). Tw 11.7 lid 7 identity belongs in the mail, not on
 this page; that footer is owned by the mail script.
 
+## Secret rotation
+
+`UNSUBSCRIBE_TOKEN_SECRET` signs both the email hash stored in
+`marketing_optouts.email_hash` and the token in the mail link
+(`token_version` is 1). Rotating that secret in place breaks two things:
+existing afmeld links no longer verify, and the mail script can no longer
+match a recipient to a stored hash.
+
+To rotate safely, bump `token_version` and re-hash stored rows (and mint
+new links) under the new secret, or run a dual-secret window: accept and
+match with both the old and the new secret until old links and hashes
+have been migrated, then drop the old secret. That work is not in this PR.
+
 ## Migrations (this PR)
 
 Yaron approved adding the table and column on 1 Dec 2026, 17:50 (Europe/Amsterdam).

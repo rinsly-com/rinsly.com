@@ -5,6 +5,10 @@ import { DatabaseSync } from 'node:sqlite'
 import { describe, expect, it } from 'vitest'
 
 import { INSERT_OPT_OUT_SQL } from '../../src/lib/unsubscribeD1Store'
+import {
+  down as marketingOptoutsDown,
+  marketingOptoutsDownRefusedMessage,
+} from '../../src/migrations/20261201_190000_marketing_optouts'
 
 const MIGRATIONS = join(process.cwd(), 'src/migrations')
 
@@ -110,16 +114,63 @@ describe('marketing_optouts migration', () => {
   })
 })
 
+function sqlToString(query: unknown): string {
+  if (typeof query === 'string') return query
+  if (query && typeof query === 'object') {
+    const sqlObj = query as { getSQL?: () => unknown; queryChunks?: unknown[] }
+    if (typeof sqlObj.getSQL === 'function') {
+      const inner = sqlObj.getSQL()
+      if (inner !== query) return sqlToString(inner)
+    }
+    if (Array.isArray(sqlObj.queryChunks)) {
+      return sqlObj.queryChunks
+        .map((chunk) => {
+          if (typeof chunk === 'string') return chunk
+          if (chunk && typeof chunk === 'object' && 'value' in chunk) {
+            const value = chunk.value
+            return Array.isArray(value) ? value.join('') : String(value)
+          }
+          return sqlToString(chunk)
+        })
+        .join('')
+    }
+  }
+  throw new Error(`cannot stringify query: ${String(query)}`)
+}
+
+function sqliteMigrateDb(db: DatabaseSync) {
+  return {
+    all(query: unknown) {
+      const row = db.prepare(sqlToString(query)).get() as { n?: number } | undefined
+      return Promise.resolve(row ? [row] : [])
+    },
+    run(query: unknown) {
+      db.exec(sqlToString(query))
+      return Promise.resolve({ rows: [] })
+    },
+  }
+}
+
+function columnNames(db: DatabaseSync, table: string): string[] {
+  const sql = 'PRAGMA table_info(`' + table + '`)'
+  return db
+    .prepare(sql)
+    .all()
+    .map((row) => String((row as { name: unknown }).name))
+}
+
 describe('marketing_optouts on real SQLite', () => {
-  it('applies up, inserts twice (second changes 0), and applies down', () => {
+  function applyUp() {
     const { src } = marketingMigration()
-    const split = src.indexOf('export async function down')
-    const upSql = sqlOf(src.slice(0, split))
-    const downSql = sqlOf(src.slice(split))
+    const upSql = sqlOf(src.slice(0, src.indexOf('export async function down')))
     const db = new DatabaseSync(':memory:')
     db.exec('CREATE TABLE `offertes` (`id` INTEGER PRIMARY KEY)')
     db.exec(upSql)
+    return db
+  }
 
+  it('applies up, inserts twice (second changes 0), and applies down when empty', async () => {
+    const db = applyUp()
     const insert = db.prepare(INSERT_OPT_OUT_SQL)
     const first = insert.run(
       'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
@@ -141,17 +192,45 @@ describe('marketing_optouts on real SQLite', () => {
     expect(db.prepare('SELECT `source` FROM `marketing_optouts`').get()).toEqual({
       source: 'one-click',
     })
+    expect(columnNames(db, 'offertes')).toEqual(['id', 'consent_version'])
 
-    const offerteColumns = db.prepare('PRAGMA table_info(`offertes`)').all() as Array<{
-      name: string
-    }>
-    expect(offerteColumns.map((column) => column.name)).toEqual(['id', 'consent_version'])
+    await expect(marketingOptoutsDown({ db: sqliteMigrateDb(db) } as never)).rejects.toThrow(
+      marketingOptoutsDownRefusedMessage(1),
+    )
+    expect(db.prepare('SELECT COUNT(*) AS n FROM `marketing_optouts`').get()).toEqual({ n: 1 })
+    expect(columnNames(db, 'offertes')).toEqual(['id', 'consent_version'])
 
-    db.exec(downSql)
+    db.exec('DELETE FROM `marketing_optouts`')
+    await marketingOptoutsDown({ db: sqliteMigrateDb(db) } as never)
     expect(
       db.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name = 'marketing_optouts'").get(),
     ).toEqual({ n: 0 })
-    const afterDown = db.prepare('PRAGMA table_info(`offertes`)').all() as Array<{ name: string }>
-    expect(afterDown.map((column) => column.name)).toEqual(['id'])
+    expect(columnNames(db, 'offertes')).toEqual(['id'])
+  })
+
+  it('throws on down() when the table is not empty, and drops when it is', async () => {
+    const empty = applyUp()
+    await marketingOptoutsDown({ db: sqliteMigrateDb(empty) } as never)
+    expect(
+      empty
+        .prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE name = 'marketing_optouts'")
+        .get(),
+    ).toEqual({ n: 0 })
+    expect(columnNames(empty, 'offertes')).toEqual(['id'])
+
+    const filled = applyUp()
+    filled
+      .prepare(INSERT_OPT_OUT_SQL)
+      .run(
+        'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb',
+        '2026-12-01T16:00:00.000Z',
+        'one-click',
+        'en',
+        1,
+      )
+    await expect(marketingOptoutsDown({ db: sqliteMigrateDb(filled) } as never)).rejects.toThrow(
+      /Refusing to drop marketing_optouts: 1 opt-out row\(s\).*AVG art\. 21\(3\)/,
+    )
+    expect(filled.prepare('SELECT COUNT(*) AS n FROM `marketing_optouts`').get()).toEqual({ n: 1 })
   })
 })

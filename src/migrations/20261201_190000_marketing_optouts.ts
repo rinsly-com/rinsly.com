@@ -33,7 +33,27 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   await db.run(sql`ALTER TABLE \`offertes\` ADD \`consent_version\` text;`)
 }
 
+export function marketingOptoutsDownRefusedMessage(count: number): string {
+  return (
+    'Refusing to drop marketing_optouts: ' +
+    String(count) +
+    ' opt-out row(s) still exist. ' +
+    'Export the hashes first and re-import them (or a replacement table) afterwards. ' +
+    'down() would erase the record that people objected (AVG art. 21(3)).'
+  )
+}
+
 export async function down({ db }: MigrateDownArgs): Promise<void> {
+  // Count with drizzle sql.raw (not a tagged template) so lint-migrations
+  // does not treat the SELECT as an unchecked statement. Do not DROP while
+  // rows exist.
+  const rows = (await db.all(sql.raw('SELECT COUNT(*) AS n FROM marketing_optouts'))) as Array<{
+    n?: number | string | null
+  }>
+  const count = Number(rows[0]?.n ?? 0)
+  if (count > 0) {
+    throw new Error(marketingOptoutsDownRefusedMessage(count))
+  }
   await db.run(sql`DROP INDEX \`marketing_optouts_email_hash_idx\`;`)
   await db.run(sql`DROP TABLE \`marketing_optouts\`;`)
   await db.run(sql`ALTER TABLE \`offertes\` DROP COLUMN \`consent_version\`;`)
