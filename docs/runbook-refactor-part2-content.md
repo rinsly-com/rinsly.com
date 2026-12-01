@@ -94,6 +94,7 @@ writes in `deploy:database`.
    `20261127_225200`): on a local copy that has not run 200500 yet, run
    `pnpm payload migrate` on `develop` from before the v8 PR (e.g.
    `b424feb`) first. accp has run 200500 already.
+
 7. Then merge `develop` → `main`: deploy-prod builds the v3.3 calculator, the
    contact form text and the published copy together. **Hold `develop` →
    `main`, the admin Deploy button and any admin publish between step 1 and
@@ -135,13 +136,18 @@ Check against accp before running: `pnpm content:publish-refactor:check`.
 
 `payload migrate:down` (one step):
 
+If you are rolling back past `20261201_190000_marketing_optouts`, that
+migration's `down()` throws when `marketing_optouts` still has rows. Export
+the hashes first (AVG art. 21(3)); an empty table is dropped as usual, along
+with `offertes.consent_version`.
+
 - **Before the drafts are published** it restores the snapshot as a new
   draft for each page whose latest version is still exactly the migrated
   copy and whose published version is still the snapshot. Header and footer
   are restored where they still equal what up wrote. Nothing else is touched;
   each skip is logged.
 - **After the drafts are published** (step 5) it skips the pages (`published after
-  the migration, not reverting`): putting old copy live again is a person's
+the migration, not reverting`): putting old copy live again is a person's
   call, done from the page's version history in the admin. Header and footer
   are still restored, so decide first whether that is wanted.
 

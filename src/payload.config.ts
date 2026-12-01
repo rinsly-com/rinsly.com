@@ -26,6 +26,7 @@ import {
 import { deployHandler } from './endpoints/deploy'
 import { triggerDeploy } from './hooks/triggerStaticDeploy'
 import { applyCasesPageReadAccess } from './lib/casesPageReadAccess'
+import { withMarketingOptoutsSchema } from './lib/marketingOptoutsSchema'
 import { readServerEnv } from './lib/env'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -125,4 +126,6 @@ export default buildSiteConfig({
   // TOTP enrolment for admins (steered in, never locked out). This is what
   // makes the DPA's "tweefactorauthenticatie voor beheertoegang" true.
   totp: { require: 'admin' },
-}).then(applyCasesPageReadAccess)
+})
+  .then(applyCasesPageReadAccess)
+  .then(withMarketingOptoutsSchema)

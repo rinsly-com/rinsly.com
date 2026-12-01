@@ -1,8 +1,8 @@
 /**
- * Persistence for a marketing opt-out. The production D1 table is proposed
- * (see docs/marketing-unsubscribe.md) and is not created in this PR: that
- * migration needs Yaron's OK. Until it exists, the route uses
- * {@link UnavailableUnsubscribeStore} and fails closed.
+ * Persistence for a marketing opt-out. Production uses `D1UnsubscribeStore`
+ * against `marketing_optouts` (see docs/marketing-unsubscribe.md).
+ * {@link UnavailableUnsubscribeStore} remains for tests and as a stand-in
+ * when the adapter cannot open D1.
  */
 import type { UnsubscribeLocale } from './unsubscribeToken'
 

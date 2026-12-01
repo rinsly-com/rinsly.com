@@ -36,10 +36,8 @@ export const EMAIL_CONSENT_WITHDRAWAL = {
 
 /**
  * Version id for the exact sentences shown at the tick (label + helper).
- * Storing this on the offerte row needs a new `consent_version` column; that
- * migration is proposed in docs/marketing-unsubscribe.md and is not written
- * here (it needs Yaron's OK). Until then the constant is the changelog key
- * only. Do not invent new sentences under an old id.
+ * Stored on `offertes.consent_version` when the box is ticked. Do not invent
+ * new sentences under an old id.
  */
 export const EMAIL_CONSENT_VERSION = '2026-11-26'
 
@@ -56,13 +54,16 @@ export type StoredEmailConsent = {
   consentAt: string | null
   /** {@link EMAIL_CONSENT_TEXT} for the locale shown, or null when not ticked. */
   consentText: string | null
+  /** {@link EMAIL_CONSENT_VERSION} when the box was ticked, otherwise null. */
+  consentVersion: string | null
 }
 
 /**
  * Consent columns for `offertes` only. The website-check form has no email
  * address, so it does not ask for or store this consent.
  *
- * Retention: keep `consentGiven`, `consentAt` and `consentText` for 5 years
+ * Retention: keep `consentGiven`, `consentAt`, `consentText` and
+ * `consentVersion` for 5 years
  * after the last email sent about that submission, then a later cleanup job
  * may null them. This repo does not run that job. `consentAt` is the server
  * time of the tick, not the last-mail clock. Until outbound mail timestamps
@@ -81,7 +82,7 @@ function consentAccess(): { read: FieldAccess; update: FieldAccess } {
   }
 }
 
-export function emailConsentFields(): [CheckboxField, DateField, TextField] {
+export function emailConsentFields(): [CheckboxField, DateField, TextField, TextField] {
   return [
     {
       name: 'consentGiven',
@@ -109,6 +110,13 @@ export function emailConsentFields(): [CheckboxField, DateField, TextField] {
       admin: { readOnly: true },
       access: consentAccess(),
     },
+    {
+      name: 'consentVersion',
+      label: { en: 'Consent version', nl: 'Toestemmingsversie' },
+      type: 'text',
+      admin: { readOnly: true },
+      access: consentAccess(),
+    },
   ]
 }
 
@@ -119,21 +127,23 @@ export function emailConsentFields(): [CheckboxField, DateField, TextField] {
  * false, the string `"true"`) stores `consentGiven: false` and nulls the
  * other two columns. The timestamp is `now` on the server, ISO-8601. The
  * text is {@link EMAIL_CONSENT_TEXT} for locale `en`, and the Dutch sentence
- * for every other locale. `consentAt`, `consentText` and `consentGiven` on
- * the body are never copied onto the row.
+ * for every other locale. The version is {@link EMAIL_CONSENT_VERSION}.
+ * `consentAt`, `consentText`, `consentGiven` and `consentVersion` on the
+ * body are never copied onto the row.
  */
 export function emailConsentFromSubmission(
   body: Record<string, unknown>,
   now: Date = new Date(),
 ): StoredEmailConsent {
   if (body.emailConsent !== true) {
-    return { consentGiven: false, consentAt: null, consentText: null }
+    return { consentGiven: false, consentAt: null, consentText: null, consentVersion: null }
   }
   const locale: EmailConsentLocale = body.locale === 'en' ? 'en' : 'nl'
   return {
     consentGiven: true,
     consentAt: now.toISOString(),
     consentText: EMAIL_CONSENT_TEXT[locale],
+    consentVersion: EMAIL_CONSENT_VERSION,
   }
 }
 
@@ -142,5 +152,11 @@ export function consentNotice(consent: StoredEmailConsent): string {
   if (!consent.consentGiven || consent.consentAt === null || consent.consentText === null) {
     return 'E-mailtoestemming: nee'
   }
-  return `E-mailtoestemming: ja\nToestemmingstekst: ${consent.consentText}\nTijdstip: ${consent.consentAt}`
+  const lines = [
+    'E-mailtoestemming: ja',
+    `Toestemmingstekst: ${consent.consentText}`,
+    `Tijdstip: ${consent.consentAt}`,
+  ]
+  if (consent.consentVersion) lines.push(`Versie: ${consent.consentVersion}`)
+  return lines.join('\n')
 }
