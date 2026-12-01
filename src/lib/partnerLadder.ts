@@ -1,13 +1,104 @@
 /**
  * Partner revenue-share ladder for the public site.
  *
- * Every number and condition here is taken from the commercial summary's
- * partner section (base 0%, choices +10/+5/+5, measured volume +5 at each
- * exclusive threshold, cumulative, cap 35%, base = recurring subscription
- * revenue ex VAT per settled invoice, build fees and meerwerk excluded).
- * The same percentages live in Ledger's tenantRate.ts and the contract
- * generator. Do not add a rung, a threshold or a duty in this file.
+ * Two models live here on purpose, until Ledger moves too:
+ *
+ *  1. **v3.3 (current, terms v3.3 art. 5, Yaron 27 Nov 2026)**: `LADDER_V33`
+ *     and `partnerRateV33`. Basis 10% for every attributed, paying site;
+ *     Eerste lijn +10% and Verkoop +10% while that rung applies; Volume +5%
+ *     from five paying attributed end clients; maximum 35%. Base = recurring
+ *     subscription revenue excl. VAT that Rinsly actually received per paid
+ *     invoice; build fees and extra work are not shared. The public calculator
+ *     on /partnerprogramma uses this model.
+ *
+ *     The invite-only /partner form asks for the two choice rungs (Eerste lijn,
+ *     Verkoop), stored as `eersteLijn` / `verkoop` on PartnerAanvragen.
+ *
+ *  2. **Legacy (summary of Aug 2026)**: base 0%, choices +10/+5/+5, measured
+ *     revenue levels. No page shows it any more. It stays only because
+ *     Ledger's src/types.ts (DUTY_PCT), src/domain/tenantRate.ts and the
+ *     contract generator still compute it, and the /pending pull still carries
+ *     the old exclusiviteit / relatiebeheer / marketing answers for Ledger
+ *     (see legacyDutiesFromV33). TODO(ledger-v33): remove with them.
  */
+import { PARTNER } from './contentRefactor/copy'
+
+/** Terms v3.3 art. 5. Keep in step with Ledger tenantRate.ts and the contract generator. */
+export const LADDER_V33 = {
+  basePct: 10,
+  firstLinePct: 10,
+  salesPct: 10,
+  volumePct: 5,
+  /** Volume counts from this many paying attributed end clients (art. 6.4). */
+  volumeMinClients: 5,
+  maxPct: 35,
+} as const
+
+export type RungsV33 = { firstLine: boolean; sales: boolean }
+
+export type RateV33 = { base: number; firstLine: number; sales: number; volume: number; total: number }
+
+/** The v3.3 share for a partner with `payingClients` attributed, paying end clients. */
+export function partnerRateV33(rungs: RungsV33, payingClients: number): RateV33 {
+  const base = payingClients > 0 ? LADDER_V33.basePct : 0
+  const firstLine = rungs.firstLine && base ? LADDER_V33.firstLinePct : 0
+  const sales = rungs.sales && base ? LADDER_V33.salesPct : 0
+  const volume = payingClients >= LADDER_V33.volumeMinClients ? LADDER_V33.volumePct : 0
+  return { base, firstLine, sales, volume, total: Math.min(base + firstLine + sales + volume, LADDER_V33.maxPct) }
+}
+
+/** The two rungs a studio chooses on the /partner form (the others are base or measured). */
+export type FormRungFieldV33 = 'eersteLijn' | 'verkoop'
+export type FormRungV33 = { id: 'base' | 'firstLine' | 'sales' | 'volume'; kind: 'base' | LadderKind; title: string; detail?: string; field?: FormRungFieldV33 }
+
+/** /partner form and aside copy for v3.3. Every string is the cleared text in contentRefactor/copy.ts (PA-05, PA-06). */
+export function partnerFormCopyV33(locale: LadderLocale) {
+  const l = locale
+  const rungs: FormRungV33[] = [
+    { id: 'base', kind: 'base', title: PARTNER.rungBase[l] },
+    { id: 'firstLine', kind: 'choice', title: PARTNER.rungFirstLine[l], field: 'eersteLijn' },
+    { id: 'sales', kind: 'choice', title: PARTNER.rungSales[l], field: 'verkoop' },
+    { id: 'volume', kind: 'measured', title: PARTNER.rungVolume[l], detail: PARTNER.rungVolumeText[l] },
+  ]
+  return {
+    intro: PARTNER.ladderIntro[l],
+    base: PARTNER.base[l],
+    caveat: PARTNER.caveat[l],
+    /** Unchanged from the existing /partner page. */
+    asideFigma: partnerProgrammeCopy(l).asideFigma,
+    kindLabel: l === 'nl' ? { choice: 'Keuze', measured: 'Gemeten' } : { choice: 'Choice', measured: 'Measured' },
+    rungs,
+  }
+}
+
+/** The rate a new partner starts on: base plus the chosen rungs (volume is measured later). */
+export function formRatePctV33(choice: { eersteLijn: boolean; verkoop: boolean }): number {
+  return partnerRateV33({ firstLine: choice.eersteLijn, sales: choice.verkoop }, 1).total
+}
+
+/**
+ * The old duty answers derived from the v3.3 choice, so Ledger's current
+ * partnerApplications.ts (which reads exclusiviteit / relatiebeheer /
+ * marketing from /api/partner-aanvraag/pending) keeps working until Ledger
+ * reads eersteLijn / verkoop itself.
+ *
+ *  - eersteLijn → relatiebeheer: the old rung was "Relation & first-line
+ *    support", the same work.
+ *  - verkoop → marketing: the old rung for bringing in clients.
+ *  - exclusiviteit → false: v3.3 has no exclusivity rung.
+ *
+ * These are answers, not rates: Ledger's old 10/5/5 arithmetic on them is not
+ * the v3.3 share, and no v3.3 payout runs before Ledger has switched.
+ * TODO(ledger-v33): drop this and the three old columns from new rows once
+ * Ledger reads eersteLijn / verkoop (board: partner-form-v33-legacy-fields).
+ */
+export function legacyDutiesFromV33(choice: { eersteLijn: boolean; verkoop: boolean }) {
+  return { exclusiviteit: false, relatiebeheer: choice.eersteLijn, marketing: choice.verkoop }
+}
+
+// ---------------------------------------------------------------------------
+// Legacy model (Ledger compatibility only; see the header comment)
+// ---------------------------------------------------------------------------
 
 export type LadderLocale = 'nl' | 'en'
 export type LadderKind = 'choice' | 'measured'

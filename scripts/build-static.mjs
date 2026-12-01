@@ -13,6 +13,7 @@ import path from 'node:path'
 import { z } from 'zod'
 
 import { staticContentSecurityPolicy } from './staticCsp.mjs'
+import { staticRedirectLines } from './staticRedirects.mjs'
 
 const env = z
   .object({
@@ -42,6 +43,11 @@ const DEFAULT_LOCALE = 'nl'
 const EXCLUDED = [
   { live: 'src/app/(payload)', stashed: 'app__payload' },
   { live: 'src/app/(frontend)/check/[token]', stashed: 'app__frontend_check_token' },
+  // Request-time HMAC + opt-out write; the static worker has no runtime.
+  // Zone-route /{nl,en}/afmelden* to rinsly-accp (see docs/marketing-unsubscribe.md).
+  { live: 'src/app/(frontend)/[locale]/afmelden', stashed: 'app__frontend_locale_afmelden' },
+  // output: export forbids middleware. The rewrite only runs on rinsly-accp.
+  { live: 'src/middleware.ts', stashed: 'src__middleware' },
 ]
 
 const stash = () => {
@@ -71,6 +77,8 @@ const DYNAMIC_ROUTES = [
   'src/app/(frontend)/[locale]/opengraph-image.tsx',
   'src/app/(frontend)/[locale]/[slug]/opengraph-image.tsx',
   'src/app/(frontend)/[locale]/partner/page.tsx',
+  // /check renders the site header/footer (CMS globals) since plan 003 K-03.
+  'src/app/(frontend)/check/page.tsx',
   // sitemap.xml is force-dynamic on accp; static export reads the snapshot.
   'src/app/sitemap.ts',
 ]
@@ -196,18 +204,8 @@ if (existsSync(path.join(root, '.next-static'))) {
 // The public site has no root page (routes live under /[locale]); redirect `/`
 // to the default locale at the edge (Cloudflare static-asset _redirects). The
 // /check funnel is locale-less — send locale-prefixed variants there too
-// (mirrors next.config.ts's dynamic-server redirects).
-writeFileSync(
-  path.join(root, 'out', '_redirects'),
-  [
-    `/    /${DEFAULT_LOCALE}    302`,
-    ...LOCALES.flatMap((l) => [`/${l}/check    /check    301`, `/${l}/check/*    /check/:splat    301`]),
-    // The mirror of next.config's /partner rule: bare /partner goes to the
-    // default locale, so an invite link without one still lands on the form.
-    `/partner    /${DEFAULT_LOCALE}/partner    302`,
-    '',
-  ].join('\n'),
-)
+// (mirrors next.config.ts's dynamic-server redirects). See staticRedirects.mjs.
+writeFileSync(path.join(root, 'out', '_redirects'), staticRedirectLines(DEFAULT_LOCALE, LOCALES).join('\n'))
 
 // Security AND caching headers for every static response (Workers Static Assets
 // _headers). Written here rather than committed as public/_headers, because

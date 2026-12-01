@@ -4,6 +4,7 @@ import type { Page } from '@/payload-types'
 import { Contact } from '@/components/custom/Contact'
 import { Diagram } from '@/components/custom/Diagram'
 import { RevenueCalculator } from '@/components/custom/RevenueCalculator'
+import { productRenderers } from '@/components/custom/product/renderers'
 import { isKvkCollectionEnabled } from '@/lib/kvkCollectionFlag'
 
 type BlockOf<T extends string> = Extract<NonNullable<Page['layout']>[number], { blockType: T }>
@@ -21,9 +22,9 @@ const as = <T,>(block: unknown): T => block as T
  * Rinsly's custom block renderers, passed to the engine's route factories.
  *
  * `contact` OVERRIDES the engine's core renderer (app renderers take precedence
- * for the same blockType) to mount the OfferteForm wizard; the other two are
+ * for the same blockType) to mount the OfferteForm wizard; the others are
  * blocks the engine does not have, registered via `extraBlocks` in
- * payload.config.ts.
+ * payload.config.ts (the product-led ones: src/blocks/product).
  */
 export const extraRenderers: Record<string, BlockRenderer> = {
   contact: (block, locale) => (
@@ -33,4 +34,6 @@ export const extraRenderers: Record<string, BlockRenderer> = {
     <RevenueCalculator {...as<BlockOf<'revenueCalculator'>>(block)} locale={locale} />
   ),
   diagram: (block, locale) => <Diagram {...as<BlockOf<'diagram'>>(block)} locale={locale} />,
+  // The product-led blocks; the same list feeds live preview (PreviewShell).
+  ...productRenderers,
 }

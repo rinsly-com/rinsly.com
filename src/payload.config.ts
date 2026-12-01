@@ -11,6 +11,7 @@ import { Offertes } from './collections/Offertes'
 import { PartnerAanvragen } from './collections/PartnerAanvragen'
 import { contentAllowlist } from './contentAllowlist'
 import { diagramBlock } from './blocks/Diagram'
+import { productBlocks } from './blocks/product'
 import { revenueCalculatorBlock } from './blocks/RevenueCalculator'
 import { checkAanvraagHandler } from './endpoints/checkAanvraag'
 import { checkRunStartHandler, checkRunStatusHandler } from './endpoints/checkRun'
@@ -50,8 +51,9 @@ export default buildSiteConfig({
   // `rinsly content setup`), and stays closed without Access
   // (RINSLY_ACCESS_AUD / RINSLY_ACCESS_TEAM_DOMAIN secrets) and the
   // RINSLY_CONTENT_RATE_LIMITER binding. The allowlist is the generated,
-  // reviewable list in src/contentAllowlist.ts (SEO title/description plus two
-  // pinned block headings). RINSLY_CONTENT_ALLOWLIST stays unset: when set it
+  // reviewable list in src/contentAllowlist.ts (SEO title/description, the
+  // pinned plain-text block and row paths, and two footer global fields).
+  // RINSLY_CONTENT_ALLOWLIST stays unset: when set it
   // replaces this list. See docs/content-endpoint.md.
   contentEndpoint: true,
   contentAllowlist,
@@ -61,9 +63,11 @@ export default buildSiteConfig({
   // noreply@rinsly.com via Cloudflare Email Sending; logs when no binding.
   email: cloudflareEmailAdapter,
   extraCollections: [Offertes, CheckAanvragen, CheckRuns, PartnerAanvragen],
-  // Site-specific blocks: both encode Rinsly's own commercial model or its
-  // mechanics, so they stay app-side rather than going into the shared engine.
-  extraBlocks: [revenueCalculatorBlock, diagramBlock],
+  // Site-specific blocks: they encode Rinsly's own commercial model, its
+  // mechanics, or its offer pages (the product-led redesign blocks, migration
+  // 20261127_200000_redesign_v5_blocks), so they stay app-side rather than
+  // going into the shared engine.
+  extraBlocks: [revenueCalculatorBlock, diagramBlock, ...productBlocks],
   extraEndpoints: [
     { path: '/offerte', method: 'post', handler: offerteHandler },
     // POST /api/check-aanvraag — lead form on the generic /check page.

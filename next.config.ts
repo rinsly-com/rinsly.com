@@ -1,6 +1,7 @@
 import { withPayload } from '@payloadcms/next/withPayload'
 
 import { readServerEnv } from './src/lib/env'
+import { UNSUBSCRIBE_HEADER_SOURCES, UNSUBSCRIBE_HTTP_HEADERS } from './src/lib/unsubscribeHeaders'
 import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
@@ -67,7 +68,8 @@ const nextConfig: NextConfig = {
 // which also mirrors the locale-prefixed /check redirects below).
 if (!isStatic) {
   nextConfig.redirects = () => [
-    { source: '/', destination: '/nl', permanent: false },
+    // Permanent (308): the default locale is the canonical home (plan 003 T-03).
+    { source: '/', destination: '/nl', permanent: true },
     // /check is deliberately locale-less (short URL in the LeadLens mail, Dutch
     // only) — catch intuitive locale-prefixed variants instead of 404ing.
     { source: '/:locale(nl|en)/check/:path*', destination: '/check/:path*', permanent: true },
@@ -75,6 +77,9 @@ if (!isStatic) {
     // recruiting may not be Dutch. Bare /partner keeps working — invites already
     // sent carry that form, and Next preserves the ?token= query across this.
     { source: '/partner', destination: '/nl/partner', permanent: false },
+    // Bare /afmelden is redirected in middleware, not here. OpenNext's
+    // routingHandler.handleRedirects would return this 307 before headers()
+    // or (in the server function) middleware, dropping no-referrer/no-store.
   ]
 }
 
@@ -110,6 +115,13 @@ if (!isStatic) {
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
         ],
       },
+      // Next.js applies every matching headers() source; the last value for a
+      // key wins. These must follow the catch-all so Referrer-Policy stays
+      // no-referrer and ?token= is not sent as Referer on same-origin clicks.
+      ...UNSUBSCRIBE_HEADER_SOURCES.map((source) => ({
+        source,
+        headers: [...UNSUBSCRIBE_HTTP_HEADERS],
+      })),
     ]
   }
 }

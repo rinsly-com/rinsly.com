@@ -34,7 +34,7 @@ type RouteLabels = {
 
 const T: Record<'nl' | 'en', { figma: FigmaLabels; fleet: FleetLabels; routes: RouteLabels }> = {
   nl: {
-    figma: { a: 'Design system', aSub: 'jullie leveren aan', b: 'Rinsly bouwt', bSub: 'getypeerde app op de engine', c: 'Live site', cSub: 'edge · CMS · puntherstel' },
+    figma: { a: 'Design system', aSub: 'jullie leveren aan', b: 'Rinsly bouwt', bSub: 'getypeerde app op de engine', c: 'Live site', cSub: 'edge · CMS' },
     fleet: { engine: '@rinsly-com/site-core', fix: 'één fix', sites: 'elke klantsite', release: 'één release' },
     routes: {
       a: 'Rinsly factureert',
@@ -50,7 +50,7 @@ const T: Record<'nl' | 'en', { figma: FigmaLabels; fleet: FleetLabels; routes: R
     },
   },
   en: {
-    figma: { a: 'Design system', aSub: 'you deliver', b: 'Rinsly builds', bSub: 'typed app on the engine', c: 'Live site', cSub: 'edge · CMS · point-in-time restore' },
+    figma: { a: 'Design system', aSub: 'you deliver', b: 'Rinsly builds', bSub: 'typed app on the engine', c: 'Live site', cSub: 'edge · CMS' },
     fleet: { engine: '@rinsly-com/site-core', fix: 'one fix', sites: 'every client site', release: 'one release' },
     routes: {
       a: 'Rinsly invoices',
@@ -262,11 +262,13 @@ export function Diagram({ kind, eyebrow, title, caption, locale }: Props) {
     <Section className="py-12 sm:py-16">
       <SectionHeading header={{ eyebrow, title }} />
       <figure className={eyebrow || title ? 'mt-7' : undefined} data-reveal>
-        {/* The drawing scrolls inside its own box rather than widening the page. */}
+        {/* The drawing scrolls inside its own box rather than widening the page.
+            Focusable, so keyboard users can scroll it (axe scrollable-region-focusable). */}
         <div
-          role="group"
-          aria-label={caption ?? undefined}
-          className="overflow-x-auto rounded-2xl border border-hair bg-card p-6 sm:p-8"
+          role="region"
+          tabIndex={0}
+          aria-label={caption ?? title ?? undefined}
+          className="overflow-x-auto rounded-2xl border border-hair bg-card p-6 outline-none focus-visible:ring-2 focus-visible:ring-accent sm:p-8"
         >
           {drawing}
         </div>
