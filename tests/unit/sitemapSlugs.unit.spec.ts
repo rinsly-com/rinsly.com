@@ -27,7 +27,8 @@ describe('slugsForSitemap', () => {
     const slugs = slugsForSitemap(LIVE_SITEMAP_SLUGS)
     const paths = localePaths(slugs)
 
-    expect(SITEMAP_EXCLUDED_SLUGS).toEqual(new Set(['privacy', 'voorwaarden', 'domeinnaamregistratie', 'cases', 'website-laten-maken-woerden']))
+    expect(SITEMAP_EXCLUDED_SLUGS).toEqual(new Set(['privacy', 'voorwaarden', 'cases', 'website-laten-maken-woerden']))
+    expect(slugsForSitemap(['domeinnaamregistratie'])).toEqual(['home', 'domeinnaamregistratie'])
     expect(paths).toEqual(
       expect.not.arrayContaining([
         '/nl/voorwaarden',

@@ -28,23 +28,33 @@ describe('Cbw / OpenSRS reseller texts in the seed (Lawyer verbatim)', () => {
     expect(seed).toContain('article 11 does not apply to this processing')
   })
 
-  it('adds the policy page, a Juridisch footer link, and does not invent OpenSRS fee amounts', () => {
+  it('adds the public policy page and footer link, with Lawyer\'s TransIP/OpenSRS intro and no verify-block', () => {
     expect(seed).toContain("slug: 'domeinnaamregistratie'")
     expect(seed).toContain('Domeinnaamregistratie: beleid en procedures')
     expect(seed).toContain('Domain name registration: policy and procedures')
     expect(seed).toContain(
-      'Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, is wederverkoper (reseller) van Tucows (OpenSRS) voor de registratie van domeinnamen.',
+      'Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835. Dit beleid geldt ook voor domeinnamen die wij via TransIP voor opdrachtgevers registreren of beheren. Registraties via OpenSRS zijn nog niet gestart. Op grond van de artikelen 49 en 50 van de Cyberbeveiligingswet houden wij registratiegegevens bij en verlenen wij toegang aan legitieme partijen.',
     )
+    expect(seed).toContain(
+      'Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835. This policy also applies to domain names that we register or manage via TransIP for clients. Registrations via OpenSRS have not started yet. Under articles 49 and 50 of the Cyberbeveiligingswet we keep registration data and grant access to legitimate parties.',
+    )
+    expect(seed).not.toContain(
+      'is wederverkoper (reseller) van Tucows (OpenSRS) voor de registratie van domeinnamen',
+    )
+    expect(seed).not.toContain('is a reseller of Tucows (OpenSRS) for the registration of domain names')
+    expect(seed).toContain(
+      'OpenSRS (Tucows). Registraties via OpenSRS zijn nog niet gestart. De vermeldingen die de OpenSRS-overeenkomst op de website verlangt (wederverkoper van Tucows Services, links naar de ICANN-informatie voor houders, verlengings- en herstelkosten, en de kennisgevingen vóór en na expiratie) publiceren wij hier voordat via OpenSRS een eerste domeinnaam wordt geregistreerd of verhuisd.',
+    )
+    expect(seed).toContain(
+      'OpenSRS (Tucows). Registrations via OpenSRS have not started yet. The statements the OpenSRS agreement requires on the website (reseller of Tucows Services, links to the ICANN information for registrants, renewal and restore fees, and the notices before and after expiration) we will publish here before a first domain name is registered or transferred via OpenSRS.',
+    )
+    expect(seed).not.toContain('[VERIFY VS OPENSRS AGREEMENT]')
+    expect(seed).not.toContain('Nog te verifiëren tegen de OpenSRS-overeenkomst')
     expect(seed).toContain('uiterlijk binnen 72 uur na ontvangst')
     expect(seed).toContain('zolang de domeinnaam loopt en daarna drie jaar')
     expect(seed).toContain('waaronder die van eenmanszaken, publiceren wij niet')
     expect(seed).toContain("`/${locale}/domeinnaamregistratie`")
-    expect(seed).toContain("[VERIFY VS OPENSRS AGREEMENT]")
-    expect(seed).toContain('OpenSRS 3.18')
-    expect(seed).toContain('OpenSRS 3.12 / RAA 3.12.7')
-    expect(seed).toContain('OpenSRS 3.19')
-    expect(seed).toContain('OpenSRS 3.20')
-    expect(seed).not.toMatch(/OpenSRS 3\.19[\s\S]{0,400}€/)
+    expect(seed).not.toMatch(/OpenSRS[\s\S]{0,200}€/)
   })
 
   it('inserts privacy art. 8, renumbers 8–12 to 9–13, and points rights at art. 11', () => {

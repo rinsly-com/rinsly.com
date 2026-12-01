@@ -79,7 +79,7 @@ type Locale = 'nl' | 'en'
 const placeholderNoindexMeta = (
   slug: string,
 ): { meta: { noindex: boolean } } | Record<string, never> => {
-  if (PLACEHOLDER_NOINDEX_SLUGS.has(slug) || slug === 'domeinnaamregistratie') return { meta: { noindex: true } }
+  if (PLACEHOLDER_NOINDEX_SLUGS.has(slug)) return { meta: { noindex: true } }
   if (SITEMAP_EXCLUDED_SLUGS.has(slug)) return {}
   return { meta: { noindex: false } }
 }
@@ -1787,39 +1787,25 @@ const privacyNodes: Record<Locale, ProseNode[]> = {
 const domeinnaamNodes: Record<Locale, ProseNode[]> = {
   nl: [
     { p: 'Laatst bijgewerkt: 1 december 2026.' },
-    { p: 'Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, is wederverkoper (reseller) van Tucows (OpenSRS) voor de registratie van domeinnamen. Op grond van de artikelen 49 en 50 van de Cyberbeveiligingswet houden wij registratiegegevens bij en verlenen wij toegang aan legitieme partijen.' },
+    { p: 'Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835. Dit beleid geldt ook voor domeinnamen die wij via TransIP voor opdrachtgevers registreren of beheren. Registraties via OpenSRS zijn nog niet gestart. Op grond van de artikelen 49 en 50 van de Cyberbeveiligingswet houden wij registratiegegevens bij en verlenen wij toegang aan legitieme partijen.' },
     { p: '**Welke gegevens.** De domeinnaam, de registratiedatum, de naam, het e-mailadres en het telefoonnummer van de houder, en het e-mailadres en telefoonnummer van de beheerder als die anders zijn dan van de houder.' },
     { p: '**Verificatie.** Wij controleren of de gegevens volledig zijn en het juiste formaat hebben. De registrar verifieert het e-mailadres van de houder met een bevestigingsmail. Reageert de houder niet binnen de gestelde termijn, dan kan de domeinnaam worden opgeschort. Op verzoek van een register of de registrar tonen wij aan wanneer, hoe en met welk resultaat de gegevens zijn geverifieerd. Gegevens die onjuist blijken, laten wij corrigeren. Bij een verhuizing van een bestaande domeinnaam naar onze registrar controleren en corrigeren wij de gegevens bij de verhuizing.' },
     { p: '**Publicatie.** Gegevens die geen persoonsgegevens zijn publiceren wij of de registrar of het register via de openbare WHOIS/RDDS van de registrar en het register. Gegevens van natuurlijke personen, waaronder die van eenmanszaken, publiceren wij niet.' },
     { p: '**Toegang voor legitieme partijen.** Een legitieme partij (bijvoorbeeld een opsporingsinstantie of CSIRT) kan een rechtmatig en gemotiveerd verzoek sturen naar contact@rinsly.com. Vermeld wie u bent, op grond waarvan u de gegevens vraagt, om welke domeinnaam en om welke gegevens het gaat. Wij beantwoorden uw verzoek onverwijld, en uiterlijk binnen 72 uur na ontvangst. Toegang is kosteloos.' },
     { p: '**Bewaartermijn.** Wij bewaren de registratiegegevens zolang de domeinnaam loopt en daarna drie jaar.' },
     { p: '**Uw rechten.** Zie onze privacyverklaring. Klachten kunt u ook indienen bij de Autoriteit Persoonsgegevens.' },
-    { h: 'Nog te verifiëren tegen de OpenSRS-overeenkomst' },
-    { p: 'De volgende vermeldingen horen volgens de OpenSRS-overeenkomst op de website, maar zijn nog niet geverifieerd tegen die overeenkomst en nog niet ingevuld. Geen bedragen en geen extra formuleringen tot Legal en Sales dat hebben nagekeken. Dit blok moet compleet zijn voordat via OpenSRS een eerste domeinnaam wordt geregistreerd of verhuisd.' },
-    { ul: [
-      'OpenSRS 3.18 — Vermelding van Rinsly als wederverkoper van Tucows Services. [VERIFY VS OPENSRS AGREEMENT]',
-      'OpenSRS 3.12 / RAA 3.12.7 — Duidelijke links naar ICANN Registrant Educational Materials en Registrant Rights and Benefits. [VERIFY VS OPENSRS AGREEMENT]',
-      'OpenSRS 3.19 — Publicatie van verlengingskosten, verlengingskosten na expiratie en herstel-/restore-kosten, en opname daarvan in registratieovereenkomsten. Bedragen levert Sales; hier niet ingevuld. [VERIFY VS OPENSRS AGREEMENT]',
-      'OpenSRS 3.20 — Beschrijving van kennisgevingen vóór en na expiratie (onder meer of de berichten op dag 30, dag 5 en dag 3 per e-mail gaan) op de website en in de voorwaarden. [VERIFY VS OPENSRS AGREEMENT]',
-    ] },
+    { p: 'OpenSRS (Tucows). Registraties via OpenSRS zijn nog niet gestart. De vermeldingen die de OpenSRS-overeenkomst op de website verlangt (wederverkoper van Tucows Services, links naar de ICANN-informatie voor houders, verlengings- en herstelkosten, en de kennisgevingen vóór en na expiratie) publiceren wij hier voordat via OpenSRS een eerste domeinnaam wordt geregistreerd of verhuisd.' },
   ],
   en: [
     { p: 'Last updated: 1 December 2026.' },
-    { p: 'Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, is a reseller of Tucows (OpenSRS) for the registration of domain names. Under articles 49 and 50 of the Cyberbeveiligingswet we keep registration data and grant access to legitimate parties.' },
+    { p: 'Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835. This policy also applies to domain names that we register or manage via TransIP for clients. Registrations via OpenSRS have not started yet. Under articles 49 and 50 of the Cyberbeveiligingswet we keep registration data and grant access to legitimate parties.' },
     { p: "**Which data.** The domain name, the registration date, the name, email address and telephone number of the registrant, and the email address and telephone number of the administrator if those differ from the registrant's." },
     { p: "**Verification.** We check that the data are complete and in the correct format. The registrar verifies the registrant's email address with a confirmation email. If the registrant does not respond within the period set, the domain name may be suspended. At the request of a registry or the registrar we demonstrate when, how and with what result the data were verified. Data that turn out to be incorrect we have corrected. When an existing domain name is transferred to our registrar we check and correct the data at the transfer." },
     { p: '**Publication.** Data that are not personal data we, or the registrar or the registry, publish via the public WHOIS/RDDS of the registrar and the registry. Data of natural persons, including those of sole traders, we do not publish.' },
     { p: '**Access for legitimate parties.** A legitimate party (for example a law-enforcement authority or CSIRT) may send a lawful and duly substantiated request to contact@rinsly.com. State who you are, on what basis you are asking for the data, which domain name and which data it concerns. We answer your request without delay, and at the latest within 72 hours of receipt. Access is free of charge.' },
     { p: '**Retention period.** We keep the registration data for as long as the domain name runs and for three years thereafter.' },
     { p: '**Your rights.** See our privacy statement. You may also lodge a complaint with the Autoriteit Persoonsgegevens.' },
-    { h: 'Still to verify against the OpenSRS agreement' },
-    { p: 'The following items belong on the website under the OpenSRS agreement, but have not yet been verified against that agreement and are not filled in. No fee amounts and no extra wording until Legal and Sales have checked them. This block must be complete before a first domain name is registered or transferred via OpenSRS.' },
-    { ul: [
-      'OpenSRS 3.18 — Identify Rinsly as a reseller of Tucows Services. [VERIFY VS OPENSRS AGREEMENT]',
-      'OpenSRS 3.12 / RAA 3.12.7 — Conspicuous links to ICANN Registrant Educational Materials and Registrant Rights and Benefits. [VERIFY VS OPENSRS AGREEMENT]',
-      'OpenSRS 3.19 — Publish renewal fees, post-expiration renewal fees and redemption/restore fees, and include them in registration agreements. Amounts to be supplied by Sales; not filled in here. [VERIFY VS OPENSRS AGREEMENT]',
-      'OpenSRS 3.20 — Describe pre- and post-expiration notification methods (including whether the day-30, day-5 and day-3 notices are sent by email) on the website and in the terms. [VERIFY VS OPENSRS AGREEMENT]',
-    ] },
+    { p: 'OpenSRS (Tucows). Registrations via OpenSRS have not started yet. The statements the OpenSRS agreement requires on the website (reseller of Tucows Services, links to the ICANN information for registrants, renewal and restore fees, and the notices before and after expiration) we will publish here before a first domain name is registered or transferred via OpenSRS.' },
   ],
 }
 
