@@ -33,10 +33,10 @@ describe('Cbw / OpenSRS reseller texts in the seed (Lawyer verbatim)', () => {
     expect(seed).toContain('Domeinnaamregistratie: beleid en procedures')
     expect(seed).toContain('Domain name registration: policy and procedures')
     expect(seed).toContain(
-      'Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835. Dit beleid geldt ook voor domeinnamen die wij via TransIP voor opdrachtgevers registreren of beheren. Registraties via OpenSRS zijn nog niet gestart. Op grond van de artikelen 49 en 50 van de Cyberbeveiligingswet houden wij registratiegegevens bij en verlenen wij toegang aan legitieme partijen.',
+      'Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835. Dit beleid geldt voor domeinnamen die wij via TransIP voor opdrachtgevers registreren of beheren. Registraties via OpenSRS zijn nog niet gestart. Op grond van de artikelen 49 en 50 van de Cyberbeveiligingswet houden wij registratiegegevens bij en verlenen wij toegang aan legitieme partijen.',
     )
     expect(seed).toContain(
-      'Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835. This policy also applies to domain names that we register or manage via TransIP for clients. Registrations via OpenSRS have not started yet. Under articles 49 and 50 of the Cyberbeveiligingswet we keep registration data and grant access to legitimate parties.',
+      'Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835. This policy applies to domain names that we register or manage via TransIP for clients. Registrations via OpenSRS have not started yet. Under articles 49 and 50 of the Cyberbeveiligingswet we keep registration data and grant access to legitimate parties.',
     )
     expect(seed).not.toContain(
       'is wederverkoper (reseller) van Tucows (OpenSRS) voor de registratie van domeinnamen',
