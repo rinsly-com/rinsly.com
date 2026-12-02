@@ -7,7 +7,7 @@
  *   every claim for a KvK is its own row, emailDomainMismatch is computed on
  *   the server, the admin shows a claim count, a second verified claim sends
  *   an internal notice, and the entrant always gets the same 200 {ok:true}.
- * - Security M-A: send caps (per IP submits, per recipient, per KvK).
+ * - Security M-A/M-1/M-2/L-2: reserve-first send caps (per IP, per IP + address, per address), claims always stored, parallel submits.
  * - Security M-C: the handler itself awaits the same work on every path.
  * - Code Review: verify is a conditional update (race), 0 rows -> invalid.
  */
@@ -17,7 +17,7 @@ import { ActieInzendingen } from '../../src/collections/ActieInzendingen'
 import { actieInzendingHandler } from '../../src/endpoints/actieInzending'
 import { actieInzendingVerifyHandler } from '../../src/endpoints/actieInzendingVerify'
 import {
-  CONTEST_MAIL_CAP_PER_KVK,
+  CONTEST_MAIL_CAP_PER_IP_RECIPIENT,
   CONTEST_MAIL_CAP_PER_RECIPIENT,
   CONTEST_RATE_LIMIT,
 } from '../../src/lib/contestWoerden'
@@ -324,47 +324,148 @@ describe('M3: internal notice when a SECOND claim for the same KvK is verified',
   })
 })
 
-describe('M-A: send caps (counted per submit and per mail actually sent)', () => {
-  it(`caps submits per IP: ${CONTEST_RATE_LIMIT} per 24 h, then 429`, async () => {
+async function submitParallel(fake: FakePayload, jsons: unknown[], ips: string[]) {
+  const results = await Promise.all(
+    jsons.map(async (json, i) => {
+      const res = await actieInzendingHandler(
+        fakeRequest(fake, json, { 'cf-connecting-ip': ips[i % ips.length]! }),
+      )
+      return { status: res.status, text: await res.text() }
+    }),
+  )
+  await Promise.all(pending.splice(0))
+  return results
+}
+
+describe('M-A / M-1 / M-2: caps are reserve-first, keyed on the sender, and never drop a claim', () => {
+  it(`caps submits per IP: ${CONTEST_RATE_LIMIT} per 24 h, then 429 (the rejected row is not kept)`, async () => {
     const fake = createFakePayload()
     for (let i = 0; i < CONTEST_RATE_LIMIT; i++) {
       expect((await submit(fake, { ...body, email: `a${i}@x.nl` }, '203.0.113.9')).status).toBe(200)
     }
     expect((await submit(fake, { ...body, email: 'late@x.nl' }, '203.0.113.9')).status).toBe(429)
+    expect(fake.attempts()).toHaveLength(CONTEST_RATE_LIMIT)
     vi.setSystemTime(new Date(NOW.getTime() + 25 * 3600_000))
     expect((await submit(fake, { ...body, email: 'late@x.nl' }, '203.0.113.9')).status).toBe(200)
   })
 
-  it(`sends at most ${CONTEST_MAIL_CAP_PER_RECIPIENT} verification mails per recipient per 24 h; over the cap is 200, no mail, no row`, async () => {
+  it(`mails at most ${CONTEST_MAIL_CAP_PER_IP_RECIPIENT} per (IP, address); the rest of the claims are still stored, flagged mailCapped, same 200`, async () => {
+    const fake = createFakePayload()
+    const target = 'owner@target.nl'
+    for (let i = 0; i < CONTEST_RATE_LIMIT; i++) {
+      expect(
+        await submit(fake, { ...body, kvkNummer: `1000000${i}`, email: target }, '203.0.113.9'),
+      ).toEqual(OK)
+    }
+    expect(fake.mails.filter((m) => m.to === target)).toHaveLength(CONTEST_MAIL_CAP_PER_IP_RECIPIENT)
+    expect(fake.entries()).toHaveLength(CONTEST_RATE_LIMIT)
+    expect(fake.entries().map((e) => Boolean(e['mailCapped']))).toEqual([false, false, false, true, true])
+    // The jury can see which ones got no mail, and the slots are not used.
+    expect(fake.attempts().filter((a) => a['mailReserved'])).toHaveLength(CONTEST_MAIL_CAP_PER_IP_RECIPIENT)
+    // After 24 h the same sender gets a mail again.
+    vi.setSystemTime(new Date(NOW.getTime() + 25 * 3600_000))
+    await submit(fake, { ...body, kvkNummer: '10000099', email: target }, '203.0.113.9')
+    expect(fake.mails.filter((m) => m.to === target)).toHaveLength(CONTEST_MAIL_CAP_PER_IP_RECIPIENT + 1)
+  })
+
+  it('M-2: an attacker spamming the owner address and KvK cannot lock the owner out', async () => {
+    const fake = createFakePayload()
+    const owner = 'eigenaar@bakkerij-voorbeeld.nl'
+    // The attacker burns his own (IP, address) budget and junk-claims the KvK.
+    for (let i = 0; i < CONTEST_RATE_LIMIT; i++) {
+      await submit(fake, { ...body, email: i < 3 ? owner : `junk${i}@x.nl` }, '203.0.113.66')
+    }
+    const before = fake.mails.length
+    // The owner submits from another IP: stored AND mailed.
+    expect(await submit(fake, body, '198.51.100.200')).toEqual(OK)
+    expect(fake.mails).toHaveLength(before + 1)
+    const ownerRow = fake.entries().find((e) => e['email'] === owner)!
+    expect(ownerRow['mailCapped']).toBe(false)
+  })
+
+  it(`a global per-address cap of ${CONTEST_MAIL_CAP_PER_RECIPIENT} stops mailing one inbox from many IPs, but the claim is still stored`, async () => {
     const fake = createFakePayload()
     const target = 'victim@target.nl'
     for (let i = 0; i < CONTEST_MAIL_CAP_PER_RECIPIENT + 3; i++) {
-      // Replacing the same pending row (or other KvK numbers) cannot dodge the cap.
-      const result = await submit(fake, { ...body, kvkNummer: `1000000${i}`, email: target })
-      expect(result).toEqual(OK)
+      expect(await submit(fake, { ...body, kvkNummer: `200000${String(i).padStart(2, "0")}`, email: target })).toEqual(OK)
     }
     expect(fake.mails.filter((m) => m.to === target)).toHaveLength(CONTEST_MAIL_CAP_PER_RECIPIENT)
-    expect(fake.entries()).toHaveLength(CONTEST_MAIL_CAP_PER_RECIPIENT)
-    vi.setSystemTime(new Date(NOW.getTime() + 25 * 3600_000))
-    await submit(fake, { ...body, kvkNummer: '10000099', email: target })
-    expect(fake.mails.filter((m) => m.to === target)).toHaveLength(CONTEST_MAIL_CAP_PER_RECIPIENT + 1)
+    expect(fake.entries()).toHaveLength(CONTEST_MAIL_CAP_PER_RECIPIENT + 3)
+    expect(fake.entries().filter((e) => e['mailCapped'])).toHaveLength(3)
   })
 
-  it(`sends at most ${CONTEST_MAIL_CAP_PER_KVK} verification mails per KvK per 24 h across claims`, async () => {
+  it('a capped resubmit of the own pending row keeps the earlier link working and flags the row', async () => {
     const fake = createFakePayload()
-    for (let i = 0; i < CONTEST_MAIL_CAP_PER_KVK + 4; i++) {
-      expect(await submit(fake, { ...body, email: `claimant${i}@x${i}.nl` })).toEqual(OK)
-    }
-    expect(fake.mails).toHaveLength(CONTEST_MAIL_CAP_PER_KVK)
-    expect(fake.entries()).toHaveLength(CONTEST_MAIL_CAP_PER_KVK)
-  })
-
-  it('a pending replace is a submit and a send: repeated replaces of one row are capped too', async () => {
-    const fake = createFakePayload()
-    for (let i = 0; i < 6; i++) await submit(fake, body)
-    expect(fake.mails).toHaveLength(CONTEST_MAIL_CAP_PER_RECIPIENT)
+    const ip = '203.0.113.9'
+    for (let i = 0; i < CONTEST_MAIL_CAP_PER_IP_RECIPIENT; i++) await submit(fake, body, ip)
+    const lastToken = tokenFromMail(fake.mails.at(-1)!)
+    expect(await submit(fake, { ...body, contactNaam: 'Nieuwe Naam' }, ip)).toEqual(OK)
+    expect(fake.mails).toHaveLength(CONTEST_MAIL_CAP_PER_IP_RECIPIENT)
     expect(fake.entries()).toHaveLength(1)
-    expect(fake.attempts()).toHaveLength(6)
+    expect(fake.entries()[0]).toMatchObject({ mailCapped: true, contactNaam: 'Echte Eigenaar' })
+    expect((await verify(fake, lastToken)).json.result).toBe('ok')
+  })
+
+  it('a capped claim is stored without a token and can never be confirmed', async () => {
+    const fake = createFakePayload()
+    const ip = '203.0.113.9'
+    for (let i = 0; i < CONTEST_MAIL_CAP_PER_IP_RECIPIENT; i++) {
+      await submit(fake, { ...body, kvkNummer: `3000000${i}` }, ip)
+    }
+    await submit(fake, { ...body, kvkNummer: '30000099' }, ip)
+    const capped = fake.entries().find((e) => e['kvkNummer'] === '30000099')!
+    expect(capped).toMatchObject({ mailCapped: true, verifiedAt: null, verifyTokenHash: null })
+    expect(capped['verifyExpiresAt']).toBeTruthy()
+  })
+
+  it('L-2: a failed send gives the mail slot back and flags the row', async () => {
+    const fake = createFakePayload()
+    const ip = '203.0.113.9'
+    fake.payload.sendEmail.mockRejectedValueOnce(new Error('provider down'))
+    fake.payload.sendEmail.mockRejectedValueOnce(new Error('provider down'))
+    fake.payload.sendEmail.mockRejectedValueOnce(new Error('provider down'))
+    for (let i = 0; i < 3; i++) await submit(fake, { ...body, kvkNummer: `4000000${i}` }, ip)
+    expect(fake.mails).toHaveLength(0)
+    expect(fake.entries().every((e) => e['mailCapped'] === true)).toBe(true)
+    expect(fake.attempts().every((a) => a['mailReserved'] === false && a['mailSent'] === false)).toBe(true)
+    // None of the failures counted: the 4th and 5th submit still get their mail.
+    await submit(fake, { ...body, kvkNummer: '40000003' }, ip)
+    await submit(fake, { ...body, kvkNummer: '40000004' }, ip)
+    expect(fake.mails).toHaveLength(2)
+    expect(fake.attempts().filter((a) => a['mailSent'] === true)).toHaveLength(2)
+  })
+
+  it(`M-1: 20 parallel submits from one IP to one address: at most ${CONTEST_RATE_LIMIT} accepted, at most ${CONTEST_MAIL_CAP_PER_IP_RECIPIENT} mails`, async () => {
+    const fake = createFakePayload({ jitter: true })
+    const target = 'owner@target.nl'
+    const jsons = Array.from({ length: 20 }, (_, i) => ({ ...body, kvkNummer: `5000${String(i).padStart(4, '0')}`, email: target }))
+    const results = await submitParallel(fake, jsons, ['203.0.113.9'])
+    expect(results.filter((r) => r.status === 200)).toHaveLength(CONTEST_RATE_LIMIT)
+    expect(results.filter((r) => r.status === 429)).toHaveLength(20 - CONTEST_RATE_LIMIT)
+    expect(fake.mails.filter((m) => m.to === target)).toHaveLength(CONTEST_MAIL_CAP_PER_IP_RECIPIENT)
+    expect(fake.entries()).toHaveLength(CONTEST_RATE_LIMIT)
+    expect(fake.attempts()).toHaveLength(CONTEST_RATE_LIMIT)
+  })
+
+  it(`M-1: 30 parallel submits from 30 IPs to one address: at most ${CONTEST_MAIL_CAP_PER_RECIPIENT} mails, every claim stored`, async () => {
+    const fake = createFakePayload({ jitter: true })
+    const target = 'victim@target.nl'
+    const jsons = Array.from({ length: 30 }, (_, i) => ({ ...body, kvkNummer: `6000${String(i).padStart(4, '0')}`, email: target }))
+    const ips = Array.from({ length: 30 }, (_, i) => `192.0.2.${i + 1}`)
+    const results = await submitParallel(fake, jsons, ips)
+    expect(results.every((r) => r.status === 200 && r.text === '{"ok":true}')).toBe(true)
+    expect(fake.mails.filter((m) => m.to === target).length).toBeLessThanOrEqual(CONTEST_MAIL_CAP_PER_RECIPIENT)
+    expect(fake.entries()).toHaveLength(30)
+  })
+
+  it('M-1: parallel identical submits (same row) send at most the (IP, address) cap and leave one row', async () => {
+    const fake = createFakePayload({ jitter: true })
+    const results = await submitParallel(fake, Array.from({ length: 5 }, () => body), ['203.0.113.9'])
+    expect(results.every((r) => r.status === 200)).toBe(true)
+    expect(fake.mails.length).toBeLessThanOrEqual(CONTEST_MAIL_CAP_PER_IP_RECIPIENT)
+    expect(fake.entries()).toHaveLength(1)
+    // Losers of the unique-index race gave their slot back.
+    expect(fake.attempts().filter((a) => a['mailReserved'])).toHaveLength(fake.mails.length)
   })
 
   it('the submit log holds HMACs only, never the IP, KvK number or address', async () => {
@@ -374,7 +475,15 @@ describe('M-A: send caps (counted per submit and per mail actually sent)', () =>
     expect(log).not.toContain('203.0.113.77')
     expect(log).not.toContain('12345678')
     expect(log).not.toContain('bakkerij')
-    expect(fake.attempts()[0]).toMatchObject({ mailed: true })
+    expect(fake.attempts()[0]).toMatchObject({ mailReserved: true, mailSent: true })
+  })
+
+  it('the admin sees mailCapped on the entry list and it is server-set only', () => {
+    const field = ActieInzendingen.fields.find((f) => 'name' in f && f.name === 'mailCapped') as {
+      admin: { readOnly: boolean }
+    }
+    expect(field.admin.readOnly).toBe(true)
+    expect(ActieInzendingen.admin?.defaultColumns).toContain('mailCapped')
   })
 })
 

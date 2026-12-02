@@ -5281,6 +5281,13 @@
           "notNull": false,
           "autoincrement": false
         },
+        "messages_verify_sent_no_mail": {
+          "name": "messages_verify_sent_no_mail",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "messages_verified_title": {
           "name": "messages_verified_title",
           "type": "text",
@@ -10763,6 +10770,13 @@
           "notNull": false,
           "autoincrement": false
         },
+        "messages_verify_sent_no_mail": {
+          "name": "messages_verify_sent_no_mail",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "messages_verified_title": {
           "name": "messages_verified_title",
           "type": "text",
@@ -11902,6 +11916,14 @@
           "autoincrement": false,
           "default": false
         },
+        "mail_capped": {
+          "name": "mail_capped",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "default": false
+        },
         "verified_at": {
           "name": "verified_at",
           "type": "text",
@@ -11959,6 +11981,13 @@
           "name": "actie_inzendingen_email_domain_mismatch_idx",
           "columns": [
             "email_domain_mismatch"
+          ],
+          "isUnique": false
+        },
+        "actie_inzendingen_mail_capped_idx": {
+          "name": "actie_inzendingen_mail_capped_idx",
+          "columns": [
+            "mail_capped"
           ],
           "isUnique": false
         },
@@ -12029,13 +12058,6 @@
           "notNull": true,
           "autoincrement": false
         },
-        "kvk_hash": {
-          "name": "kvk_hash",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
         "recipient_hash": {
           "name": "recipient_hash",
           "type": "text",
@@ -12043,8 +12065,16 @@
           "notNull": true,
           "autoincrement": false
         },
-        "mailed": {
-          "name": "mailed",
+        "mail_reserved": {
+          "name": "mail_reserved",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "default": true
+        },
+        "mail_sent": {
+          "name": "mail_sent",
           "type": "integer",
           "primaryKey": false,
           "notNull": false,
@@ -12083,13 +12113,6 @@
           ],
           "isUnique": false
         },
-        "actie_inzending_pogingen_kvk_hash_idx": {
-          "name": "actie_inzending_pogingen_kvk_hash_idx",
-          "columns": [
-            "kvk_hash"
-          ],
-          "isUnique": false
-        },
         "actie_inzending_pogingen_recipient_hash_idx": {
           "name": "actie_inzending_pogingen_recipient_hash_idx",
           "columns": [
@@ -12097,10 +12120,10 @@
           ],
           "isUnique": false
         },
-        "actie_inzending_pogingen_mailed_idx": {
-          "name": "actie_inzending_pogingen_mailed_idx",
+        "actie_inzending_pogingen_mail_reserved_idx": {
+          "name": "actie_inzending_pogingen_mail_reserved_idx",
           "columns": [
-            "mailed"
+            "mail_reserved"
           ],
           "isUnique": false
         },
@@ -13790,6 +13813,6 @@
   "internal": {
     "indexes": {}
   },
-  "id": "2bd48e39-0151-4a25-ae55-25f275669791",
+  "id": "032fff70-5080-4f5a-ae7c-ca7491db23cd",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

@@ -6,7 +6,6 @@ import {
   CONTEST_IP_HMAC_SECRET,
   contestIpHmacSecret,
   hashContestIp,
-  hashContestKvk,
   hashContestRecipient,
   isUniqueConstraintError,
 } from '../lib/contestIp'
@@ -16,7 +15,7 @@ import { absoluteUrl } from '@rinsly-com/site-core/lib/siteUrl'
 
 import { siteConfig } from '../site.config'
 import {
-  CONTEST_MAIL_CAP_PER_KVK,
+  CONTEST_MAIL_CAP_PER_IP_RECIPIENT,
   CONTEST_MAIL_CAP_PER_RECIPIENT,
   CONTEST_RATE_LIMIT,
   CONTEST_RATE_WINDOW_MS,
@@ -91,8 +90,8 @@ function logStoreError(req: PayloadRequest, err: unknown, kind: 'unique' | 'stor
  *
  * Awaited before the response (identical on EVERY path, Security M-C):
  *   flag + window + secret + CF IP checks, body cap, validation (Payload email
- *   rule, M1), then `count` of this IP's submits in 24 h (429 over
- *   {@link CONTEST_RATE_LIMIT}) and one `create` of a submit-log row.
+ *   rule, M1), then one `create` of a submit-log row and one `count` of this
+ *   IP's submits in 24 h up to that row (429 over {@link CONTEST_RATE_LIMIT}).
  * Everything else — KvK lookup, pending create/replace, token, page copy and
  * the verification mail — runs in `waitUntil`, so the answer's timing says
  * nothing about whether the KvK is new, pending, verified or capped.
@@ -102,10 +101,14 @@ function logStoreError(req: PayloadRequest, err: unknown, kind: 'unique' | 'stor
  * - Outside CONTEST_WINDOW: 403 `not_open` / `ended`.
  * - Missing CONTEST_IP_HMAC_SECRET: 503 (fail closed). No CF IP: 429.
  * - Body over 16 KiB: 413. Turnstile via site-core `turnstile.protect`; honeypot.
- * - Send caps (Security M-A, CR 4771382784): at most
- *   {@link CONTEST_MAIL_CAP_PER_RECIPIENT} verification mails per recipient and
- *   {@link CONTEST_MAIL_CAP_PER_KVK} per KvK in 24 h, counted from submit-log
- *   rows with `mailed`. Over a cap: same 200, nothing stored, no mail.
+ * - Caps are reserve-first (Security M-1): the submit-log row is inserted, then
+ *   counted including itself by id order, so parallel submits cannot all pass.
+ *   {@link CONTEST_RATE_LIMIT} submits per IP per 24 h (429); mails: at most
+ *   {@link CONTEST_MAIL_CAP_PER_IP_RECIPIENT} per (IP, address) and
+ *   {@link CONTEST_MAIL_CAP_PER_RECIPIENT} per address overall. Over a mail cap
+ *   the claim is STILL stored (M-2: nobody can lock the owner out by mailing
+ *   their address), only the mail is skipped, and the row gets `mailCapped`.
+ *   The answer is the same 200 {ok:true}. A slot counts only after a send (L-2).
  * - One row per claim, keyed (actie, kvkNummer, email) (Yaron 16:02, "M3 flag
  *   email-domain mismatch"). A different address for the same KvK is stored as
  *   its own row; nobody's pending or verified claim is overwritten. The same
@@ -144,35 +147,39 @@ export const actieInzendingHandler: PayloadHandler = async (req: PayloadRequest)
   const entry = result.entry
 
   const ipHash = await hashContestIp(ip, secret)
-  const kvkHash = await hashContestKvk(entry.kvkNummer, secret)
   const recipientHash = await hashContestRecipient(entry.email, secret)
   let attemptId: number | string | undefined
   try {
-    const recent = await req.payload.count({
+    // Reserve first, then count including our own row (Security M-1): the row
+    // with the k-th id sees at least the k-1 rows before it, so under parallel
+    // submits at most CONTEST_RATE_LIMIT of them get past this point.
+    const attempt = await req.payload.create({
+      collection: 'actie-inzending-pogingen',
+      data: { actie: CONTEST_WOERDEN_KEY, ipHash, recipientHash, mailReserved: true, mailSent: false },
+      overrideAccess: true,
+    })
+    attemptId = attempt.id
+    const rank = await req.payload.count({
       collection: 'actie-inzending-pogingen',
       where: {
         and: [
           { ipHash: { equals: ipHash } },
           { createdAt: { greater_than: windowStart() } },
+          { id: { less_than_equal: attempt.id } },
         ],
       },
       overrideAccess: true,
     })
-    if (recent.totalDocs >= CONTEST_RATE_LIMIT) {
+    if (rank.totalDocs > CONTEST_RATE_LIMIT) {
+      await releaseAttempt(req, attempt.id, 'delete')
       return json({ ok: false, error: 'rate_limited' }, 429)
     }
-    const attempt = await req.payload.create({
-      collection: 'actie-inzending-pogingen',
-      data: { actie: CONTEST_WOERDEN_KEY, ipHash, kvkHash, recipientHash, mailed: false },
-      overrideAccess: true,
-    })
-    attemptId = attempt.id
   } catch (err) {
     logStoreError(req, err, 'store')
     return ok()
   }
 
-  waitUntil(processEntry(req, { entry, secret, attemptId, kvkHash, recipientHash }))
+  waitUntil(processEntry(req, { entry, secret, attemptId, ipHash, recipientHash }))
   return ok()
 }
 
@@ -180,43 +187,84 @@ function windowStart(): string {
   return new Date(Date.now() - CONTEST_RATE_WINDOW_MS).toISOString()
 }
 
+/** Give a mail slot back (capped, nothing to send, or the send failed) or drop the row (429). Never throws. */
+async function releaseAttempt(
+  req: PayloadRequest,
+  id: number | string | undefined,
+  how: 'release' | 'delete' = 'release',
+): Promise<void> {
+  if (id === undefined) return
+  try {
+    if (how === 'delete') {
+      await req.payload.delete({ collection: 'actie-inzending-pogingen', id, overrideAccess: true })
+    } else {
+      await req.payload.update({
+        collection: 'actie-inzending-pogingen',
+        id,
+        data: { mailReserved: false },
+        overrideAccess: true,
+      })
+    }
+  } catch (err) {
+    req.payload.logger.error({
+      msg: '[actie-inzending] could not release a submit-log row',
+      err: err instanceof Error ? err.message : String(err),
+    })
+  }
+}
+
 type ValidEntry = Extract<ReturnType<typeof validateContestEntry>, { ok: true }>['entry']
 
-/** Deferred work (waitUntil). Never throws; every failure is logged only. */
+/**
+ * Deferred work (waitUntil). Never throws; every failure is logged only.
+ *
+ * Mail slots (Security M-1, M-2, L-2): the submit-log row was inserted with
+ * `mailReserved: true` before anything was counted. The slot is ranked by id
+ * among the reserved rows of the same (IP, recipient) and of the same
+ * recipient, so parallel submits cannot all pass. A capped claim is STILL
+ * STORED (the real owner is never locked out); only the mail is skipped and
+ * the row gets `mailCapped` for the jury. The slot stays used only if the mail
+ * was actually sent: a failed send gives it back.
+ */
 async function processEntry(
   req: PayloadRequest,
   input: {
     entry: ValidEntry
     secret: string
     attemptId: number | string | undefined
-    kvkHash: string
+    ipHash: string
     recipientHash: string
   },
 ): Promise<void> {
-  const { entry, secret, attemptId, kvkHash, recipientHash } = input
+  const { entry, secret, attemptId, ipHash, recipientHash } = input
   try {
-    const mailed = (hash: Where) =>
-      req.payload.count({
-        collection: 'actie-inzending-pogingen',
-        where: {
-          and: [
-            hash,
-            { mailed: { equals: true } },
-            { createdAt: { greater_than: windowStart() } },
-          ],
-        },
-        overrideAccess: true,
-      })
-    const [perKvk, perRecipient] = await Promise.all([
-      mailed({ kvkHash: { equals: kvkHash } }),
-      mailed({ recipientHash: { equals: recipientHash } }),
-    ])
-    const capped =
-      perKvk.totalDocs >= CONTEST_MAIL_CAP_PER_KVK ||
-      perRecipient.totalDocs >= CONTEST_MAIL_CAP_PER_RECIPIENT
-
-    if (!capped) await storeAndMail(req, { entry, secret, attemptId })
+    let capped = false
+    if (attemptId !== undefined) {
+      const rank = (who: Where) =>
+        req.payload.count({
+          collection: 'actie-inzending-pogingen',
+          where: {
+            and: [
+              who,
+              { mailReserved: { equals: true } },
+              { createdAt: { greater_than: windowStart() } },
+              { id: { less_than_equal: attemptId } },
+            ],
+          },
+          overrideAccess: true,
+        })
+      const [perIpRecipient, perRecipient] = await Promise.all([
+        rank({ and: [{ ipHash: { equals: ipHash } }, { recipientHash: { equals: recipientHash } }] }),
+        rank({ recipientHash: { equals: recipientHash } }),
+      ])
+      capped =
+        perIpRecipient.totalDocs > CONTEST_MAIL_CAP_PER_IP_RECIPIENT ||
+        perRecipient.totalDocs > CONTEST_MAIL_CAP_PER_RECIPIENT
+    }
+    const sent = await storeAndMail(req, { entry, secret, attemptId, capped })
+    if (!sent) await releaseAttempt(req, attemptId)
   } catch (err) {
+    await releaseAttempt(req, attemptId)
     logStoreError(req, err, isUniqueConstraintError(err) ? 'unique' : 'store')
   }
   // Housekeeping, bounded: expired unverified rows and old submit-log rows.
@@ -232,11 +280,17 @@ async function processEntry(
   }
 }
 
+/** Store the claim (always) and send the mail unless capped. Resolves true only when a mail was sent. */
 async function storeAndMail(
   req: PayloadRequest,
-  input: { entry: ValidEntry; secret: string; attemptId: number | string | undefined },
-): Promise<void> {
-  const { entry, secret, attemptId } = input
+  input: {
+    entry: ValidEntry
+    secret: string
+    attemptId: number | string | undefined
+    capped: boolean
+  },
+): Promise<boolean> {
+  const { entry, secret, attemptId, capped } = input
   // Every claim for a KvK is its own row, keyed by (actie, kvkNummer, email):
   // only the same address can refresh its own pending row (Yaron, M3).
   const existing = await req.payload.find({
@@ -254,39 +308,55 @@ async function storeAndMail(
   })
   const own = existing.docs.at(0)
   // The same address already confirmed this claim: nothing to do, no mail.
-  if (own && !isPendingEntry(own)) return
+  if (own && !isPendingEntry(own)) return false
 
-  const token = newContestVerifyToken()
-  const verifyTokenHash = await hashContestVerifyToken(token, secret)
-  const data = {
+  const base = {
     actie: CONTEST_WOERDEN_KEY,
     ...entry,
     emailDomainMismatch: emailDomainMismatch(entry.email, entry.website),
     winner: false,
     verifiedAt: null,
-    verifyTokenHash,
     verifyExpiresAt: contestVerifyExpiresAt(new Date()).toISOString(),
   }
+  const pendingOnly = (id: number | string): Where => ({
+    and: [{ id: { equals: id } }, { verifiedAt: { exists: false } }],
+  })
+
+  if (capped) {
+    // Over a mail cap: the claim is stored (or flagged) but no mail goes out, so
+    // no new token is minted and an earlier pending link keeps working.
+    if (own) {
+      await req.payload.update({
+        collection: 'actie-inzendingen',
+        where: pendingOnly(own.id),
+        data: { mailCapped: true },
+        overrideAccess: true,
+      })
+    } else {
+      await req.payload.create({
+        collection: 'actie-inzendingen',
+        data: { ...base, verifyTokenHash: null, mailCapped: true },
+        overrideAccess: true,
+      })
+    }
+    return false
+  }
+
+  const token = newContestVerifyToken()
+  const data = { ...base, verifyTokenHash: await hashContestVerifyToken(token, secret), mailCapped: false }
+  let rowId: number | string
   if (own) {
     // Conditional refresh of its own pending row: nobody verified in between (L-1b).
     const replaced = await req.payload.update({
       collection: 'actie-inzendingen',
-      where: { and: [{ id: { equals: own.id } }, { verifiedAt: { exists: false } }] },
+      where: pendingOnly(own.id),
       data,
       overrideAccess: true,
     })
-    if (replaced.docs.length === 0) return
+    if (replaced.docs.length === 0) return false
+    rowId = own.id
   } else {
-    await req.payload.create({ collection: 'actie-inzendingen', data, overrideAccess: true })
-  }
-
-  if (attemptId !== undefined) {
-    await req.payload.update({
-      collection: 'actie-inzending-pogingen',
-      id: attemptId,
-      data: { mailed: true },
-      overrideAccess: true,
-    })
+    rowId = (await req.payload.create({ collection: 'actie-inzendingen', data, overrideAccess: true })).id
   }
 
   let block = null
@@ -314,7 +384,29 @@ async function storeAndMail(
       msg: '[actie-inzending] verification mail failed',
       err: err instanceof Error ? err.message : String(err),
     })
+    // The slot goes back (L-2) and the jury sees that no mail went out.
+    try {
+      await req.payload.update({
+        collection: 'actie-inzendingen',
+        where: pendingOnly(rowId),
+        data: { mailCapped: true },
+        overrideAccess: true,
+      })
+    } catch {
+      /* logged by the caller's housekeeping path; nothing more to do */
+    }
+    return false
   }
+  // Counted toward the caps only after a successful send (L-2).
+  if (attemptId !== undefined) {
+    await req.payload.update({
+      collection: 'actie-inzending-pogingen',
+      id: attemptId,
+      data: { mailSent: true },
+      overrideAccess: true,
+    })
+  }
+  return true
 }
 
 export { hashContestIp, CONTEST_IP_HMAC_SECRET }

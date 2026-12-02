@@ -60,7 +60,7 @@ describe('purge (Security L-3: the delete re-checks its conditions)', () => {
     for (const age of [30, 25, 23, 1]) {
       const row = await fake.payload.create({
         collection: 'actie-inzending-pogingen',
-        data: { actie: 'x', ipHash: 'h', kvkHash: 'k', recipientHash: 'r' },
+        data: { actie: 'x', ipHash: 'h', recipientHash: 'r' },
       })
       fake.attempts()[Number(row['id']) - 1]!['createdAt'] = new Date(NOW.getTime() - age * 3600_000).toISOString()
     }

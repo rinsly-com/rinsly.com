@@ -28,6 +28,7 @@ export const LOCKED_ENTRY_FIELDS = [
   'privacyAt',
   'termsVersion',
   'emailDomainMismatch',
+  'mailCapped',
   'locale',
   'verifiedAt',
   'verifyTokenHash',
@@ -48,7 +49,7 @@ export const LOCKED_ENTRY_FIELDS = [
  * own pending row; nobody else's claim is dropped or overwritten. The jury
  * sees `emailDomainMismatch` (e-mail domain differs from the website domain,
  * or free-mail) and how many claims share the KvK. Only verified rows count
- * for judging. Unverified rows are purged after the 7-day token expiry
+ * for judging. `mailCapped` marks a claim that was stored without a mail (send cap or provider failure, Security M-2). Unverified rows are purged after the 7-day token expiry
  * (capped at the entry close).
  *
  * Retention (D7): expired pending rows are deleted by scripts/contest-retention.ts
@@ -71,6 +72,7 @@ export const ActieInzendingen: CollectionConfig = {
       'website',
       'emailDomainMismatch',
       'claimCount',
+      'mailCapped',
       'verifiedAt',
       'winner',
       'createdAt',
@@ -229,6 +231,21 @@ export const ActieInzendingen: CollectionConfig = {
         description: {
           en: 'Set by the server when the entry is stored: the e-mail’s domain is not the website’s domain (www. ignored), or it is a free-mail address such as gmail.com. A hint for the jury, never shown to the entrant.',
           nl: 'Door de server gezet bij opslaan: het domein van het e-mailadres is niet dat van de website (www. genegeerd), of het is een gratis mailadres zoals gmail.com. Een hint voor de jury, nooit zichtbaar voor de deelnemer.',
+        },
+      },
+    },
+    {
+      name: 'mailCapped',
+      label: { en: 'No confirmation mail sent', nl: 'Geen bevestigingsmail verstuurd' },
+      type: 'checkbox',
+      defaultValue: false,
+      index: true,
+      access: { update: contestEntryNeverUpdate },
+      admin: {
+        readOnly: true,
+        description: {
+          en: 'Set by the server when the claim was stored but no confirmation mail went out: a send cap was reached (per IP + address, or per address) or the mail provider failed. The entrant saw the normal success view with a “no mail? contact contact@rinsly.com” line. The claim is not lost: check it and, if genuine, ask the entrant to resubmit later or confirm by hand.',
+          nl: 'Door de server gezet als de claim is opgeslagen maar er geen bevestigingsmail is verstuurd: een verzendlimiet is bereikt (per IP + adres, of per adres) of de mailprovider faalde. De deelnemer zag de gewone succesweergave met een regel “geen mail? mail contact@rinsly.com”. De claim gaat niet verloren: controleer hem en vraag de deelnemer bij een echte claim later opnieuw te verzenden, of bevestig handmatig.',
         },
       },
     },

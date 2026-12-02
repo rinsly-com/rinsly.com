@@ -44,7 +44,7 @@ const block = {
     missing: `${P} ontbreekt`,
     successTitle: `${P} ontvangen`,
     successText: `${P} bedankt`,
-    verifySent: { title: `${P} kijk in uw e-mail`, text: `${P} we stuurden een link` },
+    verifySent: { title: `${P} kijk in uw e-mail`, text: `${P} we stuurden een link`, noMail: `${P} geen mail? contact@rinsly.com` },
     verified: { title: `${P} bevestigd`, text: `${P} dank u` },
     verifyExpired: { title: `${P} niet geldig`, text: `${P} verlopen` },
     verifyConfirm: { title: `${P} bevestigen`, text: `${P} klik`, confirmLabel: `${P} knop` },
@@ -180,6 +180,8 @@ describe('ContestEntryForm', () => {
     await waitFor(() => {
       expect(screen.getByText(`${P} kijk in uw e-mail`)).toBeTruthy()
     })
+    // M-2: the success view tells the entrant where to turn when no mail arrives.
+    expect(screen.getByTestId('contest-no-mail').textContent).toBe(`${P} geen mail? contact@rinsly.com`)
     expect(fetchMock).toHaveBeenCalledTimes(1)
     const [url, init] = fetchMock.mock.calls[0]
     expect(url).toBe('/api/actie-inzending')
@@ -190,6 +192,29 @@ describe('ContestEntryForm', () => {
       locale: 'en',
       homepage: '',
     })
+  })
+
+  it('shows no "no mail" line when the CMS field is empty', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => Promise.resolve(new Response(JSON.stringify({ ok: true }), { status: 200 }))),
+    )
+    const empty = {
+      ...block,
+      messages: { ...block.messages, verifySent: { title: `${P} kijk in uw e-mail`, text: `${P} we stuurden een link` } },
+    } as unknown as ContestEntryBlock
+    hydrate(<ContestEntryForm {...empty} locale="nl" />)
+    fill('contest-bedrijfsnaam', 'Bakkerij')
+    fill('contest-kvkNummer', '12345678')
+    fill('contest-website', 'bakkerij.nl')
+    fill('contest-contactNaam', 'Ada')
+    fill('contest-email', 'ada@bakkerij.nl')
+    for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
+    fireEvent.click(screen.getByRole('button', { name: `${P} verzenden` }))
+    await waitFor(() => {
+      expect(screen.getByText(`${P} kijk in uw e-mail`)).toBeTruthy()
+    })
+    expect(screen.queryByTestId('contest-no-mail')).toBeNull()
   })
 
   it('shows the CMS closed text when the server says the entries are closed', async () => {

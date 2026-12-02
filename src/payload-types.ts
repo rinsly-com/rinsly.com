@@ -999,6 +999,7 @@ export interface ContestEntryBlock {
     verifySent: {
       title: string;
       text: string;
+      noMail: string;
     };
     verified: {
       title: string;
@@ -1161,6 +1162,10 @@ export interface ActieInzendingen {
    */
   emailDomainMismatch?: boolean | null;
   /**
+   * Set by the server when the claim was stored but no confirmation mail went out: a send cap was reached (per IP + address, or per address) or the mail provider failed. The entrant saw the normal success view with a “no mail? contact contact@rinsly.com” line. The claim is not lost: check it and, if genuine, ask the entrant to resubmit later or confirm by hand.
+   */
+  mailCapped?: boolean | null;
+  /**
    * Computed on read: how many rows (claims) share this KvK number. More than 1 means several people claimed the same business; check which one is real.
    */
   claimCount?: number | null;
@@ -1186,9 +1191,15 @@ export interface ActieInzendingPogingen {
   id: number;
   actie: string;
   ipHash: string;
-  kvkHash: string;
   recipientHash: string;
-  mailed?: boolean | null;
+  /**
+   * Mail slot: a verification mail was attempted for this submit (reserved on insert, given back when capped, nothing to send or the send failed).
+   */
+  mailReserved?: boolean | null;
+  /**
+   * The mail provider accepted the verification mail.
+   */
+  mailSent?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1973,6 +1984,7 @@ export interface ContestEntryBlockSelect<T extends boolean = true> {
           | {
               title?: T;
               text?: T;
+              noMail?: T;
             };
         verified?:
           | T
@@ -2103,6 +2115,7 @@ export interface ActieInzendingenSelect<T extends boolean = true> {
   termsVersion?: T;
   winner?: T;
   emailDomainMismatch?: T;
+  mailCapped?: T;
   claimCount?: T;
   verifiedAt?: T;
   verifyTokenHash?: T;
@@ -2117,9 +2130,9 @@ export interface ActieInzendingenSelect<T extends boolean = true> {
 export interface ActieInzendingPogingenSelect<T extends boolean = true> {
   actie?: T;
   ipHash?: T;
-  kvkHash?: T;
   recipientHash?: T;
-  mailed?: T;
+  mailReserved?: T;
+  mailSent?: T;
   updatedAt?: T;
   createdAt?: T;
 }

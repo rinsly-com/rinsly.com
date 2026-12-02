@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unnecessary-type-assertion, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/require-await -- test file */
+/* eslint-disable @typescript-eslint/no-unnecessary-type-assertion, @typescript-eslint/no-unsafe-assignment -- test file */
 import { vi } from 'vitest'
 import type { PayloadRequest } from 'payload'
 
@@ -36,7 +36,17 @@ function matches(row: Row, where: unknown): boolean {
   })
 }
 
-export function createFakePayload() {
+/**
+ * `jitter` makes every DB call yield a few microtasks (pseudo-random but
+ * repeatable), so parallel requests interleave the way they would on D1.
+ */
+export function createFakePayload(options: { jitter?: boolean } = {}) {
+  let seed = 7
+  const tick = async () => {
+    if (!options.jitter) return
+    seed = (seed * 1103515245 + 12345) % 2147483648
+    for (let i = 0; i < seed % 6; i++) await Promise.resolve()
+  }
   const tables: Record<string, Row[]> = {
     'actie-inzendingen': [],
     'actie-inzending-pogingen': [],
@@ -68,6 +78,7 @@ export function createFakePayload() {
   const payload = {
     logger,
     count: vi.fn(async ({ collection, where }: { collection: string; where?: unknown }) => {
+      await tick()
       ops.push('count:' + collection)
       return { totalDocs: rowsOf(collection).filter((r) => matches(r, where)).length }
     }),
@@ -82,6 +93,7 @@ export function createFakePayload() {
         limit?: number
       }) => {
         await gate
+        await tick()
         ops.push('find:' + collection)
         if (collection === 'pages') return { docs: [], totalDocs: 0 }
         const all = rowsOf(collection)
@@ -92,6 +104,7 @@ export function createFakePayload() {
     ),
     create: vi.fn(async ({ collection, data }: { collection: string; data: Row }) => {
       if (collection !== 'actie-inzending-pogingen') await gate
+      await tick()
       ops.push('create:' + collection)
       const rows = rowsOf(collection)
       if (
@@ -122,6 +135,7 @@ export function createFakePayload() {
         data: Row
       }) => {
         await gate
+        await tick()
         ops.push('update:' + collection)
         const rows = rowsOf(collection)
         const targets =
@@ -136,11 +150,11 @@ export function createFakePayload() {
         return id !== undefined ? { ...targets[0] } : { docs: targets.map((r) => ({ ...r })), errors: [] }
       },
     ),
-    delete: vi.fn(async ({ collection, where }: { collection: string; where?: unknown }) => {
+    delete: vi.fn(async ({ collection, id, where }: { collection: string; id?: number | string; where?: unknown }) => {
       await gate
       ops.push('delete:' + collection)
       const rows = rowsOf(collection)
-      const gone = rows.filter((r) => matches(r, where))
+      const gone = id !== undefined ? rows.filter((r) => r['id'] === id) : rows.filter((r) => matches(r, where))
       tables[collection] = rows.filter((r) => !gone.includes(r))
       return { docs: gone.map((r) => ({ ...r })), errors: [] }
     }),

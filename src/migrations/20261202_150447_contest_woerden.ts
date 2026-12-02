@@ -6,7 +6,7 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-d1-sqlite'
  * `actie-inzendingen` collection (one row per claim, unique on
  * (actie, kvk_nummer, email); `email_domain_mismatch` flag) and the
  * `actie-inzending-pogingen` submit log (HMACs only, 24 h rate-limit and
- * mail-cap data), plus the usual payload_locked_documents_rels columns.
+ * mail-slot data; `mail_capped` marks claims stored without a mail), plus the usual payload_locked_documents_rels columns.
  *
  * up() is additive only: CREATE TABLE / CREATE INDEX and two nullable
  * ALTER TABLE ... ADD columns on payload_locked_documents_rels (the same shape as
@@ -55,6 +55,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	\`messages_rate_limited\` text,
   	\`messages_verify_sent_title\` text,
   	\`messages_verify_sent_text\` text,
+  	\`messages_verify_sent_no_mail\` text,
   	\`messages_verified_title\` text,
   	\`messages_verified_text\` text,
   	\`messages_verify_expired_title\` text,
@@ -111,6 +112,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	\`messages_rate_limited\` text,
   	\`messages_verify_sent_title\` text,
   	\`messages_verify_sent_text\` text,
+  	\`messages_verify_sent_no_mail\` text,
   	\`messages_verified_title\` text,
   	\`messages_verified_text\` text,
   	\`messages_verify_expired_title\` text,
@@ -151,6 +153,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	\`terms_version\` text NOT NULL,
   	\`winner\` integer DEFAULT false,
   	\`email_domain_mismatch\` integer DEFAULT false,
+  	\`mail_capped\` integer DEFAULT false,
   	\`verified_at\` text,
   	\`verify_token_hash\` text,
   	\`verify_expires_at\` text,
@@ -161,6 +164,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.run(sql`CREATE INDEX \`actie_inzendingen_actie_idx\` ON \`actie_inzendingen\` (\`actie\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzendingen_kvk_nummer_idx\` ON \`actie_inzendingen\` (\`kvk_nummer\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzendingen_email_domain_mismatch_idx\` ON \`actie_inzendingen\` (\`email_domain_mismatch\`);`)
+  await db.run(sql`CREATE INDEX \`actie_inzendingen_mail_capped_idx\` ON \`actie_inzendingen\` (\`mail_capped\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzendingen_verified_at_idx\` ON \`actie_inzendingen\` (\`verified_at\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzendingen_verify_token_hash_idx\` ON \`actie_inzendingen\` (\`verify_token_hash\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzendingen_updated_at_idx\` ON \`actie_inzendingen\` (\`updated_at\`);`)
@@ -170,18 +174,17 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	\`id\` integer PRIMARY KEY NOT NULL,
   	\`actie\` text NOT NULL,
   	\`ip_hash\` text NOT NULL,
-  	\`kvk_hash\` text NOT NULL,
   	\`recipient_hash\` text NOT NULL,
-  	\`mailed\` integer DEFAULT false,
+  	\`mail_reserved\` integer DEFAULT true,
+  	\`mail_sent\` integer DEFAULT false,
   	\`updated_at\` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) NOT NULL,
   	\`created_at\` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) NOT NULL
   );
   `)
   await db.run(sql`CREATE INDEX \`actie_inzending_pogingen_actie_idx\` ON \`actie_inzending_pogingen\` (\`actie\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzending_pogingen_ip_hash_idx\` ON \`actie_inzending_pogingen\` (\`ip_hash\`);`)
-  await db.run(sql`CREATE INDEX \`actie_inzending_pogingen_kvk_hash_idx\` ON \`actie_inzending_pogingen\` (\`kvk_hash\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzending_pogingen_recipient_hash_idx\` ON \`actie_inzending_pogingen\` (\`recipient_hash\`);`)
-  await db.run(sql`CREATE INDEX \`actie_inzending_pogingen_mailed_idx\` ON \`actie_inzending_pogingen\` (\`mailed\`);`)
+  await db.run(sql`CREATE INDEX \`actie_inzending_pogingen_mail_reserved_idx\` ON \`actie_inzending_pogingen\` (\`mail_reserved\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzending_pogingen_updated_at_idx\` ON \`actie_inzending_pogingen\` (\`updated_at\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzending_pogingen_created_at_idx\` ON \`actie_inzending_pogingen\` (\`created_at\`);`)
   await db.run(sql`ALTER TABLE \`payload_locked_documents_rels\` ADD \`actie_inzendingen_id\` integer REFERENCES actie_inzendingen(id);`)

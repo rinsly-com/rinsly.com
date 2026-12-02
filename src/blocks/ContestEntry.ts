@@ -149,6 +149,12 @@ export const contestEntryBlock: Block = {
           fields: [
             text('title', 'Title', 'Titel', { required: true }),
             textarea('text', 'Text', 'Tekst', { required: true }),
+            textarea(
+              'noMail',
+              'Line under the text: no mail received (UI copy, Marketeer to review)',
+              'Regel onder de tekst: geen mail ontvangen (UI-tekst, Marketeer beoordeelt)',
+              { required: true },
+            ),
           ],
         },
         {

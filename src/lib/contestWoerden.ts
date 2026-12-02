@@ -33,17 +33,20 @@ export const CONTEST_WOERDEN_RETENTION_MONTHS = 3
 export { CONTEST_MOTIVATION_MAX }
 
 /**
- * Rate limits count SUBMITS (one row per attempt in `actie-inzending-pogingen`),
- * not stored entries, so resends and replaces cannot dodge them (Security M-A).
+ * Caps count rows of the submit log `actie-inzending-pogingen` (HMACs only),
+ * inserted BEFORE they are counted, ranked by id, so parallel submits cannot all
+ * pass (Security M-1).
  * - per IP hash (/64 for IPv6): CONTEST_RATE_LIMIT submits per 24 h, then 429.
- * - verification mails actually sent: at most CONTEST_MAIL_CAP_PER_RECIPIENT
- *   per recipient address and CONTEST_MAIL_CAP_PER_KVK per KvK number per 24 h.
- *   Over a mail cap the answer stays the same 200 {ok:true} (no oracle); the
- *   attempt is simply dropped (nothing stored, no mail).
+ * - verification mails, keyed on the sender, not on the victim (Security M-2):
+ *   at most CONTEST_MAIL_CAP_PER_IP_RECIPIENT per (IP, address), and a global
+ *   CONTEST_MAIL_CAP_PER_RECIPIENT per address per 24 h (a hard stop against
+ *   mailing one inbox from many IPs). A claim over a mail cap is STILL STORED,
+ *   flagged `mailCapped` for the jury; only the mail is skipped. The answer is
+ *   the same 200 {ok:true}. A mail slot counts only once the mail was sent.
  */
 export const CONTEST_RATE_LIMIT = 5
-export const CONTEST_MAIL_CAP_PER_RECIPIENT = 3
-export const CONTEST_MAIL_CAP_PER_KVK = 6
+export const CONTEST_MAIL_CAP_PER_IP_RECIPIENT = 3
+export const CONTEST_MAIL_CAP_PER_RECIPIENT = 10
 export const CONTEST_RATE_WINDOW_MS = 24 * 3600_000
 
 /**

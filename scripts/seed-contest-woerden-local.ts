@@ -50,7 +50,7 @@ export type ContestFormFixture = {
     'missing' | 'successTitle' | 'successText' | 'error' | 'notYetOpen' | 'closed' | 'rateLimited',
     string
   > & {
-    verifySent?: { title: string; text: string }
+    verifySent?: { title: string; text: string; noMail?: string }
     verified?: { title: string; text: string }
     verifyExpired?: { title: string; text: string }
     verifyConfirm?: { title: string; text: string; confirmLabel: string }
@@ -144,6 +144,7 @@ const placeholderLocale = (locale: Locale): NonNullable<ContestFixture['landing'
       verifySent: {
         title: `${P} kijk in uw e-mail`,
         text: `${P} we hebben een bevestigingslink gestuurd (7 dagen, uiterlijk tot de sluiting)`,
+        noMail: `${P} Geen mail ontvangen? Mail ons op contact@rinsly.com.`,
       },
       verified: {
         title: `${P} inzending bevestigd`,

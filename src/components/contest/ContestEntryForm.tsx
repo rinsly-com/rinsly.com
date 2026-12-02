@@ -169,6 +169,11 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
             <p className="max-w-md whitespace-pre-line text-sm text-ink">
               {block.messages.verifySent.text}
             </p>
+            {block.messages.verifySent.noMail ? (
+              <p className="max-w-md whitespace-pre-line text-xs text-muted" data-testid="contest-no-mail">
+                {block.messages.verifySent.noMail}
+              </p>
+            ) : null}
           </div>
         ) : gate ? (
           <div
