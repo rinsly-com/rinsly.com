@@ -8,6 +8,7 @@ import { extraRenderers } from '@/blockRenderers'
 import { getPayload } from 'payload'
 
 import { excludeHiddenCasesParams, isCasesPublicRouteHidden } from '@/lib/casesPagePublicRoute'
+import { isContestWoerdenSlug } from '@/lib/contestSlugs'
 import { LOCAL_PAGE_SLUG, buildLocalPageJsonLd } from '@/lib/localPageJsonLd'
 import { buildBreadcrumbJsonLd, withXDefault } from '@/lib/siteJsonLd'
 import { getPageBySlug } from '@rinsly-com/site-core/lib/pages'
@@ -29,12 +30,13 @@ const route = createSlugRoute({
 })
 
 export const generateStaticParams = async () => {
-  const params = await route.generateStaticParams()
+  const params = (await route.generateStaticParams()).filter((p) => !isContestWoerdenSlug(p.slug))
   return excludeHiddenCasesParams(params, loadPayload)
 }
 
 export const generateMetadata = async (props: Parameters<typeof route.generateMetadata>[0]) => {
   const { slug } = await props.params
+  if (isContestWoerdenSlug(slug)) notFound()
   if (await isCasesPublicRouteHidden(slug, loadPayload)) notFound()
   // hreflang x-default → the Dutch URL (plan 003 T-02).
   return withXDefault(await route.generateMetadata(props))
@@ -49,6 +51,8 @@ export const generateMetadata = async (props: Parameters<typeof route.generateMe
  */
 export default async function Page(props: Parameters<typeof route.Page>[0]) {
   const { locale, slug } = await props.params
+  // Contest documents live on their localized paths only (BD-20, lib/contestSlugs).
+  if (isContestWoerdenSlug(slug)) notFound()
   if (await isCasesPublicRouteHidden(slug, loadPayload)) notFound()
   const content = <route.Page {...props} />
   if (locale !== 'nl' && locale !== 'en') return content

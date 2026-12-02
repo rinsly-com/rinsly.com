@@ -32,6 +32,8 @@ const serverEnvSchema = z.object({
   RINSLY_FLAG_WOERDEN_PAGE: optionalString,
   RINSLY_FLAG_FOOTER_OWNER_NAME: optionalString,
   RINSLY_FLAG_PORTRAIT_BIO: optionalString,
+  RINSLY_FLAG_CONTEST_WOERDEN_PAGE: optionalString,
+  RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: optionalString,
 })
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>
@@ -62,6 +64,8 @@ export function readServerEnv(): ServerEnv {
     RINSLY_FLAG_WOERDEN_PAGE: process.env.RINSLY_FLAG_WOERDEN_PAGE,
     RINSLY_FLAG_FOOTER_OWNER_NAME: process.env.RINSLY_FLAG_FOOTER_OWNER_NAME,
     RINSLY_FLAG_PORTRAIT_BIO: process.env.RINSLY_FLAG_PORTRAIT_BIO,
+    RINSLY_FLAG_CONTEST_WOERDEN_PAGE: process.env.RINSLY_FLAG_CONTEST_WOERDEN_PAGE,
+    RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: process.env.RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED,
   })
   if (!parsed.success) {
     logCaught('[env] server environment failed validation', parsed.error)
@@ -77,6 +81,8 @@ const workerSecretsSchema = z.object({
   PSI_API_KEY: optionalString,
   // Set by Fleet/Yaron as a Worker secret. Never created or assigned here.
   UNSUBSCRIBE_TOKEN_SECRET: optionalString,
+  // Set by Fleet/Yaron as a Worker secret at contest go-live. Never assigned here.
+  CONTEST_IP_HMAC_SECRET: optionalString,
 })
 
 export type WorkerSecrets = z.infer<typeof workerSecretsSchema>
@@ -93,6 +99,7 @@ export function readWorkerSecrets(env: CloudflareEnv): WorkerSecrets {
     PARTNER_TOKEN_SECRET: raw['PARTNER_TOKEN_SECRET'],
     PSI_API_KEY: raw['PSI_API_KEY'],
     UNSUBSCRIBE_TOKEN_SECRET: raw['UNSUBSCRIBE_TOKEN_SECRET'],
+    CONTEST_IP_HMAC_SECRET: raw['CONTEST_IP_HMAC_SECRET'],
   })
   if (!parsed.success) {
     logCaught('[env] worker secrets failed validation', parsed.error)

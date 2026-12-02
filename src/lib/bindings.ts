@@ -22,7 +22,10 @@ let proxy: Promise<LocalProxy> | undefined
 let loggedProxyFallback = false
 
 type PlatformProxyModule = {
-  getPlatformProxy: (options: { environment?: string }) => Promise<LocalProxy>
+  getPlatformProxy: (options: {
+    environment?: string
+    remoteBindings?: boolean
+  }) => Promise<LocalProxy>
 }
 
 function readPlatformProxy(mod: unknown): PlatformProxyModule['getPlatformProxy'] {
@@ -49,7 +52,13 @@ export async function getRuntime(): Promise<Runtime> {
     // Built at runtime. A plain specifier would make webpack bundle wrangler into the Worker.
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-template-expression
     proxy ??= import(/* webpackIgnore: true */ `${'__wrangler'.replaceAll('_', '')}`).then((mod) =>
-      readPlatformProxy(mod)({ environment: readServerEnv().CLOUDFLARE_ENV }),
+      // Local mocks only (like payload.config's CLI proxy): wrangler.jsonc marks D1
+      // `remote: true`, which would otherwise start a remote proxy session (and
+      // need Cloudflare credentials) for every local dev/test request.
+      readPlatformProxy(mod)({
+        environment: readServerEnv().CLOUDFLARE_ENV,
+        remoteBindings: false,
+      }),
     )
     const local = await proxy
     // Dev/node: no real ExecutionContext — the promise simply keeps running.

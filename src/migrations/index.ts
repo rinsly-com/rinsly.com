@@ -18,6 +18,7 @@ import * as migration_20261127_225200_redesign_v8_frame_labels from './20261127_
 import * as migration_20261127_225300_redesign_v8_content from './20261127_225300_redesign_v8_content';
 import * as migration_20261201_174500_home_drop_exit_faq from './20261201_174500_home_drop_exit_faq';
 import * as migration_20261201_190000_marketing_optouts from './20261201_190000_marketing_optouts';
+import * as migration_20261202_150447_contest_woerden from './20261202_150447_contest_woerden';
 
 export const migrations = [
   {
@@ -78,7 +79,7 @@ export const migrations = [
   {
     up: migration_20261126_232114_content_endpoint.up,
     down: migration_20261126_232114_content_endpoint.down,
-    name: '20261126_232114_content_endpoint'
+    name: '20261126_232114_content_endpoint',
   },
   {
     up: migration_20261127_170000_content_refactor.up,
@@ -119,5 +120,10 @@ export const migrations = [
     up: migration_20261201_190000_marketing_optouts.up,
     down: migration_20261201_190000_marketing_optouts.down,
     name: '20261201_190000_marketing_optouts',
+  },
+  {
+    up: migration_20261202_150447_contest_woerden.up,
+    down: migration_20261202_150447_contest_woerden.down,
+    name: '20261202_150447_contest_woerden'
   },
 ];
