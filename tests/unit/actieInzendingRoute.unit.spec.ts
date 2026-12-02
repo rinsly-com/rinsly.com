@@ -68,7 +68,11 @@ function request(
       ? { id: 9, actie: 'ouderwetste-website-woerden', kvkNummer: '12345678', verifiedAt: null }
       : null)
   const find = vi.fn((input: { collection: string }) => {
-    if (input.collection === 'pages') return Promise.resolve({ docs: [], totalDocs: 0 })
+    if (input.collection === 'pages')
+      return Promise.resolve({
+        docs: [{ id: 1, slug: 'prijsvraag', _status: 'published', layout: [{ blockType: 'contestEntry' }] }],
+        totalDocs: 1,
+      })
     return Promise.resolve({ docs: found ? [found] : [], totalDocs: found ? 1 : 0 })
   })
   const hdrs: Record<string, string> = { ...headers }

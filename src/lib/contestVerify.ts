@@ -99,7 +99,6 @@ export type ContestVerifyPageCopy = {
 export const CONTEST_VERIFY_COPY_PLACEHOLDER: {
   verifySent: MessagePair
   page: ContestVerifyPageCopy
-  email: ContestVerifyEmailCopy
 } = {
   verifySent: {
     title: '[PLACEHOLDER] Check your e-mail to confirm',
@@ -120,11 +119,6 @@ export const CONTEST_VERIFY_COPY_PLACEHOLDER: {
       title: '[PLACEHOLDER] This link is not valid',
       text: '[PLACEHOLDER] This confirmation link is invalid or no longer valid.',
     },
-  },
-  email: {
-    subject: '[PLACEHOLDER] Confirm your contest entry',
-    body: '[PLACEHOLDER] You are confirming this entry. Not you or not right? Ignore this mail.',
-    outro: '',
   },
 }
 
@@ -234,10 +228,56 @@ export const CONTEST_MAIL_DETAIL_LABELS: Record<ContestLocale, { company: string
   en: { company: 'Company', website: 'Website', name: 'Contact person' },
 }
 
-/** Subject used when the CMS subject is empty (or empty after cleaning). DRAFT, Marketeer to review. */
+/**
+ * Subject used when the CMS subject is empty, empty after cleaning, or carries a
+ * `[PLACEHOLDER]` marker. A neutral, real default; DRAFT wording, Marketeer to review.
+ */
 export const CONTEST_MAIL_DEFAULT_SUBJECT: Record<ContestLocale, string> = {
-  nl: 'Bevestig uw inzending voor de prijsvraag',
-  en: 'Confirm your contest entry',
+  nl: 'Bevestig je inschrijving',
+  en: 'Confirm your entry',
+}
+
+/** Intro used under the same conditions as the subject. Real copy, DRAFT wording, Marketeer to review. */
+export const CONTEST_MAIL_DEFAULT_INTRO: Record<ContestLocale, string> = {
+  nl: 'Je staat op het punt een inschrijving te bevestigen. Ben jij dit niet, of klopt er iets niet? Negeer deze mail dan.',
+  en: 'You are about to confirm an entry. Not you, or something not right? Please ignore this mail.',
+}
+
+/**
+ * A `[PLACEHOLDER]` marker (local fixtures and unfinished CMS copy use it). It must never
+ * reach a real mail: a field that carries one is replaced by the code default.
+ * After the usual NFKC clean we also fold accents, combining marks and a few
+ * letter lookalikes, then accept any usual bracket type and a bare all-caps
+ * PLACEHOLDER / PLACE HOLDER (Security round 10, optional Info-1). Ordinary
+ * prose that only mentions the word ("Dit is geen placeholder-tekst.") is kept.
+ */
+const PLACEHOLDER_OPEN = /[\p{Ps}\p{Pi}<‹«]/u
+const PLACEHOLDER_CLOSE = /[\p{Pe}\p{Pf}>›»]/u
+function foldPlaceholderText(value: string): string {
+  return value
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[РрΡρ]/g, 'P')
+    .replace(/[АаΑα]/g, 'A')
+    .replace(/[СсϹϲ]/g, 'C')
+    .replace(/[ЕеΕε]/g, 'E')
+    .replace(/[НнΗη]/g, 'H')
+    .replace(/[0ОоΟο]/g, 'O')
+}
+
+function isPlaceholderCopy(text: string): boolean {
+  const folded = foldPlaceholderText(text)
+  if (/\bPLACE\s*HOLDER\b/.test(folded)) return true
+  for (const match of folded.matchAll(/place\s*holder/giu)) {
+    const start = match.index
+    const end = start + match[0].length
+    const before = folded.slice(0, start).trimEnd()
+    const after = folded.slice(end).trimStart()
+    const opened = before.length > 0 && PLACEHOLDER_OPEN.test(before.slice(-1))
+    const closed = after.length > 0 && PLACEHOLDER_CLOSE.test(after[0])
+    if (opened || closed) return true
+  }
+  return false
 }
 
 const ALLOWED_CONTACT = 'contact@rinsly.com'
@@ -287,7 +327,7 @@ export function contestMailProse(value: string, max = 2000): string {
 /** The subject: the cleaned CMS value on one line, or the code default. */
 export function contestMailSubjectLine(value: string, locale: ContestLocale): string {
   const line = contestMailProse(value, 200).replace(/\s+/g, ' ').trim()
-  return line || CONTEST_MAIL_DEFAULT_SUBJECT[locale]
+  return line === '' || isPlaceholderCopy(line) ? CONTEST_MAIL_DEFAULT_SUBJECT[locale] : line
 }
 
 /**
@@ -315,11 +355,13 @@ export function renderVerifyEmail(
     `${labels.website}: ${contestMailHost(tokens.website)}`,
     `${labels.name}: ${contestMailText(tokens.name)}`,
   ].join('\n')
+  const intro = contestMailProse(copy.body)
+  const outro = contestMailProse(copy.outro ?? '')
   const parts = [
-    contestMailProse(copy.body),
+    intro === '' || isPlaceholderCopy(intro) ? CONTEST_MAIL_DEFAULT_INTRO[locale] : intro,
     block,
     tokens.link,
-    contestMailProse(copy.outro ?? ''),
+    isPlaceholderCopy(outro) ? '' : outro,
     `Privacy: ${tokens.privacyLink}`,
   ].filter((part) => part !== '')
   return { subject: contestMailSubjectLine(copy.subject, locale), text: parts.join('\n\n') }
@@ -384,9 +426,11 @@ export function verifyEmailCopyFromBlock(
 ): ContestVerifyEmailCopy {
   const src = block?.verifyEmail ?? {}
   return {
-    subject: src.subject?.trim() || CONTEST_VERIFY_COPY_PLACEHOLDER.email.subject,
-    body: src.body?.trim() || CONTEST_VERIFY_COPY_PLACEHOLDER.email.body,
-    outro: src.outro?.trim() || '',
+    // Empty copy stays empty here: `renderVerifyEmail` substitutes the real, neutral
+    // code default (never a `[PLACEHOLDER]` string) for an empty subject or intro.
+    subject: src.subject?.trim() ?? '',
+    body: src.body?.trim() ?? '',
+    outro: src.outro?.trim() ?? '',
   }
 }
 

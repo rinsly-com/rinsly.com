@@ -160,18 +160,15 @@ describe('Info-3: the confirm mail copy comes from the published landing page on
     expect(tokenFromMail(fake.mails[0]!)).toMatch(/^[a-f0-9]{64}$/)
   })
 
-  it('a draft-only page (anyone can read it through the pages API) is ignored: the code default copy is used', async () => {
+  it('a draft-only page (anyone can read it through the pages API) is ignored: fail closed, see contestRound9', async () => {
     const fake = createFakePayload({ pages: [page('draft', 'Concept van een editor')] })
-    expect(await submit(fake)).toBe(200)
-    expect(fake.mails).toHaveLength(1)
-    expect(fake.mails[0]!.subject).not.toContain('Concept')
-    expect(fake.mails[0]!.text).not.toContain('Concept')
-    expect(fake.mails[0]!.text).toContain('token=')
+    expect(await submit(fake)).toBe(404)
+    expect(fake.mails).toHaveLength(0)
   })
 
   it('a page without any _status is not trusted either', async () => {
     const fake = createFakePayload({ pages: [page(undefined, 'Zonder status')] })
-    await submit(fake)
-    expect(fake.mails[0]!.subject).not.toContain('Zonder status')
+    expect(await submit(fake)).toBe(404)
+    expect(fake.mails).toHaveLength(0)
   })
 })
