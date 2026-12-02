@@ -6,7 +6,7 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-d1-sqlite'
  * `actie-inzendingen` collection (one row per claim, unique on
  * (actie, kvk_nummer, email); `email_domain_mismatch` flag) and the
  * `actie-inzending-pogingen` submit log (HMACs only, 24 h rate-limit and
- * mail-slot data; `mail_capped` marks claims stored without a mail), plus the usual payload_locked_documents_rels columns.
+ * mail-slot data; `mail_capped` marks claims stored without a mail; `replaced_before_confirm` and the manual-confirm columns are admin data), plus the usual payload_locked_documents_rels columns.
  *
  * up() is additive only: CREATE TABLE / CREATE INDEX and two nullable
  * ALTER TABLE ... ADD columns on payload_locked_documents_rels (the same shape as
@@ -154,6 +154,10 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   	\`winner\` integer DEFAULT false,
   	\`email_domain_mismatch\` integer DEFAULT false,
   	\`mail_capped\` integer DEFAULT false,
+  	\`replaced_before_confirm\` integer DEFAULT false,
+  	\`manual_verify\` integer DEFAULT false,
+  	\`manual_verified_at\` text,
+  	\`manual_verified_by\` text,
   	\`verified_at\` text,
   	\`verify_token_hash\` text,
   	\`verify_expires_at\` text,
@@ -165,6 +169,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   await db.run(sql`CREATE INDEX \`actie_inzendingen_kvk_nummer_idx\` ON \`actie_inzendingen\` (\`kvk_nummer\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzendingen_email_domain_mismatch_idx\` ON \`actie_inzendingen\` (\`email_domain_mismatch\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzendingen_mail_capped_idx\` ON \`actie_inzendingen\` (\`mail_capped\`);`)
+  await db.run(sql`CREATE INDEX \`actie_inzendingen_replaced_before_confirm_idx\` ON \`actie_inzendingen\` (\`replaced_before_confirm\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzendingen_verified_at_idx\` ON \`actie_inzendingen\` (\`verified_at\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzendingen_verify_token_hash_idx\` ON \`actie_inzendingen\` (\`verify_token_hash\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzendingen_updated_at_idx\` ON \`actie_inzendingen\` (\`updated_at\`);`)

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { adminOnly } from '@rinsly-com/site-core/access'
+import { adminFieldOnly, adminOnly } from '@rinsly-com/site-core/access'
 import {
   ActieInzendingen,
   contestEntryNeverUpdate,
@@ -17,6 +17,8 @@ function fieldsByName(
   }
   return found
 }
+
+const ADMIN_HOOK_FIELDS = new Set<string>(['verifiedAt', 'manualVerifiedAt', 'manualVerifiedBy'])
 
 describe('ActieInzendingen access and consent locks (Security L4)', () => {
   it('is admin-only for read, update and delete, and closed for direct create', () => {
@@ -39,7 +41,10 @@ describe('ActieInzendingen access and consent locks (Security L4)', () => {
         access: { update: unknown }
         admin: { readOnly: boolean }
       }
-      expect(field.access.update).toBe(contestEntryNeverUpdate)
+      // verifiedAt and the manual-confirm record are written by the hook only for a signed-in
+      // admin (L-1); every other field is never writable, not even for admins.
+      if (ADMIN_HOOK_FIELDS.has(name)) expect(field.access.update).toBe(adminFieldOnly)
+      else expect(field.access.update).toBe(contestEntryNeverUpdate)
       expect(field.admin.readOnly).toBe(true)
     }
     expect(contestEntryNeverUpdate({} as never)).toBe(false)

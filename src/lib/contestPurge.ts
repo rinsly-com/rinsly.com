@@ -1,6 +1,7 @@
 import type { Payload, Where } from 'payload'
 
 import { chunkIds } from './contestRetention'
+import { CONTEST_WINDOW } from './contestSlugs'
 import { CONTEST_RATE_WINDOW_MS, CONTEST_WOERDEN_KEY } from './contestWoerden'
 
 /**
@@ -14,13 +15,23 @@ import { CONTEST_RATE_WINDOW_MS, CONTEST_WOERDEN_KEY } from './contestWoerden'
 const PAGE = 50
 const MAX_ROUNDS = 200
 
-/** Pending rows whose confirm window has ended, as a where clause. */
+/**
+ * Pending rows whose confirm window has ended, as a where clause.
+ *
+ * `mailCapped` rows (stored without a mail or a token, so the entrant could not
+ * confirm) are kept until the contest closes, so contact@ can still confirm them
+ * by hand (Security L-1). From the close instant the normal rules apply again.
+ */
 export function expiredPendingWhere(now: Date): Where {
+  const closed = now.getTime() >= new Date(CONTEST_WINDOW.closesAt).getTime()
   return {
     and: [
       { actie: { equals: CONTEST_WOERDEN_KEY } },
       { verifiedAt: { exists: false } },
       { verifyExpiresAt: { less_than_equal: now.toISOString() } },
+      ...(closed
+        ? []
+        : [{ or: [{ mailCapped: { equals: false } }, { mailCapped: { exists: false } }] }]),
     ],
   }
 }

@@ -995,6 +995,9 @@ export interface ContestEntryBlock {
     error: string;
     notYetOpen: string;
     closed: string;
+    /**
+     * Shown on HTTP 429. The server decides it from the visitor’s IP address alone (never from the KvK number or e-mail address), so keep the text generic, and shared networks can hit it: e.g. “Try again later, or mail contact@rinsly.com.”
+     */
     rateLimited: string;
     verifySent: {
       title: string;
@@ -1019,7 +1022,7 @@ export interface ContestEntryBlock {
     };
   };
   /**
-   * Service message only: no marketing copy or links beyond the contest. Use {link} for the confirm URL and {privacy-link} for the locale privacy page. Sender is noreply@rinsly.com via the existing EMAIL (Cloudflare Email Sending) binding.
+   * Service message only: no marketing copy or links beyond the contest. Use {link} for the confirm URL, {privacy-link} for the locale privacy page and {company} {website} {name} for the entry being confirmed (so the owner sees what they confirm; if none is used the three values are appended). Sender is noreply@rinsly.com via the existing EMAIL (Cloudflare Email Sending) binding.
    */
   verifyEmail: {
     subject: string;
@@ -1165,6 +1168,16 @@ export interface ActieInzendingen {
    * Set by the server when the claim was stored but no confirmation mail went out: a send cap was reached (per IP + address, or per address) or the mail provider failed. The entrant saw the normal success view with a “no mail? contact contact@rinsly.com” line. The claim is not lost: check it and, if genuine, ask the entrant to resubmit later or confirm by hand.
    */
   mailCapped?: boolean | null;
+  /**
+   * Set by the server when the same e-mail address submitted this KvK again while the claim was still unconfirmed: the data (website, contact name, …) may have been replaced by whoever submitted last. Check the website and contact name against the KvK register.
+   */
+  replacedBeforeConfirm?: boolean | null;
+  /**
+   * Admins only, for a claim whose mail could not be sent (see “No confirmation mail sent”): after the entrant wrote to contact@rinsly.com from the claimed address, tick this and save. It sets “Verified at” and records who did it. It does not tick itself again.
+   */
+  manualVerify?: boolean | null;
+  manualVerifiedAt?: string | null;
+  manualVerifiedBy?: string | null;
   /**
    * Computed on read: how many rows (claims) share this KvK number. More than 1 means several people claimed the same business; check which one is real.
    */
@@ -2116,6 +2129,10 @@ export interface ActieInzendingenSelect<T extends boolean = true> {
   winner?: T;
   emailDomainMismatch?: T;
   mailCapped?: T;
+  replacedBeforeConfirm?: T;
+  manualVerify?: T;
+  manualVerifiedAt?: T;
+  manualVerifiedBy?: T;
   claimCount?: T;
   verifiedAt?: T;
   verifyTokenHash?: T;

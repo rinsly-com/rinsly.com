@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { adminOnly } from '@rinsly-com/site-core/access'
+import { adminFieldOnly, adminOnly, isAdmin } from '@rinsly-com/site-core/access'
 import type { FieldAccess } from 'payload'
 
 import { CONTEST_WOERDEN_KEY } from '../lib/contestWoerden'
@@ -30,6 +30,9 @@ export const LOCKED_ENTRY_FIELDS = [
   'emailDomainMismatch',
   'mailCapped',
   'locale',
+  'replacedBeforeConfirm',
+  'manualVerifiedAt',
+  'manualVerifiedBy',
   'verifiedAt',
   'verifyTokenHash',
   'verifyExpiresAt',
@@ -73,6 +76,7 @@ export const ActieInzendingen: CollectionConfig = {
       'emailDomainMismatch',
       'claimCount',
       'mailCapped',
+      'replacedBeforeConfirm',
       'verifiedAt',
       'winner',
       'createdAt',
@@ -100,11 +104,43 @@ export const ActieInzendingen: CollectionConfig = {
   ],
   hooks: {
     beforeChange: [
-      ({ operation, data, originalDoc }) => {
-        if (operation !== 'update' || !originalDoc) return data
+      ({ operation, data, originalDoc, req }) => {
         const next = data as Record<string, unknown>
+        // The manual confirm is a one-shot admin action, never stored as ticked.
+        const manualRequested = next.manualVerify === true
+        next.manualVerify = false
+        if (operation !== 'update' || !originalDoc) {
+          // Entrants only ever create rows through the endpoint, with explicit data.
+          delete next.manualVerifiedAt
+          delete next.manualVerifiedBy
+          return data
+        }
         const stored = originalDoc as Record<string, unknown>
         if ('actie' in next) next.actie = stored.actie
+        // Who confirmed by hand is written only by the one-shot action below.
+        if ('manualVerifiedAt' in next) next.manualVerifiedAt = stored.manualVerifiedAt
+        if ('manualVerifiedBy' in next) next.manualVerifiedBy = stored.manualVerifiedBy
+        const user = (req as { user?: { id?: unknown; email?: unknown } | null } | undefined)?.user
+        const signedIn = Boolean(user)
+        if (!stored.verifiedAt) {
+          if (manualRequested && signedIn && isAdmin(user as Parameters<typeof isAdmin>[0])) {
+            // Manual confirm for contact@ (Security L-1): admin only, recorded.
+            const at = new Date().toISOString()
+            next.verifiedAt = at
+            next.manualVerifiedAt = at
+            const userId = user?.id
+            next.manualVerifiedBy =
+              typeof user?.email === 'string' && user.email
+                ? user.email
+                : typeof userId === 'string' || typeof userId === 'number'
+                  ? String(userId)
+                  : 'admin'
+            next.verifyTokenHash = null
+          } else if (signedIn && 'verifiedAt' in next) {
+            // A signed-in user cannot set verifiedAt by editing the field.
+            next.verifiedAt = stored.verifiedAt
+          }
+        }
         // Pending rows may be replaced (new data, new token). Once verified,
         // identity, consent and verification fields stay locked; only the
         // token hash / expiry may be nulled after expiry (M2 retention).
@@ -250,6 +286,55 @@ export const ActieInzendingen: CollectionConfig = {
       },
     },
     {
+      name: 'replacedBeforeConfirm',
+      label: { en: 'Refreshed before confirmation', nl: 'Vernieuwd vóór bevestiging' },
+      type: 'checkbox',
+      defaultValue: false,
+      index: true,
+      access: { update: contestEntryNeverUpdate },
+      admin: {
+        readOnly: true,
+        description: {
+          en: 'Set by the server when the same e-mail address submitted this KvK again while the claim was still unconfirmed: the data (website, contact name, …) may have been replaced by whoever submitted last. Check the website and contact name against the KvK register.',
+          nl: 'Door de server gezet als hetzelfde e-mailadres dit KvK-nummer opnieuw indiende terwijl de claim nog niet bevestigd was: de gegevens (website, contactpersoon, …) kunnen zijn vervangen door wie het laatst indiende. Controleer website en contactpersoon in het KvK-register.',
+        },
+      },
+    },
+    {
+      type: 'collapsible',
+      label: { en: 'Manual confirmation (admin)', nl: 'Handmatig bevestigen (beheerder)' },
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: 'manualVerify',
+          label: { en: 'Confirm this claim by hand', nl: 'Deze claim handmatig bevestigen' },
+          type: 'checkbox',
+          defaultValue: false,
+          access: { create: () => false, update: adminFieldOnly },
+          admin: {
+            description: {
+              en: 'Admins only, for a claim whose mail could not be sent (see “No confirmation mail sent”): after the entrant wrote to contact@rinsly.com from the claimed address, tick this and save. It sets “Verified at” and records who did it. It does not tick itself again.',
+              nl: 'Alleen beheerders, voor een claim waarvan de mail niet kon worden verstuurd (zie “Geen bevestigingsmail verstuurd”): nadat de deelnemer vanaf het opgegeven adres naar contact@rinsly.com heeft gemaild, vink dit aan en sla op. Zet “Bevestigd op” en legt vast wie het deed. Het vinkje wordt niet bewaard.',
+            },
+          },
+        },
+        {
+          name: 'manualVerifiedAt',
+          label: { en: 'Confirmed by hand at', nl: 'Handmatig bevestigd op' },
+          type: 'date',
+          access: { create: () => false, update: adminFieldOnly },
+          admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } },
+        },
+        {
+          name: 'manualVerifiedBy',
+          label: { en: 'Confirmed by hand by', nl: 'Handmatig bevestigd door' },
+          type: 'text',
+          access: { create: () => false, update: adminFieldOnly },
+          admin: { readOnly: true },
+        },
+      ],
+    },
+    {
       name: 'claimCount',
       label: { en: 'Claims for this KvK', nl: 'Claims voor dit KvK-nummer' },
       type: 'number',
@@ -289,7 +374,9 @@ export const ActieInzendingen: CollectionConfig = {
       label: { en: 'Verified at', nl: 'Bevestigd op' },
       type: 'date',
       index: true,
-      access: { update: contestEntryNeverUpdate },
+      // Admin-only so the manual confirm below can write it; the hook pins it
+      // for every signed-in user except through that one-shot action.
+      access: { update: adminFieldOnly },
       admin: {
         readOnly: true,
         date: { pickerAppearance: 'dayAndTime' },

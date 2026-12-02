@@ -11924,6 +11924,36 @@
           "autoincrement": false,
           "default": false
         },
+        "replaced_before_confirm": {
+          "name": "replaced_before_confirm",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "default": false
+        },
+        "manual_verify": {
+          "name": "manual_verify",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "default": false
+        },
+        "manual_verified_at": {
+          "name": "manual_verified_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "manual_verified_by": {
+          "name": "manual_verified_by",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "verified_at": {
           "name": "verified_at",
           "type": "text",
@@ -11988,6 +12018,13 @@
           "name": "actie_inzendingen_mail_capped_idx",
           "columns": [
             "mail_capped"
+          ],
+          "isUnique": false
+        },
+        "actie_inzendingen_replaced_before_confirm_idx": {
+          "name": "actie_inzendingen_replaced_before_confirm_idx",
+          "columns": [
+            "replaced_before_confirm"
           ],
           "isUnique": false
         },
@@ -13813,6 +13850,6 @@
   "internal": {
     "indexes": {}
   },
-  "id": "032fff70-5080-4f5a-ae7c-ca7491db23cd",
+  "id": "bb294495-363c-425a-9036-2448c6ad676d",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }
