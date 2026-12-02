@@ -11,7 +11,6 @@ import {
   hasOwnLocaleLayout,
   type ContestLocale,
 } from '@/lib/contestSlugs'
-import { CONTEST_WOERDEN_ENTRIES_FLAG, contestFlagOn } from '@/lib/contestWoerden'
 import {
   contestConfirmPath,
   contestEntryBlockFromPage,
@@ -25,15 +24,19 @@ import {
  * is pre-rendered, so `searchParams` would always be empty. The token travels in
  * the URL fragment and is read in the browser (see ContestConfirm).
  *
- * Like contestRoute.available(): 404 unless the entries flag is on and the
- * landing document exists in this locale (EN: with its own layout), so the page
- * never shows placeholder copy before go-live (Code Review 4771382746).
+ * Gated ONLY on the landing document, like the landing routes: 404 unless it
+ * exists in this locale (EN: with its own layout), so the page never shows
+ * placeholder copy before the content is there (Code Review 4771382746). It is
+ * deliberately NOT gated on RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: that is an
+ * accp runtime flag, and the static prod build would otherwise drop the page
+ * (and every mailed link with it) whenever the build env lacks the flag
+ * (Security L-3). With entries off no confirm mail exists and the verify API
+ * answers 'invalid', so the page shows the invalid/expired state.
  */
 export function createContestConfirmRoute(routeLocale: ContestLocale) {
   const cmsSlug = CONTEST_PAGES.landing.cmsSlug
 
   async function landing() {
-    if (!contestFlagOn(CONTEST_WOERDEN_ENTRIES_FLAG)) return null
     const page = await getPageBySlug(config, cmsSlug, routeLocale)
     if (!page) return null
     if (routeLocale === 'en' && !hasOwnLocaleLayout(page, await getPageBySlug(config, cmsSlug, 'nl'))) {

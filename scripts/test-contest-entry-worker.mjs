@@ -363,6 +363,8 @@ async function run() {
           '/nl/prijsvraag-actievoorwaarden',
           '/nl/prijsvraag-privacy',
           '/nl/prijsvraag-bevestigen',
+          '/nl/prijsvraag/bevestigen',
+          '/en/contest/confirm',
         ]) {
           const r = await request(origin, p)
           printStatus(`GET ${p}`, r)

@@ -32,19 +32,22 @@ beforeEach(() => {
 })
 
 describe('confirm routes 404 like contestRoute.available() (Code Review)', () => {
-  it('renders when the entries flag is on and the NL landing doc exists', async () => {
+  it('renders when the NL landing doc exists', async () => {
     docs({ nl: nlDoc })
     const route = createContestConfirmRoute('nl')
     await expect(route.Page(params('nl'))).resolves.toBeTruthy()
     expect((await route.generateMetadata(params('nl'))).robots).toEqual({ index: false, follow: false })
   })
 
-  it('404s when the entries flag is off', async () => {
-    vi.stubEnv('RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED', '')
-    docs({ nl: nlDoc })
-    const route = createContestConfirmRoute('nl')
-    await expect(route.Page(params('nl'))).rejects.toSatisfy(isNotFound)
-    expect(await route.generateMetadata(params('nl'))).toEqual({})
+  it('still renders when the entries flag is off or unset (Security L-3: the static build must always emit the page)', async () => {
+    for (const value of ['', '0', undefined]) {
+      if (value === undefined) vi.unstubAllEnvs()
+      else vi.stubEnv('RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED', value)
+      docs({ nl: nlDoc })
+      const route = createContestConfirmRoute('nl')
+      await expect(route.Page(params('nl'))).resolves.toBeTruthy()
+      expect((await route.generateMetadata(params('nl'))).robots).toEqual({ index: false, follow: false })
+    }
   })
 
   it('404s when the landing document does not exist', async () => {
