@@ -17,7 +17,9 @@
  * and is a people step (PR "setup steps"), never run by a bot.
  *
  * Output has counts and numeric ids only, never names, e-mail or KvK numbers.
- * Also purges expired unverified rows (delete re-checks its conditions in the
+ * Also purges expired unverified rows, except mailCapped ones, which are due only
+ * from the entry close (2027-04-12 17:00 Amsterdam; the jury may confirm them by
+ * hand until then) and are purged by this same job afterwards (delete re-checks its conditions in the
  * `where`, Security L-3) and submit-log rows older than 24 h (rate-limit data).
  * A calendar reminder for 2027-08-07 is a follow-up (not this script).
  */
@@ -63,6 +65,7 @@ const found = await payload.find({
     verifiedAt: true,
     verifyExpiresAt: true,
     verifyTokenHash: true,
+    mailCapped: true,
   },
 })
 const rows: RetentionRow[] = found.docs.map((doc) => ({
@@ -72,6 +75,7 @@ const rows: RetentionRow[] = found.docs.map((doc) => ({
   verifiedAt: doc.verifiedAt,
   verifyExpiresAt: doc.verifyExpiresAt,
   verifyTokenHash: doc.verifyTokenHash,
+  mailCapped: doc.mailCapped,
 }))
 const now = new Date()
 const plan = planContestRetention(rows, announcedAt, now)

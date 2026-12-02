@@ -1,3 +1,4 @@
+import { CONTEST_WINDOW } from './contestSlugs'
 import { contestVerifyExpiresAt } from './contestVerify'
 import { CONTEST_WOERDEN_RETENTION_MONTHS } from './contestWoerden'
 
@@ -14,6 +15,7 @@ export type RetentionRow = {
   verifiedAt?: string | null
   verifyExpiresAt?: string | null
   verifyTokenHash?: string | null
+  mailCapped?: boolean | null
 }
 
 function rowVerifyExpiry(row: RetentionRow): Date | null {
@@ -28,7 +30,12 @@ function rowVerifyExpiry(row: RetentionRow): Date | null {
   return null
 }
 
-/** Unverified rows whose confirm window has ended (7 days or the entry close). */
+/**
+ * Unverified rows whose confirm window has ended (7 days or the entry close).
+ * Except `mailCapped` rows (stored without a mail, Security L-1): the jury may
+ * still confirm those by hand, so they are due only from the entry close, the
+ * same rule as `expiredPendingWhere` in contestPurge.ts.
+ */
 export function planExpiredUnverified(
   rows: readonly RetentionRow[],
   now: Date,
@@ -36,6 +43,7 @@ export function planExpiredUnverified(
   return {
     ids: rows
       .filter((row) => !row.verifiedAt)
+      .filter((row) => !row.mailCapped || now.getTime() >= new Date(CONTEST_WINDOW.closesAt).getTime())
       .filter((row) => {
         const expiry = rowVerifyExpiry(row)
         return Boolean(expiry && now.getTime() >= expiry.getTime())
