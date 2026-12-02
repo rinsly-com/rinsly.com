@@ -1,0 +1,78 @@
+name: Seed ACCP (contest drafts)
+
+# Creates the three Woerden contest CMS pages on accp as DRAFTS (prijsvraag,
+# prijsvraag-actievoorwaarden, prijsvraag-privacy), both locales, with
+# meta.noindex. It never rewrites a locale that already has content, and it
+# never touches other pages or the header/footer globals. See
+# scripts/seed-contest.ts and scripts/seedLock.ts.
+#
+# Manual only, on purpose: a content push is a human decision. This workflow
+# only runs when someone explicitly dispatches it — from the Actions tab, or:
+#   gh workflow run seed-contest-accp.yml --ref develop -R rinsly-com/rinsly.com
+#
+# NODE_ENV=production makes the Payload CLI use the remote D1 and R2 bindings
+# in wrangler.jsonc. The D1 target is the rinsly-accp database bound there
+# (binding "D1", database_name "rinsly-accp"). That is still a remote write.
+# In production the seed is refused once RINSLY_HANDED_OVER is 1/true/yes
+# (default-open: unset, empty, 0, false, or no still runs).
+#
+# Default is draft-only. This workflow must not set CONTEST_SEED_PUBLISH (and
+# must not pass --publish). Publishing is a separate, off-by-default step,
+# only after the contest routes are out of the production static export (#143)
+# and Management gives the go.
+#
+# triggerDeploy reads process.env only (src/lib/env.ts readServerEnv). This
+# workflow does not pass DEPLOY_DISPATCH_URL, DEPLOY_DISPATCH_TOKEN, or
+# DEPLOY_DISPATCH_EVENT, so even if onContentPublished ran, triggerDeploy
+# would log 'skipped' and no production deploy would fire. The script also
+# refuses to run if those variables are set, and blanks them before getPayload.
+# A draft-only write does not fire onContentPublished: site-core's
+# withPagesPublishHooks only calls it when doc or previousDoc is published
+# (@rinsly-com/site-core/src/config/buildSiteConfig.ts).
+#
+# Shares deploy-accp.yml's concurrency group so a seed and a deploy can never
+# race each other against the same worker/database.
+
+on:
+  workflow_dispatch: {}
+
+concurrency:
+  group: deploy-rinsly-accp
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Set up Node.js + GitHub Packages auth
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@rinsly-com'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_TOKEN || github.token }}
+
+      - name: Seed contest drafts
+        run: NODE_ENV=production pnpm seed:contest
+        env:
+          SEED_COMMAND: seed-contest-accp
+          RINSLY_HANDED_OVER: ${{ vars.RINSLY_HANDED_OVER }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PAYLOAD_SECRET: ${{ secrets.PAYLOAD_SECRET }}
+          NODE_AUTH_TOKEN: ${{ secrets.PACKAGES_TOKEN || github.token }}
