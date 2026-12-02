@@ -33,6 +33,7 @@
     "content:publish-refactor:check": "tsx scripts/publish-refactor.ts --from-public-api=https://accp.rinsly.com",
     "content:publish-refactor:manifest": "tsx scripts/publish-refactor-manifest.ts",
     "test:unsubscribe-worker": "tsx scripts/test-unsubscribe-worker.mjs",
+    "test:contest-access": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/test-contest-verify-email-access.ts",
     "test:contest-worker": "tsx scripts/test-contest-entry-worker.mjs"
   },
   "dependencies": {

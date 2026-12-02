@@ -376,9 +376,12 @@ async function storeAndMail(
 
   let block = null
   try {
+    // Published pages only (Security round 8): a draft page is readable by anyone
+    // through the pages API and is never reviewed copy, so it must not supply the mail.
     const pages = await req.payload.find({
       collection: 'pages',
-      where: { slug: { equals: CONTEST_PAGES.landing.cmsSlug } },
+      where: { slug: { equals: CONTEST_PAGES.landing.cmsSlug }, _status: { equals: 'published' } },
+      draft: false,
       locale: entry.locale,
       limit: 1,
       depth: 0,

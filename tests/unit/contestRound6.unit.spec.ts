@@ -108,6 +108,7 @@ const LABEL_NL = CONTEST_MAIL_ENTERED_LABEL.nl
 const pageWith = (verifyEmail: Record<string, unknown>): Row => ({
   id: 9001,
   slug: CONTEST_PAGES.landing.cmsSlug,
+  _status: 'published',
   layout: [{ blockType: 'contestEntry', verifyEmail }],
 })
 
