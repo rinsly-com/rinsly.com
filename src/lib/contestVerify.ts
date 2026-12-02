@@ -246,8 +246,39 @@ export const CONTEST_MAIL_DEFAULT_INTRO: Record<ContestLocale, string> = {
 /**
  * A `[PLACEHOLDER]` marker (local fixtures and unfinished CMS copy use it). It must never
  * reach a real mail: a field that carries one is replaced by the code default.
+ * After the usual NFKC clean we also fold accents, combining marks and a few
+ * letter lookalikes, then accept any usual bracket type and a bare all-caps
+ * PLACEHOLDER / PLACE HOLDER (Security round 10, optional Info-1). Ordinary
+ * prose that only mentions the word ("Dit is geen placeholder-tekst.") is kept.
  */
-const PLACEHOLDER_MARKER_RE = /\[\s*placeholder\b|\bplaceholder\s*\]/i
+const PLACEHOLDER_OPEN = /[\p{Ps}\p{Pi}<‹«]/u
+const PLACEHOLDER_CLOSE = /[\p{Pe}\p{Pf}>›»]/u
+function foldPlaceholderText(value: string): string {
+  return value
+    .normalize('NFKD')
+    .replace(/\p{M}/gu, '')
+    .replace(/[РрΡρ]/g, 'P')
+    .replace(/[АаΑα]/g, 'A')
+    .replace(/[СсϹϲ]/g, 'C')
+    .replace(/[ЕеΕε]/g, 'E')
+    .replace(/[НнΗη]/g, 'H')
+    .replace(/[0ОоΟο]/g, 'O')
+}
+
+function isPlaceholderCopy(text: string): boolean {
+  const folded = foldPlaceholderText(text)
+  if (/\bPLACE\s*HOLDER\b/.test(folded)) return true
+  for (const match of folded.matchAll(/place\s*holder/giu)) {
+    const start = match.index
+    const end = start + match[0].length
+    const before = folded.slice(0, start).trimEnd()
+    const after = folded.slice(end).trimStart()
+    const opened = before.length > 0 && PLACEHOLDER_OPEN.test(before.slice(-1))
+    const closed = after.length > 0 && PLACEHOLDER_CLOSE.test(after[0])
+    if (opened || closed) return true
+  }
+  return false
+}
 
 const ALLOWED_CONTACT = 'contact@rinsly.com'
 const KEEP_MARK = '\uE000'
@@ -296,7 +327,7 @@ export function contestMailProse(value: string, max = 2000): string {
 /** The subject: the cleaned CMS value on one line, or the code default. */
 export function contestMailSubjectLine(value: string, locale: ContestLocale): string {
   const line = contestMailProse(value, 200).replace(/\s+/g, ' ').trim()
-  return line === '' || PLACEHOLDER_MARKER_RE.test(line) ? CONTEST_MAIL_DEFAULT_SUBJECT[locale] : line
+  return line === '' || isPlaceholderCopy(line) ? CONTEST_MAIL_DEFAULT_SUBJECT[locale] : line
 }
 
 /**
@@ -327,10 +358,10 @@ export function renderVerifyEmail(
   const intro = contestMailProse(copy.body)
   const outro = contestMailProse(copy.outro ?? '')
   const parts = [
-    intro === '' || PLACEHOLDER_MARKER_RE.test(intro) ? CONTEST_MAIL_DEFAULT_INTRO[locale] : intro,
+    intro === '' || isPlaceholderCopy(intro) ? CONTEST_MAIL_DEFAULT_INTRO[locale] : intro,
     block,
     tokens.link,
-    PLACEHOLDER_MARKER_RE.test(outro) ? '' : outro,
+    isPlaceholderCopy(outro) ? '' : outro,
     `Privacy: ${tokens.privacyLink}`,
   ].filter((part) => part !== '')
   return { subject: contestMailSubjectLine(copy.subject, locale), text: parts.join('\n\n') }

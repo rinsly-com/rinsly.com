@@ -25,7 +25,7 @@ import {
   contestWindowState,
   validateContestEntry,
 } from '../lib/contestWoerden'
-import { CONTEST_PAGES, contestPath } from '../lib/contestSlugs'
+import { CONTEST_PAGES, contestPath, hasOwnLocaleLayout } from '../lib/contestSlugs'
 import {
   type ContestEntryBlockCopy,
   contestConfirmHref,
@@ -150,8 +150,12 @@ export const actieInzendingHandler: PayloadHandler = async (req: PayloadRequest)
   const entry = result.entry
 
   // No published landing page (or no contest block on it) for this locale: nothing is
-  // stored and no mail goes out. The same 404 `closed` as with entries off, and the same
-  // fail-closed rule as the confirm routes, which 404 without the page (Security round 9).
+  // stored and no mail goes out. The same 404 `closed` as with entries off (Security
+  // round 9). The read uses fallbackLocale: false and, for EN, hasOwnLocaleLayout
+  // against the Dutch page — the same check the contest routes use — so an NL-only
+  // page cannot serve a Dutch mail (and a 404 /en/contest/confirm link) to an EN
+  // submit (Security round 10, L-1). The confirm routes themselves stay gated only
+  // on landing-doc existence, not on published status (earlier CR/Security decision).
   // This reads only the CMS page, so the answer says nothing about the KvK or the address.
   const block = await publishedLandingBlock(req, entry.locale)
   if (block === null) return json({ ok: false, error: 'closed' }, 404)
@@ -195,24 +199,34 @@ export const actieInzendingHandler: PayloadHandler = async (req: PayloadRequest)
 
 /**
  * The contestEntry block of the PUBLISHED landing page for this locale, or null (no
- * page, no block, or the read failed: fail closed). A draft page is readable through the
- * pages API and is never reviewed copy, so only `_status = published` counts (round 8).
+ * page, no block, no own EN layout, or the read failed: fail closed). A draft page is
+ * readable through the pages API and is never reviewed copy, so only `_status =
+ * published` counts (round 8). `fallbackLocale: false` plus `hasOwnLocaleLayout` for
+ * EN (Security round 10, L-1): Payload may otherwise hand the Dutch block to locale=en.
  */
 async function publishedLandingBlock(
   req: PayloadRequest,
   locale: ValidEntry['locale'],
 ): Promise<ContestEntryBlockCopy | null> {
   try {
-    const pages = await req.payload.find({
-      collection: 'pages',
-      where: { slug: { equals: CONTEST_PAGES.landing.cmsSlug }, _status: { equals: 'published' } },
-      draft: false,
-      locale,
-      limit: 1,
-      depth: 0,
-      overrideAccess: true,
-    })
-    return contestEntryBlockFromPage(pages.docs.at(0))
+    const findPublished = (loc: ValidEntry['locale']) =>
+      req.payload.find({
+        collection: 'pages',
+        where: { slug: { equals: CONTEST_PAGES.landing.cmsSlug }, _status: { equals: 'published' } },
+        draft: false,
+        locale: loc,
+        fallbackLocale: false,
+        limit: 1,
+        depth: 0,
+        overrideAccess: true,
+      })
+    if (locale === 'en') {
+      const [en, nl] = await Promise.all([findPublished('en'), findPublished('nl')])
+      const page = en.docs.at(0)
+      if (!page || !hasOwnLocaleLayout(page, nl.docs.at(0))) return null
+      return contestEntryBlockFromPage(page)
+    }
+    return contestEntryBlockFromPage((await findPublished(locale)).docs.at(0))
   } catch (err) {
     req.payload.logger.error({
       msg: '[actie-inzending] landing page read failed',

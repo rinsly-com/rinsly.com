@@ -42,14 +42,40 @@ function matches(row: Row, where: unknown): boolean {
  * repeatable), so parallel requests interleave the way they would on D1.
  */
 /**
- * A published landing page with an (empty) contest block: the submit endpoint fails closed
- * without one (round 9). Pass `pages: []` for "no published landing page".
+ * A published landing page with an (empty) contest block in both locales: the submit
+ * endpoint fails closed without one (round 9). Distinct block ids so EN is accepted
+ * as its own layout, not the Dutch fallback (round 10). Pass `pages: []` for "no
+ * published landing page"; a page with only `layout` (no `layouts`) is NL-only.
  */
 const defaultLandingPage: Row = {
   id: 9000,
   slug: 'prijsvraag',
   _status: 'published',
-  layout: [{ blockType: 'contestEntry' }],
+  layouts: {
+    nl: [{ id: 'contest-nl', blockType: 'contestEntry' }],
+    en: [{ id: 'contest-en', blockType: 'contestEntry' }],
+  },
+}
+
+/**
+ * The layout Payload would return for `locale` on this page. A `layouts` map is
+ * per-locale (own EN translation). A plain `layout` is the Dutch (or only) view:
+ * with `fallbackLocale: false` an EN read still returns that same layout — the
+ * adapter behaviour L-1 defends against — and `hasOwnLocaleLayout` rejects it.
+ */
+export function pageForLocale(
+  row: Row,
+  locale: string | undefined,
+  fallbackLocale: unknown,
+): Row {
+  const layouts = row['layouts'] as Record<string, unknown> | undefined
+  if (!layouts || typeof layouts !== 'object') return { ...row }
+  const pick = (loc: string) => (Array.isArray(layouts[loc]) ? (layouts[loc] as Row[]) : undefined)
+  if (!locale) return { ...row, layout: pick('nl') ?? row['layout'] }
+  const own = pick(locale)
+  if (own) return { ...row, layout: own }
+  if (fallbackLocale === false) return { ...row, layout: [] }
+  return { ...row, layout: pick('nl') ?? row['layout'] ?? [] }
 }
 
 export function createFakePayload(options: { jitter?: boolean; pages?: Row[] } = {}) {
@@ -106,10 +132,14 @@ export function createFakePayload(options: { jitter?: boolean; pages?: Row[] } =
         collection,
         where,
         limit,
+        locale,
+        fallbackLocale,
       }: {
         collection: string
         where?: unknown
         limit?: number
+        locale?: string
+        fallbackLocale?: unknown
       }) => {
         // The landing-page read is part of the synchronous answer (fail closed, round 9),
         // so it never waits for the held deferred work.
@@ -117,7 +147,9 @@ export function createFakePayload(options: { jitter?: boolean; pages?: Row[] } =
         await tick()
         ops.push('find:' + collection)
         if (collection === 'pages') {
-          const docs = (options.pages ?? [defaultLandingPage]).filter((r) => matches(r, where))
+          const docs = (options.pages ?? [defaultLandingPage])
+            .filter((r) => matches(r, where))
+            .map((r) => pageForLocale(r, locale, fallbackLocale))
           return { docs, totalDocs: docs.length }
         }
         const all = rowsOf(collection)

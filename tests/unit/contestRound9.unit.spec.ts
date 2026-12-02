@@ -1,8 +1,9 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return -- test file */
 /**
- * Security round 9 (#141 @ 9b2aff7, 95%), Info-1: without a PUBLISHED landing page the submit
- * endpoint stores nothing and sends nothing (404 `closed`, as with entries off), and no
- * `[PLACEHOLDER]` string can reach a real mail. Any remaining code default is a neutral,
+ * Security round 9 (#141 @ 9b2aff7, 95%), Info-1, plus round 10 L-1: without a PUBLISHED
+ * landing page (for that locale: fallbackLocale: false and hasOwnLocaleLayout for EN) the
+ * submit endpoint stores nothing and sends nothing (404 `closed`, as with entries off), and
+ * no `[PLACEHOLDER]` string can reach a real mail. Any remaining code default is a neutral,
  * real DRAFT string for Marketeer.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -47,12 +48,24 @@ async function submit(fake: FakePayload, json: unknown = entry) {
   await Promise.all(pending.splice(0))
   return { status: res.status, body: (await res.json()) }
 }
-const landing = (block: Record<string, unknown> | undefined, status = 'published'): Row => ({
-  id: 9001,
-  slug: 'prijsvraag',
-  _status: status,
-  layout: block ? [{ blockType: 'contestEntry', ...block }] : [{ blockType: 'richText' }],
-})
+const landing = (
+  block: Record<string, unknown> | undefined,
+  status = 'published',
+  locales: 'both' | 'nl' = 'both',
+): Row => {
+  const row = (id: string) =>
+    block ? { id, blockType: 'contestEntry', ...block } : { id, blockType: 'richText' }
+  if (locales === 'nl') {
+    return { id: 9001, slug: 'prijsvraag', _status: status, layout: [row('contest-nl')] }
+  }
+  return {
+    id: 9001,
+    slug: 'prijsvraag',
+    _status: status,
+    layouts: { nl: [row('contest-nl')], en: [row('contest-en')] },
+  }
+}
+
 const tokens = {
   link: `https://rinsly.com/nl/prijsvraag/bevestigen#token=${'a'.repeat(64)}`,
   privacyLink: 'https://rinsly.com/nl/prijsvraag/privacy',
@@ -128,12 +141,59 @@ describe('no published landing page: fail closed (same answer as entries off)', 
     expect(tokenFromMail(fake.mails[0])).toMatch(/^[a-f0-9]{64}$/)
   })
 
-  it('the English entry reads the page for its own locale', async () => {
+  it('the English entry reads the page for its own locale (fallbackLocale: false, and NL for hasOwnLocaleLayout)', async () => {
     const fake = createFakePayload({ pages: [landing({})] })
     await submit(fake, { ...entry, locale: 'en' })
-    const call = (fake.payload.find as any).mock.calls.map((c: any[]) => c[0]).find((a: any) => a.collection === 'pages')
-    expect(call.locale).toBe('en')
+    const calls = (fake.payload.find as any).mock.calls
+      .map((c: any[]) => c[0])
+      .filter((a: any) => a.collection === 'pages')
+    expect(calls.some((c: any) => c.locale === 'en' && c.fallbackLocale === false)).toBe(true)
+    expect(calls.some((c: any) => c.locale === 'nl' && c.fallbackLocale === false)).toBe(true)
     expect(fake.mails[0].subject).toBe(CONTEST_MAIL_DEFAULT_SUBJECT.en)
+  })
+
+  it('an NL-only published page: EN submit is 404 closed (nothing stored/mailed/logged), NL still works', async () => {
+    const pages = [
+      landing({ verifyEmail: { subject: 'Bevestig NL', body: 'Hallo in het Nederlands.' } }, 'published', 'nl'),
+    ]
+    const afterEn = createFakePayload({ pages })
+    expect(await submit(afterEn, { ...entry, locale: 'en' })).toEqual({
+      status: 404,
+      body: { ok: false, error: 'closed' },
+    })
+    expect(afterEn.mails).toHaveLength(0)
+    expect(afterEn.entries()).toHaveLength(0)
+    expect(afterEn.attempts()).toHaveLength(0)
+    expect(
+      afterEn.ops.filter((op) => op.startsWith('create:') || op.startsWith('update:') || op.startsWith('mail:')),
+    ).toEqual([])
+
+    const nl = createFakePayload({ pages })
+    expect(await submit(nl)).toEqual({ status: 200, body: { ok: true } })
+    expect(nl.entries()).toHaveLength(1)
+    expect(nl.mails).toHaveLength(1)
+    expect(nl.mails[0].subject).toBe('Bevestig NL')
+    expect(nl.mails[0].text).toContain('Hallo in het Nederlands.')
+    expect(nl.mails[0].text).toContain('/nl/prijsvraag/bevestigen')
+    expect(nl.mails[0].text).not.toContain('/en/contest/confirm')
+  })
+
+  it('an EN layout with its own block ids still mails the English copy, not the Dutch', async () => {
+    const bilingual = {
+      id: 9001,
+      slug: 'prijsvraag',
+      _status: 'published',
+      layouts: {
+        nl: [{ id: 'contest-nl', blockType: 'contestEntry', verifyEmail: { subject: 'Bevestig NL', body: 'NL intro' } }],
+        en: [{ id: 'contest-en', blockType: 'contestEntry', verifyEmail: { subject: 'Confirm EN', body: 'EN intro' } }],
+      },
+    }
+    const fake = createFakePayload({ pages: [bilingual] })
+    expect(await submit(fake, { ...entry, locale: 'en' })).toEqual({ status: 200, body: { ok: true } })
+    expect(fake.mails[0].subject).toBe('Confirm EN')
+    expect(fake.mails[0].text).toContain('EN intro')
+    expect(fake.mails[0].text).toContain('/en/contest/confirm')
+    expect(fake.mails[0].text).not.toContain('NL intro')
   })
 })
 
@@ -198,6 +258,44 @@ describe('no [PLACEHOLDER] string can reach a real mail', () => {
       expect(mail.text, marker).toContain(CONTEST_MAIL_DEFAULT_INTRO.nl)
       expect(contestMailSubjectLine(`${marker} s`, 'en'), marker).toBe(CONTEST_MAIL_DEFAULT_SUBJECT.en)
     }
+  })
+
+  it('also catches accents, lookalikes, other brackets, and a bare all-caps PLACEHOLDER', () => {
+    const markers = [
+      '<placeholder>',
+      '(placeholder)',
+      '⟦placeholder⟧',
+      '【placeholder】',
+      '〔placeholder〕',
+      '‹placeholder›',
+      '«placeholder»',
+      'PLACEHOLDEŔ',
+      'P̲LACEHOLDER',
+      'РLACEHOLDER', // Cyrillic Р
+      'PLACEH0LDER',
+      'PLACE HOLDER',
+      'PLACEHOLDER',
+    ]
+    for (const marker of markers) {
+      const mail = renderVerifyEmail({ subject: `${marker} s`, body: `${marker} b`, outro: `${marker} o` }, tokens)
+      expect(mail.subject, marker).toBe(CONTEST_MAIL_DEFAULT_SUBJECT.nl)
+      expect(mail.text, marker).not.toMatch(PLACEHOLDER)
+      expect(mail.text, marker).toContain(CONTEST_MAIL_DEFAULT_INTRO.nl)
+    }
+    // `{placeholder}` is removed by the existing `{…}` strip, so the field is empty
+    // and already falls back to the same default (a curly-bracket form of the marker).
+    const braces = renderVerifyEmail({ subject: '{placeholder}', body: '{placeholder}', outro: '{placeholder}' }, tokens)
+    expect(braces.subject).toBe(CONTEST_MAIL_DEFAULT_SUBJECT.nl)
+    expect(braces.text).toContain(CONTEST_MAIL_DEFAULT_INTRO.nl)
+    expect(braces.text).not.toMatch(PLACEHOLDER)
+  })
+
+  it('keeps ordinary prose that only mentions the word', () => {
+    const prose = 'Dit is geen placeholder-tekst.'
+    const mail = renderVerifyEmail({ subject: 'Bevestig', body: prose, outro: 'Tot ziens' }, tokens)
+    expect(mail.subject).toBe('Bevestig')
+    expect(mail.text).toContain(prose)
+    expect(mail.text).toContain('Tot ziens')
   })
 
   it('verifyEmailCopyFromBlock never returns a placeholder string any more', () => {
