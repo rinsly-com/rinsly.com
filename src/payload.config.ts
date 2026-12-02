@@ -4,15 +4,18 @@ import { fileURLToPath } from 'url'
 import { buildSiteConfig } from '@rinsly-com/site-core/config'
 import { siteConfig } from '@/site.config'
 
+import { ActieInzendingen } from './collections/ActieInzendingen'
 import { CheckAanvragen } from './collections/CheckAanvragen'
 import { cloudflareEmailAdapter } from './email/cloudflareEmailAdapter'
 import { CheckRuns } from './collections/CheckRuns'
 import { Offertes } from './collections/Offertes'
 import { PartnerAanvragen } from './collections/PartnerAanvragen'
 import { contentAllowlist } from './contentAllowlist'
+import { contestEntryBlock } from './blocks/ContestEntry'
 import { diagramBlock } from './blocks/Diagram'
 import { productBlocks } from './blocks/product'
 import { revenueCalculatorBlock } from './blocks/RevenueCalculator'
+import { actieInzendingHandler } from './endpoints/actieInzending'
 import { checkAanvraagHandler } from './endpoints/checkAanvraag'
 import { checkRunStartHandler, checkRunStatusHandler } from './endpoints/checkRun'
 import { offerteHandler } from './endpoints/offerte'
@@ -63,12 +66,15 @@ export default buildSiteConfig({
   // Transactional mail (auth mails + submission notifications) as
   // noreply@rinsly.com via Cloudflare Email Sending; logs when no binding.
   email: cloudflareEmailAdapter,
-  extraCollections: [Offertes, CheckAanvragen, CheckRuns, PartnerAanvragen],
+  // ActieInzendingen: 'Ouderwetste website van Woerden' self-entries (BD-20,
+  // migration 20261202_131535_contest_woerden).
+  extraCollections: [Offertes, CheckAanvragen, CheckRuns, PartnerAanvragen, ActieInzendingen],
   // Site-specific blocks: they encode Rinsly's own commercial model, its
   // mechanics, or its offer pages (the product-led redesign blocks, migration
   // 20261127_200000_redesign_v5_blocks), so they stay app-side rather than
   // going into the shared engine.
-  extraBlocks: [revenueCalculatorBlock, diagramBlock, ...productBlocks],
+  // contestEntry: the prijsvraag entry form (BD-20, same migration as above).
+  extraBlocks: [revenueCalculatorBlock, diagramBlock, ...productBlocks, contestEntryBlock],
   extraEndpoints: [
     { path: '/offerte', method: 'post', handler: offerteHandler },
     // POST /api/check-aanvraag — lead form on the generic /check page.
@@ -86,6 +92,9 @@ export default buildSiteConfig({
     // Read/ack side, for `ledger partners --pull`. Bearer-guarded.
     { path: '/partner-aanvraag/pending', method: 'get', handler: partnerPendingHandler },
     { path: '/partner-aanvraag/mark', method: 'post', handler: partnerMarkHandler },
+    // POST /api/actie-inzending — 'Ouderwetste website van Woerden' self-entry.
+    // 404 until RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED is on (Yaron's go).
+    { path: '/actie-inzending', method: 'post', handler: actieInzendingHandler },
     // POST /api/deploy — manual "rebuild production" trigger (endpoints/deploy.ts).
     { path: '/deploy', method: 'post', handler: deployHandler },
   ],
@@ -99,6 +108,7 @@ export default buildSiteConfig({
       '/check-run',
       '/partner-aanvraag',
       '/partner-interesse',
+      '/actie-inzending',
     ],
   },
   // Sidebar link + custom view for the manual production static deploy.

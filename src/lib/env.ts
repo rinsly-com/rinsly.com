@@ -32,6 +32,8 @@ const serverEnvSchema = z.object({
   RINSLY_FLAG_WOERDEN_PAGE: optionalString,
   RINSLY_FLAG_FOOTER_OWNER_NAME: optionalString,
   RINSLY_FLAG_PORTRAIT_BIO: optionalString,
+  RINSLY_FLAG_CONTEST_WOERDEN_PAGE: optionalString,
+  RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: optionalString,
 })
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>
@@ -62,6 +64,8 @@ export function readServerEnv(): ServerEnv {
     RINSLY_FLAG_WOERDEN_PAGE: process.env.RINSLY_FLAG_WOERDEN_PAGE,
     RINSLY_FLAG_FOOTER_OWNER_NAME: process.env.RINSLY_FLAG_FOOTER_OWNER_NAME,
     RINSLY_FLAG_PORTRAIT_BIO: process.env.RINSLY_FLAG_PORTRAIT_BIO,
+    RINSLY_FLAG_CONTEST_WOERDEN_PAGE: process.env.RINSLY_FLAG_CONTEST_WOERDEN_PAGE,
+    RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: process.env.RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED,
   })
   if (!parsed.success) {
     logCaught('[env] server environment failed validation', parsed.error)

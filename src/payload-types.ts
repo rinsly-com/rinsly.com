@@ -74,6 +74,7 @@ export interface Config {
     'check-aanvragen': CheckAanvragen;
     'check-runs': CheckRun;
     'partner-aanvragen': PartnerAanvragen;
+    'actie-inzendingen': ActieInzendingen;
     'content-audit': ContentAudit;
     'content-replay': ContentReplay;
     'payload-kv': PayloadKv;
@@ -90,6 +91,7 @@ export interface Config {
     'check-aanvragen': CheckAanvragenSelect<false> | CheckAanvragenSelect<true>;
     'check-runs': CheckRunsSelect<false> | CheckRunsSelect<true>;
     'partner-aanvragen': PartnerAanvragenSelect<false> | PartnerAanvragenSelect<true>;
+    'actie-inzendingen': ActieInzendingenSelect<false> | ActieInzendingenSelect<true>;
     'content-audit': ContentAuditSelect<false> | ContentAuditSelect<true>;
     'content-replay': ContentReplaySelect<false> | ContentReplaySelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -243,6 +245,7 @@ export interface Page {
         | PricingCardsBlock
         | ProductShowcaseBlock
         | LadderStepsBlock
+        | ContestEntryBlock
       )[]
     | null;
   meta?: {
@@ -952,6 +955,70 @@ export interface LadderStepsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContestEntryBlock".
+ */
+export interface ContestEntryBlock {
+  eyebrow?: string | null;
+  title: string;
+  intro?: string | null;
+  labels: {
+    bedrijfsnaam: string;
+    kvkNummer: string;
+    vestigingsplaats: string;
+    website: string;
+    contactNaam: string;
+    email: string;
+    motivatie: string;
+    motivatieHint?: string | null;
+  };
+  /**
+   * Write {link} in a box text where its link goes. Without {link} the link follows the text. The link targets are fixed in code (src/lib/contestSlugs.ts): the actievoorwaarden page and its #privacy section.
+   */
+  boxes: {
+    bevoegd: string;
+    voorwaarden: string;
+    voorwaardenLinkLabel: string;
+    privacy: string;
+    privacyLinkLabel: string;
+  };
+  /**
+   * Plan §12.2: the short notice must be visible before Send. Link to the full notice through box 3.
+   */
+  privacyNotice: string;
+  declineNote?: string | null;
+  submitLabel: string;
+  messages: {
+    missing: string;
+    successTitle: string;
+    successText: string;
+    error: string;
+    notYetOpen: string;
+    closed: string;
+    rateLimited: string;
+  };
+  /**
+   * D1 = Option A: a visitor can only copy the page link and send it himself. Rinsly stores nothing about the recommended business and contacts nobody.
+   */
+  share?: {
+    title?: string | null;
+    text?: string | null;
+    copyLabel?: string | null;
+    copiedLabel?: string | null;
+  };
+  /**
+   * Plan §12.6: Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com. No personal name.
+   */
+  organiser: string;
+  /**
+   * Optional. Public hash for menu links. Lowercase letters, numbers and dashes.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contestEntry';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "offertes".
  */
 export interface Offerte {
@@ -1037,6 +1104,39 @@ export interface PartnerAanvragen {
    * Set to "imported" by Ledger once the application has been turned into a tenant, so it stops appearing in the review queue.
    */
   status?: ('new' | 'imported' | 'declined') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Internal only. Never publish names, a list or screenshots of entrants (plan §12.0 F1, F3). Non-winning entries are deleted 3 months after the announcement.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "actie-inzendingen".
+ */
+export interface ActieInzendingen {
+  id: number;
+  actie: string;
+  bedrijfsnaam: string;
+  kvkNummer: string;
+  vestigingsplaats: string;
+  /**
+   * Automatic hint only, never a rejection. The jury checks the link with Woerden.
+   */
+  woerdenMatch?: boolean | null;
+  website: string;
+  contactNaam: string;
+  email: string;
+  motivatie?: string | null;
+  locale?: ('nl' | 'en') | null;
+  bevoegdAt: string;
+  voorwaardenAt: string;
+  privacyAt: string;
+  termsVersion: string;
+  winner?: boolean | null;
+  /**
+   * Rate limiting only.
+   */
+  ipHash?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1146,6 +1246,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'partner-aanvragen';
         value: number | PartnerAanvragen;
+      } | null)
+    | ({
+        relationTo: 'actie-inzendingen';
+        value: number | ActieInzendingen;
       } | null)
     | ({
         relationTo: 'content-audit';
@@ -1273,6 +1377,7 @@ export interface PagesSelect<T extends boolean = true> {
         pricingCards?: T | PricingCardsBlockSelect<T>;
         productShowcase?: T | ProductShowcaseBlockSelect<T>;
         ladderSteps?: T | LadderStepsBlockSelect<T>;
+        contestEntry?: T | ContestEntryBlockSelect<T>;
       };
   meta?:
     | T
@@ -1768,6 +1873,62 @@ export interface LadderStepsBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContestEntryBlock_select".
+ */
+export interface ContestEntryBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  labels?:
+    | T
+    | {
+        bedrijfsnaam?: T;
+        kvkNummer?: T;
+        vestigingsplaats?: T;
+        website?: T;
+        contactNaam?: T;
+        email?: T;
+        motivatie?: T;
+        motivatieHint?: T;
+      };
+  boxes?:
+    | T
+    | {
+        bevoegd?: T;
+        voorwaarden?: T;
+        voorwaardenLinkLabel?: T;
+        privacy?: T;
+        privacyLinkLabel?: T;
+      };
+  privacyNotice?: T;
+  declineNote?: T;
+  submitLabel?: T;
+  messages?:
+    | T
+    | {
+        missing?: T;
+        successTitle?: T;
+        successText?: T;
+        error?: T;
+        notYetOpen?: T;
+        closed?: T;
+        rateLimited?: T;
+      };
+  share?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        copyLabel?: T;
+        copiedLabel?: T;
+      };
+  organiser?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "offertes_select".
  */
 export interface OffertesSelect<T extends boolean = true> {
@@ -1834,6 +1995,30 @@ export interface PartnerAanvragenSelect<T extends boolean = true> {
   landen?: T;
   opmerking?: T;
   status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "actie-inzendingen_select".
+ */
+export interface ActieInzendingenSelect<T extends boolean = true> {
+  actie?: T;
+  bedrijfsnaam?: T;
+  kvkNummer?: T;
+  vestigingsplaats?: T;
+  woerdenMatch?: T;
+  website?: T;
+  contactNaam?: T;
+  email?: T;
+  motivatie?: T;
+  locale?: T;
+  bevoegdAt?: T;
+  voorwaardenAt?: T;
+  privacyAt?: T;
+  termsVersion?: T;
+  winner?: T;
+  ipHash?: T;
   updatedAt?: T;
   createdAt?: T;
 }

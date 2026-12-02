@@ -77,6 +77,13 @@ const DYNAMIC_ROUTES = [
   'src/app/(frontend)/[locale]/opengraph-image.tsx',
   'src/app/(frontend)/[locale]/[slug]/opengraph-image.tsx',
   'src/app/(frontend)/[locale]/partner/page.tsx',
+  // 'Ouderwetste website van Woerden' localized paths (BD-20, lib/contestSlugs).
+  // A locale without the page (wrong-locale folder, or no EN translation)
+  // renders notFound() at export time.
+  'src/app/(frontend)/[locale]/prijsvraag/page.tsx',
+  'src/app/(frontend)/[locale]/prijsvraag/actievoorwaarden/page.tsx',
+  'src/app/(frontend)/[locale]/contest/page.tsx',
+  'src/app/(frontend)/[locale]/contest/terms/page.tsx',
   // /check renders the site header/footer (CMS globals) since plan 003 K-03.
   'src/app/(frontend)/check/page.tsx',
   // sitemap.xml is force-dynamic on accp; static export reads the snapshot.

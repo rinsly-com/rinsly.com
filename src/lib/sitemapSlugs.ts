@@ -1,3 +1,5 @@
+import { CONTEST_WOERDEN_SLUGS } from './contestSlugs'
+
 /**
  * Published slugs that stay on the site but are omitted from sitemap.xml.
  *
@@ -13,7 +15,13 @@
  * content endpoint or in the admin, and remove the slug from this set, or
  * the page stays noindex while the sitemap lists it.
  */
-export const PLACEHOLDER_NOINDEX_SLUGS = new Set(['cases', 'website-laten-maken-woerden'])
+export const PLACEHOLDER_NOINDEX_SLUGS = new Set([
+  'cases',
+  'website-laten-maken-woerden',
+  // 'Ouderwetste website van Woerden' landing + actievoorwaarden (BD-20). Slugs
+  // PENDING Yaron; noindex and unlisted until go-live (src/lib/contestWoerden.ts).
+  ...CONTEST_WOERDEN_SLUGS,
+])
 
 export const SITEMAP_EXCLUDED_SLUGS = new Set([
   'privacy',

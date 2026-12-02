@@ -5,6 +5,7 @@ import { Contact } from '@/components/custom/Contact'
 import { Diagram } from '@/components/custom/Diagram'
 import { RevenueCalculator } from '@/components/custom/RevenueCalculator'
 import { productRenderers } from '@/components/custom/product/renderers'
+import { contestRenderers } from '@/components/contest/renderers'
 import { isKvkCollectionEnabled } from '@/lib/kvkCollectionFlag'
 
 type BlockOf<T extends string> = Extract<NonNullable<Page['layout']>[number], { blockType: T }>
@@ -36,4 +37,6 @@ export const extraRenderers: Record<string, BlockRenderer> = {
   diagram: (block, locale) => <Diagram {...as<BlockOf<'diagram'>>(block)} locale={locale} />,
   // The product-led blocks; the same list feeds live preview (PreviewShell).
   ...productRenderers,
+  // The prijsvraag entry form (BD-20); same list in both maps.
+  ...contestRenderers,
 }
