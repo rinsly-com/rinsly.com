@@ -1165,7 +1165,7 @@ export interface ActieInzendingen {
    */
   emailDomainMismatch?: boolean | null;
   /**
-   * Set by the server when the claim was stored but no confirmation mail went out: a send cap was reached (per IP + address, or per address) or the mail provider failed. The entrant saw the normal success view with a “no mail? contact contact@rinsly.com” line. The claim is not lost: check it and, if genuine, ask the entrant to resubmit later or confirm by hand.
+   * Set by the server when the claim was stored but no confirmation mail went out: a send cap was reached (per IP + address, or per address) or the mail provider failed. The entrant saw the normal success view with the “no mail? contact contact@rinsly.com” line. The claim is not lost, and it is not purged after 7 days: it is kept until the contest closes, after which the normal purge rules apply. After checking with the entrant (they mail contact@rinsly.com from the claimed address), the jury/contact@ can confirm it by hand with “Confirm this claim by hand” under “Manual confirmation (admin)” (admins only; records who and when), or ask the entrant to resubmit after 24 hours, when the send caps have reset.
    */
   mailCapped?: boolean | null;
   /**
