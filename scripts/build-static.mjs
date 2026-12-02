@@ -13,6 +13,7 @@ import path from 'node:path'
 import { z } from 'zod'
 
 import { staticContentSecurityPolicy } from './staticCsp.mjs'
+import { contestStaticExcludeDirs } from './contestStaticExclude.mjs'
 import { staticRedirectLines } from './staticRedirects.mjs'
 
 const env = z
@@ -48,6 +49,9 @@ const EXCLUDED = [
   { live: 'src/app/(frontend)/[locale]/afmelden', stashed: 'app__frontend_locale_afmelden' },
   // output: export forbids middleware. The rewrite only runs on rinsly-accp.
   { live: 'src/middleware.ts', stashed: 'src__middleware' },
+  // Contest pages stay off the public static site until the go-live page flag is
+  // set at build time (Yaron, 2 Dec 23:11). deploy-prod.yml does not set it.
+  ...contestStaticExcludeDirs(),
 ]
 
 const stash = () => {
