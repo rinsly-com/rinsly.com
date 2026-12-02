@@ -131,6 +131,8 @@ export type ValidContestEntry = {
 export type ContestEntryResult =
   { ok: true; entry: ValidContestEntry } | { ok: false; fields: ContestEntryField[] }
 
+const INVISIBLE_CHARS = /[\p{Cf}\u061C\u180E]/u
+
 function str(value: unknown): string {
   return typeof value === 'string' ? stripControlChars(value).trim() : ''
 }
@@ -158,7 +160,10 @@ export function validateContestEntry(raw: Record<string, unknown>, now: Date): C
   const fields: ContestEntryField[] = []
   const bedrijfsnaam = str(raw['bedrijfsnaam'])
   const contactNaam = str(raw['contactNaam'])
-  const email = str(raw['email'])
+  // An address with an invisible format character in it (zero-width space,
+  // bidi mark, ...) is refused, not quietly cleaned: the cleaned address would
+  // be a different one from the one that was typed.
+  const email = typeof raw['email'] === 'string' && INVISIBLE_CHARS.test(raw['email']) ? '' : str(raw['email'])
   const motivatie = freeText(raw['motivatie'])
   const kvkNummer = normalizeKvk(raw['kvkNummer'])
   const website = normalizeEntryUrl(str(raw['website']))
