@@ -23,13 +23,19 @@ export const CONTEST_STATIC_PUBLIC_PATHS = [
   '/en/contest/confirm',
 ]
 
-/** Same rule as parseFlag in src/lib/siteFlags.ts: `1`, `true` or `yes` is on. */
+/**
+ * Same rule as parseFlag in src/lib/siteFlags.ts: `1`, `true` or `yes` is on.
+ * @param {Record<string, string | undefined>} [env]
+ */
 export function contestPageFlagOn(env = process.env) {
   const value = (env.RINSLY_FLAG_CONTEST_WOERDEN_PAGE ?? '').trim().toLowerCase()
   return value === '1' || value === 'true' || value === 'yes'
 }
 
-/** Extra EXCLUDED entries for build-static.mjs. Empty when the page flag is on. */
+/**
+ * Extra EXCLUDED entries for build-static.mjs. Empty when the page flag is on.
+ * @param {Record<string, string | undefined>} [env]
+ */
 export function contestStaticExcludeDirs(env = process.env) {
   if (contestPageFlagOn(env)) return []
   return [
