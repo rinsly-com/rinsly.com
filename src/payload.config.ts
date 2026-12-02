@@ -33,6 +33,7 @@ import { triggerDeploy } from './hooks/triggerStaticDeploy'
 import { applyCasesPageReadAccess } from './lib/casesPageReadAccess'
 import { withMarketingOptoutsSchema } from './lib/marketingOptoutsSchema'
 import { readServerEnv } from './lib/env'
+import { stripLocalOrigins } from './lib/productionCors'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
@@ -143,3 +144,4 @@ export default buildSiteConfig({
 })
   .then(applyCasesPageReadAccess)
   .then(withMarketingOptoutsSchema)
+  .then(stripLocalOrigins)
