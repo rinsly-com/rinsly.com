@@ -87,6 +87,18 @@ export async function hashContestIp(ip: string, secret: string): Promise<string>
   return hex(mac).slice(0, 32)
 }
 
+/** HMAC of a KvK number for the submit log (never the raw number). */
+export async function hashContestKvk(kvk: string, secret: string): Promise<string> {
+  if (!secret) throw new Error('CONTEST_IP_HMAC_SECRET is missing')
+  return hex(await hashBytes(secret, `rinsly-actie-kvk:${kvk.trim()}`)).slice(0, 32)
+}
+
+/** HMAC of a lower-cased recipient address for the submit log. */
+export async function hashContestRecipient(email: string, secret: string): Promise<string> {
+  if (!secret) throw new Error('CONTEST_IP_HMAC_SECRET is missing')
+  return hex(await hashBytes(secret, `rinsly-actie-mail:${email.trim().toLowerCase()}`)).slice(0, 32)
+}
+
 export function isUniqueConstraintError(err: unknown): boolean {
   const msg = (err instanceof Error ? err.message : String(err)).toLowerCase()
   const code = err && typeof err === 'object' && 'code' in err ? String(err.code) : ''

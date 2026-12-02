@@ -26,8 +26,10 @@ describe('ActieInzendingen access and consent locks (Security L4)', () => {
     expect(ActieInzendingen.access?.create?.({} as never)).toBe(false)
   })
 
-  it('declares a unique index on (actie, kvkNummer)', () => {
-    expect(ActieInzendingen.indexes).toEqual([{ fields: ['actie', 'kvkNummer'], unique: true }])
+  it('declares a unique index on (actie, kvkNummer, email): one row per claim, several claims per KvK', () => {
+    expect(ActieInzendingen.indexes).toEqual([
+      { fields: ['actie', 'kvkNummer', 'email'], unique: true },
+    ])
   })
 
   it('locks consent and identity fields at field access, not only in the admin UI', () => {

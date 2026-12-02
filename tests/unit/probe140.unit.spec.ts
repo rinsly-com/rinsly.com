@@ -12,12 +12,13 @@ import { validateContestEntry } from '../../src/lib/contestWoerden'
 import { hashContestIp } from '../../src/lib/contestIp'
 
 const runtimeEnv: Record<string, unknown> = {}
+const pending: Promise<unknown>[] = []
 vi.mock('../../src/lib/bindings', () => ({
   getRuntime: () =>
     Promise.resolve({
       env: runtimeEnv,
       waitUntil: (task: Promise<unknown>) => {
-        void task.catch(() => undefined)
+        pending.push(task.catch(() => undefined))
       },
     }),
 }))
@@ -107,7 +108,9 @@ describe('P1 mass assignment (adapted)', () => {
       _status: 'published',
     })
     expect((await call(req)).status).toBe(200)
-    const data = create.mock.calls[0][0].data
+    await Promise.all(pending.splice(0))
+    const entry = create.mock.calls.find((c) => c[0].collection === 'actie-inzendingen')
+    const data = entry?.[0].data ?? {}
     expect(data).toMatchObject({
       actie: 'ouderwetste-website-woerden',
       winner: false,
@@ -115,7 +118,8 @@ describe('P1 mass assignment (adapted)', () => {
       termsVersion: 'concept-pending',
       bevoegdAt: NOW.toISOString(),
     })
-    expect(data.ipHash).not.toBe('aaaa')
+    // ipHash no longer lives on the entry at all (HMACs sit in the submit log).
+    expect(data).not.toHaveProperty('ipHash')
     expect(data).not.toHaveProperty('vestigingsplaats')
     expect(data).not.toHaveProperty('woerdenMatch')
   })

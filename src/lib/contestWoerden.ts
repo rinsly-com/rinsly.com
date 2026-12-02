@@ -32,8 +32,18 @@ export const CONTEST_WOERDEN_RETENTION_MONTHS = 3
 
 export { CONTEST_MOTIVATION_MAX }
 
-/** Entries per IP hash per window (same ipHash pattern as /api/check-run). */
-export const CONTEST_RATE_LIMIT = 3
+/**
+ * Rate limits count SUBMITS (one row per attempt in `actie-inzending-pogingen`),
+ * not stored entries, so resends and replaces cannot dodge them (Security M-A).
+ * - per IP hash (/64 for IPv6): CONTEST_RATE_LIMIT submits per 24 h, then 429.
+ * - verification mails actually sent: at most CONTEST_MAIL_CAP_PER_RECIPIENT
+ *   per recipient address and CONTEST_MAIL_CAP_PER_KVK per KvK number per 24 h.
+ *   Over a mail cap the answer stays the same 200 {ok:true} (no oracle); the
+ *   attempt is simply dropped (nothing stored, no mail).
+ */
+export const CONTEST_RATE_LIMIT = 5
+export const CONTEST_MAIL_CAP_PER_RECIPIENT = 3
+export const CONTEST_MAIL_CAP_PER_KVK = 6
 export const CONTEST_RATE_WINDOW_MS = 24 * 3600_000
 
 /**
@@ -198,5 +208,33 @@ export function contestNotificationText(input: { bedrijfsnaam: string }): string
     `Bedrijf: ${stripControlChars(input.bedrijfsnaam)}`,
     '',
     'De gegevens staan in het admin-panel onder Actie-inzendingen. Niet doorsturen.',
+  ].join('\n')
+}
+
+/**
+ * Internal notice when a SECOND claim for the same KvK number is verified
+ * (Yaron 2 Dec 16:02, "M3 flag email-domain mismatch"). KvK number (a public
+ * business identifier) and numeric admin row ids only: no names, e-mail
+ * addresses or contact persons in the mail. The jury decides in the admin.
+ */
+export function contestConflictSubject(kvkNummer: string): string {
+  return `Meerdere claims voor KvK ${stripControlChars(kvkNummer)} (Ouderwetste website van Woerden)`
+}
+
+export function contestConflictNoticeText(input: {
+  kvkNummer: string
+  verifiedId: number | string
+  otherVerifiedIds: ReadonlyArray<number | string>
+  claimCount: number
+  emailDomainMismatch: boolean
+}): string {
+  return [
+    `Er is een tweede bevestigde claim voor KvK-nummer ${stripControlChars(input.kvkNummer)} binnengekomen.`,
+    '',
+    `Zojuist bevestigd: rij ${String(input.verifiedId)} (e-maildomein wijkt af van de website: ${input.emailDomainMismatch ? 'ja' : 'nee'}).`,
+    `Eerder al bevestigd: rij ${input.otherVerifiedIds.map(String).join(', ')}.`,
+    `Aantal claims voor dit KvK-nummer: ${String(input.claimCount)}.`,
+    '',
+    'Controleer in het admin-panel onder Actie-inzendingen welke claim echt is (kolommen "E-maildomein wijkt af van website" en "Claims voor dit KvK-nummer"). Niets is overschreven of verwijderd. Niet doorsturen.',
   ].join('\n')
 }

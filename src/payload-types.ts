@@ -75,6 +75,7 @@ export interface Config {
     'check-runs': CheckRun;
     'partner-aanvragen': PartnerAanvragen;
     'actie-inzendingen': ActieInzendingen;
+    'actie-inzending-pogingen': ActieInzendingPogingen;
     'content-audit': ContentAudit;
     'content-replay': ContentReplay;
     'payload-kv': PayloadKv;
@@ -92,6 +93,7 @@ export interface Config {
     'check-runs': CheckRunsSelect<false> | CheckRunsSelect<true>;
     'partner-aanvragen': PartnerAanvragenSelect<false> | PartnerAanvragenSelect<true>;
     'actie-inzendingen': ActieInzendingenSelect<false> | ActieInzendingenSelect<true>;
+    'actie-inzending-pogingen': ActieInzendingPogingenSelect<false> | ActieInzendingPogingenSelect<true>;
     'content-audit': ContentAuditSelect<false> | ContentAuditSelect<true>;
     'content-replay': ContentReplaySelect<false> | ContentReplaySelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -1155,9 +1157,13 @@ export interface ActieInzendingen {
   termsVersion: string;
   winner?: boolean | null;
   /**
-   * Rate limiting only. Cleared after 24 hours.
+   * Set by the server when the entry is stored: the e-mail’s domain is not the website’s domain (www. ignored), or it is a free-mail address such as gmail.com. A hint for the jury, never shown to the entrant.
    */
-  ipHash?: string | null;
+  emailDomainMismatch?: boolean | null;
+  /**
+   * Computed on read: how many rows (claims) share this KvK number. More than 1 means several people claimed the same business; check which one is real.
+   */
+  claimCount?: number | null;
   /**
    * Empty until the entrant confirms the e-mail link. Only verified rows count for judging.
    */
@@ -1167,6 +1173,22 @@ export interface ActieInzendingen {
    */
   verifyTokenHash?: string | null;
   verifyExpiresAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Rate-limit log (HMACs only). Rows are removed after 24 hours.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "actie-inzending-pogingen".
+ */
+export interface ActieInzendingPogingen {
+  id: number;
+  actie: string;
+  ipHash: string;
+  kvkHash: string;
+  recipientHash: string;
+  mailed?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1280,6 +1302,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'actie-inzendingen';
         value: number | ActieInzendingen;
+      } | null)
+    | ({
+        relationTo: 'actie-inzending-pogingen';
+        value: number | ActieInzendingPogingen;
       } | null)
     | ({
         relationTo: 'content-audit';
@@ -2076,10 +2102,24 @@ export interface ActieInzendingenSelect<T extends boolean = true> {
   privacyAt?: T;
   termsVersion?: T;
   winner?: T;
-  ipHash?: T;
+  emailDomainMismatch?: T;
+  claimCount?: T;
   verifiedAt?: T;
   verifyTokenHash?: T;
   verifyExpiresAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "actie-inzending-pogingen_select".
+ */
+export interface ActieInzendingPogingenSelect<T extends boolean = true> {
+  actie?: T;
+  ipHash?: T;
+  kvkHash?: T;
+  recipientHash?: T;
+  mailed?: T;
   updatedAt?: T;
   createdAt?: T;
 }

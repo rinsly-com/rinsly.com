@@ -118,7 +118,7 @@ const tableCount = (db: DatabaseSync, name: string) =>
     .get('table', name)
 
 describe('contest_woerden migration (static)', () => {
-  it('up() is additive only: CREATE TABLE/INDEX and one ADD column, no rewrite, update or delete', () => {
+  it('up() is additive only: CREATE TABLE/INDEX and ADD columns, no rewrite, update or delete', () => {
     const { up } = migration()
     for (const statement of up) {
       expect(statement.trim()).toMatch(
@@ -133,17 +133,17 @@ describe('contest_woerden migration (static)', () => {
     expect(joined).toMatch(/CREATE TABLE `pages_blocks_contest`/)
     expect(joined).toMatch(/CREATE TABLE `_pages_blocks_contest_v`/)
     expect(joined).toMatch(
-      /CREATE UNIQUE INDEX `actie_inzendingen_actie_kvk_nummer_idx` ON `actie_inzendingen` \(`actie`,`kvk_nummer`\)/,
+      /CREATE UNIQUE INDEX `actie_kvkNummer_email_idx` ON `actie_inzendingen` \(`actie`,`kvk_nummer`,`email`\)/,
     )
     const snap = JSON.parse(migration().snap) as {
       tables: {
         actie_inzendingen: {
-          indexes: { actie_inzendingen_actie_kvk_nummer_idx: { isUnique: boolean } }
+          indexes: { actie_kvkNummer_email_idx: { isUnique: boolean } }
         }
       }
     }
     expect(
-      snap.tables.actie_inzendingen.indexes.actie_inzendingen_actie_kvk_nummer_idx.isUnique,
+      snap.tables.actie_inzendingen.indexes.actie_kvkNummer_email_idx.isUnique,
     ).toBe(true)
     // No phone, role, newsletter or publicity column; no nominee table.
     expect(joined).not.toMatch(

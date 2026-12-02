@@ -97,3 +97,17 @@ describe('CMS copy mapping (Marketeer keys)', () => {
     expect(en.text).not.toMatch(/newsletter|partnerprogramma|marketing/i)
   })
 })
+
+describe('confirm link fragment (Security F1 / L-2)', () => {
+  it('puts the token in the URL fragment, never in a query string', async () => {
+    const { contestConfirmHref, contestTokenFromHash } = await import('../../src/lib/contestVerify')
+    expect(contestConfirmHref('nl', 'abc')).toBe('/nl/prijsvraag/bevestigen#token=abc')
+    expect(contestConfirmHref('en', 'a b')).toBe('/en/contest/confirm#token=a%20b')
+    expect(contestConfirmHref('nl', 'abc')).not.toContain('?')
+    expect(contestTokenFromHash('#token=abc')).toBe('abc')
+    expect(contestTokenFromHash('token=abc')).toBe('abc')
+    expect(contestTokenFromHash('#token=a%20b')).toBe('a b')
+    expect(contestTokenFromHash('')).toBe('')
+    expect(contestTokenFromHash('#other=1')).toBe('')
+  })
+})

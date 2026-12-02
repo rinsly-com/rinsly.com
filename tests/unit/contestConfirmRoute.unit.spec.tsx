@@ -1,0 +1,74 @@
+/* eslint-disable @typescript-eslint/no-unsafe-return -- test file */
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+
+const getPageBySlug = vi.fn()
+vi.mock('@payload-config', () => ({ default: {} }))
+vi.mock('@rinsly-com/site-core/lib/pages', () => ({
+  getPageBySlug: (...args: unknown[]) => getPageBySlug(...args),
+}))
+vi.mock('@rinsly-com/site-core/ui', () => ({
+  Section: ({ children }: { children?: unknown }) => children,
+}))
+vi.mock('@/components/contest/ContestConfirm', () => ({ ContestConfirm: () => null }))
+
+import { createContestConfirmRoute } from '@/lib/contestConfirmRoute'
+
+const nlDoc = { layout: [{ id: 'nl-1', blockType: 'contestEntry' }] }
+const enOwn = { layout: [{ id: 'en-1', blockType: 'contestEntry' }] }
+const enFallback = { layout: [{ id: 'nl-1', blockType: 'contestEntry' }] }
+
+function docs(map: { nl?: unknown; en?: unknown }) {
+  getPageBySlug.mockImplementation((_config: unknown, _slug: string, locale: string) =>
+    Promise.resolve(locale === 'nl' ? (map.nl ?? null) : (map.en ?? null)),
+  )
+}
+const params = (locale: string) => ({ params: Promise.resolve({ locale }) })
+const isNotFound = (err: unknown) =>
+  typeof err === 'object' && err !== null && String((err as { digest?: unknown }).digest).includes('404')
+
+beforeEach(() => {
+  getPageBySlug.mockReset()
+  vi.stubEnv('RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED', '1')
+})
+
+describe('confirm routes 404 like contestRoute.available() (Code Review)', () => {
+  it('renders when the entries flag is on and the NL landing doc exists', async () => {
+    docs({ nl: nlDoc })
+    const route = createContestConfirmRoute('nl')
+    await expect(route.Page(params('nl'))).resolves.toBeTruthy()
+    expect((await route.generateMetadata(params('nl'))).robots).toEqual({ index: false, follow: false })
+  })
+
+  it('404s when the entries flag is off', async () => {
+    vi.stubEnv('RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED', '')
+    docs({ nl: nlDoc })
+    const route = createContestConfirmRoute('nl')
+    await expect(route.Page(params('nl'))).rejects.toSatisfy(isNotFound)
+    expect(await route.generateMetadata(params('nl'))).toEqual({})
+  })
+
+  it('404s when the landing document does not exist', async () => {
+    docs({})
+    const route = createContestConfirmRoute('nl')
+    await expect(route.Page(params('nl'))).rejects.toSatisfy(isNotFound)
+    expect(await route.generateMetadata(params('nl'))).toEqual({})
+  })
+
+  it('EN 404s on the Dutch fallback layout and renders with its own layout', async () => {
+    docs({ nl: nlDoc, en: enFallback })
+    const route = createContestConfirmRoute('en')
+    await expect(route.Page(params('en'))).rejects.toSatisfy(isNotFound)
+    docs({ nl: nlDoc, en: enOwn })
+    await expect(route.Page(params('en'))).resolves.toBeTruthy()
+  })
+
+  it('404s for the wrong locale segment', async () => {
+    docs({ nl: nlDoc, en: enOwn })
+    await expect(createContestConfirmRoute('nl').Page(params('en'))).rejects.toSatisfy(isNotFound)
+  })
+
+  it('does not accept searchParams: the token lives in the fragment only', () => {
+    const route = createContestConfirmRoute('nl')
+    expect(route.Page.length).toBeLessThanOrEqual(1)
+  })
+})

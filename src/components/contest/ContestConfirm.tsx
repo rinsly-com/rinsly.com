@@ -1,25 +1,37 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 
-import type { ContestVerifyPageCopy } from '@/lib/contestVerify'
+import { publicString } from '@/lib/env'
+import { contestTokenFromHash, type ContestVerifyPageCopy } from '@/lib/contestVerify'
 
 export const CONTEST_VERIFY_PATH = '/api/actie-inzending/bevestigen'
 
+// Empty on accp (same origin). The static rinsly.com build inlines the accp API
+// origin and posts cross-origin (CORS), like the entry, offerte and check forms.
+const API_BASE = publicString(process.env.NEXT_PUBLIC_API_URL).replace(/\/+$/, '')
+
+const subscribeHash = (notify: () => void) => {
+  window.addEventListener('hashchange', notify)
+  return () => {
+    window.removeEventListener('hashchange', notify)
+  }
+}
+const readHash = () => window.location.hash
+const serverHash = () => null
+
 /**
- * Confirm-button page for the mailed token (M2). GET only renders this;
- * the POST to the API does the verify so a mail scanner cannot auto-confirm.
+ * Confirm-button page for the mailed token (M2). The token comes from the URL
+ * fragment (`#token=…`), read here on the client: the page itself is
+ * pre-rendered on the static rinsly.com export, so it can never see a query
+ * string, and a fragment is never sent to a server or in a Referer header
+ * (Security F1 / L-2, Code Review). GET only renders; the POST to the API
+ * does the verify so a mail scanner cannot auto-confirm.
  */
-export function ContestConfirm({
-  token,
-  initial,
-  copy,
-}: {
-  token: string
-  initial: 'confirm' | 'ok' | 'invalid'
-  copy: ContestVerifyPageCopy
-}) {
-  const [view, setView] = useState<'confirm' | 'ok' | 'invalid'>(initial)
+export function ContestConfirm({ copy }: { copy: ContestVerifyPageCopy }) {
+  const hash = useSyncExternalStore(subscribeHash, readHash, serverHash)
+  const token = hash === null ? null : contestTokenFromHash(hash)
+  const [outcome, setOutcome] = useState<'ok' | 'invalid' | null>(null)
   const [busy, setBusy] = useState(false)
 
   async function onSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
@@ -27,7 +39,7 @@ export function ContestConfirm({
     if (busy || !token) return
     setBusy(true)
     try {
-      const res = await fetch(CONTEST_VERIFY_PATH, {
+      const res = await fetch(`${API_BASE}${CONTEST_VERIFY_PATH}`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', accept: 'application/json' },
         body: JSON.stringify({ token }),
@@ -35,14 +47,18 @@ export function ContestConfirm({
       const body: unknown = await res.json()
       const result =
         body && typeof body === 'object' && 'result' in body ? body.result : undefined
-      setView(res.ok && result === 'ok' ? 'ok' : 'invalid')
+      setOutcome(res.ok && result === 'ok' ? 'ok' : 'invalid')
     } catch {
-      setView('invalid')
+      setOutcome('invalid')
     } finally {
       setBusy(false)
     }
   }
 
+  // Server render and first client render (hash unknown) show the confirm
+  // copy; a missing token flips to the "not valid" copy after hydration.
+  const view: 'confirm' | 'ok' | 'invalid' =
+    outcome ?? (token === null ? 'confirm' : token === '' ? 'invalid' : 'confirm')
   const title =
     view === 'ok'
       ? copy.verified.title
@@ -64,7 +80,7 @@ export function ContestConfirm({
         <form onSubmit={(event) => void onSubmit(event)}>
           <button
             type="submit"
-            disabled={busy}
+            disabled={busy || !token}
             className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {copy.confirm.confirmLabel}

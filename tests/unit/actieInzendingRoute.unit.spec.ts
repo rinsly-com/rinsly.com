@@ -111,76 +111,6 @@ describe('POST /api/actie-inzending', () => {
     vi.unstubAllEnvs()
   })
 
-  it('stores a valid self-entry with server consent timestamps and an IP hash, not the IP', async () => {
-    const { req, create, sendEmail } = request({ ...body, voorwaardenAt: '1999-01-01T00:00:00Z' })
-    expect(await call(req)).toEqual({ status: 200, json: { ok: true } })
-    expect(create).toHaveBeenCalledTimes(1)
-    const { collection, data } = create.mock.calls[0][0]
-    expect(collection).toBe('actie-inzendingen')
-    expect(data).toMatchObject({
-      actie: 'ouderwetste-website-woerden',
-      kvkNummer: '12345678',
-      winner: false,
-      bevoegdAt: NOW.toISOString(),
-      voorwaardenAt: NOW.toISOString(),
-      privacyAt: NOW.toISOString(),
-    })
-    expect(data.ipHash).toMatch(/^[0-9a-f]{32}$/)
-    expect(data.verifiedAt).toBeNull()
-    expect(data.verifyTokenHash).toMatch(/^[0-9a-f]{64}$/)
-    expect(data.verifyExpiresAt).toBe(new Date(NOW.getTime() + 7 * 24 * 3600_000).toISOString())
-    expect(JSON.stringify(data)).not.toContain('203.0.113.7')
-    expect(sendEmail).toHaveBeenCalledTimes(1)
-    expect(sendEmail.mock.calls[0][0].to).toBe('info@bakkerij-voorbeeld.nl')
-    expect(sendEmail.mock.calls[0][0].text).toContain('/nl/prijsvraag/bevestigen?token=')
-    expect(sendEmail.mock.calls[0][0].text).not.toMatch(/newsletter|partnerprogramma|marketing/i)
-  })
-
-  it('fills {link} and {privacy-link} in the confirm mail for NL and EN', async () => {
-    const cases = [
-      {
-        locale: 'nl' as const,
-        confirm: '/nl/prijsvraag/bevestigen',
-        privacy: 'https://rinsly.com/nl/prijsvraag/privacy',
-      },
-      {
-        locale: 'en' as const,
-        confirm: '/en/contest/confirm',
-        privacy: 'https://rinsly.com/en/contest/privacy',
-      },
-    ]
-    for (const row of cases) {
-      const { req, sendEmail, find } = request({ ...body, locale: row.locale })
-      find.mockImplementation((input: { collection: string }) => {
-        if (input.collection === 'pages') {
-          return Promise.resolve({
-            docs: [
-              {
-                layout: [
-                  {
-                    blockType: 'contestEntry',
-                    verifyEmail: {
-                      subject: 'Confirm',
-                      body: 'Go {link}\nPrivacy {privacy-link}',
-                    },
-                  },
-                ],
-              },
-            ],
-            totalDocs: 1,
-          })
-        }
-        return Promise.resolve({ docs: [], totalDocs: 0 })
-      })
-      expect(await call(req)).toEqual({ status: 200, json: { ok: true } })
-      const text = sendEmail.mock.calls[0][0].text
-      expect(text).toContain(row.confirm)
-      expect(text).toContain(row.privacy)
-      expect(text).not.toContain('{link}')
-      expect(text).not.toContain('{privacy-link}')
-    }
-  })
-
   it('returns 422 with field names only for an invalid entry', async () => {
     const { req, create } = request({ ...body, privacy: false, email: 'x' })
     expect(await call(req)).toEqual({
@@ -194,52 +124,6 @@ describe('POST /api/actie-inzending', () => {
     const { req, create } = request({ ...body, homepage: 'http://spam.example' })
     expect(await call(req)).toEqual({ status: 200, json: { ok: true } })
     expect(create).not.toHaveBeenCalled()
-  })
-
-  it('rate-limits per IP hash (429)', async () => {
-    const { req, create } = request(body, { recent: 3 })
-    expect(await call(req)).toEqual({ status: 429, json: { ok: false, error: 'rate_limited' } })
-    expect(create).not.toHaveBeenCalled()
-  })
-
-  it('a pending KvK is replaced and gets a new confirm mail, still 200 ok', async () => {
-    const { req, create, update, sendEmail } = request(body, {
-      existingDoc: { id: 9, verifiedAt: null, kvkNummer: '12345678' },
-    })
-    expect(await call(req)).toEqual({ status: 200, json: { ok: true } })
-    expect(create).not.toHaveBeenCalled()
-    expect(update.mock.calls.some((call) => call[0]?.id === 9)).toBe(true)
-    expect(sendEmail).toHaveBeenCalledTimes(1)
-    expect(sendEmail.mock.calls[0][0].to).toBe('info@bakkerij-voorbeeld.nl')
-  })
-
-  it('a verified KvK is left alone (200 ok, no mail, no write)', async () => {
-    const { req, create, update, sendEmail } = request(body, {
-      existingDoc: { id: 9, verifiedAt: '2027-02-01T10:00:00.000Z', kvkNummer: '12345678' },
-    })
-    expect(await call(req)).toEqual({ status: 200, json: { ok: true } })
-    expect(create).not.toHaveBeenCalled()
-    expect(update.mock.calls.some((call) => call[0]?.id === 9)).toBe(false)
-    expect(sendEmail).not.toHaveBeenCalled()
-  })
-
-  it('a failed verification mail still returns the same 200 ok body', async () => {
-    const { req, create, sendEmail } = request(body, { sendEmailThrows: new Error('SMTP down') })
-    expect(await call(req)).toEqual({ status: 200, json: { ok: true } })
-    expect(create).toHaveBeenCalledTimes(1)
-    expect(sendEmail).toHaveBeenCalledTimes(1)
-  })
-
-  it('new, pending, verified, and a mail failure all return the identical body', async () => {
-    const results = [
-      await call(request(body).req),
-      await call(request(body, { existingDoc: { id: 9, verifiedAt: null } }).req),
-      await call(
-        request(body, { existingDoc: { id: 9, verifiedAt: '2027-02-01T10:00:00.000Z' } }).req,
-      ),
-      await call(request(body, { sendEmailThrows: new Error('SMTP down') }).req),
-    ]
-    for (const res of results) expect(res).toEqual({ status: 200, json: { ok: true } })
   })
 
   it.each([
@@ -285,14 +169,6 @@ describe('POST /api/actie-inzending', () => {
     expect(boom.sendEmail).not.toHaveBeenCalled()
   })
 
-  it('a new KvK and a repeat KvK return the identical status and body', async () => {
-    const fresh = request(body, { existing: 0 })
-    const taken = request(body, { existing: 1 })
-    expect(await call(fresh.req)).toEqual(await call(taken.req))
-    expect((await call(taken.req)).json).toEqual({ ok: true })
-    expect(taken.create).not.toHaveBeenCalled()
-  })
-
   it('an email Payload would reject is 422 before the KvK lookup', async () => {
     const fresh = request({ ...body, email: 'a@b.c' }, { existing: 0 })
     const taken = request({ ...body, email: 'a@b.c' }, { existing: 1 })
@@ -324,10 +200,4 @@ describe('POST /api/actie-inzending', () => {
     expect(create).not.toHaveBeenCalled()
   })
 
-  it('rate-limits a logged-in user the same as an anonymous one', async () => {
-    const { req, create } = request(body, { recent: 3 })
-    req.user = { id: 1, role: 'admin' } as never
-    expect(await call(req)).toEqual({ status: 429, json: { ok: false, error: 'rate_limited' } })
-    expect(create).not.toHaveBeenCalled()
-  })
 })

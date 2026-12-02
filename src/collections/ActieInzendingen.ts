@@ -3,8 +3,23 @@ import type { CollectionConfig } from 'payload'
 import { adminOnly } from '@rinsly-com/site-core/access'
 import type { FieldAccess } from 'payload'
 
+import { CONTEST_WOERDEN_KEY } from '../lib/contestWoerden'
+
 /** Field-level lock: no role may change these via REST/GraphQL (Security L4). */
 export const contestEntryNeverUpdate: FieldAccess = () => false
+
+/**
+ * Identity fields: replaceable while the row is pending, frozen once verified
+ * so a late replace or an admin edit cannot rewrite who confirmed (Security L-1).
+ */
+export const VERIFIED_LOCKED_PII_FIELDS = [
+  'bedrijfsnaam',
+  'kvkNummer',
+  'website',
+  'contactNaam',
+  'email',
+  'motivatie',
+] as const
 
 export const LOCKED_ENTRY_FIELDS = [
   'actie',
@@ -12,7 +27,7 @@ export const LOCKED_ENTRY_FIELDS = [
   'voorwaardenAt',
   'privacyAt',
   'termsVersion',
-  'ipHash',
+  'emailDomainMismatch',
   'locale',
   'verifiedAt',
   'verifyTokenHash',
@@ -28,16 +43,19 @@ export const LOCKED_ENTRY_FIELDS = [
  * POST /api/actie-inzending (overrideAccess); direct API creation is closed
  * and nothing here is public. No public list of entrants exists (plan §4.3).
  *
- * Uniqueness (Yaron 2 Dec 15:06, M2): a verified row (verifiedAt set) owns
- * the KvK. A pending row can be replaced by a later pending submit for the
- * same KvK, or have a new confirmation mail sent. Only verified rows count
- * for judging. Unverified rows are purged after the 7-day token expiry (capped at the entry close).
+ * Claims (Yaron 2 Dec 15:06 M2, 16:02 M3): every claim for a KvK is its own
+ * row, keyed by (actie, kvkNummer, email). The same address may refresh its
+ * own pending row; nobody else's claim is dropped or overwritten. The jury
+ * sees `emailDomainMismatch` (e-mail domain differs from the website domain,
+ * or free-mail) and how many claims share the KvK. Only verified rows count
+ * for judging. Unverified rows are purged after the 7-day token expiry
+ * (capped at the entry close).
  *
  * Retention (D7): expired pending rows are deleted by scripts/contest-retention.ts
  * on every run; non-winning verified rows go 3 months after the announcement
  * (dry-run unless --apply). The jury ticks `winner` so that row is kept.
  *
- * Schema: migration 20261202_131535_contest_woerden.
+ * Schema: migration 20261202_150447_contest_woerden.
  */
 export const ActieInzendingen: CollectionConfig = {
   slug: 'actie-inzendingen',
@@ -47,7 +65,16 @@ export const ActieInzendingen: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'bedrijfsnaam',
-    defaultColumns: ['bedrijfsnaam', 'website', 'verifiedAt', 'winner', 'createdAt'],
+    defaultColumns: [
+      'bedrijfsnaam',
+      'kvkNummer',
+      'website',
+      'emailDomainMismatch',
+      'claimCount',
+      'verifiedAt',
+      'winner',
+      'createdAt',
+    ],
     description: {
       en: 'Internal only. Never publish names, a list or screenshots of entrants (plan §12.0 F1, F3). Only rows with “Verified at” count for judging; a pending row can be replaced until it is confirmed. Non-winning verified entries are deleted 3 months after the announcement; unverified rows go after the 7-day link expires, or at the entry close if sooner.',
       nl: 'Alleen intern. Publiceer nooit namen, een lijst of screenshots van deelnemers (plan §12.0 F1, F3). Alleen rijen met “Bevestigd op” tellen voor de jury; een openstaande rij kan worden vervangen tot die is bevestigd. Niet-winnende bevestigde inzendingen worden 3 maanden na de uitslag verwijderd; onbevestigde rijen na 7 dagen, of bij sluiting als dat eerder is.',
@@ -62,9 +89,12 @@ export const ActieInzendingen: CollectionConfig = {
     delete: adminOnly,
   },
   indexes: [
-    // One entry per business (plan §2). Emits CREATE UNIQUE INDEX in the
-    // unmerged contest_woerden migration (Security L2, Code Review 4770530395).
-    { fields: ['actie', 'kvkNummer'], unique: true },
+    // One row per claim: (actie, kvkNummer, email). Every claim for a KvK is
+    // kept as its own row (Yaron 2 Dec 16:02, "M3 flag email-domain mismatch"):
+    // nobody's pending or verified claim is overwritten. The same address
+    // resubmitting refreshes its own pending row. Emits CREATE UNIQUE INDEX in
+    // the unmerged contest_woerden migration.
+    { fields: ['actie', 'kvkNummer', 'email'], unique: true },
   ],
   hooks: {
     beforeChange: [
@@ -74,12 +104,11 @@ export const ActieInzendingen: CollectionConfig = {
         const stored = originalDoc as Record<string, unknown>
         if ('actie' in next) next.actie = stored.actie
         // Pending rows may be replaced (new data, new token). Once verified,
-        // identity/consent stay locked; ipHash and the token hash may still be
-        // nulled after expiry (L1 / M2 retention).
+        // identity, consent and verification fields stay locked; only the
+        // token hash / expiry may be nulled after expiry (M2 retention).
         if (stored.verifiedAt) {
           if ('verifiedAt' in next) next.verifiedAt = stored.verifiedAt
-          for (const key of LOCKED_ENTRY_FIELDS) {
-            if (key === 'ipHash' && next.ipHash == null) continue
+          for (const key of [...LOCKED_ENTRY_FIELDS, ...VERIFIED_LOCKED_PII_FIELDS]) {
             if ((key === 'verifyTokenHash' || key === 'verifyExpiresAt') && next[key] == null) {
               continue
             }
@@ -189,17 +218,53 @@ export const ActieInzendingen: CollectionConfig = {
       defaultValue: false,
     },
     {
-      name: 'ipHash',
-      label: 'IP-hash',
-      type: 'text',
+      name: 'emailDomainMismatch',
+      label: { en: 'E-mail domain differs from website', nl: 'E-maildomein wijkt af van website' },
+      type: 'checkbox',
+      defaultValue: false,
       index: true,
       access: { update: contestEntryNeverUpdate },
       admin: {
         readOnly: true,
         description: {
-          en: 'Rate limiting only. Cleared after 24 hours.',
-          nl: 'Alleen voor rate limiting. Na 24 uur gewist.',
+          en: 'Set by the server when the entry is stored: the e-mail’s domain is not the website’s domain (www. ignored), or it is a free-mail address such as gmail.com. A hint for the jury, never shown to the entrant.',
+          nl: 'Door de server gezet bij opslaan: het domein van het e-mailadres is niet dat van de website (www. genegeerd), of het is een gratis mailadres zoals gmail.com. Een hint voor de jury, nooit zichtbaar voor de deelnemer.',
         },
+      },
+    },
+    {
+      name: 'claimCount',
+      label: { en: 'Claims for this KvK', nl: 'Claims voor dit KvK-nummer' },
+      type: 'number',
+      virtual: true,
+      access: { create: () => false, update: () => false },
+      admin: {
+        readOnly: true,
+        description: {
+          en: 'Computed on read: how many rows (claims) share this KvK number. More than 1 means several people claimed the same business; check which one is real.',
+          nl: 'Berekend bij lezen: hoeveel rijen (claims) hetzelfde KvK-nummer delen. Meer dan 1 betekent dat meerdere mensen hetzelfde bedrijf claimen; controleer welke echt is.',
+        },
+      },
+      hooks: {
+        afterRead: [
+          async ({ siblingData, req }) => {
+            const kvk =
+              typeof siblingData['kvkNummer'] === 'string' ? siblingData['kvkNummer'] : null
+            if (!kvk) return undefined
+            try {
+              const res = await req.payload.count({
+                collection: 'actie-inzendingen',
+                where: {
+                  and: [{ actie: { equals: CONTEST_WOERDEN_KEY } }, { kvkNummer: { equals: kvk } }],
+                },
+                overrideAccess: true,
+              })
+              return res.totalDocs
+            } catch {
+              return undefined
+            }
+          },
+        ],
       },
     },
     {

@@ -11,7 +11,6 @@ export type RetentionRow = {
   id: number | string
   winner?: boolean | null
   createdAt?: string | null
-  ipHash?: string | null
   verifiedAt?: string | null
   verifyExpiresAt?: string | null
   verifyTokenHash?: string | null

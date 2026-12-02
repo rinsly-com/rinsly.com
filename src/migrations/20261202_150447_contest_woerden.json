@@ -5267,69 +5267,6 @@
           "notNull": false,
           "autoincrement": false
         },
-        "share_title": {
-          "name": "share_title",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "share_text": {
-          "name": "share_text",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "share_copy_label": {
-          "name": "share_copy_label",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "share_copied_label": {
-          "name": "share_copied_label",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "organiser": {
-          "name": "organiser",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "anchor": {
-          "name": "anchor",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "block_name": {
-          "name": "block_name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "verify_email_subject": {
-          "name": "verify_email_subject",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "verify_email_body": {
-          "name": "verify_email_body",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
         "messages_verify_sent_title": {
           "name": "messages_verify_sent_title",
           "type": "text",
@@ -5388,6 +5325,69 @@
         },
         "messages_verify_confirm_confirm_label": {
           "name": "messages_verify_confirm_confirm_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "verify_email_subject": {
+          "name": "verify_email_subject",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "verify_email_body": {
+          "name": "verify_email_body",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "share_title": {
+          "name": "share_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "share_text": {
+          "name": "share_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "share_copy_label": {
+          "name": "share_copy_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "share_copied_label": {
+          "name": "share_copied_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "organiser": {
+          "name": "organiser",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "anchor": {
+          "name": "anchor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "block_name": {
+          "name": "block_name",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
@@ -10749,76 +10749,6 @@
           "notNull": false,
           "autoincrement": false
         },
-        "share_title": {
-          "name": "share_title",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "share_text": {
-          "name": "share_text",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "share_copy_label": {
-          "name": "share_copy_label",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "share_copied_label": {
-          "name": "share_copied_label",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "organiser": {
-          "name": "organiser",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "anchor": {
-          "name": "anchor",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "_uuid": {
-          "name": "_uuid",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "block_name": {
-          "name": "block_name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "verify_email_subject": {
-          "name": "verify_email_subject",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "verify_email_body": {
-          "name": "verify_email_body",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
         "messages_verify_sent_title": {
           "name": "messages_verify_sent_title",
           "type": "text",
@@ -10877,6 +10807,76 @@
         },
         "messages_verify_confirm_confirm_label": {
           "name": "messages_verify_confirm_confirm_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "verify_email_subject": {
+          "name": "verify_email_subject",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "verify_email_body": {
+          "name": "verify_email_body",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "share_title": {
+          "name": "share_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "share_text": {
+          "name": "share_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "share_copy_label": {
+          "name": "share_copy_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "share_copied_label": {
+          "name": "share_copied_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "organiser": {
+          "name": "organiser",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "anchor": {
+          "name": "anchor",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "_uuid": {
+          "name": "_uuid",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "block_name": {
+          "name": "block_name",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
@@ -11894,28 +11894,13 @@
           "autoincrement": false,
           "default": false
         },
-        "ip_hash": {
-          "name": "ip_hash",
-          "type": "text",
+        "email_domain_mismatch": {
+          "name": "email_domain_mismatch",
+          "type": "integer",
           "primaryKey": false,
           "notNull": false,
-          "autoincrement": false
-        },
-        "updated_at": {
-          "name": "updated_at",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
           "autoincrement": false,
-          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
-        },
-        "created_at": {
-          "name": "created_at",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false,
-          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+          "default": false
         },
         "verified_at": {
           "name": "verified_at",
@@ -11937,6 +11922,22 @@
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
         }
       },
       "indexes": {
@@ -11954,10 +11955,24 @@
           ],
           "isUnique": false
         },
-        "actie_inzendingen_ip_hash_idx": {
-          "name": "actie_inzendingen_ip_hash_idx",
+        "actie_inzendingen_email_domain_mismatch_idx": {
+          "name": "actie_inzendingen_email_domain_mismatch_idx",
           "columns": [
-            "ip_hash"
+            "email_domain_mismatch"
+          ],
+          "isUnique": false
+        },
+        "actie_inzendingen_verified_at_idx": {
+          "name": "actie_inzendingen_verified_at_idx",
+          "columns": [
+            "verified_at"
+          ],
+          "isUnique": false
+        },
+        "actie_inzendingen_verify_token_hash_idx": {
+          "name": "actie_inzendingen_verify_token_hash_idx",
+          "columns": [
+            "verify_token_hash"
           ],
           "isUnique": false
         },
@@ -11975,25 +11990,131 @@
           ],
           "isUnique": false
         },
-        "actie_inzendingen_actie_kvk_nummer_idx": {
-          "name": "actie_inzendingen_actie_kvk_nummer_idx",
+        "actie_kvkNummer_email_idx": {
+          "name": "actie_kvkNummer_email_idx",
           "columns": [
             "actie",
-            "kvk_nummer"
+            "kvk_nummer",
+            "email"
           ],
           "isUnique": true
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "actie_inzending_pogingen": {
+      "name": "actie_inzending_pogingen",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
         },
-        "actie_inzendingen_verified_at_idx": {
-          "name": "actie_inzendingen_verified_at_idx",
+        "actie": {
+          "name": "actie",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "ip_hash": {
+          "name": "ip_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "kvk_hash": {
+          "name": "kvk_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "recipient_hash": {
+          "name": "recipient_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "mailed": {
+          "name": "mailed",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "default": false
+        },
+        "updated_at": {
+          "name": "updated_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        },
+        "created_at": {
+          "name": "created_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false,
+          "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        }
+      },
+      "indexes": {
+        "actie_inzending_pogingen_actie_idx": {
+          "name": "actie_inzending_pogingen_actie_idx",
           "columns": [
-            "verified_at"
+            "actie"
           ],
           "isUnique": false
         },
-        "actie_inzendingen_verify_token_hash_idx": {
-          "name": "actie_inzendingen_verify_token_hash_idx",
+        "actie_inzending_pogingen_ip_hash_idx": {
+          "name": "actie_inzending_pogingen_ip_hash_idx",
           "columns": [
-            "verify_token_hash"
+            "ip_hash"
+          ],
+          "isUnique": false
+        },
+        "actie_inzending_pogingen_kvk_hash_idx": {
+          "name": "actie_inzending_pogingen_kvk_hash_idx",
+          "columns": [
+            "kvk_hash"
+          ],
+          "isUnique": false
+        },
+        "actie_inzending_pogingen_recipient_hash_idx": {
+          "name": "actie_inzending_pogingen_recipient_hash_idx",
+          "columns": [
+            "recipient_hash"
+          ],
+          "isUnique": false
+        },
+        "actie_inzending_pogingen_mailed_idx": {
+          "name": "actie_inzending_pogingen_mailed_idx",
+          "columns": [
+            "mailed"
+          ],
+          "isUnique": false
+        },
+        "actie_inzending_pogingen_updated_at_idx": {
+          "name": "actie_inzending_pogingen_updated_at_idx",
+          "columns": [
+            "updated_at"
+          ],
+          "isUnique": false
+        },
+        "actie_inzending_pogingen_created_at_idx": {
+          "name": "actie_inzending_pogingen_created_at_idx",
+          "columns": [
+            "created_at"
           ],
           "isUnique": false
         }
@@ -12427,6 +12548,13 @@
           "notNull": false,
           "autoincrement": false
         },
+        "actie_inzending_pogingen_id": {
+          "name": "actie_inzending_pogingen_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "content_audit_id": {
           "name": "content_audit_id",
           "type": "integer",
@@ -12517,6 +12645,13 @@
           "name": "payload_locked_documents_rels_actie_inzendingen_id_idx",
           "columns": [
             "actie_inzendingen_id"
+          ],
+          "isUnique": false
+        },
+        "payload_locked_documents_rels_actie_inzending_pogingen_i_idx": {
+          "name": "payload_locked_documents_rels_actie_inzending_pogingen_i_idx",
+          "columns": [
+            "actie_inzending_pogingen_id"
           ],
           "isUnique": false
         },
@@ -12646,6 +12781,19 @@
           "tableTo": "actie_inzendingen",
           "columnsFrom": [
             "actie_inzendingen_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        },
+        "payload_locked_documents_rels_actie_inzending_pogingen_fk": {
+          "name": "payload_locked_documents_rels_actie_inzending_pogingen_fk",
+          "tableFrom": "payload_locked_documents_rels",
+          "tableTo": "actie_inzending_pogingen",
+          "columnsFrom": [
+            "actie_inzending_pogingen_id"
           ],
           "columnsTo": [
             "id"
@@ -13642,6 +13790,6 @@
   "internal": {
     "indexes": {}
   },
-  "id": "f36cdee9-9923-47d3-a682-048a3c4e4030",
+  "id": "2bd48e39-0151-4a25-ae55-25f275669791",
   "prevId": "00000000-0000-0000-0000-000000000000"
 }

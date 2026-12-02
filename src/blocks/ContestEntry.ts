@@ -22,7 +22,7 @@ import { anchor, t, text, textarea } from './product/fields'
  * blocks; the privacy notice is its own page (/nl/prijsvraag/privacy,
  * /en/contest/privacy). Public paths live in src/lib/contestSlugs.ts.
  * Layout is localized as a whole, so NL and EN each have their own rows.
- * Schema: migration 20261202_131535_contest_woerden.
+ * Schema: migration 20261202_150447_contest_woerden.
  */
 export const contestEntryBlock: Block = {
   slug: 'contestEntry',

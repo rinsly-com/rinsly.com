@@ -44,8 +44,21 @@ export function contestConfirmPath(locale: ContestLocale): string {
   return `/${locale}/${CONTEST_CONFIRM.paths[locale]}`
 }
 
+/**
+ * Confirm link path + fragment. The token sits in the URL fragment
+ * (`#token=…`): browsers never send it to a server, so it stays out of
+ * Referer headers and access logs (Security L-2), and the pre-rendered static
+ * confirm page on rinsly.com can read it client-side (Security F1).
+ */
 export function contestConfirmHref(locale: ContestLocale, token: string): string {
-  return `${contestConfirmPath(locale)}?token=${encodeURIComponent(token)}`
+  return `${contestConfirmPath(locale)}#token=${encodeURIComponent(token)}`
+}
+
+/** Read `token` from a location hash (`#token=abc`). Empty when absent. */
+export function contestTokenFromHash(hash: string): string {
+  const raw = hash.startsWith('#') ? hash.slice(1) : hash
+  const token = new URLSearchParams(raw).get('token')
+  return token?.trim() ?? ''
 }
 
 /** 32 random bytes as hex (64 chars). Worker-safe (Web Crypto). */

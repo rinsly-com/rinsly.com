@@ -1,0 +1,185 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-type-assertion, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/require-await -- test file */
+import { vi } from 'vitest'
+import type { PayloadRequest } from 'payload'
+
+import { ActieInzendingen } from '../../../src/collections/ActieInzendingen'
+
+/**
+ * In-memory stand-in for the Payload local API, just enough for the contest
+ * endpoints: two collections (`actie-inzendingen`, `actie-inzending-pogingen`),
+ * the `where` operators the endpoints use, the unique index
+ * (actie, kvkNummer, email) and the collection's beforeChange hook (so the
+ * "verified rows keep their consent fields" lock is the real one).
+ */
+export type Row = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
+
+export type Mail = { to: string; subject: string; text: string }
+
+type Cond = Record<string, unknown>
+
+function matches(row: Row, where: unknown): boolean {
+  if (!where || typeof where !== 'object') return true
+  const w = where as Record<string, unknown>
+  if (Array.isArray(w['and'])) return w['and'].every((part) => matches(row, part))
+  return Object.entries(w).every(([key, raw]) => {
+    const cond = raw as Cond
+    const value = row[key]
+    if ('equals' in cond) return value === cond['equals']
+    if ('not_equals' in cond) return value !== cond['not_equals']
+    if ('greater_than' in cond) return value != null && value > (cond['greater_than'] as string)
+    if ('less_than' in cond) return value != null && value < (cond['less_than'] as string)
+    if ('less_than_equal' in cond)
+      return value != null && value <= (cond['less_than_equal'] as string)
+    if ('exists' in cond) return cond['exists'] ? value != null : value == null
+    if ('in' in cond) return (cond['in'] as unknown[]).includes(value)
+    throw new Error('unsupported where operator ' + JSON.stringify(cond))
+  })
+}
+
+export function createFakePayload() {
+  const tables: Record<string, Row[]> = {
+    'actie-inzendingen': [],
+    'actie-inzending-pogingen': [],
+  }
+  const mails: Mail[] = []
+  const ops: string[] = []
+  const nextIds: Record<string, number> = {}
+  const hook = ActieInzendingen.hooks?.beforeChange?.[0] as unknown as (a: {
+    operation: string
+    data: Row
+    originalDoc: Row
+  }) => Row
+  const rowsOf = (collection: string) => tables[collection] ?? []
+  const logger = { error: vi.fn(), warn: vi.fn(), info: vi.fn() }
+  // Deferred work (everything after the first count + the submit-log create)
+  // waits on this gate, so a test can prove what the handler itself awaits.
+  let gate: Promise<void> = Promise.resolve()
+  const hold = () => {
+    let release!: () => void
+    gate = new Promise<void>((resolve) => {
+      release = resolve
+    })
+    return () => {
+      release()
+      gate = Promise.resolve()
+    }
+  }
+
+  const payload = {
+    logger,
+    count: vi.fn(async ({ collection, where }: { collection: string; where?: unknown }) => {
+      ops.push('count:' + collection)
+      return { totalDocs: rowsOf(collection).filter((r) => matches(r, where)).length }
+    }),
+    find: vi.fn(
+      async ({
+        collection,
+        where,
+        limit,
+      }: {
+        collection: string
+        where?: unknown
+        limit?: number
+      }) => {
+        await gate
+        ops.push('find:' + collection)
+        if (collection === 'pages') return { docs: [], totalDocs: 0 }
+        const all = rowsOf(collection)
+          .filter((r) => matches(r, where))
+          .map((r) => ({ ...r }))
+        return { docs: limit ? all.slice(0, limit) : all, totalDocs: all.length }
+      },
+    ),
+    create: vi.fn(async ({ collection, data }: { collection: string; data: Row }) => {
+      if (collection !== 'actie-inzending-pogingen') await gate
+      ops.push('create:' + collection)
+      const rows = rowsOf(collection)
+      if (
+        collection === 'actie-inzendingen' &&
+        rows.some(
+          (r) => r['actie'] === data['actie'] && r['kvkNummer'] === data['kvkNummer'] && r['email'] === data['email'],
+        )
+      ) {
+        throw new Error(
+          'D1_ERROR: UNIQUE constraint failed: actie_inzendingen.actie, actie_inzendingen.kvk_nummer, actie_inzendingen.email: SQLITE_CONSTRAINT',
+        )
+      }
+      const at = new Date().toISOString()
+      const row: Row = { id: (nextIds[collection] = (nextIds[collection] ?? 0) + 1), ...data, createdAt: at, updatedAt: at }
+      rows.push(row)
+      return { ...row }
+    }),
+    update: vi.fn(
+      async ({
+        collection,
+        id,
+        where,
+        data,
+      }: {
+        collection: string
+        id?: number | string
+        where?: unknown
+        data: Row
+      }) => {
+        await gate
+        ops.push('update:' + collection)
+        const rows = rowsOf(collection)
+        const targets =
+          id !== undefined ? rows.filter((r) => r['id'] === id) : rows.filter((r) => matches(r, where))
+        for (const row of targets) {
+          const next =
+            collection === 'actie-inzendingen'
+              ? hook({ operation: 'update', data: { ...data }, originalDoc: { ...row } })
+              : { ...data }
+          Object.assign(row, next, { updatedAt: new Date().toISOString() })
+        }
+        return id !== undefined ? { ...targets[0] } : { docs: targets.map((r) => ({ ...r })), errors: [] }
+      },
+    ),
+    delete: vi.fn(async ({ collection, where }: { collection: string; where?: unknown }) => {
+      await gate
+      ops.push('delete:' + collection)
+      const rows = rowsOf(collection)
+      const gone = rows.filter((r) => matches(r, where))
+      tables[collection] = rows.filter((r) => !gone.includes(r))
+      return { docs: gone.map((r) => ({ ...r })), errors: [] }
+    }),
+    sendEmail: vi.fn(async (mail: Mail) => {
+      await gate
+      ops.push('mail:' + mail.to)
+      mails.push(mail)
+    }),
+  }
+  return {
+    payload,
+    hold,
+    mails,
+    ops,
+    logger,
+    entries: () => tables['actie-inzendingen'] as Row[],
+    attempts: () => tables['actie-inzending-pogingen'] as Row[],
+  }
+}
+
+export type FakePayload = ReturnType<typeof createFakePayload>
+
+export function fakeRequest(
+  fake: FakePayload,
+  json: unknown,
+  headers: Record<string, string> = { 'cf-connecting-ip': '203.0.113.7' },
+): PayloadRequest {
+  const text = JSON.stringify(json)
+  return {
+    json: () => Promise.resolve(json),
+    text: () => Promise.resolve(text),
+    headers: new Headers({ 'content-type': 'application/json', ...headers }),
+    payload: fake.payload,
+  } as unknown as PayloadRequest
+}
+
+/** The token in a confirm mail (fragment form `#token=…`). */
+export function tokenFromMail(mail: { text: string }): string {
+  const found = /#token=([^\s&]+)/.exec(mail.text)
+  if (!found?.[1]) throw new Error('no token in mail')
+  return decodeURIComponent(found[1])
+}

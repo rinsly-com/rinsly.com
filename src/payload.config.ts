@@ -5,6 +5,7 @@ import { buildSiteConfig } from '@rinsly-com/site-core/config'
 import { siteConfig } from '@/site.config'
 
 import { ActieInzendingen } from './collections/ActieInzendingen'
+import { ActieInzendingPogingen } from './collections/ActieInzendingPogingen'
 import { CheckAanvragen } from './collections/CheckAanvragen'
 import { cloudflareEmailAdapter } from './email/cloudflareEmailAdapter'
 import { CheckRuns } from './collections/CheckRuns'
@@ -68,8 +69,8 @@ export default buildSiteConfig({
   // noreply@rinsly.com via Cloudflare Email Sending; logs when no binding.
   email: cloudflareEmailAdapter,
   // ActieInzendingen: 'Ouderwetste website van Woerden' self-entries (BD-20,
-  // migration 20261202_131535_contest_woerden).
-  extraCollections: [Offertes, CheckAanvragen, CheckRuns, PartnerAanvragen, ActieInzendingen],
+  // migration 20261202_150447_contest_woerden).
+  extraCollections: [Offertes, CheckAanvragen, CheckRuns, PartnerAanvragen, ActieInzendingen, ActieInzendingPogingen],
   // Site-specific blocks: they encode Rinsly's own commercial model, its
   // mechanics, or its offer pages (the product-led redesign blocks, migration
   // 20261127_200000_redesign_v5_blocks), so they stay app-side rather than

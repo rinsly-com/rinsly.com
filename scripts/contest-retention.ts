@@ -17,14 +17,16 @@
  * and is a people step (PR "setup steps"), never run by a bot.
  *
  * Output has counts and numeric ids only, never names, e-mail or KvK numbers.
- * Also clears ipHash on rows older than 24 h (rate-limit data, Security L1).
+ * Also purges expired unverified rows (delete re-checks its conditions in the
+ * `where`, Security L-3) and submit-log rows older than 24 h (rate-limit data).
  * A calendar reminder for 2027-08-07 is a follow-up (not this script).
  */
 import { getPayload } from 'payload'
 
 import config from '../src/payload.config'
 import { CONTEST_ANNOUNCED_AT } from '../src/lib/contestSlugs'
-import { CONTEST_RATE_WINDOW_MS, CONTEST_WOERDEN_KEY } from '../src/lib/contestWoerden'
+import { CONTEST_WOERDEN_KEY } from '../src/lib/contestWoerden'
+import { purgeExpiredAttempts, purgeExpiredPending } from '../src/lib/contestPurge'
 import {
   chunkIds,
   parseAnnouncedAt,
@@ -58,7 +60,6 @@ const found = await payload.find({
   select: {
     winner: true,
     createdAt: true,
-    ipHash: true,
     verifiedAt: true,
     verifyExpiresAt: true,
     verifyTokenHash: true,
@@ -68,7 +69,6 @@ const rows: RetentionRow[] = found.docs.map((doc) => ({
   id: doc.id,
   winner: doc.winner,
   createdAt: doc.createdAt,
-  ipHash: doc.ipHash,
   verifiedAt: doc.verifiedAt,
   verifyExpiresAt: doc.verifyExpiresAt,
   verifyTokenHash: doc.verifyTokenHash,
@@ -77,15 +77,6 @@ const now = new Date()
 const plan = planContestRetention(rows, announcedAt, now)
 const expiredPending = planExpiredUnverified(rows, now)
 const expiredHashes = planExpiredVerifyHashes(rows, now)
-const staleHashIds = rows
-  .filter(
-    (row) =>
-      Boolean(row.ipHash) &&
-      row.createdAt &&
-      Date.parse(row.createdAt) <= now.getTime() - CONTEST_RATE_WINDOW_MS,
-  )
-  .map((row) => row.id)
-
 console.log(
   JSON.stringify({
     mode: apply ? 'apply' : 'dry-run',
@@ -94,8 +85,6 @@ console.log(
     ...plan,
     idCount: plan.ids.length,
     ids: plan.ids,
-    staleIpHashCount: staleHashIds.length,
-    staleIpHashIds: staleHashIds,
     expiredPendingCount: expiredPending.ids.length,
     expiredPendingIds: expiredPending.ids,
     expiredVerifyHashCount: expiredHashes.ids.length,
@@ -103,19 +92,13 @@ console.log(
   }),
 )
 
-if (apply && expiredPending.ids.length > 0) {
-  let deletedPending = 0
-  let pendingErrors = 0
-  for (const ids of chunkIds(expiredPending.ids)) {
-    const result = await payload.delete({
-      collection: 'actie-inzendingen',
-      where: { and: [{ actie: { equals: CONTEST_WOERDEN_KEY } }, { id: { in: ids } }] },
-      overrideAccess: true,
-    })
-    deletedPending += result.docs.length
-    pendingErrors += result.errors.length
-  }
-  console.log(JSON.stringify({ deletedPending, pendingErrors }))
+if (apply) {
+  // Conditions are repeated inside each delete's where (not just an id list),
+  // so a row replaced or verified while this runs is kept (Security L-3).
+  const pending = await purgeExpiredPending(payload, now)
+  console.log(JSON.stringify({ deletedPending: pending.deleted, pendingErrors: pending.errors }))
+  const attempts = await purgeExpiredAttempts(payload, now)
+  console.log(JSON.stringify({ deletedAttempts: attempts.deleted, attemptErrors: attempts.errors }))
 }
 
 if (apply && expiredHashes.ids.length > 0) {
@@ -132,20 +115,6 @@ if (apply && expiredHashes.ids.length > 0) {
   console.log(JSON.stringify({ clearedVerifyHashes: clearedTokens }))
 }
 
-if (apply && staleHashIds.length > 0) {
-  let cleared = 0
-  for (const ids of chunkIds(staleHashIds)) {
-    const result = await payload.update({
-      collection: 'actie-inzendingen',
-      where: { and: [{ actie: { equals: CONTEST_WOERDEN_KEY } }, { id: { in: ids } }] },
-      data: { ipHash: null },
-      overrideAccess: true,
-    })
-    cleared += result.docs.length
-  }
-  console.log(JSON.stringify({ clearedIpHashes: cleared }))
-}
-
 if (apply && plan.due && plan.ids.length > 0) {
   let deleted = 0
   let errors = 0
@@ -154,7 +123,13 @@ if (apply && plan.due && plan.ids.length > 0) {
   for (const ids of chunkIds(plan.ids)) {
     const result = await payload.delete({
       collection: 'actie-inzendingen',
-      where: { and: [{ actie: { equals: CONTEST_WOERDEN_KEY } }, { id: { in: ids } }] },
+      where: {
+        and: [
+          { actie: { equals: CONTEST_WOERDEN_KEY } },
+          { id: { in: ids } },
+          { winner: { not_equals: true } },
+        ],
+      },
       overrideAccess: true,
     })
     deleted += result.docs.length
