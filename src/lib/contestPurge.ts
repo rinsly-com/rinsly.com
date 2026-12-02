@@ -18,7 +18,7 @@ const MAX_ROUNDS = 200
 /**
  * Pending rows whose confirm window has ended, as a where clause.
  *
- * `mailCapped` rows (stored without a mail or a token, so the entrant could not
+ * `mailCapped` rows without a token (stored without a mail, so the entrant could not
  * confirm) are kept until the contest closes, so contact@ can still confirm them
  * by hand (Security L-1). From the close instant the normal rules apply again.
  */
@@ -31,7 +31,17 @@ export function expiredPendingWhere(now: Date): Where {
       { verifyExpiresAt: { less_than_equal: now.toISOString() } },
       ...(closed
         ? []
-        : [{ or: [{ mailCapped: { equals: false } }, { mailCapped: { exists: false } }] }]),
+        : [
+            {
+              // Kept only when nobody holds a link: a mailed row (live token)
+              // is purged on time even if it was flagged (round 6, Bugbot).
+              or: [
+                { mailCapped: { equals: false } },
+                { mailCapped: { exists: false } },
+                { verifyTokenHash: { exists: true } },
+              ],
+            },
+          ]),
     ],
   }
 }

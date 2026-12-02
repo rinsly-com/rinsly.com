@@ -41,7 +41,7 @@ function matches(row: Row, where: unknown): boolean {
  * `jitter` makes every DB call yield a few microtasks (pseudo-random but
  * repeatable), so parallel requests interleave the way they would on D1.
  */
-export function createFakePayload(options: { jitter?: boolean } = {}) {
+export function createFakePayload(options: { jitter?: boolean; pages?: Row[] } = {}) {
   let seed = 7
   const tick = async () => {
     if (!options.jitter) return
@@ -103,7 +103,10 @@ export function createFakePayload(options: { jitter?: boolean } = {}) {
         await gate
         await tick()
         ops.push('find:' + collection)
-        if (collection === 'pages') return { docs: [], totalDocs: 0 }
+        if (collection === 'pages') {
+          const docs = (options.pages ?? []).filter((r) => matches(r, where))
+          return { docs, totalDocs: docs.length }
+        }
         const all = rowsOf(collection)
           .filter((r) => matches(r, where))
           .map((r) => ({ ...r }))

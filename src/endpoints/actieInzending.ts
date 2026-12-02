@@ -332,13 +332,17 @@ async function storeAndMail(
   })
 
   if (capped) {
-    // Over a mail cap: the claim is stored (or flagged) but no mail goes out, so
-    // no new token is minted and an earlier pending link keeps working.
+    // Over a mail cap: no mail goes out, so no new token is minted. The new
+    // data is stored and any earlier token is cleared (Security round 6,
+    // NEW-L1): the entrant's earlier link must never confirm data that was
+    // replaced after the mail went out, and a capped row keeps no live token
+    // (so `mailCapped` rows are the ones nobody can confirm by link). The jury
+    // sees `replacedBeforeConfirm` and confirms by hand only after checking.
     if (own) {
       await req.payload.update({
         collection: 'actie-inzendingen',
         where: pendingOnly(own.id),
-        data: { mailCapped: true },
+        data: { ...base, verifyTokenHash: null, mailCapped: true, replacedBeforeConfirm: true },
         overrideAccess: true,
       })
     } else {
@@ -406,7 +410,9 @@ async function storeAndMail(
       await req.payload.update({
         collection: 'actie-inzendingen',
         where: pendingOnly(rowId),
-        data: { mailCapped: true },
+        // No live token on a row nobody was provably mailed (round 6, NEW-L1):
+        // the jury confirms it by hand, after checking with the entrant.
+        data: { mailCapped: true, verifyTokenHash: null },
         overrideAccess: true,
       })
     } catch {

@@ -394,7 +394,7 @@ describe('M-A / M-1 / M-2: caps are reserve-first, keyed on the sender, and neve
     expect(fake.entries().filter((e) => e['mailCapped'])).toHaveLength(3)
   })
 
-  it('a capped resubmit of the own pending row keeps the earlier link working and flags the row', async () => {
+  it('a capped resubmit of the own pending row stores the new data, switches the earlier link off and flags the row (round 6)', async () => {
     const fake = createFakePayload()
     const ip = '203.0.113.9'
     for (let i = 0; i < CONTEST_MAIL_CAP_PER_IP_RECIPIENT; i++) await submit(fake, body, ip)
@@ -402,8 +402,15 @@ describe('M-A / M-1 / M-2: caps are reserve-first, keyed on the sender, and neve
     expect(await submit(fake, { ...body, contactNaam: 'Nieuwe Naam' }, ip)).toEqual(OK)
     expect(fake.mails).toHaveLength(CONTEST_MAIL_CAP_PER_IP_RECIPIENT)
     expect(fake.entries()).toHaveLength(1)
-    expect(fake.entries()[0]).toMatchObject({ mailCapped: true, contactNaam: 'Echte Eigenaar' })
-    expect((await verify(fake, lastToken)).json.result).toBe('ok')
+    expect(fake.entries()[0]).toMatchObject({
+      mailCapped: true,
+      contactNaam: 'Nieuwe Naam',
+      replacedBeforeConfirm: true,
+      verifyTokenHash: null,
+    })
+    // The mailed link showed the old data: it must not confirm the new data.
+    expect((await verify(fake, lastToken)).json.result).toBe('invalid')
+    expect(fake.entries()[0]!['verifiedAt'] ?? null).toBeNull()
   })
 
   it('a capped claim is stored without a token and can never be confirmed', async () => {

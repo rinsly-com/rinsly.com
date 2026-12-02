@@ -43,7 +43,7 @@ export function planExpiredUnverified(
   return {
     ids: rows
       .filter((row) => !row.verifiedAt)
-      .filter((row) => !row.mailCapped || now.getTime() >= new Date(CONTEST_WINDOW.closesAt).getTime())
+      .filter((row) => !row.mailCapped || Boolean(row.verifyTokenHash) || now.getTime() >= new Date(CONTEST_WINDOW.closesAt).getTime())
       .filter((row) => {
         const expiry = rowVerifyExpiry(row)
         return Boolean(expiry && now.getTime() >= expiry.getTime())
