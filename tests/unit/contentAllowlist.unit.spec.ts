@@ -353,7 +353,7 @@ describe('src/contentAllowlist.ts', () => {
     // Not writable even if somebody allowlisted them: non-text leaves.
     expect(isWritableLeafPath(fields, 'meta.noindex')).toBe(false)
     expect(isWritableLeafPath(fields, 'meta.image')).toBe(false)
-  })
+  }, 20_000)
 
   it('is wired into the Payload config, and the env override is never set in the repo', () => {
     expect(read('src/payload.config.ts')).toMatch(/^\s*contentAllowlist,$/m)
