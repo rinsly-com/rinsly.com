@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 import { CONTEST_WINDOW } from '../../src/lib/contestSlugs'
 import {
+  CONTEST_MAIL_DEFAULT_INTRO,
   contestDisplayValue,
   contestMailHost,
   contestMailText,
@@ -105,7 +106,7 @@ describe('CMS copy mapping (Marketeer keys)', () => {
       },
     )
     // Empty subject: the code default for the locale. No outro: no empty paragraph.
-    expect(en.subject).toBe('Confirm your contest entry')
+    expect(en.subject).toBe('Confirm your entry')
     expect(en.text).toBe(
       [
         'Hello.',
@@ -154,8 +155,9 @@ describe('confirm mail shows what is being confirmed (Security M-4)', () => {
 
   it('a CMS body with no text at all still yields label, details and link (a blind confirm mail cannot go out)', () => {
     const mail = renderVerifyEmail({ subject: '{company}', body: '{link}' }, tokens)
-    expect(mail.subject).toBe('Bevestig uw inzending voor de prijsvraag')
-    expect(mail.text.startsWith(`${LABEL_NL}:\n`)).toBe(true)
+    expect(mail.subject).toBe('Bevestig je inschrijving')
+    // No intro left after cleaning: the neutral code default intro, then label and details.
+    expect(mail.text.startsWith(`${CONTEST_MAIL_DEFAULT_INTRO.nl}\n\n${LABEL_NL}:\n`)).toBe(true)
     expect(mail.text).toContain('https://rinsly.com/nl/prijsvraag/bevestigen#token=t')
   })
 

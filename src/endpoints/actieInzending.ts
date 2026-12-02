@@ -27,6 +27,7 @@ import {
 } from '../lib/contestWoerden'
 import { CONTEST_PAGES, contestPath } from '../lib/contestSlugs'
 import {
+  type ContestEntryBlockCopy,
   contestConfirmHref,
   contestVerifyExpiresAt,
   contestEntryBlockFromPage,
@@ -92,12 +93,14 @@ function logStoreError(req: PayloadRequest, err: unknown, kind: 'unique' | 'stor
  *   flag + window + secret + CF IP checks, body cap, validation (Payload email
  *   rule, M1), then one `create` of a submit-log row and one `count` of this
  *   IP's submits in 24 h up to that row (429 over {@link CONTEST_RATE_LIMIT}).
- * Everything else — KvK lookup, pending create/replace, token, page copy and
+ * Everything else — KvK lookup, pending create/replace, token and
  * the verification mail — runs in `waitUntil`, so the answer's timing says
  * nothing about whether the KvK is new, pending, verified or capped.
  * The answer is always 200 `{ok:true}`.
  *
- * - Closed (404 `closed`) unless RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED is on.
+ * - Closed (404 `closed`) unless RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED is on, and also
+ *   when there is no PUBLISHED landing page with a contest block for the entry's locale
+ *   (nothing stored, no mail, no submit-log row; same answer as entries off).
  * - Outside CONTEST_WINDOW: 403 `not_open` / `ended`.
  * - Missing CONTEST_IP_HMAC_SECRET: 503 (fail closed). No CF IP: 429.
  * - Body over 16 KiB: 413. Turnstile via site-core `turnstile.protect`; honeypot.
@@ -146,6 +149,13 @@ export const actieInzendingHandler: PayloadHandler = async (req: PayloadRequest)
   if (!result.ok) return json({ ok: false, error: 'validation', fields: result.fields }, 422)
   const entry = result.entry
 
+  // No published landing page (or no contest block on it) for this locale: nothing is
+  // stored and no mail goes out. The same 404 `closed` as with entries off, and the same
+  // fail-closed rule as the confirm routes, which 404 without the page (Security round 9).
+  // This reads only the CMS page, so the answer says nothing about the KvK or the address.
+  const block = await publishedLandingBlock(req, entry.locale)
+  if (block === null) return json({ ok: false, error: 'closed' }, 404)
+
   const ipHash = await hashContestIp(ip, secret)
   const recipientHash = await hashContestRecipient(entry.email, secret)
   let attemptId: number | string | undefined
@@ -179,8 +189,37 @@ export const actieInzendingHandler: PayloadHandler = async (req: PayloadRequest)
     return ok()
   }
 
-  waitUntil(processEntry(req, { entry, secret, attemptId, ipHash, recipientHash }))
+  waitUntil(processEntry(req, { entry, block, secret, attemptId, ipHash, recipientHash }))
   return ok()
+}
+
+/**
+ * The contestEntry block of the PUBLISHED landing page for this locale, or null (no
+ * page, no block, or the read failed: fail closed). A draft page is readable through the
+ * pages API and is never reviewed copy, so only `_status = published` counts (round 8).
+ */
+async function publishedLandingBlock(
+  req: PayloadRequest,
+  locale: ValidEntry['locale'],
+): Promise<ContestEntryBlockCopy | null> {
+  try {
+    const pages = await req.payload.find({
+      collection: 'pages',
+      where: { slug: { equals: CONTEST_PAGES.landing.cmsSlug }, _status: { equals: 'published' } },
+      draft: false,
+      locale,
+      limit: 1,
+      depth: 0,
+      overrideAccess: true,
+    })
+    return contestEntryBlockFromPage(pages.docs.at(0))
+  } catch (err) {
+    req.payload.logger.error({
+      msg: '[actie-inzending] landing page read failed',
+      err: err instanceof Error ? err.message : String(err),
+    })
+    return null
+  }
 }
 
 function windowStart(): string {
@@ -233,13 +272,14 @@ async function processEntry(
   req: PayloadRequest,
   input: {
     entry: ValidEntry
+    block: ContestEntryBlockCopy
     secret: string
     attemptId: number | string | undefined
     ipHash: string
     recipientHash: string
   },
 ): Promise<void> {
-  const { entry, secret, attemptId, ipHash, recipientHash } = input
+  const { entry, block, secret, attemptId, ipHash, recipientHash } = input
   const state: SendState = { sendAttempted: false }
   try {
     let capped = false
@@ -265,7 +305,7 @@ async function processEntry(
         perIpRecipient.totalDocs > CONTEST_MAIL_CAP_PER_IP_RECIPIENT ||
         perRecipient.totalDocs > CONTEST_MAIL_CAP_PER_RECIPIENT
     }
-    await storeAndMail(req, { entry, secret, attemptId, capped, state })
+    await storeAndMail(req, { entry, block, secret, attemptId, capped, state })
     // Never after a send attempt (L-2): only a provably unsent slot goes back.
     if (!state.sendAttempted) await releaseAttempt(req, attemptId)
   } catch (err) {
@@ -293,13 +333,14 @@ async function storeAndMail(
   req: PayloadRequest,
   input: {
     entry: ValidEntry
+    block: ContestEntryBlockCopy
     secret: string
     attemptId: number | string | undefined
     capped: boolean
     state: SendState
   },
 ): Promise<void> {
-  const { entry, secret, attemptId, capped, state } = input
+  const { entry, block, secret, attemptId, capped, state } = input
   // Every claim for a KvK is its own row, keyed by (actie, kvkNummer, email):
   // only the same address can refresh its own pending row (Yaron, M3).
   const existing = await req.payload.find({
@@ -374,23 +415,6 @@ async function storeAndMail(
     rowId = (await req.payload.create({ collection: 'actie-inzendingen', data, overrideAccess: true })).id
   }
 
-  let block = null
-  try {
-    // Published pages only (Security round 8): a draft page is readable by anyone
-    // through the pages API and is never reviewed copy, so it must not supply the mail.
-    const pages = await req.payload.find({
-      collection: 'pages',
-      where: { slug: { equals: CONTEST_PAGES.landing.cmsSlug }, _status: { equals: 'published' } },
-      draft: false,
-      locale: entry.locale,
-      limit: 1,
-      depth: 0,
-      overrideAccess: true,
-    })
-    block = contestEntryBlockFromPage(pages.docs.at(0))
-  } catch {
-    block = null
-  }
   const mail = renderVerifyEmail(verifyEmailCopyFromBlock(block), {
     link: absoluteUrl(siteConfig, contestConfirmHref(entry.locale, token)),
     privacyLink: absoluteUrl(siteConfig, contestPath('privacy', entry.locale)),

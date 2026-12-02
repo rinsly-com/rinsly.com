@@ -41,6 +41,17 @@ function matches(row: Row, where: unknown): boolean {
  * `jitter` makes every DB call yield a few microtasks (pseudo-random but
  * repeatable), so parallel requests interleave the way they would on D1.
  */
+/**
+ * A published landing page with an (empty) contest block: the submit endpoint fails closed
+ * without one (round 9). Pass `pages: []` for "no published landing page".
+ */
+const defaultLandingPage: Row = {
+  id: 9000,
+  slug: 'prijsvraag',
+  _status: 'published',
+  layout: [{ blockType: 'contestEntry' }],
+}
+
 export function createFakePayload(options: { jitter?: boolean; pages?: Row[] } = {}) {
   let seed = 7
   const tick = async () => {
@@ -100,11 +111,13 @@ export function createFakePayload(options: { jitter?: boolean; pages?: Row[] } =
         where?: unknown
         limit?: number
       }) => {
-        await gate
+        // The landing-page read is part of the synchronous answer (fail closed, round 9),
+        // so it never waits for the held deferred work.
+        if (collection !== 'pages') await gate
         await tick()
         ops.push('find:' + collection)
         if (collection === 'pages') {
-          const docs = (options.pages ?? []).filter((r) => matches(r, where))
+          const docs = (options.pages ?? [defaultLandingPage]).filter((r) => matches(r, where))
           return { docs, totalDocs: docs.length }
         }
         const all = rowsOf(collection)
