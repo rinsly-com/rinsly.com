@@ -1,8 +1,9 @@
-import type { CollectionConfig } from 'payload'
+import { APIError, type CollectionConfig } from 'payload'
 
 import { adminFieldOnly, adminOnly, isAdmin } from '@rinsly-com/site-core/access'
 import type { FieldAccess } from 'payload'
 
+import { notifyContestVerified, type VerifiedRow } from '../lib/contestNotify'
 import { CONTEST_WOERDEN_KEY } from '../lib/contestWoerden'
 
 /** Field-level lock: no role may change these via REST/GraphQL (Security L4). */
@@ -53,7 +54,8 @@ export const LOCKED_ENTRY_FIELDS = [
  * sees `emailDomainMismatch` (e-mail domain differs from the website domain,
  * or free-mail) and how many claims share the KvK. Only verified rows count
  * for judging. `mailCapped` marks a claim that was stored without a mail (send cap or provider failure, Security M-2). Unverified rows are purged after the 7-day token expiry
- * (capped at the entry close).
+ * (capped at the entry close), except `mailCapped` rows, which are kept until the
+ * contest closes (the jury can confirm them by hand) and then follow the normal rule.
  *
  * Retention (D7): expired pending rows are deleted by scripts/contest-retention.ts
  * on every run; non-winning verified rows go 3 months after the announcement
@@ -82,8 +84,8 @@ export const ActieInzendingen: CollectionConfig = {
       'createdAt',
     ],
     description: {
-      en: 'Internal only. Never publish names, a list or screenshots of entrants (plan §12.0 F1, F3). Only rows with “Verified at” count for judging; a pending row can be replaced until it is confirmed. Non-winning verified entries are deleted 3 months after the announcement; unverified rows go after the 7-day link expires, or at the entry close if sooner.',
-      nl: 'Alleen intern. Publiceer nooit namen, een lijst of screenshots van deelnemers (plan §12.0 F1, F3). Alleen rijen met “Bevestigd op” tellen voor de jury; een openstaande rij kan worden vervangen tot die is bevestigd. Niet-winnende bevestigde inzendingen worden 3 maanden na de uitslag verwijderd; onbevestigde rijen na 7 dagen, of bij sluiting als dat eerder is.',
+      en: 'Internal only. Never publish names, a list or screenshots of entrants (plan §12.0 F1, F3). Only rows with “Verified at” count for judging; a pending row can be replaced until it is confirmed. Non-winning verified entries are deleted 3 months after the announcement; unverified rows go after the 7-day link expires, or at the entry close if sooner. Exception: unverified rows marked “No confirmation mail sent” are kept until the contest closes, so the jury can still confirm them by hand; after the close the normal rules apply.',
+      nl: 'Alleen intern. Publiceer nooit namen, een lijst of screenshots van deelnemers (plan §12.0 F1, F3). Alleen rijen met “Bevestigd op” tellen voor de jury; een openstaande rij kan worden vervangen tot die is bevestigd. Niet-winnende bevestigde inzendingen worden 3 maanden na de uitslag verwijderd; onbevestigde rijen na 7 dagen, of bij sluiting als dat eerder is. Uitzondering: onbevestigde rijen met “Geen bevestigingsmail verstuurd” blijven bewaard tot de actie sluit, zodat de jury ze nog handmatig kan bevestigen; na de sluiting gelden de gewone regels.',
     },
   },
   access: {
@@ -103,6 +105,18 @@ export const ActieInzendingen: CollectionConfig = {
     { fields: ['actie', 'kvkNummer', 'email'], unique: true },
   ],
   hooks: {
+    afterChange: [
+      // A claim confirmed by hand gets the same contact@ notices as one confirmed
+      // by link, including the conflict notice for a second claim per KvK
+      // (Security Info-2). The link path notifies from its endpoint instead.
+      async ({ doc, previousDoc, operation, req }) => {
+        const after = doc as VerifiedRow & { manualVerifiedAt?: unknown; verifiedAt?: unknown }
+        const before = previousDoc as { verifiedAt?: unknown } | undefined
+        if (operation === 'update' && after.manualVerifiedAt && after.verifiedAt && !before?.verifiedAt) {
+          await notifyContestVerified(req.payload, after)
+        }
+      },
+    ],
     beforeChange: [
       ({ operation, data, originalDoc, req }) => {
         const next = data as Record<string, unknown>
@@ -125,6 +139,19 @@ export const ActieInzendingen: CollectionConfig = {
         if (!stored.verifiedAt) {
           if (manualRequested && signedIn && isAdmin(user as Parameters<typeof isAdmin>[0])) {
             // Manual confirm for contact@ (Security L-1): admin only, recorded.
+            // Only for a claim the entrant cannot confirm by link: its mail was
+            // not sent (mailCapped) or its link has expired (Security Info-1).
+            const expiresAt =
+              typeof stored.verifyExpiresAt === 'string' ? Date.parse(stored.verifyExpiresAt) : Number.NaN
+            const linkExpired = !Number.isNaN(expiresAt) && expiresAt <= Date.now()
+            if (stored.mailCapped !== true && !linkExpired) {
+              throw new APIError(
+                'Manual confirm is only for claims with “No confirmation mail sent” or whose link has expired. This claim can still be confirmed by the entrant through the mailed link.',
+                400,
+                undefined,
+                true,
+              )
+            }
             const at = new Date().toISOString()
             next.verifiedAt = at
             next.manualVerifiedAt = at
@@ -313,8 +340,8 @@ export const ActieInzendingen: CollectionConfig = {
           access: { create: () => false, update: adminFieldOnly },
           admin: {
             description: {
-              en: 'Admins only, for a claim whose mail could not be sent (see “No confirmation mail sent”): after the entrant wrote to contact@rinsly.com from the claimed address, tick this and save. It sets “Verified at” and records who did it. It does not tick itself again.',
-              nl: 'Alleen beheerders, voor een claim waarvan de mail niet kon worden verstuurd (zie “Geen bevestigingsmail verstuurd”): nadat de deelnemer vanaf het opgegeven adres naar contact@rinsly.com heeft gemaild, vink dit aan en sla op. Zet “Bevestigd op” en legt vast wie het deed. Het vinkje wordt niet bewaard.',
+              en: 'Admins only, for a claim whose mail could not be sent (see “No confirmation mail sent”): after the entrant wrote to contact@rinsly.com from the claimed address, tick this and save. It sets “Verified at”, records who did it, and sends the same contact@ notices as a link confirm (including the notice for a second claim on the same KvK). It only works for claims with “No confirmation mail sent” or whose link has expired; otherwise the entrant confirms through the mailed link. It does not tick itself again.',
+              nl: 'Alleen beheerders, voor een claim waarvan de mail niet kon worden verstuurd (zie “Geen bevestigingsmail verstuurd”): nadat de deelnemer vanaf het opgegeven adres naar contact@rinsly.com heeft gemaild, vink dit aan en sla op. Zet “Bevestigd op”, legt vast wie het deed en stuurt dezelfde meldingen aan contact@ als een bevestiging via de link (ook de melding bij een tweede claim op hetzelfde KvK). Werkt alleen bij claims met “Geen bevestigingsmail verstuurd” of waarvan de link is verlopen; anders bevestigt de deelnemer via de gemailde link. Het vinkje wordt niet bewaard.',
             },
           },
         },

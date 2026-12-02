@@ -1140,7 +1140,7 @@ export interface PartnerAanvragen {
   createdAt: string;
 }
 /**
- * Internal only. Never publish names, a list or screenshots of entrants (plan §12.0 F1, F3). Only rows with “Verified at” count for judging; a pending row can be replaced until it is confirmed. Non-winning verified entries are deleted 3 months after the announcement; unverified rows go after the 7-day link expires, or at the entry close if sooner.
+ * Internal only. Never publish names, a list or screenshots of entrants (plan §12.0 F1, F3). Only rows with “Verified at” count for judging; a pending row can be replaced until it is confirmed. Non-winning verified entries are deleted 3 months after the announcement; unverified rows go after the 7-day link expires, or at the entry close if sooner. Exception: unverified rows marked “No confirmation mail sent” are kept until the contest closes, so the jury can still confirm them by hand; after the close the normal rules apply.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "actie-inzendingen".
@@ -1173,7 +1173,7 @@ export interface ActieInzendingen {
    */
   replacedBeforeConfirm?: boolean | null;
   /**
-   * Admins only, for a claim whose mail could not be sent (see “No confirmation mail sent”): after the entrant wrote to contact@rinsly.com from the claimed address, tick this and save. It sets “Verified at” and records who did it. It does not tick itself again.
+   * Admins only, for a claim whose mail could not be sent (see “No confirmation mail sent”): after the entrant wrote to contact@rinsly.com from the claimed address, tick this and save. It sets “Verified at”, records who did it, and sends the same contact@ notices as a link confirm (including the notice for a second claim on the same KvK). It only works for claims with “No confirmation mail sent” or whose link has expired; otherwise the entrant confirms through the mailed link. It does not tick itself again.
    */
   manualVerify?: boolean | null;
   manualVerifiedAt?: string | null;
