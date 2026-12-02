@@ -125,9 +125,89 @@ export function contestPrivacyAbsoluteUrl(siteUrl: string, locale: ContestLocale
   return `${siteUrl.replace(/\/+$/, '')}${contestPath('privacy', locale)}`
 }
 
-/** One line, no control characters: entrant text must not be able to fake mail structure. */
+/**
+ * Invisible format characters (Unicode `Cf`): bidi controls (U+202A-202E,
+ * U+2066-2069, U+200E/200F, U+061C), zero-width characters (U+200B-200D,
+ * U+2060, U+FEFF), soft hyphen and friends. They can reorder or hide text and
+ * split a URL so a filter misses it, so they never reach the mail or the page.
+ */
+const FORMAT_CHARS = /[\p{Cf}\u061C\u200B-\u200F\u202A-\u202E\u2060\u2066-\u2069\uFEFF]/gu
+
+/** One line, no control or invisible format characters: entrant text must not fake mail structure. */
 export function contestMailValue(value: string): string {
-  return value.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300)
+  return value
+    .replace(FORMAT_CHARS, '')
+    .replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 300)
+}
+
+/**
+ * Entrant text for the confirmation page: the FULL value, as inert text, but
+ * without bidi or zero-width characters (Security M-5). The page renders it as
+ * a React text node, never as a link or HTML.
+ */
+export function contestDisplayValue(value: string): string {
+  return contestMailValue(value)
+}
+
+const MAIL_TEXT_MAX = 80
+const DOT = '[.\\u3002\\uFF0E\\uFF61]'
+// scheme://anything, www.anything, ip addresses and bare domains with a TLD.
+const URL_LIKE = new RegExp(
+  [
+    '[a-z][a-z0-9+.-]*:\\/\\/\\S*',
+    'www' + DOT + '\\S*',
+    '\\b\\d{1,3}(?:' + DOT + '\\d{1,3}){3}\\b',
+    '[\\p{L}\\p{N}_-]+(?:' + DOT + '[\\p{L}\\p{N}_-]+)*' + DOT + '\\p{L}{2,}(?![\\p{L}\\p{N}])\\S*',
+  ].join('|'),
+  'giu',
+)
+
+/**
+ * Company or contact name as shown in the confirm mail (Security M-5): the
+ * mail is sent from noreply@rinsly.com to any address an entrant types, so
+ * free text there is a phishing surface. NFKC first (full-width `ｗｗｗ．` and
+ * friends), then invisible characters out, then URL-like text and `@` out,
+ * at most 80 characters.
+ */
+export function contestMailText(value: string): string {
+  const flat = contestMailValue(value.normalize('NFKC'))
+  return flat
+    .replace(URL_LIKE, ' ')
+    .replace(/@/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, MAIL_TEXT_MAX)
+    .trim()
+}
+
+/**
+ * The website as shown in the confirm mail: its host only (no scheme, path,
+ * query or credentials), with the dots written `[.]` so no mail client turns
+ * it into a link (Security M-5). The full URL stays on the token-bound confirm
+ * page.
+ */
+export function contestMailHost(website: string): string {
+  let host = ''
+  try {
+    host = new URL(contestMailValue(website)).hostname
+  } catch {
+    host = ''
+  }
+  host = host.replace(FORMAT_CHARS, '').replace(/[^\p{L}\p{N}.-]/gu, '').slice(0, 100)
+  return host ? host.replace(/\./g, '[.]') : '-'
+}
+
+/**
+ * Label above the entrant-supplied block in the confirm mail. Kept in code on
+ * purpose: it is a security control, so a CMS template cannot drop or soften
+ * it. DRAFT wording (Security M-5), Marketeer to review.
+ */
+export const CONTEST_MAIL_ENTERED_LABEL: Record<ContestLocale, string> = {
+  nl: 'Door u ingevuld, niet gecontroleerd door Rinsly',
+  en: 'Entered by you, not checked by Rinsly',
 }
 
 export type ContestMailTokens = {
@@ -136,23 +216,31 @@ export type ContestMailTokens = {
   company: string
   website: string
   name: string
+  /** Locale of the entry; picks the label language. Default `nl`. */
+  locale?: ContestLocale
 }
 
 const DETAIL_PLACEHOLDERS = ['{company}', '{website}', '{name}'] as const
 
 /**
  * `{link}`, `{privacy-link}` and, so the owner sees WHAT is being confirmed
- * (Security M-4), `{company}`, `{website}`, `{name}`. If the CMS template uses
- * none of the three detail placeholders they are appended as three plain
- * lines, so a template that forgets them can never send a blind confirm mail.
+ * (Security M-4), `{company}`, `{website}`, `{name}`. In the mail the website
+ * is its host only, company and name are capped, stripped of URL-like text and
+ * `@`, and everything is cleaned of bidi/zero-width characters (M-5). The
+ * block is headed by `CONTEST_MAIL_ENTERED_LABEL`: a template that uses
+ * `{entered-label}` places it itself, otherwise it is inserted on the line
+ * above the first line that uses a detail placeholder. If the CMS template
+ * uses none of the three detail placeholders they are appended under the
+ * label, so a template that forgets them can never send a blind confirm mail.
  */
 export function renderVerifyEmail(
   copy: ContestVerifyEmailCopy,
   tokens: ContestMailTokens,
 ): { subject: string; text: string } {
-  const company = contestMailValue(tokens.company)
-  const website = contestMailValue(tokens.website)
-  const name = contestMailValue(tokens.name)
+  const company = contestMailText(tokens.company)
+  const website = contestMailHost(tokens.website)
+  const name = contestMailText(tokens.name)
+  const label = CONTEST_MAIL_ENTERED_LABEL[tokens.locale ?? 'nl']
   // One pass: an entrant's text that looks like a placeholder is never expanded again.
   const values: Record<string, string> = {
     company,
@@ -160,17 +248,28 @@ export function renderVerifyEmail(
     name,
     link: tokens.link,
     'privacy-link': tokens.privacyLink,
+    'entered-label': label,
   }
   const replace = (value: string) =>
-    value.replace(/\{(company|website|name|link|privacy-link)\}/g, (_m, key: string) => values[key] ?? '')
-  const usesDetails = DETAIL_PLACEHOLDERS.some(
-    (token) => copy.body.includes(token) || copy.subject.includes(token),
-  )
-  const text = replace(copy.body)
-  return {
-    subject: replace(copy.subject),
-    text: usesDetails ? text : `${text}\n\n${company}\n${website}\n${name}`,
+    value.replace(
+      /\{(company|website|name|link|privacy-link|entered-label)\}/g,
+      (_m, key: string) => values[key] ?? '',
+    )
+  const bodyHasDetails = DETAIL_PLACEHOLDERS.some((token) => copy.body.includes(token))
+  const bodyHasLabel = copy.body.includes('{entered-label}')
+  let body = copy.body
+  if (bodyHasDetails && !bodyHasLabel) {
+    const lines = body.split('\n')
+    const at = lines.findIndex((line) => DETAIL_PLACEHOLDERS.some((token) => line.includes(token)))
+    lines.splice(at, 0, '{entered-label}:')
+    body = lines.join('\n')
   }
+  let text = replace(body)
+  if (!bodyHasDetails) {
+    // The body forgot the details: they are appended, always under the label.
+    text += `\n\n${bodyHasLabel ? '' : `${label}:\n`}${company}\n${website}\n${name}`
+  }
+  return { subject: replace(copy.subject), text }
 }
 
 export type MessagePairInput = { title?: string | null; text?: string | null }

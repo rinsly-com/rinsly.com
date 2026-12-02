@@ -3,7 +3,7 @@ import type { PayloadHandler, PayloadRequest } from 'payload'
 import { getRuntime } from '../lib/bindings'
 import { contestIpHmacSecret } from '../lib/contestIp'
 import { CONTEST_WOERDEN_KEY } from '../lib/contestWoerden'
-import { hashContestVerifyToken, isPendingEntry } from '../lib/contestVerify'
+import { contestDisplayValue, hashContestVerifyToken, isPendingEntry } from '../lib/contestVerify'
 import { json, readToken } from './actieInzendingVerify'
 
 /**
@@ -18,6 +18,7 @@ import { json, readToken } from './actieInzendingVerify'
  * `{ok:true,result:'invalid'}`. The answer carries exactly three fields
  * (company, website, name) and nothing else (no KvK, e-mail, id, flags). No
  * state changes; a mail scanner calling it learns nothing the mail doesn't say.
+ * Confirmed rows answer `invalid` (their token hash is cleared on confirm, L-2).
  */
 export const actieInzendingDetailsHandler: PayloadHandler = async (req: PayloadRequest) => {
   const { env } = await getRuntime()
@@ -39,13 +40,19 @@ export const actieInzendingDetailsHandler: PayloadHandler = async (req: PayloadR
   })
   const row = found.docs.at(0)
   if (!row) return json({ ok: true, result: 'invalid' })
-  if (isPendingEntry(row)) {
-    const expiresAt = row.verifyExpiresAt ? Date.parse(row.verifyExpiresAt) : Number.NaN
-    if (Number.isNaN(expiresAt) || expiresAt <= Date.now()) return json({ ok: true, result: 'invalid' })
-  }
+  // A confirmed row never answers (Security L-2): the mailed link stops working
+  // the moment it was used, so a forwarded or leaked mail reveals nothing later.
+  if (!isPendingEntry(row)) return json({ ok: true, result: 'invalid' })
+  const expiresAt = row.verifyExpiresAt ? Date.parse(row.verifyExpiresAt) : Number.NaN
+  if (Number.isNaN(expiresAt) || expiresAt <= Date.now()) return json({ ok: true, result: 'invalid' })
   return json({
     ok: true,
     result: 'ok',
-    entry: { company: row.bedrijfsnaam, website: row.website, name: row.contactNaam },
+    // Full values, without bidi/zero-width characters (M-5); the page renders them as text.
+    entry: {
+      company: contestDisplayValue(row.bedrijfsnaam),
+      website: contestDisplayValue(row.website),
+      name: contestDisplayValue(row.contactNaam),
+    },
   })
 }

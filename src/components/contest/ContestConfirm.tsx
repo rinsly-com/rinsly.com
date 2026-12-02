@@ -3,7 +3,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
 
 import { publicString } from '@/lib/env'
-import { contestTokenFromHash, type ContestVerifyPageCopy } from '@/lib/contestVerify'
+import { contestDisplayValue, contestTokenFromHash, type ContestVerifyPageCopy } from '@/lib/contestVerify'
 
 export const CONTEST_VERIFY_PATH = '/api/actie-inzending/bevestigen'
 export const CONTEST_DETAILS_PATH = '/api/actie-inzending/details'
@@ -18,7 +18,12 @@ function readDetails(body: unknown): Details | null {
   if (typeof company !== 'string' || typeof website !== 'string' || typeof name !== 'string') {
     return null
   }
-  return { company, website, name }
+  // Defence in depth (M-5): no bidi or zero-width characters, whatever the API sent.
+  return {
+    company: contestDisplayValue(company),
+    website: contestDisplayValue(website),
+    name: contestDisplayValue(name),
+  }
 }
 
 // Empty on accp (same origin). The static rinsly.com build inlines the accp API

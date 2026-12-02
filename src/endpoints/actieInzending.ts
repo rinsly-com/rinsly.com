@@ -390,6 +390,7 @@ async function storeAndMail(
     company: entry.bedrijfsnaam,
     website: entry.website,
     name: entry.contactNaam,
+    locale: entry.locale,
   })
   state.sendAttempted = true
   try {
