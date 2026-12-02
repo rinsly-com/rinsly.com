@@ -1,11 +1,25 @@
 'use client'
 
-import { useState, useSyncExternalStore } from 'react'
+import { useEffect, useState, useSyncExternalStore } from 'react'
 
 import { publicString } from '@/lib/env'
 import { contestTokenFromHash, type ContestVerifyPageCopy } from '@/lib/contestVerify'
 
 export const CONTEST_VERIFY_PATH = '/api/actie-inzending/bevestigen'
+export const CONTEST_DETAILS_PATH = '/api/actie-inzending/details'
+
+type Details = { company: string; website: string; name: string }
+
+function readDetails(body: unknown): Details | null {
+  if (!body || typeof body !== 'object' || !('entry' in body)) return null
+  const entry: unknown = body.entry
+  if (!entry || typeof entry !== 'object') return null
+  const { company, website, name } = entry as Record<string, unknown>
+  if (typeof company !== 'string' || typeof website !== 'string' || typeof name !== 'string') {
+    return null
+  }
+  return { company, website, name }
+}
 
 // Empty on accp (same origin). The static rinsly.com build inlines the accp API
 // origin and posts cross-origin (CORS), like the entry, offerte and check forms.
@@ -33,6 +47,34 @@ export function ContestConfirm({ copy }: { copy: ContestVerifyPageCopy }) {
   const token = hash === null ? null : contestTokenFromHash(hash)
   const [outcome, setOutcome] = useState<'ok' | 'invalid' | null>(null)
   const [busy, setBusy] = useState(false)
+  const [details, setDetails] = useState<Details | null>(null)
+
+  // Security M-4: show WHAT is being confirmed before the button works. The
+  // static page cannot contain the data, so ask the API with the token. The
+  // lookup changes nothing; the button stays disabled until it answers.
+  useEffect(() => {
+    if (!token) return
+    const life = { cancelled: false }
+    void (async () => {
+      try {
+        const res = await fetch(`${API_BASE}${CONTEST_DETAILS_PATH}`, {
+          method: 'POST',
+          headers: { 'content-type': 'application/json', accept: 'application/json' },
+          body: JSON.stringify({ token }),
+        })
+        const body: unknown = await res.json()
+        const found = res.ok ? readDetails(body) : null
+        if (life.cancelled) return
+        if (found) setDetails(found)
+        else setOutcome('invalid')
+      } catch {
+        if (!life.cancelled) setOutcome('invalid')
+      }
+    })()
+    return () => {
+      life.cancelled = true
+    }
+  }, [token])
 
   async function onSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -76,11 +118,24 @@ export function ContestConfirm({ copy }: { copy: ContestVerifyPageCopy }) {
     >
       <h1 className="text-lg font-bold text-ink">{title}</h1>
       <p className="max-w-md whitespace-pre-line text-sm text-ink">{text}</p>
+      {view === 'confirm' && details ? (
+        <dl
+          data-testid="contest-confirm-details"
+          className="grid w-full max-w-md grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-lg border border-hair p-4 text-left text-sm"
+        >
+          <dt className="text-muted">{copy.details.company}</dt>
+          <dd className="break-words font-semibold text-ink">{details.company}</dd>
+          <dt className="text-muted">{copy.details.website}</dt>
+          <dd className="break-words font-semibold text-ink">{details.website}</dd>
+          <dt className="text-muted">{copy.details.name}</dt>
+          <dd className="break-words font-semibold text-ink">{details.name}</dd>
+        </dl>
+      ) : null}
       {view === 'confirm' ? (
         <form onSubmit={(event) => void onSubmit(event)}>
           <button
             type="submit"
-            disabled={busy || !token}
+            disabled={busy || !token || !details}
             className="rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
           >
             {copy.confirm.confirmLabel}

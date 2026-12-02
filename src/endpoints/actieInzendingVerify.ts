@@ -12,14 +12,14 @@ import {
 import { hashContestVerifyToken, isPendingEntry } from '../lib/contestVerify'
 import { asJsonObject } from '../lib/json'
 
-function json(body: unknown, status = 200): Response {
+export function json(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
     status,
     headers: { 'content-type': 'application/json', 'cache-control': 'no-store' },
   })
 }
 
-async function readToken(req: PayloadRequest): Promise<string | null> {
+export async function readToken(req: PayloadRequest): Promise<string | null> {
   const length = Number(req.headers.get('content-length') ?? NaN)
   if (Number.isFinite(length) && length > CONTEST_BODY_MAX_BYTES) return null
   const type = req.headers.get('content-type') ?? ''

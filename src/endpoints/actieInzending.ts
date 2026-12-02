@@ -108,7 +108,7 @@ function logStoreError(req: PayloadRequest, err: unknown, kind: 'unique' | 'stor
  *   {@link CONTEST_MAIL_CAP_PER_RECIPIENT} per address overall. Over a mail cap
  *   the claim is STILL stored (M-2: nobody can lock the owner out by mailing
  *   their address), only the mail is skipped, and the row gets `mailCapped`.
- *   The answer is the same 200 {ok:true}. A slot counts only after a send (L-2).
+ *   The answer is the same 200 {ok:true}. Once a send was attempted the slot stays used, whatever happens next (L-2).
  * - One row per claim, keyed (actie, kvkNummer, email) (Yaron 16:02, "M3 flag
  *   email-domain mismatch"). A different address for the same KvK is stored as
  *   its own row; nobody's pending or verified claim is overwritten. The same
@@ -187,7 +187,7 @@ function windowStart(): string {
   return new Date(Date.now() - CONTEST_RATE_WINDOW_MS).toISOString()
 }
 
-/** Give a mail slot back (capped, nothing to send, or the send failed) or drop the row (429). Never throws. */
+/** Give a mail slot back (capped, or nothing to send; never after a send attempt) or drop the row (429). Never throws. */
 async function releaseAttempt(
   req: PayloadRequest,
   id: number | string | undefined,
@@ -223,8 +223,11 @@ type ValidEntry = Extract<ReturnType<typeof validateContestEntry>, { ok: true }>
  * among the reserved rows of the same (IP, recipient) and of the same
  * recipient, so parallel submits cannot all pass. A capped claim is STILL
  * STORED (the real owner is never locked out); only the mail is skipped and
- * the row gets `mailCapped` for the jury. The slot stays used only if the mail
- * was actually sent: a failed send gives it back.
+ * the row gets `mailCapped` for the jury. A slot is given back ONLY when no
+ * send was attempted (capped, own claim already verified, lost refresh race,
+ * an error before the provider call). From the provider call on it stays used,
+ * even if the provider throws or the `mailSent` write fails (a timeout may
+ * still have delivered the mail).
  */
 async function processEntry(
   req: PayloadRequest,
@@ -237,6 +240,7 @@ async function processEntry(
   },
 ): Promise<void> {
   const { entry, secret, attemptId, ipHash, recipientHash } = input
+  const state: SendState = { sendAttempted: false }
   try {
     let capped = false
     if (attemptId !== undefined) {
@@ -261,10 +265,11 @@ async function processEntry(
         perIpRecipient.totalDocs > CONTEST_MAIL_CAP_PER_IP_RECIPIENT ||
         perRecipient.totalDocs > CONTEST_MAIL_CAP_PER_RECIPIENT
     }
-    const sent = await storeAndMail(req, { entry, secret, attemptId, capped })
-    if (!sent) await releaseAttempt(req, attemptId)
+    await storeAndMail(req, { entry, secret, attemptId, capped, state })
+    // Never after a send attempt (L-2): only a provably unsent slot goes back.
+    if (!state.sendAttempted) await releaseAttempt(req, attemptId)
   } catch (err) {
-    await releaseAttempt(req, attemptId)
+    if (!state.sendAttempted) await releaseAttempt(req, attemptId)
     logStoreError(req, err, isUniqueConstraintError(err) ? 'unique' : 'store')
   }
   // Housekeeping, bounded: expired unverified rows and old submit-log rows.
@@ -280,7 +285,10 @@ async function processEntry(
   }
 }
 
-/** Store the claim (always) and send the mail unless capped. Resolves true only when a mail was sent. */
+/** Set right before the provider is called. From then on the mail slot stays used (Security L-2). */
+type SendState = { sendAttempted: boolean }
+
+/** Store the claim (always) and send the mail unless capped. */
 async function storeAndMail(
   req: PayloadRequest,
   input: {
@@ -288,9 +296,10 @@ async function storeAndMail(
     secret: string
     attemptId: number | string | undefined
     capped: boolean
+    state: SendState
   },
-): Promise<boolean> {
-  const { entry, secret, attemptId, capped } = input
+): Promise<void> {
+  const { entry, secret, attemptId, capped, state } = input
   // Every claim for a KvK is its own row, keyed by (actie, kvkNummer, email):
   // only the same address can refresh its own pending row (Yaron, M3).
   const existing = await req.payload.find({
@@ -308,7 +317,7 @@ async function storeAndMail(
   })
   const own = existing.docs.at(0)
   // The same address already confirmed this claim: nothing to do, no mail.
-  if (own && !isPendingEntry(own)) return false
+  if (own && !isPendingEntry(own)) return
 
   const base = {
     actie: CONTEST_WOERDEN_KEY,
@@ -339,7 +348,7 @@ async function storeAndMail(
         overrideAccess: true,
       })
     }
-    return false
+    return
   }
 
   const token = newContestVerifyToken()
@@ -347,13 +356,15 @@ async function storeAndMail(
   let rowId: number | string
   if (own) {
     // Conditional refresh of its own pending row: nobody verified in between (L-1b).
+    // `replacedBeforeConfirm` tells the jury this row's data was refreshed or
+    // replaced before anyone confirmed it (Security M-4).
     const replaced = await req.payload.update({
       collection: 'actie-inzendingen',
       where: pendingOnly(own.id),
-      data,
+      data: { ...data, replacedBeforeConfirm: true },
       overrideAccess: true,
     })
-    if (replaced.docs.length === 0) return false
+    if (replaced.docs.length === 0) return
     rowId = own.id
   } else {
     rowId = (await req.payload.create({ collection: 'actie-inzendingen', data, overrideAccess: true })).id
@@ -376,7 +387,11 @@ async function storeAndMail(
   const mail = renderVerifyEmail(verifyEmailCopyFromBlock(block), {
     link: absoluteUrl(siteConfig, contestConfirmHref(entry.locale, token)),
     privacyLink: absoluteUrl(siteConfig, contestPath('privacy', entry.locale)),
+    company: entry.bedrijfsnaam,
+    website: entry.website,
+    name: entry.contactNaam,
   })
+  state.sendAttempted = true
   try {
     await req.payload.sendEmail({ to: entry.email, subject: mail.subject, text: mail.text })
   } catch (err) {
@@ -384,7 +399,8 @@ async function storeAndMail(
       msg: '[actie-inzending] verification mail failed',
       err: err instanceof Error ? err.message : String(err),
     })
-    // The slot goes back (L-2) and the jury sees that no mail went out.
+    // The slot stays used (the provider may have sent it before failing, L-2);
+    // the jury sees that no mail was confirmed.
     try {
       await req.payload.update({
         collection: 'actie-inzendingen',
@@ -393,20 +409,26 @@ async function storeAndMail(
         overrideAccess: true,
       })
     } catch {
-      /* logged by the caller's housekeeping path; nothing more to do */
+      /* nothing more to do */
     }
-    return false
+    return
   }
-  // Counted toward the caps only after a successful send (L-2).
+  // Audit only: the slot is already consumed, so a failing write changes nothing (L-2).
   if (attemptId !== undefined) {
-    await req.payload.update({
-      collection: 'actie-inzending-pogingen',
-      id: attemptId,
-      data: { mailSent: true },
-      overrideAccess: true,
-    })
+    try {
+      await req.payload.update({
+        collection: 'actie-inzending-pogingen',
+        id: attemptId,
+        data: { mailSent: true },
+        overrideAccess: true,
+      })
+    } catch (err) {
+      req.payload.logger.error({
+        msg: '[actie-inzending] could not record mailSent',
+        err: err instanceof Error ? err.message : String(err),
+      })
+    }
   }
-  return true
 }
 
 export { hashContestIp, CONTEST_IP_HMAC_SECRET }

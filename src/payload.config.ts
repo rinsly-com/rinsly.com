@@ -17,6 +17,7 @@ import { diagramBlock } from './blocks/Diagram'
 import { productBlocks } from './blocks/product'
 import { revenueCalculatorBlock } from './blocks/RevenueCalculator'
 import { actieInzendingHandler } from './endpoints/actieInzending'
+import { actieInzendingDetailsHandler } from './endpoints/actieInzendingDetails'
 import { actieInzendingVerifyHandler } from './endpoints/actieInzendingVerify'
 import { checkAanvraagHandler } from './endpoints/checkAanvraag'
 import { checkRunStartHandler, checkRunStatusHandler } from './endpoints/checkRun'
@@ -100,6 +101,8 @@ export default buildSiteConfig({
     { path: '/actie-inzending', method: 'post', handler: actieInzendingHandler },
     // POST /api/actie-inzending/bevestigen — e-mail confirm (no Turnstile; token is the secret).
     { path: '/actie-inzending/bevestigen', method: 'post', handler: actieInzendingVerifyHandler },
+    // POST /api/actie-inzending/details — token-scoped: company, website and contact name of the claim a link would confirm (M-4).
+    { path: '/actie-inzending/details', method: 'post', handler: actieInzendingDetailsHandler },
     // POST /api/deploy — manual "rebuild production" trigger (endpoints/deploy.ts).
     { path: '/deploy', method: 'post', handler: deployHandler },
   ],

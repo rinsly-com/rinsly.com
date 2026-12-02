@@ -87,10 +87,31 @@ export async function hashContestIp(ip: string, secret: string): Promise<string>
   return hex(mac).slice(0, 32)
 }
 
-/** HMAC of a lower-cased recipient address for the submit log. */
+/**
+ * Address as the per-address cap sees it (Security L-3): lower-cased, `+tag`
+ * removed, and dots removed for gmail.com / googlemail.com only (the one big
+ * provider where dots are insignificant). Never used for sending: the mail
+ * goes to the address as typed.
+ */
+export function normaliseContestRecipient(email: string): string {
+  const value = email.trim().toLowerCase()
+  const at = value.lastIndexOf('@')
+  if (at <= 0) return value
+  let local = value.slice(0, at)
+  let domain = value.slice(at + 1)
+  const plus = local.indexOf('+')
+  if (plus > 0) local = local.slice(0, plus)
+  if (domain === 'gmail.com' || domain === 'googlemail.com') {
+    local = local.split('.').join('')
+    domain = 'gmail.com'
+  }
+  return `${local}@${domain}`
+}
+
+/** HMAC of the normalised recipient address for the submit log (caps only). */
 export async function hashContestRecipient(email: string, secret: string): Promise<string> {
   if (!secret) throw new Error('CONTEST_IP_HMAC_SECRET is missing')
-  return hex(await hashBytes(secret, `rinsly-actie-mail:${email.trim().toLowerCase()}`)).slice(0, 32)
+  return hex(await hashBytes(secret, `rinsly-actie-mail:${normaliseContestRecipient(email)}`)).slice(0, 32)
 }
 
 export function isUniqueConstraintError(err: unknown): boolean {

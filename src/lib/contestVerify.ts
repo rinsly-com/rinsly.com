@@ -78,8 +78,12 @@ export type ContestVerifyEmailCopy = { subject: string; body: string }
 
 export type MessagePair = { title: string; text: string }
 
+/** Labels for the "you are confirming" block (the entry form's own CMS labels). */
+export type ContestConfirmDetailLabels = { company: string; website: string; name: string }
+
 export type ContestVerifyPageCopy = {
   confirm: MessagePair & { confirmLabel: string }
+  details: ContestConfirmDetailLabels
   verified: MessagePair
   expired: MessagePair
 }
@@ -95,6 +99,7 @@ export const CONTEST_VERIFY_COPY_PLACEHOLDER: {
     text: '[PLACEHOLDER] We have sent a confirmation link. The entry counts only after you confirm. The link is valid for 7 days, and at the latest until the close.',
   },
   page: {
+    details: { company: '[PLACEHOLDER] Business name', website: '[PLACEHOLDER] Website', name: '[PLACEHOLDER] Contact name' },
     confirm: {
       title: '[PLACEHOLDER] Confirm your entry',
       text: '[PLACEHOLDER] Click the button to confirm this entry. This is not done automatically.',
@@ -111,7 +116,7 @@ export const CONTEST_VERIFY_COPY_PLACEHOLDER: {
   },
   email: {
     subject: '[PLACEHOLDER] Confirm your contest entry',
-    body: '[PLACEHOLDER] Confirm your entry by opening this link:\n{link}',
+    body: '[PLACEHOLDER] You are confirming this entry: {company} ({website}), contact {name}. Not you or not right? Ignore this mail.\nConfirm by opening this link:\n{link}',
   },
 }
 
@@ -120,13 +125,52 @@ export function contestPrivacyAbsoluteUrl(siteUrl: string, locale: ContestLocale
   return `${siteUrl.replace(/\/+$/, '')}${contestPath('privacy', locale)}`
 }
 
+/** One line, no control characters: entrant text must not be able to fake mail structure. */
+export function contestMailValue(value: string): string {
+  return value.replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 300)
+}
+
+export type ContestMailTokens = {
+  link: string
+  privacyLink: string
+  company: string
+  website: string
+  name: string
+}
+
+const DETAIL_PLACEHOLDERS = ['{company}', '{website}', '{name}'] as const
+
+/**
+ * `{link}`, `{privacy-link}` and, so the owner sees WHAT is being confirmed
+ * (Security M-4), `{company}`, `{website}`, `{name}`. If the CMS template uses
+ * none of the three detail placeholders they are appended as three plain
+ * lines, so a template that forgets them can never send a blind confirm mail.
+ */
 export function renderVerifyEmail(
   copy: ContestVerifyEmailCopy,
-  tokens: { link: string; privacyLink: string },
+  tokens: ContestMailTokens,
 ): { subject: string; text: string } {
+  const company = contestMailValue(tokens.company)
+  const website = contestMailValue(tokens.website)
+  const name = contestMailValue(tokens.name)
+  // One pass: an entrant's text that looks like a placeholder is never expanded again.
+  const values: Record<string, string> = {
+    company,
+    website,
+    name,
+    link: tokens.link,
+    'privacy-link': tokens.privacyLink,
+  }
   const replace = (value: string) =>
-    value.split('{link}').join(tokens.link).split('{privacy-link}').join(tokens.privacyLink)
-  return { subject: replace(copy.subject), text: replace(copy.body) }
+    value.replace(/\{(company|website|name|link|privacy-link)\}/g, (_m, key: string) => values[key] ?? '')
+  const usesDetails = DETAIL_PLACEHOLDERS.some(
+    (token) => copy.body.includes(token) || copy.subject.includes(token),
+  )
+  const text = replace(copy.body)
+  return {
+    subject: replace(copy.subject),
+    text: usesDetails ? text : `${text}\n\n${company}\n${website}\n${name}`,
+  }
 }
 
 export type MessagePairInput = { title?: string | null; text?: string | null }
@@ -141,6 +185,7 @@ export type ContestEntryBlockCopy = {
     verifyConfirm?: (MessagePairInput & { confirmLabel?: string | null }) | null
   } | null
   verifyEmail?: Partial<ContestVerifyEmailCopy> | null
+  labels?: { bedrijfsnaam?: string | null; website?: string | null; contactNaam?: string | null } | null
 }
 
 function pair(src: MessagePairInput | null | undefined, fallback: MessagePair): MessagePair {
@@ -168,6 +213,11 @@ export function verifyPageCopyFromBlock(
   const fallback = CONTEST_VERIFY_COPY_PLACEHOLDER.page
   const confirmSrc = messages?.verifyConfirm
   return {
+    details: {
+      company: block?.labels?.bedrijfsnaam?.trim() || fallback.details.company,
+      website: block?.labels?.website?.trim() || fallback.details.website,
+      name: block?.labels?.contactNaam?.trim() || fallback.details.name,
+    },
     confirm: {
       ...pair(confirmSrc, fallback.confirm),
       confirmLabel: confirmSrc?.confirmLabel?.trim() || fallback.confirm.confirmLabel,

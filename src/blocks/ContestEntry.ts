@@ -141,7 +141,15 @@ export const contestEntryBlock: Block = {
           'Inschrijving gesloten (na de sluiting)',
           { required: true },
         ),
-        textarea('rateLimited', 'Too many attempts', 'Te veel pogingen', { required: true }),
+        textarea('rateLimited', 'Too many attempts', 'Te veel pogingen', {
+          required: true,
+          admin: {
+            description: t(
+              'Shown on HTTP 429. The server decides it from the visitor’s IP address alone (never from the KvK number or e-mail address), so keep the text generic, and shared networks can hit it: e.g. “Try again later, or mail contact@rinsly.com.”',
+              'Getoond bij HTTP 429. De server beslist dit alleen op het IP-adres van de bezoeker (nooit op KvK-nummer of e-mailadres); houd de tekst daarom algemeen, ook gedeelde netwerken kunnen dit raken: bijv. “Probeer het later opnieuw of mail contact@rinsly.com.”',
+            ),
+          },
+        }),
         {
           name: 'verifySent',
           label: t('After submit: check your e-mail', 'Na verzenden: controleer uw e-mail'),
@@ -199,8 +207,8 @@ export const contestEntryBlock: Block = {
       type: 'group',
       admin: {
         description: t(
-          'Service message only: no marketing copy or links beyond the contest. Use {link} for the confirm URL and {privacy-link} for the locale privacy page. Sender is noreply@rinsly.com via the existing EMAIL (Cloudflare Email Sending) binding.',
-          'Alleen een servicebericht: geen marketingtekst of links buiten de prijsvraag. Gebruik {link} voor de bevestigings-URL en {privacy-link} voor de privacy-pagina in deze taal. Afzender is noreply@rinsly.com via de bestaande EMAIL-binding (Cloudflare Email Sending).',
+          'Service message only: no marketing copy or links beyond the contest. Use {link} for the confirm URL, {privacy-link} for the locale privacy page and {company} {website} {name} for the entry being confirmed (so the owner sees what they confirm; if none is used the three values are appended). Sender is noreply@rinsly.com via the existing EMAIL (Cloudflare Email Sending) binding.',
+          'Alleen een servicebericht: geen marketingtekst of links buiten de prijsvraag. Gebruik {link} voor de bevestigings-URL, {privacy-link} voor de privacy-pagina in deze taal en {company} {website} {name} voor de inzending die wordt bevestigd (zodat de eigenaar ziet wat hij bevestigt; ontbreken ze alle drie, dan worden de drie waarden toegevoegd). Afzender is noreply@rinsly.com via de bestaande EMAIL-binding (Cloudflare Email Sending).',
         ),
       },
       fields: [
