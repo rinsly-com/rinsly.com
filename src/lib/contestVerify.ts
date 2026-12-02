@@ -243,15 +243,20 @@ export const CONTEST_MAIL_DEFAULT_SUBJECT: Record<ContestLocale, string> = {
 const ALLOWED_CONTACT = 'contact@rinsly.com'
 const KEEP_MARK = '\uE000'
 /**
- * The company's own address, only as a whole word: not after a word character,
- * `.`, `+` or `-` (xcontact@…), and not followed by more domain
- * (contact@rinsly.com.au, contact@rinsly.community, contact@rinsly.com-x). A
+ * The company's own address, only as a whole word: not after a letter, digit, `_`,
+ * `.`, `+` or `-` (xcontact@…, écontact@…; Unicode-aware, Security round 8), and not followed by more domain
+ * (contact@rinsly.com.au, contact@rinsly.community, contact@rinsly.com-x,
+ * contact@rinsly.com.рф, .中国, .évil). A
  * sentence-ending full stop is fine ("Mail contact@rinsly.com."): only a dot
- * followed by a word character continues the domain.
+ * followed by a letter, digit, `_` or `-` continues the domain.
  */
-const ALLOWED_CONTACT_RE = /(?<![\w.+-])contact@rinsly\.com(?![\w-]|\.[\w-])/gi
-/** `scheme:payload` text some mail clients turn into a link or a call. */
-const ACTIVE_SCHEME_RE = /\b(?:tel|javascript|vbscript|data|mailto|sms|file):\S+/gi
+const ALLOWED_CONTACT_RE = /(?<![\p{L}\p{N}_.+-])contact@rinsly\.com(?![\p{L}\p{N}_-]|\.[\p{L}\p{N}_-])/giu
+/**
+ * `scheme:payload` text some mail clients turn into a link, a call or an app launch.
+ * `ms-*` covers ms-settings:, ms-word: and the other Microsoft app schemes.
+ */
+const ACTIVE_SCHEME_RE =
+  /\b(?:tel|javascript|vbscript|data|mailto|sms|file|callto|sips?|skype|facetime(?:-audio)?|geo|ms-[a-z0-9.+-]+):\S+/gi
 
 /**
  * CMS prose for the confirm mail (intro, outro, subject). Nothing in it can be
