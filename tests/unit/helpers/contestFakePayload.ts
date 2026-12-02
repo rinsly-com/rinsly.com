@@ -21,6 +21,7 @@ function matches(row: Row, where: unknown): boolean {
   if (!where || typeof where !== 'object') return true
   const w = where as Record<string, unknown>
   if (Array.isArray(w['and'])) return w['and'].every((part) => matches(row, part))
+  if (Array.isArray(w['or'])) return w['or'].some((part) => matches(row, part))
   return Object.entries(w).every(([key, raw]) => {
     const cond = raw as Cond
     const value = row[key]
@@ -58,6 +59,7 @@ export function createFakePayload(options: { jitter?: boolean } = {}) {
     operation: string
     data: Row
     originalDoc: Row
+    req?: unknown
   }) => Row
   const rowsOf = (collection: string) => tables[collection] ?? []
   const logger = { error: vi.fn(), warn: vi.fn(), info: vi.fn() }
@@ -128,11 +130,13 @@ export function createFakePayload(options: { jitter?: boolean } = {}) {
         id,
         where,
         data,
+        req,
       }: {
         collection: string
         id?: number | string
         where?: unknown
         data: Row
+        req?: unknown
       }) => {
         await gate
         await tick()
@@ -143,7 +147,7 @@ export function createFakePayload(options: { jitter?: boolean } = {}) {
         for (const row of targets) {
           const next =
             collection === 'actie-inzendingen'
-              ? hook({ operation: 'update', data: { ...data }, originalDoc: { ...row } })
+              ? hook({ operation: 'update', data: { ...data }, originalDoc: { ...row }, req })
               : { ...data }
           Object.assign(row, next, { updatedAt: new Date().toISOString() })
         }

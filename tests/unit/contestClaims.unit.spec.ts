@@ -418,21 +418,19 @@ describe('M-A / M-1 / M-2: caps are reserve-first, keyed on the sender, and neve
     expect(capped['verifyExpiresAt']).toBeTruthy()
   })
 
-  it('L-2: a failed send gives the mail slot back and flags the row', async () => {
+  it('L-2 (round 4): a failed send keeps its slot (the provider may have delivered) and flags the row', async () => {
     const fake = createFakePayload()
     const ip = '203.0.113.9'
-    fake.payload.sendEmail.mockRejectedValueOnce(new Error('provider down'))
-    fake.payload.sendEmail.mockRejectedValueOnce(new Error('provider down'))
-    fake.payload.sendEmail.mockRejectedValueOnce(new Error('provider down'))
+    for (let i = 0; i < 3; i++) fake.payload.sendEmail.mockRejectedValueOnce(new Error('provider down'))
     for (let i = 0; i < 3; i++) await submit(fake, { ...body, kvkNummer: `4000000${i}` }, ip)
     expect(fake.mails).toHaveLength(0)
     expect(fake.entries().every((e) => e['mailCapped'] === true)).toBe(true)
-    expect(fake.attempts().every((a) => a['mailReserved'] === false && a['mailSent'] === false)).toBe(true)
-    // None of the failures counted: the 4th and 5th submit still get their mail.
+    expect(fake.attempts().every((a) => a['mailReserved'] === true && a['mailSent'] === false)).toBe(true)
+    // The three attempts used the (IP, address) cap: the 4th and 5th submit get no mail.
     await submit(fake, { ...body, kvkNummer: '40000003' }, ip)
     await submit(fake, { ...body, kvkNummer: '40000004' }, ip)
-    expect(fake.mails).toHaveLength(2)
-    expect(fake.attempts().filter((a) => a['mailSent'] === true)).toHaveLength(2)
+    expect(fake.mails).toHaveLength(0)
+    expect(fake.entries().filter((e) => e['mailCapped'] === true)).toHaveLength(5)
   })
 
   it(`M-1: 20 parallel submits from one IP to one address: at most ${CONTEST_RATE_LIMIT} accepted, at most ${CONTEST_MAIL_CAP_PER_IP_RECIPIENT} mails`, async () => {

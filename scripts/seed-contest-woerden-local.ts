@@ -140,7 +140,7 @@ const placeholderLocale = (locale: Locale): NonNullable<ContestFixture['landing'
       error: `${P} fout`,
       notYetOpen: `${P} nog niet open`,
       closed: `${P} gesloten`,
-      rateLimited: `${P} te vaak`,
+      rateLimited: `${P} Probeer het later opnieuw of mail naar contact@rinsly.com.`,
       verifySent: {
         title: `${P} kijk in uw e-mail`,
         text: `${P} we hebben een bevestigingslink gestuurd (7 dagen, uiterlijk tot de sluiting)`,
@@ -162,7 +162,7 @@ const placeholderLocale = (locale: Locale): NonNullable<ContestFixture['landing'
     },
     verifyEmail: {
       subject: `${P} bevestig je inzending`,
-      body: `${P} open deze link:\n{link}`,
+      body: `${P} u bevestigt: {company} ({website}), contact {name}.\n{link}`,
     },
     share: {
       title: `${P} bedrijf aanraden`,

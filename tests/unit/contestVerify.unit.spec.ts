@@ -75,11 +75,14 @@ describe('CMS copy mapping (Marketeer keys)', () => {
       {
         link: 'https://rinsly.com/nl/prijsvraag/bevestigen?token=abc',
         privacyLink: contestPrivacyAbsoluteUrl(origin, 'nl'),
+        company: 'Bakkerij',
+        website: 'bakkerij.nl',
+        name: 'Ada',
       },
     )
     expect(nl.subject).toBe('Bevestig https://rinsly.com/nl/prijsvraag/bevestigen?token=abc')
     expect(nl.text).toBe(
-      'Open https://rinsly.com/nl/prijsvraag/bevestigen?token=abc\nPrivacy: https://rinsly.com/nl/prijsvraag/privacy',
+      'Open https://rinsly.com/nl/prijsvraag/bevestigen?token=abc\nPrivacy: https://rinsly.com/nl/prijsvraag/privacy\n\nBakkerij\nbakkerij.nl\nAda',
     )
     expect(nl.text).not.toContain('{link}')
     expect(nl.text).not.toContain('{privacy-link}')
@@ -89,10 +92,13 @@ describe('CMS copy mapping (Marketeer keys)', () => {
       {
         link: 'https://rinsly.com/en/contest/confirm?token=xyz',
         privacyLink: contestPrivacyAbsoluteUrl(origin, 'en'),
+        company: 'Bakkerij',
+        website: 'bakkerij.nl',
+        name: 'Ada',
       },
     )
     expect(en.text).toBe(
-      'Open https://rinsly.com/en/contest/confirm?token=xyz\nPrivacy: https://rinsly.com/en/contest/privacy',
+      'Open https://rinsly.com/en/contest/confirm?token=xyz\nPrivacy: https://rinsly.com/en/contest/privacy\n\nBakkerij\nbakkerij.nl\nAda',
     )
     expect(en.text).not.toMatch(/newsletter|partnerprogramma|marketing/i)
   })
@@ -109,5 +115,41 @@ describe('confirm link fragment (Security F1 / L-2)', () => {
     expect(contestTokenFromHash('#token=a%20b')).toBe('a b')
     expect(contestTokenFromHash('')).toBe('')
     expect(contestTokenFromHash('#other=1')).toBe('')
+  })
+})
+
+describe('confirm mail shows what is being confirmed (Security M-4)', () => {
+  const tokens = {
+    link: 'https://rinsly.com/nl/prijsvraag/bevestigen#token=t',
+    privacyLink: 'https://rinsly.com/nl/prijsvraag/privacy',
+    company: 'Bakkerij Voorbeeld',
+    website: 'https://www.bakkerij-voorbeeld.nl',
+    name: 'Echte Eigenaar',
+  }
+
+  it('fills {company}, {website} and {name} where the template puts them', () => {
+    const mail = renderVerifyEmail(
+      { subject: 'Bevestig {company}', body: 'U bevestigt {company} ({website}), contact {name}.\n{link}' },
+      tokens,
+    )
+    expect(mail.subject).toBe('Bevestig Bakkerij Voorbeeld')
+    expect(mail.text).toBe(
+      'U bevestigt Bakkerij Voorbeeld (https://www.bakkerij-voorbeeld.nl), contact Echte Eigenaar.\nhttps://rinsly.com/nl/prijsvraag/bevestigen#token=t',
+    )
+  })
+
+  it('appends the three values when the template forgot all placeholders: a blind confirm mail cannot go out', () => {
+    const mail = renderVerifyEmail({ subject: 's', body: 'Open {link}' }, tokens)
+    expect(mail.text).toBe(
+      'Open https://rinsly.com/nl/prijsvraag/bevestigen#token=t\n\nBakkerij Voorbeeld\nhttps://www.bakkerij-voorbeeld.nl\nEchte Eigenaar',
+    )
+  })
+
+  it('flattens entrant text to one line and never expands placeholders inside it', () => {
+    const mail = renderVerifyEmail(
+      { subject: 's', body: '{company} / {name}' },
+      { ...tokens, company: 'Evil\r\nBcc: x@y.nl\n{link}', name: '{privacy-link}' },
+    )
+    expect(mail.text).toBe('Evil Bcc: x@y.nl {link} / {privacy-link}')
   })
 })
