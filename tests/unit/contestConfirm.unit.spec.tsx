@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-/* eslint-disable @typescript-eslint/no-confusing-void-expression, @typescript-eslint/no-base-to-string -- test file */
+/* eslint-disable @typescript-eslint/no-confusing-void-expression, @typescript-eslint/no-base-to-string, @typescript-eslint/no-non-null-assertion, @typescript-eslint/no-unnecessary-type-assertion -- test file */
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
@@ -52,7 +52,7 @@ const reply = (body: unknown) => Promise.resolve(new Response(JSON.stringify(bod
 function api(details: unknown = { ok: true, result: 'ok', entry: DETAILS }, verify: unknown = { ok: true, result: 'ok' }) {
   return vi.fn((url: string) => reply(url.endsWith('/details') ? details : verify))
 }
-const calls = (fetchMock: ReturnType<typeof api>) =>
+const calls = (fetchMock: { mock: { calls: unknown[][] } }) =>
   fetchMock.mock.calls.map((call) => call as unknown as [string, RequestInit])
 
 describe('ContestConfirm (static-export confirm page, Security F1 / L-2 / M-4)', () => {
@@ -191,5 +191,106 @@ describe('ContestConfirm (static-export confirm page, Security F1 / L-2 / M-4)',
     await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false))
     fireEvent.click(button)
     await waitFor(() => expect(screen.getByText('Niet geldig')).toBeTruthy())
+  })
+
+  describe('round 6 (Bugbot): state is per token, also on hashchange', () => {
+    const DETAILS_B = { company: 'Tweede BV', website: 'https://tweede.nl', name: 'Tweede Persoon' }
+    /** details/verify answered per token, so the two links can be told apart. */
+    function perToken(outcomes: Record<string, { details: unknown; verify: unknown }>) {
+      return vi.fn((url: string, init: RequestInit) => {
+        const token = (JSON.parse(String(init.body)) as { token: string }).token
+        const out = outcomes[token]!
+        return reply(url.endsWith('/details') ? out.details : out.verify)
+      })
+    }
+    const goTo = async (hash: string) => {
+      await act(async () => {
+        window.location.hash = hash
+        await Promise.resolve()
+      })
+    }
+
+    it('after a confirmed link, a later token starts from a clean confirm view and can be confirmed on its own', async () => {
+      window.location.hash = '#token=first'
+      const fetchMock = perToken({
+        first: { details: { ok: true, result: 'ok', entry: DETAILS }, verify: { ok: true, result: 'ok' } },
+        second: { details: { ok: true, result: 'ok', entry: DETAILS_B }, verify: { ok: true, result: 'ok' } },
+      })
+      vi.stubGlobal('fetch', fetchMock)
+      const ContestConfirm = await load('')
+      hydrate(<ContestConfirm copy={copy} />)
+      await screen.findByTestId('contest-confirm-details')
+      const button = screen.getByRole('button', { name: 'Bevestig mijn inzending' })
+      await waitFor(() => expect((button as HTMLButtonElement).disabled).toBe(false))
+      fireEvent.click(button)
+      await waitFor(() => expect(screen.getByText('Bevestigd')).toBeTruthy())
+
+      await goTo('#token=second')
+      // Not stuck on 'Bevestigd': the second link gets its own lookup and its own details.
+      const details = await screen.findByText('Tweede BV')
+      expect(details).toBeTruthy()
+      expect(screen.queryByText('Bevestigd')).toBeNull()
+      expect(screen.queryByText('Bakkerij Voorbeeld')).toBeNull()
+      const second = screen.getByRole('button', { name: 'Bevestig mijn inzending' })
+      await waitFor(() => expect((second as HTMLButtonElement).disabled).toBe(false))
+      fireEvent.click(second)
+      await waitFor(() => expect(screen.getByText('Bevestigd')).toBeTruthy())
+      const posted = calls(fetchMock).map(([url, init]) => [url, (JSON.parse(String(init.body)) as { token: string }).token])
+      expect(posted).toEqual([
+        ['/api/actie-inzending/details', 'first'],
+        ['/api/actie-inzending/bevestigen', 'first'],
+        ['/api/actie-inzending/details', 'second'],
+        ['/api/actie-inzending/bevestigen', 'second'],
+      ])
+    })
+
+    it('an invalid first link does not make a valid later link look invalid', async () => {
+      window.location.hash = '#token=dead'
+      vi.stubGlobal(
+        'fetch',
+        perToken({
+          dead: { details: { ok: true, result: 'invalid' }, verify: { ok: true, result: 'invalid' } },
+          live: { details: { ok: true, result: 'ok', entry: DETAILS }, verify: { ok: true, result: 'ok' } },
+        }),
+      )
+      const ContestConfirm = await load('')
+      hydrate(<ContestConfirm copy={copy} />)
+      await waitFor(() => expect(screen.getByText('Niet geldig')).toBeTruthy())
+      await goTo('#token=live')
+      await screen.findByTestId('contest-confirm-details')
+      expect(screen.queryByText('Niet geldig')).toBeNull()
+    })
+
+    it('a slow answer for the old token is dropped once the fragment changed', async () => {
+      window.location.hash = '#token=slow'
+      let release!: () => void
+      const gate = new Promise<void>((resolve) => {
+        release = resolve
+      })
+      const fetchMock = vi.fn(async (url: string, init: RequestInit) => {
+        const token = (JSON.parse(String(init.body)) as { token: string }).token
+        if (token === 'slow') await gate
+        return new Response(
+          JSON.stringify(
+            url.endsWith('/details')
+              ? { ok: true, result: 'ok', entry: token === 'slow' ? DETAILS : DETAILS_B }
+              : { ok: true, result: 'ok' },
+          ),
+          { status: 200 },
+        )
+      })
+      vi.stubGlobal('fetch', fetchMock)
+      const ContestConfirm = await load('')
+      hydrate(<ContestConfirm copy={copy} />)
+      await goTo('#token=fast')
+      await screen.findByText('Tweede BV')
+      await act(async () => {
+        release()
+        await gate
+      })
+      // The old token's details arrived late and must not replace the new ones.
+      expect(screen.queryByText('Bakkerij Voorbeeld')).toBeNull()
+      expect(screen.getByText('Tweede BV')).toBeTruthy()
+    })
   })
 })

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
 import { publicString } from '@/lib/env'
 import { contestDisplayValue, contestTokenFromHash, type ContestVerifyPageCopy } from '@/lib/contestVerify'
@@ -50,9 +50,26 @@ const serverHash = () => null
 export function ContestConfirm({ copy }: { copy: ContestVerifyPageCopy }) {
   const hash = useSyncExternalStore(subscribeHash, readHash, serverHash)
   const token = hash === null ? null : contestTokenFromHash(hash)
-  const [outcome, setOutcome] = useState<'ok' | 'invalid' | null>(null)
-  const [busy, setBusy] = useState(false)
-  const [details, setDetails] = useState<Details | null>(null)
+  // All per-token state lives under the token it belongs to (Bugbot round 6):
+  // when the fragment changes (hashchange, pasted second link) the old
+  // outcome, details and busy flag stop applying, so a later token starts
+  // from a clean 'confirm' view and never inherits 'ok' / 'invalid'.
+  type View = { token: string | null; outcome: 'ok' | 'invalid' | null; busy: boolean; details: Details | null }
+  const [state, setState] = useState<View>({ token: null, outcome: null, busy: false, details: null })
+  const tokenRef = useRef(token)
+  useEffect(() => {
+    tokenRef.current = token
+  }, [token])
+  const current = state.token === token ? state : { token, outcome: null, busy: false, details: null }
+  const { outcome, busy, details } = current
+  // Updates from a request that belongs to an older token are dropped.
+  const apply = (forToken: string, patch: Partial<Omit<View, 'token'>>) => {
+    if (tokenRef.current !== forToken) return
+    setState((prev) => ({
+      ...(prev.token === forToken ? prev : { token: forToken, outcome: null, busy: false, details: null }),
+      ...patch,
+    }))
+  }
 
   // Security M-4: show WHAT is being confirmed before the button works. The
   // static page cannot contain the data, so ask the API with the token. The
@@ -70,35 +87,36 @@ export function ContestConfirm({ copy }: { copy: ContestVerifyPageCopy }) {
         const body: unknown = await res.json()
         const found = res.ok ? readDetails(body) : null
         if (life.cancelled) return
-        if (found) setDetails(found)
-        else setOutcome('invalid')
+        if (found) apply(token, { details: found })
+        else apply(token, { outcome: 'invalid' })
       } catch {
-        if (!life.cancelled) setOutcome('invalid')
+        if (!life.cancelled) apply(token, { outcome: 'invalid' })
       }
     })()
     return () => {
       life.cancelled = true
     }
+    // `apply` only reads refs and the setter: it is stable in effect.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token])
 
   async function onSubmit(event: React.SyntheticEvent<HTMLFormElement>) {
     event.preventDefault()
-    if (busy || !token) return
-    setBusy(true)
+    if (busy || !token || !details) return
+    const forToken = token
+    apply(forToken, { busy: true })
     try {
       const res = await fetch(`${API_BASE}${CONTEST_VERIFY_PATH}`, {
         method: 'POST',
         headers: { 'content-type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ token }),
+        body: JSON.stringify({ token: forToken }),
       })
       const body: unknown = await res.json()
       const result =
         body && typeof body === 'object' && 'result' in body ? body.result : undefined
-      setOutcome(res.ok && result === 'ok' ? 'ok' : 'invalid')
+      apply(forToken, { outcome: res.ok && result === 'ok' ? 'ok' : 'invalid', busy: false })
     } catch {
-      setOutcome('invalid')
-    } finally {
-      setBusy(false)
+      apply(forToken, { outcome: 'invalid', busy: false })
     }
   }
 
