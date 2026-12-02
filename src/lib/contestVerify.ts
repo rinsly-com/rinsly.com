@@ -242,21 +242,32 @@ export const CONTEST_MAIL_DEFAULT_SUBJECT: Record<ContestLocale, string> = {
 
 const ALLOWED_CONTACT = 'contact@rinsly.com'
 const KEEP_MARK = '\uE000'
+/**
+ * The company's own address, only as a whole word: not after a word character,
+ * `.`, `+` or `-` (xcontact@…), and not followed by more domain
+ * (contact@rinsly.com.au, contact@rinsly.community, contact@rinsly.com-x). A
+ * sentence-ending full stop is fine ("Mail contact@rinsly.com."): only a dot
+ * followed by a word character continues the domain.
+ */
+const ALLOWED_CONTACT_RE = /(?<![\w.+-])contact@rinsly\.com(?![\w-]|\.[\w-])/gi
+/** `scheme:payload` text some mail clients turn into a link or a call. */
+const ACTIVE_SCHEME_RE = /\b(?:tel|javascript|vbscript|data|mailto|sms|file):\S+/gi
 
 /**
  * CMS prose for the confirm mail (intro, outro, subject). Nothing in it can be
  * a link or a placeholder (Security round 6, NEW-M1): `{…}` placeholders are
  * removed, NFKC first, invisible format characters out, then scheme URLs,
- * `www.`, IPs, bare domains and `@` out. Only the company's own
- * contact@rinsly.com address survives. Line breaks are kept (paragraphs).
+ * `www.`, IPs, bare domains, `tel:` / `javascript:` / `data:` text and `@`
+ * out. Only the company's own contact@rinsly.com address survives, as a
+ * whole word. Line breaks are kept (paragraphs).
  */
 export function contestMailProse(value: string, max = 2000): string {
   let text = value.normalize('NFKC').replace(/\uE000/g, '').replace(FORMAT_CHARS, '')
   text = text.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u2028\u2029\t]/g, ' ')
   for (let i = 0; i < 4; i++) text = text.replace(/\{[^{}]*\}/g, '')
   text = text.replace(/[{}]/g, '')
-  text = text.replace(/contact@rinsly\.com/gi, KEEP_MARK)
-  text = text.replace(URL_LIKE, ' ').replace(/@/g, ' ')
+  text = text.replace(ALLOWED_CONTACT_RE, KEEP_MARK)
+  text = text.replace(URL_LIKE, ' ').replace(ACTIVE_SCHEME_RE, ' ').replace(/@/g, ' ')
   text = text.split(KEEP_MARK).join(ALLOWED_CONTACT)
   return text
     .split('\n')
