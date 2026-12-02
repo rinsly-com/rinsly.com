@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion -- test file */
 import { describe, expect, it } from 'vitest'
 
 import { CONTEST_WINDOW } from '../../src/lib/contestSlugs'
@@ -62,7 +63,7 @@ describe('CMS copy mapping (Marketeer keys)', () => {
     expect(page.confirm.confirmLabel).toBe('OK')
   })
 
-  it('substitutes {link} and {privacy-link} in the service mail, per locale', () => {
+  it('builds the service mail in code, per locale: intro, label + details, link, outro, privacy link', () => {
     const origin = 'https://rinsly.com'
     expect(contestPrivacyAbsoluteUrl(origin, 'nl')).toBe(
       'https://rinsly.com/nl/prijsvraag/privacy',
@@ -72,29 +73,30 @@ describe('CMS copy mapping (Marketeer keys)', () => {
     )
 
     const nl = renderVerifyEmail(
+      { subject: 'Bevestig uw inzending', body: 'Hallo.', outro: 'Met vriendelijke groet, Rinsly' },
       {
-        subject: 'Bevestig {link}',
-        body: 'Open {link}\nPrivacy: {privacy-link}',
-      },
-      {
-        link: 'https://rinsly.com/nl/prijsvraag/bevestigen?token=abc',
+        link: 'https://rinsly.com/nl/prijsvraag/bevestigen#token=abc',
         privacyLink: contestPrivacyAbsoluteUrl(origin, 'nl'),
         company: 'Bakkerij',
         website: 'https://www.bakkerij.nl/pad?x=1',
         name: 'Ada',
       },
     )
-    expect(nl.subject).toBe('Bevestig https://rinsly.com/nl/prijsvraag/bevestigen?token=abc')
+    expect(nl.subject).toBe('Bevestig uw inzending')
     expect(nl.text).toBe(
-      'Open https://rinsly.com/nl/prijsvraag/bevestigen?token=abc\nPrivacy: https://rinsly.com/nl/prijsvraag/privacy\n\nDoor u ingevuld, niet gecontroleerd door Rinsly:\nBakkerij\nwww[.]bakkerij[.]nl\nAda',
+      [
+        'Hallo.',
+        'Door u ingevuld, niet gecontroleerd door Rinsly:\nBedrijf: Bakkerij\nWebsite: www[.]bakkerij[.]nl\nContactpersoon: Ada',
+        'https://rinsly.com/nl/prijsvraag/bevestigen#token=abc',
+        'Met vriendelijke groet, Rinsly',
+        'Privacy: https://rinsly.com/nl/prijsvraag/privacy',
+      ].join('\n\n'),
     )
-    expect(nl.text).not.toContain('{link}')
-    expect(nl.text).not.toContain('{privacy-link}')
 
     const en = renderVerifyEmail(
-      { subject: 'Confirm', body: 'Open {link}\nPrivacy: {privacy-link}' },
+      { subject: '', body: 'Hello.' },
       {
-        link: 'https://rinsly.com/en/contest/confirm?token=xyz',
+        link: 'https://rinsly.com/en/contest/confirm#token=xyz',
         privacyLink: contestPrivacyAbsoluteUrl(origin, 'en'),
         locale: 'en',
         company: 'Bakkerij',
@@ -102,8 +104,15 @@ describe('CMS copy mapping (Marketeer keys)', () => {
         name: 'Ada',
       },
     )
+    // Empty subject: the code default for the locale. No outro: no empty paragraph.
+    expect(en.subject).toBe('Confirm your contest entry')
     expect(en.text).toBe(
-      'Open https://rinsly.com/en/contest/confirm?token=xyz\nPrivacy: https://rinsly.com/en/contest/privacy\n\nEntered by you, not checked by Rinsly:\nBakkerij\nwww[.]bakkerij[.]nl\nAda',
+      [
+        'Hello.',
+        'Entered by you, not checked by Rinsly:\nCompany: Bakkerij\nWebsite: www[.]bakkerij[.]nl\nContact person: Ada',
+        'https://rinsly.com/en/contest/confirm#token=xyz',
+        'Privacy: https://rinsly.com/en/contest/privacy',
+      ].join('\n\n'),
     )
     expect(en.text).not.toMatch(/newsletter|partnerprogramma|marketing/i)
   })
@@ -133,43 +142,30 @@ describe('confirm mail shows what is being confirmed (Security M-4)', () => {
   }
   const LABEL_NL = 'Door u ingevuld, niet gecontroleerd door Rinsly'
 
-  it('fills {company}, {website} and {name} where the template puts them, with the label above the block', () => {
-    const mail = renderVerifyEmail(
-      { subject: 'Bevestig {company}', body: 'Hallo.\nU bevestigt {company} ({website}), contact {name}.\n{link}' },
-      tokens,
-    )
-    expect(mail.subject).toBe('Bevestig Bakkerij Voorbeeld')
-    expect(mail.text).toBe(
-      `Hallo.\n${LABEL_NL}:\nU bevestigt Bakkerij Voorbeeld (www[.]bakkerij-voorbeeld[.]nl), contact Echte Eigenaar.\nhttps://rinsly.com/nl/prijsvraag/bevestigen#token=t`,
-    )
+  it('puts the label, the details and then the link in code, whatever the CMS text says', () => {
+    const mail = renderVerifyEmail({ subject: 'Bevestig', body: 'Hallo.\nU bevestigt het volgende.' }, tokens)
+    expect(mail.text.split('\n\n')).toEqual([
+      'Hallo.\nU bevestigt het volgende.',
+      `${LABEL_NL}:\nBedrijf: Bakkerij Voorbeeld\nWebsite: www[.]bakkerij-voorbeeld[.]nl\nContactpersoon: Echte Eigenaar`,
+      'https://rinsly.com/nl/prijsvraag/bevestigen#token=t',
+      'Privacy: https://rinsly.com/nl/prijsvraag/privacy',
+    ])
   })
 
-  it('a template can place the label itself with {entered-label}', () => {
-    const mail = renderVerifyEmail(
-      { subject: 's', body: '{company} / {website} / {name}\n{entered-label}' },
-      { ...tokens, locale: 'en' },
-    )
-    expect(mail.text).toBe(
-      'Bakkerij Voorbeeld / www[.]bakkerij-voorbeeld[.]nl / Echte Eigenaar\nEntered by you, not checked by Rinsly',
-    )
-  })
-
-  it('appends label and the three values when the template forgot all placeholders: a blind confirm mail cannot go out', () => {
-    const mail = renderVerifyEmail({ subject: 's', body: 'Open {link}' }, tokens)
-    expect(mail.text).toBe(
-      `Open https://rinsly.com/nl/prijsvraag/bevestigen#token=t\n\n${LABEL_NL}:\nBakkerij Voorbeeld\nwww[.]bakkerij-voorbeeld[.]nl\nEchte Eigenaar`,
-    )
-    // Details only in the subject does not count: the body still gets the block.
-    const subjectOnly = renderVerifyEmail({ subject: '{company}', body: 'Open {link}' }, tokens)
-    expect(subjectOnly.text).toContain(`${LABEL_NL}:\nBakkerij Voorbeeld`)
+  it('a CMS body with no text at all still yields label, details and link (a blind confirm mail cannot go out)', () => {
+    const mail = renderVerifyEmail({ subject: '{company}', body: '{link}' }, tokens)
+    expect(mail.subject).toBe('Bevestig uw inzending voor de prijsvraag')
+    expect(mail.text.startsWith(`${LABEL_NL}:\n`)).toBe(true)
+    expect(mail.text).toContain('https://rinsly.com/nl/prijsvraag/bevestigen#token=t')
   })
 
   it('flattens entrant text to one line and never expands placeholders inside it', () => {
     const mail = renderVerifyEmail(
-      { subject: 's', body: '{company} / {name}' },
+      { subject: 's', body: 'x' },
       { ...tokens, company: 'Evil\r\nBcc: x\n{link}', name: '{privacy-link}' },
     )
-    expect(mail.text).toBe(`${LABEL_NL}:\nEvil Bcc: x {link} / {privacy-link}`)
+    expect(mail.text).toContain(`${LABEL_NL}:\nBedrijf: Evil Bcc: x {link}\nWebsite: `)
+    expect(mail.text).toContain('Contactpersoon: {privacy-link}')
   })
 })
 
@@ -181,7 +177,7 @@ describe('entrant text in the confirm mail is not a phishing channel (Security M
     website: 'https://www.bakkerij.nl/',
     name: 'Ada',
   }
-  const copy = { subject: 's', body: '{company} / {website} / {name}\n{link}' }
+  const copy = { subject: 's', body: 'x' }
 
   it("Security's probe payload: the relayed phishing text cannot carry a link or the address", () => {
     const mail = renderVerifyEmail(copy, {
@@ -196,7 +192,7 @@ describe('entrant text in the confirm mail is not a phishing channel (Security M
     expect(mail.text).not.toMatch(/https?:\/\/(?!rinsly\.com)/)
     expect(mail.text).toContain('rinsly-herstel[.]example')
     // The company text is cut at 80 characters.
-    const shownCompany = mail.text.split('Rinsly:\n')[1].split(' / ')[0]
+    const shownCompany = /Bedrijf: (.*)\n/.exec(mail.text)![1]
     expect(shownCompany.length).toBeLessThanOrEqual(80)
   })
 
@@ -236,10 +232,9 @@ describe('entrant text in the confirm mail is not a phishing channel (Security M
 
   it('caps company and name at 80 characters', () => {
     expect(contestMailText('a'.repeat(200))).toHaveLength(80)
-    const mail = renderVerifyEmail({ subject: 's', body: '{company}|{name}' }, { ...base, company: 'c'.repeat(200), name: 'n'.repeat(200) })
-    const [c, n] = mail.text.split(':\n')[1].split('|')
-    expect(c).toHaveLength(80)
-    expect(n).toHaveLength(80)
+    const mail = renderVerifyEmail(copy, { ...base, company: 'c'.repeat(200), name: 'n'.repeat(200) })
+    expect(/Bedrijf: (.*)\n/.exec(mail.text)![1]).toHaveLength(80)
+    expect(/Contactpersoon: (.*)\n/.exec(mail.text)![1]).toHaveLength(80)
   })
 
   it('strips bidi controls and zero-width characters', () => {

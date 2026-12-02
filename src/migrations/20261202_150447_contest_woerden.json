@@ -5351,6 +5351,13 @@
           "notNull": false,
           "autoincrement": false
         },
+        "verify_email_outro": {
+          "name": "verify_email_outro",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "share_title": {
           "name": "share_title",
           "type": "text",
@@ -10835,6 +10842,13 @@
         },
         "verify_email_body": {
           "name": "verify_email_body",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "verify_email_outro": {
+          "name": "verify_email_outro",
           "type": "text",
           "primaryKey": false,
           "notNull": false,

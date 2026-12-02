@@ -74,7 +74,14 @@ export async function hashContestVerifyToken(token: string, secret: string): Pro
   return hex(mac)
 }
 
-export type ContestVerifyEmailCopy = { subject: string; body: string }
+/**
+ * CMS copy for the confirm mail: plain prose only (Security round 6, NEW-M1).
+ * `body` is the intro (above the entry details and the link), `outro` the
+ * closing text (below the link). Nothing from the CMS is interpolated: the
+ * confirm link, the "entered by you" label, the details and the privacy link
+ * are built in code, so a CMS editor cannot redirect or negate them.
+ */
+export type ContestVerifyEmailCopy = { subject: string; body: string; outro?: string }
 
 export type MessagePair = { title: string; text: string }
 
@@ -116,7 +123,8 @@ export const CONTEST_VERIFY_COPY_PLACEHOLDER: {
   },
   email: {
     subject: '[PLACEHOLDER] Confirm your contest entry',
-    body: '[PLACEHOLDER] You are confirming this entry: {company} ({website}), contact {name}. Not you or not right? Ignore this mail.\nConfirm by opening this link:\n{link}',
+    body: '[PLACEHOLDER] You are confirming this entry. Not you or not right? Ignore this mail.',
+    outro: '',
   },
 }
 
@@ -220,56 +228,85 @@ export type ContestMailTokens = {
   locale?: ContestLocale
 }
 
-const DETAIL_PLACEHOLDERS = ['{company}', '{website}', '{name}'] as const
+/** Code-owned lines of the details block. DRAFT wording (Marketeer to review). */
+export const CONTEST_MAIL_DETAIL_LABELS: Record<ContestLocale, { company: string; website: string; name: string }> = {
+  nl: { company: 'Bedrijf', website: 'Website', name: 'Contactpersoon' },
+  en: { company: 'Company', website: 'Website', name: 'Contact person' },
+}
+
+/** Subject used when the CMS subject is empty (or empty after cleaning). DRAFT, Marketeer to review. */
+export const CONTEST_MAIL_DEFAULT_SUBJECT: Record<ContestLocale, string> = {
+  nl: 'Bevestig uw inzending voor de prijsvraag',
+  en: 'Confirm your contest entry',
+}
+
+const ALLOWED_CONTACT = 'contact@rinsly.com'
+const KEEP_MARK = '\uE000'
 
 /**
- * `{link}`, `{privacy-link}` and, so the owner sees WHAT is being confirmed
- * (Security M-4), `{company}`, `{website}`, `{name}`. In the mail the website
- * is its host only, company and name are capped, stripped of URL-like text and
- * `@`, and everything is cleaned of bidi/zero-width characters (M-5). The
- * block is headed by `CONTEST_MAIL_ENTERED_LABEL`: a template that uses
- * `{entered-label}` places it itself, otherwise it is inserted on the line
- * above the first line that uses a detail placeholder. If the CMS template
- * uses none of the three detail placeholders they are appended under the
- * label, so a template that forgets them can never send a blind confirm mail.
+ * CMS prose for the confirm mail (intro, outro, subject). Nothing in it can be
+ * a link or a placeholder (Security round 6, NEW-M1): `{…}` placeholders are
+ * removed, NFKC first, invisible format characters out, then scheme URLs,
+ * `www.`, IPs, bare domains and `@` out. Only the company's own
+ * contact@rinsly.com address survives. Line breaks are kept (paragraphs).
+ */
+export function contestMailProse(value: string, max = 2000): string {
+  let text = value.normalize('NFKC').replace(/\uE000/g, '').replace(FORMAT_CHARS, '')
+  text = text.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f\u2028\u2029\t]/g, ' ')
+  for (let i = 0; i < 4; i++) text = text.replace(/\{[^{}]*\}/g, '')
+  text = text.replace(/[{}]/g, '')
+  text = text.replace(/contact@rinsly\.com/gi, KEEP_MARK)
+  text = text.replace(URL_LIKE, ' ').replace(/@/g, ' ')
+  text = text.split(KEEP_MARK).join(ALLOWED_CONTACT)
+  return text
+    .split('\n')
+    .map((line) => line.replace(/[ ]{2,}/g, ' ').trim())
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+    .slice(0, max)
+    .trim()
+}
+
+/** The subject: the cleaned CMS value on one line, or the code default. */
+export function contestMailSubjectLine(value: string, locale: ContestLocale): string {
+  const line = contestMailProse(value, 200).replace(/\s+/g, ' ').trim()
+  return line || CONTEST_MAIL_DEFAULT_SUBJECT[locale]
+}
+
+/**
+ * The confirm mail, built in code (Security M-4, M-5, round 6 NEW-M1):
+ *
+ *   <CMS intro: plain prose>
+ *   <label>:                       fixed, per locale
+ *   <company / host / name lines>  from the entry, sanitised
+ *   <confirm link>                 own paragraph
+ *   <CMS outro: plain prose>
+ *   Privacy: <privacy link>
+ *
+ * Nothing from the CMS is interpolated, so no template can move, wrap or drop
+ * the link, the label or the details; the CMS texts never touch the link.
  */
 export function renderVerifyEmail(
   copy: ContestVerifyEmailCopy,
   tokens: ContestMailTokens,
 ): { subject: string; text: string } {
-  const company = contestMailText(tokens.company)
-  const website = contestMailHost(tokens.website)
-  const name = contestMailText(tokens.name)
-  const label = CONTEST_MAIL_ENTERED_LABEL[tokens.locale ?? 'nl']
-  // One pass: an entrant's text that looks like a placeholder is never expanded again.
-  const values: Record<string, string> = {
-    company,
-    website,
-    name,
-    link: tokens.link,
-    'privacy-link': tokens.privacyLink,
-    'entered-label': label,
-  }
-  const replace = (value: string) =>
-    value.replace(
-      /\{(company|website|name|link|privacy-link|entered-label)\}/g,
-      (_m, key: string) => values[key] ?? '',
-    )
-  const bodyHasDetails = DETAIL_PLACEHOLDERS.some((token) => copy.body.includes(token))
-  const bodyHasLabel = copy.body.includes('{entered-label}')
-  let body = copy.body
-  if (bodyHasDetails && !bodyHasLabel) {
-    const lines = body.split('\n')
-    const at = lines.findIndex((line) => DETAIL_PLACEHOLDERS.some((token) => line.includes(token)))
-    lines.splice(at, 0, '{entered-label}:')
-    body = lines.join('\n')
-  }
-  let text = replace(body)
-  if (!bodyHasDetails) {
-    // The body forgot the details: they are appended, always under the label.
-    text += `\n\n${bodyHasLabel ? '' : `${label}:\n`}${company}\n${website}\n${name}`
-  }
-  return { subject: replace(copy.subject), text }
+  const locale = tokens.locale ?? 'nl'
+  const labels = CONTEST_MAIL_DETAIL_LABELS[locale]
+  const block = [
+    `${CONTEST_MAIL_ENTERED_LABEL[locale]}:`,
+    `${labels.company}: ${contestMailText(tokens.company)}`,
+    `${labels.website}: ${contestMailHost(tokens.website)}`,
+    `${labels.name}: ${contestMailText(tokens.name)}`,
+  ].join('\n')
+  const parts = [
+    contestMailProse(copy.body),
+    block,
+    tokens.link,
+    contestMailProse(copy.outro ?? ''),
+    `Privacy: ${tokens.privacyLink}`,
+  ].filter((part) => part !== '')
+  return { subject: contestMailSubjectLine(copy.subject, locale), text: parts.join('\n\n') }
 }
 
 export type MessagePairInput = { title?: string | null; text?: string | null }
@@ -333,6 +370,7 @@ export function verifyEmailCopyFromBlock(
   return {
     subject: src.subject?.trim() || CONTEST_VERIFY_COPY_PLACEHOLDER.email.subject,
     body: src.body?.trim() || CONTEST_VERIFY_COPY_PLACEHOLDER.email.body,
+    outro: src.outro?.trim() || '',
   }
 }
 

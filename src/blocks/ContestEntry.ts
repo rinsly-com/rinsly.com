@@ -1,5 +1,7 @@
 import type { Block } from 'payload'
 
+import { adminFieldOnly } from '@rinsly-com/site-core/access'
+
 import { anchor, t, text, textarea } from './product/fields'
 
 /**
@@ -205,20 +207,22 @@ export const contestEntryBlock: Block = {
       name: 'verifyEmail',
       label: t('Verification e-mail', 'Bevestigingsmail'),
       type: 'group',
+      // Admins only (Security round 6, NEW-M1). The content endpoint is not
+      // affected: it runs as a service (Cloudflare Access + signed request) and
+      // writes with overrideAccess, never as an editor user.
+      access: { update: adminFieldOnly },
       admin: {
         description: t(
-          'Service message only: no marketing copy or links beyond the contest. Use {link} for the confirm URL, {privacy-link} for the locale privacy page and {company} {website} {name} for the entry being confirmed (so the owner sees what they confirm; if none is used the three values are appended). Sender is noreply@rinsly.com via the existing EMAIL (Cloudflare Email Sending) binding.',
-          'Alleen een servicebericht: geen marketingtekst of links buiten de prijsvraag. Gebruik {link} voor de bevestigings-URL, {privacy-link} voor de privacy-pagina in deze taal en {company} {website} {name} voor de inzending die wordt bevestigd (zodat de eigenaar ziet wat hij bevestigt; ontbreken ze alle drie, dan worden de drie waarden toegevoegd). Afzender is noreply@rinsly.com via de bestaande EMAIL-binding (Cloudflare Email Sending).',
+          'Plain text only. The confirm link, the fixed line “Entered by you, not checked by Rinsly”, the entry details and the privacy link are added by the code, in that order: your intro, the line and details, the confirm link, your outro, the privacy link. Placeholders such as {link} or {company} do nothing and are removed, and web addresses and e-mail addresses (except contact@rinsly.com) are removed from the texts. Sender is noreply@rinsly.com via the existing EMAIL (Cloudflare Email Sending) binding.',
+          'Alleen platte tekst. De bevestigingslink, de vaste regel “Door u ingevuld, niet gecontroleerd door Rinsly”, de gegevens van de inzending en de privacylink worden door de code toegevoegd, in deze volgorde: uw intro, de regel en de gegevens, de bevestigingslink, uw afsluiting, de privacylink. Plaatshouders zoals {link} of {company} doen niets en worden verwijderd, en webadressen en e-mailadressen (behalve contact@rinsly.com) worden uit de teksten gehaald. Afzender is noreply@rinsly.com via de bestaande EMAIL-binding (Cloudflare Email Sending).',
         ),
       },
       fields: [
-        text('subject', 'Subject', 'Onderwerp', { required: true }),
-        textarea(
-          'body',
-          'Body (use {link} for the confirm URL and {privacy-link} for the privacy page)',
-          'Tekst (gebruik {link} voor de bevestigings-URL en {privacy-link} voor de privacy-pagina)',
-          { required: true },
-        ),
+        text('subject', 'Subject (plain text)', 'Onderwerp (platte tekst)', { required: true }),
+        textarea('body', 'Intro (above the entry details and the link)', 'Intro (boven de gegevens en de link)', {
+          required: true,
+        }),
+        textarea('outro', 'Outro (below the link)', 'Afsluiting (onder de link)'),
       ],
     },
     {
