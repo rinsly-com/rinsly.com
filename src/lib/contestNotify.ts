@@ -7,7 +7,6 @@ import {
   contestMailSubject,
   contestNotificationText,
 } from './contestWoerden'
-import { isPendingEntry } from './contestVerify'
 
 export type VerifiedRow = {
   id: number | string
@@ -34,27 +33,42 @@ export async function notifyContestVerified(payload: Payload, row: VerifiedRow):
     contestNotificationText({ bedrijfsnaam: row.bedrijfsnaam }),
   )
   try {
-    const claims = await payload.find({
+    // Only already-verified claims for this KvK: unverified junk claims cannot
+    // push a verified one out of the window (Security round 6, NEW-M2). The row
+    // itself is verified too, so one extra is asked for and self is dropped in
+    // code (no `id not_equals`, which not every query layer supports): at most
+    // 10 other ids. The total of all claims is read from a second one-row find.
+    const found = await payload.find({
       collection: 'actie-inzendingen',
       where: {
         and: [
           { actie: { equals: CONTEST_WOERDEN_KEY } },
           { kvkNummer: { equals: row.kvkNummer } },
+          { verifiedAt: { exists: true } },
         ],
       },
-      limit: 50,
+      limit: 11,
       depth: 0,
       overrideAccess: true,
     })
-    const otherVerified = claims.docs.filter((doc) => doc.id !== row.id && !isPendingEntry(doc))
-    if (otherVerified.length === 0) return
+    const others = found.docs.filter((doc) => doc.id !== row.id).slice(0, 10)
+    if (others.length === 0) return
+    const claimCount = await payload.find({
+      collection: 'actie-inzendingen',
+      where: {
+        and: [{ actie: { equals: CONTEST_WOERDEN_KEY } }, { kvkNummer: { equals: row.kvkNummer } }],
+      },
+      limit: 1,
+      depth: 0,
+      overrideAccess: true,
+    })
     await send(
       contestConflictSubject(row.kvkNummer),
       contestConflictNoticeText({
         kvkNummer: row.kvkNummer,
         verifiedId: row.id,
-        otherVerifiedIds: otherVerified.map((doc) => doc.id),
-        claimCount: claims.totalDocs,
+        otherVerifiedIds: others.map((doc) => doc.id),
+        claimCount: claimCount.totalDocs,
         emailDomainMismatch: Boolean(row.emailDomainMismatch),
       }),
     )
