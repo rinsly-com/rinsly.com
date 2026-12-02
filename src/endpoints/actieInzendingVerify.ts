@@ -2,13 +2,8 @@ import type { PayloadHandler, PayloadRequest } from 'payload'
 
 import { getRuntime } from '../lib/bindings'
 import { CONTEST_BODY_MAX_BYTES, contestIpHmacSecret } from '../lib/contestIp'
-import {
-  CONTEST_WOERDEN_KEY,
-  contestConflictNoticeText,
-  contestConflictSubject,
-  contestMailSubject,
-  contestNotificationText,
-} from '../lib/contestWoerden'
+import { CONTEST_WOERDEN_KEY } from '../lib/contestWoerden'
+import { notifyContestVerified } from '../lib/contestNotify'
 import { hashContestVerifyToken, isPendingEntry } from '../lib/contestVerify'
 import { asJsonObject } from '../lib/json'
 
@@ -43,8 +38,8 @@ export async function readToken(req: PayloadRequest): Promise<string | null> {
 /**
  * POST /api/actie-inzending/bevestigen — confirm a mailed token (M2).
  * GET of the public confirm page only shows a button; this POST does the work
- * so mail scanners cannot auto-verify. Idempotent: a second POST with the
- * same still-valid token returns the same generic `{ result: 'ok' }`.
+ * so mail scanners cannot auto-verify. The token is single-use (L-2): the confirm
+ * clears its hash, so a second POST or a later /details gets `invalid`.
  */
 export const actieInzendingVerifyHandler: PayloadHandler = async (req: PayloadRequest) => {
   const { env, waitUntil } = await getRuntime()
@@ -72,7 +67,8 @@ export const actieInzendingVerifyHandler: PayloadHandler = async (req: PayloadRe
   if (isPendingEntry(row) && (Number.isNaN(expiresAt) || expiresAt <= now)) {
     return json({ ok: true, result: 'invalid' })
   }
-  if (!isPendingEntry(row)) return json({ ok: true, result: 'ok' })
+  // A confirmed row has no token any more (L-2); one that still has is treated the same.
+  if (!isPendingEntry(row)) return json({ ok: true, result: 'invalid' })
 
   const verifiedAt = new Date(now).toISOString()
   // Conditional update (Security L-1a, CR 4771382772): only this row, still
@@ -90,7 +86,8 @@ export const actieInzendingVerifyHandler: PayloadHandler = async (req: PayloadRe
           { verifyExpiresAt: { greater_than: new Date(now).toISOString() } },
         ],
       },
-      data: { verifiedAt },
+      // The token dies with the confirm (Security L-2): the mailed link stops working.
+      data: { verifiedAt, verifyTokenHash: null },
       overrideAccess: true,
     })
     updated = result.docs.length
@@ -102,77 +99,12 @@ export const actieInzendingVerifyHandler: PayloadHandler = async (req: PayloadRe
     return json({ ok: true, result: 'invalid' })
   }
   if (updated === 0) {
-    // Lost a race: a concurrent verify of the same token (still ok) or a
-    // replace (token hash gone: invalid).
-    const again = await req.payload.find({
-      collection: 'actie-inzendingen',
-      where: {
-        and: [
-          { actie: { equals: CONTEST_WOERDEN_KEY } },
-          { verifyTokenHash: { equals: tokenHash } },
-        ],
-      },
-      limit: 1,
-      depth: 0,
-      overrideAccess: true,
-    })
-    const current = again.docs.at(0)
-    return json({ ok: true, result: current && !isPendingEntry(current) ? 'ok' : 'invalid' })
+    // Lost a race: a concurrent verify of the same token or a replace. Either
+    // way the token hash is gone by now, so the answer is `invalid` (the
+    // winner's own response carries the `ok`).
+    return json({ ok: true, result: 'invalid' })
   }
 
-  waitUntil(notifyVerified(req, row))
+  waitUntil(notifyContestVerified(req.payload, row))
   return json({ ok: true, result: 'ok' })
-}
-
-type VerifiedRow = {
-  id: number | string
-  bedrijfsnaam: string
-  kvkNummer: string
-  emailDomainMismatch?: boolean | null
-}
-
-/** Internal notices (never awaited): the usual one, plus a conflict notice for a second claim. */
-async function notifyVerified(req: PayloadRequest, row: VerifiedRow): Promise<void> {
-  const send = (subject: string, text: string) =>
-    req.payload.sendEmail({ to: 'contact@rinsly.com', subject, text }).catch((err: unknown) => {
-      req.payload.logger.error({
-        msg: '[actie-inzending] notification mail failed',
-        err: err instanceof Error ? err.message : String(err),
-      })
-    })
-  await send(
-    contestMailSubject(row.bedrijfsnaam),
-    contestNotificationText({ bedrijfsnaam: row.bedrijfsnaam }),
-  )
-  try {
-    const claims = await req.payload.find({
-      collection: 'actie-inzendingen',
-      where: {
-        and: [
-          { actie: { equals: CONTEST_WOERDEN_KEY } },
-          { kvkNummer: { equals: row.kvkNummer } },
-        ],
-      },
-      limit: 50,
-      depth: 0,
-      overrideAccess: true,
-    })
-    const otherVerified = claims.docs.filter((doc) => doc.id !== row.id && !isPendingEntry(doc))
-    if (otherVerified.length === 0) return
-    await send(
-      contestConflictSubject(row.kvkNummer),
-      contestConflictNoticeText({
-        kvkNummer: row.kvkNummer,
-        verifiedId: row.id,
-        otherVerifiedIds: otherVerified.map((doc) => doc.id),
-        claimCount: claims.totalDocs,
-        emailDomainMismatch: Boolean(row.emailDomainMismatch),
-      }),
-    )
-  } catch (err) {
-    req.payload.logger.error({
-      msg: '[actie-inzending] conflict check failed',
-      err: err instanceof Error ? err.message : String(err),
-    })
-  }
 }
