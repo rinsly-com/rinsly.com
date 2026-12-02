@@ -55,7 +55,7 @@ export type ContestFormFixture = {
     verifyExpired?: { title: string; text: string }
     verifyConfirm?: { title: string; text: string; confirmLabel: string }
   }
-  verifyEmail?: { subject: string; body: string }
+  verifyEmail?: { subject: string; body: string; outro?: string }
   share?: { title?: string; text?: string; copyLabel?: string; copiedLabel?: string }
   organiser: string
 }
@@ -162,7 +162,9 @@ const placeholderLocale = (locale: Locale): NonNullable<ContestFixture['landing'
     },
     verifyEmail: {
       subject: `${P} bevestig je inzending`,
-      body: `${P} u bevestigt: {company} ({website}), contact {name}.\n{link}`,
+      // Plain prose only (round 6): the link, label, details and privacy link are added by the code.
+      body: `${P} u bevestigt deze inzending`,
+      outro: `${P} niet jij? negeer deze mail`,
     },
     share: {
       title: `${P} bedrijf aanraden`,
