@@ -207,10 +207,15 @@ export const contestEntryBlock: Block = {
       name: 'verifyEmail',
       label: t('Verification e-mail', 'Bevestigingsmail'),
       type: 'group',
-      // Admins only (Security round 6, NEW-M1). The content endpoint is not
-      // affected: it runs as a service (Cloudflare Access + signed request) and
-      // writes with overrideAccess, never as an editor user.
-      access: { update: adminFieldOnly },
+      // Admins only, on create and update (Security round 6 NEW-M1, round 7 L-1).
+      // Update alone left a hole: Pages `create` is open to any editor, so an
+      // editor could create a page (or delete and recreate the landing page) with
+      // their own verifyEmail. The content endpoint is not affected: it runs as a
+      // service (Cloudflare Access + signed request) and writes with
+      // overrideAccess, never as an editor user. Page-level create/delete gating
+      // for the contest page is a follow-up (it would change Pages access for
+      // every editor).
+      access: { create: adminFieldOnly, update: adminFieldOnly },
       admin: {
         description: t(
           'Plain text only. The confirm link, the fixed line “Entered by you, not checked by Rinsly”, the entry details and the privacy link are added by the code, in that order: your intro, the line and details, the confirm link, your outro, the privacy link. Placeholders such as {link} or {company} do nothing and are removed, and web addresses and e-mail addresses (except contact@rinsly.com) are removed from the texts. Sender is noreply@rinsly.com via the existing EMAIL (Cloudflare Email Sending) binding.',
