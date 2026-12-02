@@ -81,6 +81,8 @@ const workerSecretsSchema = z.object({
   PSI_API_KEY: optionalString,
   // Set by Fleet/Yaron as a Worker secret. Never created or assigned here.
   UNSUBSCRIBE_TOKEN_SECRET: optionalString,
+  // Set by Fleet/Yaron as a Worker secret at contest go-live. Never assigned here.
+  CONTEST_IP_HMAC_SECRET: optionalString,
 })
 
 export type WorkerSecrets = z.infer<typeof workerSecretsSchema>
@@ -97,6 +99,7 @@ export function readWorkerSecrets(env: CloudflareEnv): WorkerSecrets {
     PARTNER_TOKEN_SECRET: raw['PARTNER_TOKEN_SECRET'],
     PSI_API_KEY: raw['PSI_API_KEY'],
     UNSUBSCRIBE_TOKEN_SECRET: raw['UNSUBSCRIBE_TOKEN_SECRET'],
+    CONTEST_IP_HMAC_SECRET: raw['CONTEST_IP_HMAC_SECRET'],
   })
   if (!parsed.success) {
     logCaught('[env] worker secrets failed validation', parsed.error)

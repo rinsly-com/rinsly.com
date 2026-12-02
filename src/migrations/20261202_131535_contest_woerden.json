@@ -5127,13 +5127,6 @@
           "notNull": false,
           "autoincrement": false
         },
-        "labels_vestigingsplaats": {
-          "name": "labels_vestigingsplaats",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
         "labels_website": {
           "name": "labels_website",
           "type": "text",
@@ -5318,6 +5311,83 @@
         },
         "block_name": {
           "name": "block_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "verify_email_subject": {
+          "name": "verify_email_subject",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "verify_email_body": {
+          "name": "verify_email_body",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verify_sent_title": {
+          "name": "messages_verify_sent_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verify_sent_text": {
+          "name": "messages_verify_sent_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verified_title": {
+          "name": "messages_verified_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verified_text": {
+          "name": "messages_verified_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verify_expired_title": {
+          "name": "messages_verify_expired_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verify_expired_text": {
+          "name": "messages_verify_expired_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verify_confirm_title": {
+          "name": "messages_verify_confirm_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verify_confirm_text": {
+          "name": "messages_verify_confirm_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verify_confirm_confirm_label": {
+          "name": "messages_verify_confirm_confirm_label",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
@@ -10539,13 +10609,6 @@
           "notNull": false,
           "autoincrement": false
         },
-        "labels_vestigingsplaats": {
-          "name": "labels_vestigingsplaats",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
         "labels_website": {
           "name": "labels_website",
           "type": "text",
@@ -10737,6 +10800,83 @@
         },
         "block_name": {
           "name": "block_name",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "verify_email_subject": {
+          "name": "verify_email_subject",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "verify_email_body": {
+          "name": "verify_email_body",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verify_sent_title": {
+          "name": "messages_verify_sent_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verify_sent_text": {
+          "name": "messages_verify_sent_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verified_title": {
+          "name": "messages_verified_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verified_text": {
+          "name": "messages_verified_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verify_expired_title": {
+          "name": "messages_verify_expired_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verify_expired_text": {
+          "name": "messages_verify_expired_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verify_confirm_title": {
+          "name": "messages_verify_confirm_title",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verify_confirm_text": {
+          "name": "messages_verify_confirm_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "messages_verify_confirm_confirm_label": {
+          "name": "messages_verify_confirm_confirm_label",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
@@ -11683,21 +11823,6 @@
           "notNull": true,
           "autoincrement": false
         },
-        "vestigingsplaats": {
-          "name": "vestigingsplaats",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "woerden_match": {
-          "name": "woerden_match",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false,
-          "default": false
-        },
         "website": {
           "name": "website",
           "type": "text",
@@ -11791,6 +11916,27 @@
           "notNull": true,
           "autoincrement": false,
           "default": "(strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+        },
+        "verified_at": {
+          "name": "verified_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "verify_token_hash": {
+          "name": "verify_token_hash",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "verify_expires_at": {
+          "name": "verify_expires_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
         }
       },
       "indexes": {
@@ -11826,6 +11972,28 @@
           "name": "actie_inzendingen_created_at_idx",
           "columns": [
             "created_at"
+          ],
+          "isUnique": false
+        },
+        "actie_inzendingen_actie_kvk_nummer_idx": {
+          "name": "actie_inzendingen_actie_kvk_nummer_idx",
+          "columns": [
+            "actie",
+            "kvk_nummer"
+          ],
+          "isUnique": true
+        },
+        "actie_inzendingen_verified_at_idx": {
+          "name": "actie_inzendingen_verified_at_idx",
+          "columns": [
+            "verified_at"
+          ],
+          "isUnique": false
+        },
+        "actie_inzendingen_verify_token_hash_idx": {
+          "name": "actie_inzendingen_verify_token_hash_idx",
+          "columns": [
+            "verify_token_hash"
           ],
           "isUnique": false
         }

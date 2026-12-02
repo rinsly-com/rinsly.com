@@ -25,7 +25,6 @@ const block = {
   labels: {
     bedrijfsnaam: `${P} bedrijfsnaam`,
     kvkNummer: `${P} kvk`,
-    vestigingsplaats: `${P} plaats`,
     website: `${P} website`,
     contactNaam: `${P} naam`,
     email: `${P} email`,
@@ -45,6 +44,10 @@ const block = {
     missing: `${P} ontbreekt`,
     successTitle: `${P} ontvangen`,
     successText: `${P} bedankt`,
+    verifySent: { title: `${P} kijk in uw e-mail`, text: `${P} we stuurden een link` },
+    verified: { title: `${P} bevestigd`, text: `${P} dank u` },
+    verifyExpired: { title: `${P} niet geldig`, text: `${P} verlopen` },
+    verifyConfirm: { title: `${P} bevestigen`, text: `${P} klik`, confirmLabel: `${P} knop` },
     error: `${P} fout`,
     notYetOpen: `${P} opent op [datum uit CMS]`,
     closed: `${P} gesloten`,
@@ -97,7 +100,6 @@ describe('ContestEntryForm', () => {
       'homepage',
       'bedrijfsnaam',
       'kvkNummer',
-      'vestigingsplaats',
       'website',
       'contactNaam',
       'email',
@@ -117,13 +119,23 @@ describe('ContestEntryForm', () => {
     )
   })
 
-  it('puts the terms link inline at {link} and the privacy link on the privacy anchor', () => {
+  it('puts the terms link inline at {link} and the privacy link on the privacy page', () => {
     hydrate(<ContestEntryForm {...block} locale="nl" />)
     expect(screen.getByRole('link', { name: 'voorwaarden-link' }).getAttribute('href')).toBe(
       '/nl/prijsvraag/actievoorwaarden',
     )
     expect(screen.getByRole('link', { name: 'privacy-link' }).getAttribute('href')).toBe(
-      '/nl/prijsvraag/actievoorwaarden#privacy',
+      '/nl/prijsvraag/privacy',
+    )
+  })
+
+  it('the EN form links to the EN terms and privacy pages', () => {
+    hydrate(<ContestEntryForm {...block} locale="en" />)
+    expect(screen.getByRole('link', { name: 'voorwaarden-link' }).getAttribute('href')).toBe(
+      '/en/contest/terms',
+    )
+    expect(screen.getByRole('link', { name: 'privacy-link' }).getAttribute('href')).toBe(
+      '/en/contest/privacy',
     )
   })
 
@@ -160,14 +172,13 @@ describe('ContestEntryForm', () => {
     hydrate(<ContestEntryForm {...block} locale="en" />)
     fill('contest-bedrijfsnaam', 'Bakkerij')
     fill('contest-kvkNummer', '12345678')
-    fill('contest-vestigingsplaats', 'Woerden')
     fill('contest-website', 'bakkerij.nl')
     fill('contest-contactNaam', 'Ada')
     fill('contest-email', 'ada@bakkerij.nl')
     for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
     fireEvent.click(screen.getByRole('button', { name: `${P} verzenden` }))
     await waitFor(() => {
-      expect(screen.getByText(`${P} ontvangen`)).toBeTruthy()
+      expect(screen.getByText(`${P} kijk in uw e-mail`)).toBeTruthy()
     })
     expect(fetchMock).toHaveBeenCalledTimes(1)
     const [url, init] = fetchMock.mock.calls[0]
@@ -193,7 +204,6 @@ describe('ContestEntryForm', () => {
     hydrate(<ContestEntryForm {...block} locale="nl" />)
     fill('contest-bedrijfsnaam', 'Bakkerij')
     fill('contest-kvkNummer', '12345678')
-    fill('contest-vestigingsplaats', 'Woerden')
     fill('contest-website', 'bakkerij.nl')
     fill('contest-contactNaam', 'Ada')
     fill('contest-email', 'ada@bakkerij.nl')

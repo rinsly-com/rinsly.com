@@ -1,3 +1,4 @@
+import { contestVerifyExpiresAt } from './contestVerify'
 import { CONTEST_WOERDEN_RETENTION_MONTHS } from './contestWoerden'
 
 /**
@@ -10,6 +11,63 @@ export type RetentionRow = {
   id: number | string
   winner?: boolean | null
   createdAt?: string | null
+  ipHash?: string | null
+  verifiedAt?: string | null
+  verifyExpiresAt?: string | null
+  verifyTokenHash?: string | null
+}
+
+function rowVerifyExpiry(row: RetentionRow): Date | null {
+  if (row.verifyExpiresAt) {
+    const date = new Date(row.verifyExpiresAt)
+    return Number.isNaN(date.getTime()) ? null : date
+  }
+  if (row.createdAt) {
+    const created = new Date(row.createdAt)
+    return Number.isNaN(created.getTime()) ? null : contestVerifyExpiresAt(created)
+  }
+  return null
+}
+
+/** Unverified rows whose confirm window has ended (7 days or the entry close). */
+export function planExpiredUnverified(
+  rows: readonly RetentionRow[],
+  now: Date,
+): { ids: Array<number | string> } {
+  return {
+    ids: rows
+      .filter((row) => !row.verifiedAt)
+      .filter((row) => {
+        const expiry = rowVerifyExpiry(row)
+        return Boolean(expiry && now.getTime() >= expiry.getTime())
+      })
+      .map((row) => row.id),
+  }
+}
+
+/** Verified rows whose mailed token may be dropped after expiry. */
+export function planExpiredVerifyHashes(
+  rows: readonly RetentionRow[],
+  now: Date,
+): { ids: Array<number | string> } {
+  return {
+    ids: rows
+      .filter((row) => Boolean(row.verifiedAt && row.verifyTokenHash))
+      .filter((row) => {
+        const expiry = rowVerifyExpiry(row)
+        return Boolean(expiry && now.getTime() >= expiry.getTime())
+      })
+      .map((row) => row.id),
+  }
+}
+
+/** D1 bound-parameter budget is 100; stay well under it when `id in (...)`. */
+export const CONTEST_RETENTION_DELETE_CHUNK = 50
+
+export function chunkIds<T>(ids: readonly T[], size = CONTEST_RETENTION_DELETE_CHUNK): T[][] {
+  const chunks: T[][] = []
+  for (let i = 0; i < ids.length; i += size) chunks.push([...ids.slice(i, i + size)])
+  return chunks
 }
 
 /** `announcedAt` + `months` calendar months, in UTC. */
@@ -34,7 +92,8 @@ export type RetentionPlan =
 
 /**
  * Which rows may be deleted now. Nothing is due without an announcement date
- * (the announcement date is not decided yet; the entry window is, see CONTEST_WINDOW) or before the cutoff. Winners are always
+ * or before the cutoff. The announcement date is CONTEST_ANNOUNCED_AT
+ * (2027-05-07, firm); the cutoff is then 2027-08-07. Winners are always
  * kept (their data moves under the prize agreement).
  */
 export function planContestRetention(

@@ -16,6 +16,7 @@ import { diagramBlock } from './blocks/Diagram'
 import { productBlocks } from './blocks/product'
 import { revenueCalculatorBlock } from './blocks/RevenueCalculator'
 import { actieInzendingHandler } from './endpoints/actieInzending'
+import { actieInzendingVerifyHandler } from './endpoints/actieInzendingVerify'
 import { checkAanvraagHandler } from './endpoints/checkAanvraag'
 import { checkRunStartHandler, checkRunStatusHandler } from './endpoints/checkRun'
 import { offerteHandler } from './endpoints/offerte'
@@ -95,6 +96,8 @@ export default buildSiteConfig({
     // POST /api/actie-inzending — 'Ouderwetste website van Woerden' self-entry.
     // 404 until RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED is on (Yaron's go).
     { path: '/actie-inzending', method: 'post', handler: actieInzendingHandler },
+    // POST /api/actie-inzending/bevestigen — e-mail confirm (no Turnstile; token is the secret).
+    { path: '/actie-inzending/bevestigen', method: 'post', handler: actieInzendingVerifyHandler },
     // POST /api/deploy — manual "rebuild production" trigger (endpoints/deploy.ts).
     { path: '/deploy', method: 'post', handler: deployHandler },
   ],

@@ -122,7 +122,7 @@ describe('contest_woerden migration (static)', () => {
     const { up } = migration()
     for (const statement of up) {
       expect(statement.trim()).toMatch(
-        /^(CREATE TABLE|CREATE INDEX|ALTER TABLE `payload_locked_documents_rels` ADD)/,
+        /^(CREATE TABLE|CREATE (UNIQUE )?INDEX|ALTER TABLE `payload_locked_documents_rels` ADD)/,
       )
     }
     const joined = up.join('\n')
@@ -132,6 +132,19 @@ describe('contest_woerden migration (static)', () => {
     expect(joined).toMatch(/CREATE TABLE `actie_inzendingen`/)
     expect(joined).toMatch(/CREATE TABLE `pages_blocks_contest`/)
     expect(joined).toMatch(/CREATE TABLE `_pages_blocks_contest_v`/)
+    expect(joined).toMatch(
+      /CREATE UNIQUE INDEX `actie_inzendingen_actie_kvk_nummer_idx` ON `actie_inzendingen` \(`actie`,`kvk_nummer`\)/,
+    )
+    const snap = JSON.parse(migration().snap) as {
+      tables: {
+        actie_inzendingen: {
+          indexes: { actie_inzendingen_actie_kvk_nummer_idx: { isUnique: boolean } }
+        }
+      }
+    }
+    expect(
+      snap.tables.actie_inzendingen.indexes.actie_inzendingen_actie_kvk_nummer_idx.isUnique,
+    ).toBe(true)
     // No phone, role, newsletter or publicity column; no nominee table.
     expect(joined).not.toMatch(
       /telefoon|phone|rol`|nieuwsbrief|newsletter|publiciteit|nominee|genomineerd/i,
@@ -168,8 +181,8 @@ describe('contest_woerden migration on real SQLite', () => {
       actie_inzendingen_id: null,
     })
     db.exec(
-      'INSERT INTO `actie_inzendingen` (`actie`, `bedrijfsnaam`, `kvk_nummer`, `vestigingsplaats`, `website`, `contact_naam`, `email`, `bevoegd_at`, `voorwaarden_at`, `privacy_at`, `terms_version`) ' +
-        "VALUES ('ouderwetste-website-woerden', 'B', '12345678', 'Woerden', 'https://b.nl/', 'N', 'n@b.nl', 'x', 'x', 'x', 'v')",
+      'INSERT INTO `actie_inzendingen` (`actie`, `bedrijfsnaam`, `kvk_nummer`, `website`, `contact_naam`, `email`, `bevoegd_at`, `voorwaarden_at`, `privacy_at`, `terms_version`) ' +
+        "VALUES ('ouderwetste-website-woerden', 'B', '12345678', 'https://b.nl/', 'N', 'n@b.nl', 'x', 'x', 'x', 'v')",
     )
     await expect(mod.down({ db: migrateDb(db) })).rejects.toThrow(
       /Refusing to roll back contest_woerden: rows still exist \(actie_inzendingen=1\)/,
@@ -206,5 +219,16 @@ describe('contest_woerden migration on real SQLite', () => {
         ')',
     )
     await expect(mod.down({ db: migrateDb(db) })).rejects.toThrow(/_pages_blocks_contest_v=1/)
+  })
+
+  it('rejects a second row with the same actie and kvk_nummer (UNIQUE index)', () => {
+    const db = applyUp()
+    const row =
+      "INSERT INTO `actie_inzendingen` (`actie`, `bedrijfsnaam`, `kvk_nummer`, `website`, `contact_naam`, `email`, `bevoegd_at`, `voorwaarden_at`, `privacy_at`, `terms_version`) VALUES ('ouderwetste-website-woerden', 'B', '12345678', 'https://b.nl/', 'N', 'n@b.nl', 'x', 'x', 'x', 'v')"
+    db.exec(row)
+    expect(() => {
+      db.exec(row)
+    }).toThrow(/UNIQUE/i)
+    db.exec(row.replace("'12345678'", "'87654321'"))
   })
 })

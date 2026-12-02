@@ -964,7 +964,6 @@ export interface ContestEntryBlock {
   labels: {
     bedrijfsnaam: string;
     kvkNummer: string;
-    vestigingsplaats: string;
     website: string;
     contactNaam: string;
     email: string;
@@ -972,7 +971,7 @@ export interface ContestEntryBlock {
     motivatieHint?: string | null;
   };
   /**
-   * Write {link} in a box text where its link goes. Without {link} the link follows the text. The link targets are fixed in code (src/lib/contestSlugs.ts): the actievoorwaarden page and its #privacy section.
+   * Write {link} in a box text where its link goes. Without {link} the link follows the text. The link targets are fixed in code (src/lib/contestSlugs.ts): the actievoorwaarden page and the privacy page.
    */
   boxes: {
     bevoegd: string;
@@ -995,6 +994,33 @@ export interface ContestEntryBlock {
     notYetOpen: string;
     closed: string;
     rateLimited: string;
+    verifySent: {
+      title: string;
+      text: string;
+    };
+    verified: {
+      title: string;
+      text: string;
+    };
+    verifyExpired: {
+      title: string;
+      text: string;
+    };
+    /**
+     * Shown at /nl/prijsvraag/bevestigen and /en/contest/confirm with the button. POST does the verify so a mail scanner cannot auto-confirm. No Marketeer draft for this state yet.
+     */
+    verifyConfirm: {
+      title: string;
+      text: string;
+      confirmLabel: string;
+    };
+  };
+  /**
+   * Service message only: no marketing copy or links beyond the contest. Use {link} for the confirm URL and {privacy-link} for the locale privacy page. Sender is noreply@rinsly.com via the existing EMAIL (Cloudflare Email Sending) binding.
+   */
+  verifyEmail: {
+    subject: string;
+    body: string;
   };
   /**
    * D1 = Option A: a visitor can only copy the page link and send it himself. Rinsly stores nothing about the recommended business and contacts nobody.
@@ -1108,7 +1134,7 @@ export interface PartnerAanvragen {
   createdAt: string;
 }
 /**
- * Internal only. Never publish names, a list or screenshots of entrants (plan §12.0 F1, F3). Non-winning entries are deleted 3 months after the announcement.
+ * Internal only. Never publish names, a list or screenshots of entrants (plan §12.0 F1, F3). Only rows with “Verified at” count for judging; a pending row can be replaced until it is confirmed. Non-winning verified entries are deleted 3 months after the announcement; unverified rows go after the 7-day link expires, or at the entry close if sooner.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "actie-inzendingen".
@@ -1118,11 +1144,6 @@ export interface ActieInzendingen {
   actie: string;
   bedrijfsnaam: string;
   kvkNummer: string;
-  vestigingsplaats: string;
-  /**
-   * Automatic hint only, never a rejection. The jury checks the link with Woerden.
-   */
-  woerdenMatch?: boolean | null;
   website: string;
   contactNaam: string;
   email: string;
@@ -1134,9 +1155,18 @@ export interface ActieInzendingen {
   termsVersion: string;
   winner?: boolean | null;
   /**
-   * Rate limiting only.
+   * Rate limiting only. Cleared after 24 hours.
    */
   ipHash?: string | null;
+  /**
+   * Empty until the entrant confirms the e-mail link. Only verified rows count for judging.
+   */
+  verifiedAt?: string | null;
+  /**
+   * HMAC of the mailed token. Never the raw token. Cleared after expiry.
+   */
+  verifyTokenHash?: string | null;
+  verifyExpiresAt?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1884,7 +1914,6 @@ export interface ContestEntryBlockSelect<T extends boolean = true> {
     | {
         bedrijfsnaam?: T;
         kvkNummer?: T;
-        vestigingsplaats?: T;
         website?: T;
         contactNaam?: T;
         email?: T;
@@ -1913,6 +1942,37 @@ export interface ContestEntryBlockSelect<T extends boolean = true> {
         notYetOpen?: T;
         closed?: T;
         rateLimited?: T;
+        verifySent?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+            };
+        verified?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+            };
+        verifyExpired?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+            };
+        verifyConfirm?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              confirmLabel?: T;
+            };
+      };
+  verifyEmail?:
+    | T
+    | {
+        subject?: T;
+        body?: T;
       };
   share?:
     | T
@@ -2006,8 +2066,6 @@ export interface ActieInzendingenSelect<T extends boolean = true> {
   actie?: T;
   bedrijfsnaam?: T;
   kvkNummer?: T;
-  vestigingsplaats?: T;
-  woerdenMatch?: T;
   website?: T;
   contactNaam?: T;
   email?: T;
@@ -2019,6 +2077,9 @@ export interface ActieInzendingenSelect<T extends boolean = true> {
   termsVersion?: T;
   winner?: T;
   ipHash?: T;
+  verifiedAt?: T;
+  verifyTokenHash?: T;
+  verifyExpiresAt?: T;
   updatedAt?: T;
   createdAt?: T;
 }

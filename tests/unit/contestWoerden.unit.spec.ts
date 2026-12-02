@@ -10,11 +10,12 @@ import {
   contestNotificationText,
   contestPath,
   contestRobotsOverride,
+  contestPrivacyHref,
   contestTermsHref,
   contestWindowState,
   hasOwnLocaleLayout,
-  isWoerdenPlace,
   normalizeEntryUrl,
+  normalizeKvk,
   validateContestEntry,
 } from '../../src/lib/contestWoerden'
 import {
@@ -23,14 +24,17 @@ import {
   splitLinkToken,
   EMPTY_CONTEST_FORM,
 } from '../../src/lib/contestForm'
-import { PLACEHOLDER_NOINDEX_SLUGS, slugsForSitemap } from '../../src/lib/sitemapSlugs'
+import {
+  PLACEHOLDER_NOINDEX_SLUGS,
+  SITEMAP_EXCLUDED_SLUGS,
+  slugsForSitemap,
+} from '../../src/lib/sitemapSlugs'
 
 const NOW = new Date('2026-12-02T13:00:00.000Z')
 
 const valid = {
   bedrijfsnaam: 'Bakkerij Voorbeeld',
   kvkNummer: '1234 5678',
-  vestigingsplaats: 'Woerden',
   website: 'bakkerij-voorbeeld.nl',
   contactNaam: 'Test Persoon',
   email: 'Info@Bakkerij-Voorbeeld.nl',
@@ -51,8 +55,6 @@ describe('validateContestEntry', () => {
       entry: {
         bedrijfsnaam: 'Bakkerij Voorbeeld',
         kvkNummer: '12345678',
-        vestigingsplaats: 'Woerden',
-        woerdenMatch: true,
         website: 'https://bakkerij-voorbeeld.nl/',
         contactNaam: 'Test Persoon',
         email: 'info@bakkerij-voorbeeld.nl',
@@ -91,10 +93,8 @@ describe('validateContestEntry', () => {
         'motivatie',
         'privacyAt',
         'termsVersion',
-        'vestigingsplaats',
         'voorwaardenAt',
         'website',
-        'woerdenMatch',
       ].sort(),
     )
   })
@@ -116,7 +116,6 @@ describe('validateContestEntry', () => {
     ['bedrijfsnaam', { bedrijfsnaam: '  ' }],
     ['kvkNummer', { kvkNummer: '1234567' }],
     ['kvkNummer', { kvkNummer: 12345678 }],
-    ['vestigingsplaats', { vestigingsplaats: '' }],
     ['website', { website: 'geen site' }],
     ['website', { website: 'javascript:alert(1)' }],
     ['website', { website: 'https://user:pw@example.nl' }],
@@ -138,12 +137,6 @@ describe('validateContestEntry', () => {
     }
   })
 
-  it('does not hard-reject a place outside Woerden; it only flags it', () => {
-    const result = validateContestEntry({ ...valid, vestigingsplaats: 'Harmelen' }, NOW)
-    expect(result.ok && result.entry.woerdenMatch).toBe(false)
-    expect(result.ok).toBe(true)
-  })
-
   it('strips control characters from single-line fields', () => {
     const result = validateContestEntry({ ...valid, bedrijfsnaam: 'Bakkerij\r\nBcc: x@y.z' }, NOW)
     expect(result.ok && result.entry.bedrijfsnaam).toBe('BakkerijBcc: x@y.z')
@@ -151,13 +144,6 @@ describe('validateContestEntry', () => {
 })
 
 describe('helpers', () => {
-  it('isWoerdenPlace matches Woerden only, any case or spacing', () => {
-    expect(isWoerdenPlace(' woerden ')).toBe(true)
-    expect(isWoerdenPlace('WOERDEN')).toBe(true)
-    expect(isWoerdenPlace('Kamerik')).toBe(false)
-    expect(isWoerdenPlace('Woerden-Oost')).toBe(false)
-  })
-
   it('normalizeEntryUrl keeps http(s) only', () => {
     expect(normalizeEntryUrl('https://example.nl/pad')).toBe('https://example.nl/pad')
     expect(normalizeEntryUrl('ftp://example.nl')).toBeNull()
@@ -167,7 +153,6 @@ describe('helpers', () => {
   it('the internal mail names the business only, never the contact, e-mail or KvK', () => {
     const text = contestNotificationText({
       bedrijfsnaam: 'Bakkerij Voorbeeld',
-      woerdenMatch: false,
     })
     expect(text).toContain('Bakkerij Voorbeeld')
     expect(text).not.toMatch(/@|12345678|Test Persoon/)
@@ -195,16 +180,20 @@ const CONTEST_WOERDEN_SLUG = CONTEST_PAGES.landing.cmsSlug
 const CONTEST_WOERDEN_TERMS_SLUG = CONTEST_PAGES.terms.cmsSlug
 
 describe('localized paths (Yaron 2 Dec 14:11)', () => {
-  it('NL prijsvraag + prijsvraag/actievoorwaarden, EN contest + contest/terms', () => {
+  it('NL prijsvraag + terms + privacy, EN contest + terms + privacy', () => {
     expect(contestPath('landing', 'nl')).toBe('/nl/prijsvraag')
     expect(contestPath('terms', 'nl')).toBe('/nl/prijsvraag/actievoorwaarden')
+    expect(contestPath('privacy', 'nl')).toBe('/nl/prijsvraag/privacy')
     expect(contestPath('landing', 'en')).toBe('/en/contest')
     expect(contestPath('terms', 'en')).toBe('/en/contest/terms')
+    expect(contestPath('privacy', 'en')).toBe('/en/contest/privacy')
   })
 
-  it('the form links to the NL terms from both locales until EN terms exist', () => {
+  it('the form links to the same-locale terms and privacy pages (NL + EN at launch)', () => {
     expect(contestTermsHref('nl')).toBe('/nl/prijsvraag/actievoorwaarden')
-    expect(contestTermsHref('en', 'privacy')).toBe('/nl/prijsvraag/actievoorwaarden#privacy')
+    expect(contestPrivacyHref('nl')).toBe('/nl/prijsvraag/privacy')
+    expect(contestTermsHref('en')).toBe('/en/contest/terms')
+    expect(contestPrivacyHref('en')).toBe('/en/contest/privacy')
   })
 
   it('treats an EN document as present only when it has its own layout rows', () => {
@@ -237,7 +226,11 @@ describe('entry window (Yaron 2 Dec 14:13)', () => {
 
 describe('noindex and sitemap until go-live', () => {
   it('forces noindex,nofollow on both contest slugs while the page flag is off', () => {
-    for (const slug of [CONTEST_WOERDEN_SLUG, CONTEST_WOERDEN_TERMS_SLUG]) {
+    for (const slug of [
+      CONTEST_WOERDEN_SLUG,
+      CONTEST_WOERDEN_TERMS_SLUG,
+      CONTEST_PAGES.privacy.cmsSlug,
+    ]) {
       expect(contestRobotsOverride(slug, undefined)).toEqual({
         robots: { index: false, follow: false },
       })
@@ -248,12 +241,20 @@ describe('noindex and sitemap until go-live', () => {
   })
 
   it('keeps both slugs out of sitemap.xml and seeds them noindex', () => {
-    expect(PLACEHOLDER_NOINDEX_SLUGS.has(CONTEST_WOERDEN_SLUG)).toBe(true)
-    expect(PLACEHOLDER_NOINDEX_SLUGS.has(CONTEST_WOERDEN_TERMS_SLUG)).toBe(true)
-    expect(slugsForSitemap([CONTEST_WOERDEN_SLUG, CONTEST_WOERDEN_TERMS_SLUG, 'prijzen'])).toEqual([
-      'home',
-      'prijzen',
-    ])
+    expect(SITEMAP_EXCLUDED_SLUGS.has(CONTEST_WOERDEN_SLUG)).toBe(true)
+    expect(SITEMAP_EXCLUDED_SLUGS.has(CONTEST_WOERDEN_TERMS_SLUG)).toBe(true)
+    expect(SITEMAP_EXCLUDED_SLUGS.has(CONTEST_PAGES.privacy.cmsSlug)).toBe(true)
+    expect(PLACEHOLDER_NOINDEX_SLUGS.has(CONTEST_WOERDEN_SLUG)).toBe(false)
+    expect(PLACEHOLDER_NOINDEX_SLUGS.has(CONTEST_WOERDEN_TERMS_SLUG)).toBe(false)
+    expect(PLACEHOLDER_NOINDEX_SLUGS.has(CONTEST_PAGES.privacy.cmsSlug)).toBe(false)
+    expect(
+      slugsForSitemap([
+        CONTEST_WOERDEN_SLUG,
+        CONTEST_WOERDEN_TERMS_SLUG,
+        CONTEST_PAGES.privacy.cmsSlug,
+        'prijzen',
+      ]),
+    ).toEqual(['home', 'prijzen'])
   })
 })
 
@@ -289,7 +290,6 @@ describe('client form helpers', () => {
     expect(missingContestFields(EMPTY_CONTEST_FORM)).toEqual([
       'bedrijfsnaam',
       'kvkNummer',
-      'vestigingsplaats',
       'website',
       'contactNaam',
       'email',
@@ -297,5 +297,40 @@ describe('client form helpers', () => {
       'voorwaarden',
       'privacy',
     ])
+  })
+})
+
+describe('Dutch KvK number (Yaron 2 Dec 15:06, Q16)', () => {
+  it('accepts exactly 8 digits after spaces, dots or hyphens, and invents no checksum', () => {
+    expect(normalizeKvk('12345678')).toBe('12345678')
+    expect(normalizeKvk('1234 5678')).toBe('12345678')
+    expect(normalizeKvk('1234.56.78')).toBe('12345678')
+    expect(normalizeKvk('1234-5678')).toBe('12345678')
+    // No official KvK checksum exists; a number that would fail a made-up one still passes.
+    expect(normalizeKvk('00000000')).toBe('00000000')
+  })
+
+  it('rejects anything that is not 8 digits, before any store lookup', () => {
+    expect(normalizeKvk('1234567')).toBeNull()
+    expect(normalizeKvk('123456789')).toBeNull()
+    expect(normalizeKvk('1234567a')).toBeNull()
+    expect(normalizeKvk(12345678)).toBeNull()
+    const result = validateContestEntry(
+      {
+        ...{
+          bedrijfsnaam: 'B',
+          kvkNummer: '1234567',
+          website: 'https://b.nl',
+          contactNaam: 'N',
+          email: 'n@b.nl',
+          bevoegd: true,
+          voorwaarden: true,
+          privacy: true,
+        },
+      },
+      new Date('2027-02-01T10:00:00.000Z'),
+    )
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.fields).toContain('kvkNummer')
   })
 })

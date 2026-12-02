@@ -10,17 +10,17 @@ import { anchor, t, text, textarea } from './product/fields'
  * Every visible word comes from here (CMS), so Marketeer's copy goes in through
  * the admin or the content endpoint, never through code. The field set itself
  * (what the form asks) is fixed in code and validated server-side by
- * POST /api/actie-inzending: required business name, KvK, vestigingsplaats,
- * website, contact name, e-mail; optional motivation (max 500); three
- * required boxes that are never pre-ticked. No phone, no publicity or
- * newsletter box, and no field about another business (D1 = Option A: a
- * recommendation is only the share link the nominator sends himself).
+ * POST /api/actie-inzending: required business name, KvK, website, contact
+ * name, e-mail; optional motivation (max 500); three required boxes that
+ * are never pre-ticked. No vestigingsplaats (Yaron 2 Dec 14:41: no location
+ * requirement to compete). No phone, no publicity or newsletter box, and no
+ * field about another business (D1 = Option A: a recommendation is only the
+ * share link the nominator sends himself).
  *
  * The page around it (hero, how it works, prize, criteria, jury, FAQ) uses the
  * core blocks. The actievoorwaarden are their own page made of core richText
- * blocks; the privacy notice is the section with anchor `privacy`. Public
- * paths (/nl/prijsvraag, /en/contest, …/actievoorwaarden, …/terms) live in
- * src/lib/contestSlugs.ts.
+ * blocks; the privacy notice is its own page (/nl/prijsvraag/privacy,
+ * /en/contest/privacy). Public paths live in src/lib/contestSlugs.ts.
  * Layout is localized as a whole, so NL and EN each have their own rows.
  * Schema: migration 20261202_131535_contest_woerden.
  */
@@ -44,7 +44,6 @@ export const contestEntryBlock: Block = {
       fields: [
         text('bedrijfsnaam', 'Business name', 'Bedrijfsnaam', { required: true }),
         text('kvkNummer', 'KvK number', 'KvK-nummer', { required: true }),
-        text('vestigingsplaats', 'Place of business', 'Vestigingsplaats', { required: true }),
         text('website', 'Website URL', 'Website-adres', { required: true }),
         text('contactNaam', 'Contact name', 'Naam contactpersoon', { required: true }),
         text('email', 'E-mail', 'E-mailadres', { required: true }),
@@ -58,8 +57,8 @@ export const contestEntryBlock: Block = {
       type: 'group',
       admin: {
         description: t(
-          'Write {link} in a box text where its link goes. Without {link} the link follows the text. The link targets are fixed in code (src/lib/contestSlugs.ts): the actievoorwaarden page and its #privacy section.',
-          'Zet {link} in de tekst van een vakje waar de link moet staan. Zonder {link} staat de link achter de tekst. De linkdoelen staan vast in de code (src/lib/contestSlugs.ts): de pagina actievoorwaarden en de sectie #privacy.',
+          'Write {link} in a box text where its link goes. Without {link} the link follows the text. The link targets are fixed in code (src/lib/contestSlugs.ts): the actievoorwaarden page and the privacy page.',
+          'Zet {link} in de tekst van een vakje waar de link moet staan. Zonder {link} staat de link achter de tekst. De linkdoelen staan vast in de code (src/lib/contestSlugs.ts): de pagina actievoorwaarden en de privacy-pagina.',
         ),
       },
       fields: [
@@ -117,8 +116,18 @@ export const contestEntryBlock: Block = {
         text('missing', 'Missing or invalid fields', 'Ontbrekende of ongeldige velden', {
           required: true,
         }),
-        text('successTitle', 'Success title', 'Titel na verzenden', { required: true }),
-        textarea('successText', 'Success text', 'Tekst na verzenden', { required: true }),
+        text(
+          'successTitle',
+          'Success title (same wording as messages.verifySent.title)',
+          'Titel na verzenden (zelfde tekst als messages.verifySent.title)',
+          { required: true },
+        ),
+        textarea(
+          'successText',
+          'Success text (same wording as messages.verifySent.text)',
+          'Tekst na verzenden (zelfde tekst als messages.verifySent.text)',
+          { required: true },
+        ),
         textarea('error', 'Send failed', 'Verzenden mislukt', { required: true }),
         textarea(
           'notYetOpen',
@@ -133,6 +142,69 @@ export const contestEntryBlock: Block = {
           { required: true },
         ),
         textarea('rateLimited', 'Too many attempts', 'Te veel pogingen', { required: true }),
+        {
+          name: 'verifySent',
+          label: t('After submit: check your e-mail', 'Na verzenden: controleer uw e-mail'),
+          type: 'group',
+          fields: [
+            text('title', 'Title', 'Titel', { required: true }),
+            textarea('text', 'Text', 'Tekst', { required: true }),
+          ],
+        },
+        {
+          name: 'verified',
+          label: t('After the confirm link succeeds', 'Na een geslaagde bevestigingslink'),
+          type: 'group',
+          fields: [
+            text('title', 'Title', 'Titel', { required: true }),
+            textarea('text', 'Text', 'Tekst', { required: true }),
+          ],
+        },
+        {
+          name: 'verifyExpired',
+          label: t('Confirm link invalid or expired', 'Bevestigingslink ongeldig of verlopen'),
+          type: 'group',
+          fields: [
+            text('title', 'Title', 'Titel', { required: true }),
+            textarea('text', 'Text', 'Tekst', { required: true }),
+          ],
+        },
+        {
+          name: 'verifyConfirm',
+          label: t('Confirm-button page (GET, before POST)', 'Bevestigingspagina (GET, vóór POST)'),
+          type: 'group',
+          admin: {
+            description: t(
+              'Shown at /nl/prijsvraag/bevestigen and /en/contest/confirm with the button. POST does the verify so a mail scanner cannot auto-confirm. No Marketeer draft for this state yet.',
+              'Getoond op /nl/prijsvraag/bevestigen en /en/contest/confirm met de knop. POST doet de bevestiging, zodat een mailscanner niet automatisch bevestigt. Nog geen Marketeer-concept voor deze staat.',
+            ),
+          },
+          fields: [
+            text('title', 'Title', 'Titel', { required: true }),
+            textarea('text', 'Text above the button', 'Tekst boven de knop', { required: true }),
+            text('confirmLabel', 'Confirm button', 'Bevestigingsknop', { required: true }),
+          ],
+        },
+      ],
+    },
+    {
+      name: 'verifyEmail',
+      label: t('Verification e-mail', 'Bevestigingsmail'),
+      type: 'group',
+      admin: {
+        description: t(
+          'Service message only: no marketing copy or links beyond the contest. Use {link} for the confirm URL and {privacy-link} for the locale privacy page. Sender is noreply@rinsly.com via the existing EMAIL (Cloudflare Email Sending) binding.',
+          'Alleen een servicebericht: geen marketingtekst of links buiten de prijsvraag. Gebruik {link} voor de bevestigings-URL en {privacy-link} voor de privacy-pagina in deze taal. Afzender is noreply@rinsly.com via de bestaande EMAIL-binding (Cloudflare Email Sending).',
+        ),
+      },
+      fields: [
+        text('subject', 'Subject', 'Onderwerp', { required: true }),
+        textarea(
+          'body',
+          'Body (use {link} for the confirm URL and {privacy-link} for the privacy page)',
+          'Tekst (gebruik {link} voor de bevestigings-URL en {privacy-link} voor de privacy-pagina)',
+          { required: true },
+        ),
       ],
     },
     {

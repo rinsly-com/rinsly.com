@@ -4,7 +4,11 @@
  *
  * Paths: Yaron, 2 Dec 2026, 14:11 (via Management): localized slug, NL
  * `prijsvraag`, EN `contest`; terms as a sub-page per locale, NL
- * `prijsvraag/actievoorwaarden`, EN `contest/terms`. Change them only here.
+ * `prijsvraag/actievoorwaarden`, EN `contest/terms`; privacy as its own
+ * page per locale, NL `prijsvraag/privacy`, EN `contest/privacy`
+ * (Yaron 2 Dec 14:41, "Own page is better"). Change them only here.
+ * Both languages are in scope at launch (Yaron 2 Dec 14:41, "English and
+ * dutch yes"); a locale still 404s until that locale has its own content.
  *
  * site-core pages share one slug across locales and the generic route is
  * `/[locale]/[slug]`, so the two CMS documents keep an internal slug
@@ -15,7 +19,7 @@
  */
 
 export type ContestLocale = 'nl' | 'en'
-export type ContestPageKind = 'landing' | 'terms'
+export type ContestPageKind = 'landing' | 'terms' | 'privacy'
 
 export const CONTEST_PAGES: Record<
   ContestPageKind,
@@ -26,22 +30,20 @@ export const CONTEST_PAGES: Record<
     cmsSlug: 'prijsvraag-actievoorwaarden',
     paths: { nl: 'prijsvraag/actievoorwaarden', en: 'contest/terms' },
   },
+  // Yaron 2 Dec 14:41: "Own page is better."
+  privacy: {
+    cmsSlug: 'prijsvraag-privacy',
+    paths: { nl: 'prijsvraag/privacy', en: 'contest/privacy' },
+  },
 }
 
-/**
- * Which locale's terms page the form links to. The full actievoorwaarden are
- * NL only for now (Marketeer builder-spec, 2 Dec 2026), so the EN form links to
- * the NL terms. Set `en: 'en'` once EN terms are published.
- */
-export const CONTEST_TERMS_LOCALE_FOR: Record<ContestLocale, ContestLocale> = { nl: 'nl', en: 'nl' }
-
-/** Section anchor of the action's short privacy notice on the terms page. */
-export const CONTEST_WOERDEN_PRIVACY_ANCHOR = 'privacy'
+/** CMS slug of the confirm route (no CMS document; public path is not a page). */
+export const CONTEST_CONFIRM_CMS_SLUG = 'prijsvraag-bevestigen'
 
 /** Internal CMS slugs: noindex, out of the sitemap, and 404 on the generic route. */
 export const CONTEST_WOERDEN_SLUGS: readonly string[] = [
-  CONTEST_PAGES.landing.cmsSlug,
-  CONTEST_PAGES.terms.cmsSlug,
+  ...Object.values(CONTEST_PAGES).map((page) => page.cmsSlug),
+  CONTEST_CONFIRM_CMS_SLUG,
 ]
 
 export function isContestWoerdenSlug(slug: string | null | undefined): boolean {
@@ -53,10 +55,14 @@ export function contestPath(kind: ContestPageKind, locale: ContestLocale): strin
   return `/${locale}/${CONTEST_PAGES[kind].paths[locale]}`
 }
 
-/** Link target for the form's terms box (and `#privacy` for the privacy box). */
-export function contestTermsHref(formLocale: ContestLocale, anchor?: string): string {
-  const path = contestPath('terms', CONTEST_TERMS_LOCALE_FOR[formLocale])
-  return anchor ? `${path}#${anchor}` : path
+/** Link target for the form's terms box (same locale as the form). */
+export function contestTermsHref(formLocale: ContestLocale): string {
+  return contestPath('terms', formLocale)
+}
+
+/** Link target for the form's privacy box (own page, same locale as the form). */
+export function contestPrivacyHref(formLocale: ContestLocale): string {
+  return contestPath('privacy', formLocale)
 }
 
 type LayoutRow = { id?: string | null } | null | undefined
@@ -89,6 +95,13 @@ export function hasOwnLocaleLayout(localized: LocalePage, dutch: LocalePage): bo
  * server enforces this (POST /api/actie-inzending); the form only mirrors it.
  * Visible date texts come from the CMS, not from here.
  */
+/**
+ * Announcement date (Yaron 2 Dec 14:48, "dates a, firm"): Friday 7 May 2027.
+ * Non-winning entries become deletable 3 calendar months later, from
+ * 2027-08-07. The retention script stays dry-run by default.
+ */
+export const CONTEST_ANNOUNCED_AT = '2027-05-07'
+
 export const CONTEST_WINDOW = {
   opensAt: '2027-01-12T09:00:00+01:00',
   closesAt: '2027-04-12T17:00:00+02:00',

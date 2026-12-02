@@ -308,7 +308,6 @@ async function request(origin, path, init = {}) {
 const ENTRY = {
   bedrijfsnaam: 'Test BV (worker test)',
   kvkNummer: '12345678',
-  vestigingsplaats: 'Woerden',
   website: 'https://example.com',
   contactNaam: 'Test Persoon',
   email: 'test@example.com',
@@ -357,9 +356,13 @@ async function run() {
         for (const p of [
           '/nl/prijsvraag',
           '/nl/prijsvraag/actievoorwaarden',
+          '/nl/prijsvraag/privacy',
           '/en/contest',
           '/en/contest/terms',
+          '/en/contest/privacy',
           '/nl/prijsvraag-actievoorwaarden',
+          '/nl/prijsvraag-privacy',
+          '/nl/prijsvraag-bevestigen',
         ]) {
           const r = await request(origin, p)
           printStatus(`GET ${p}`, r)

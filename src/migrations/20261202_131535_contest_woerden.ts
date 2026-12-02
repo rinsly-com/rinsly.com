@@ -31,7 +31,6 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   	\`intro\` text,
   	\`labels_bedrijfsnaam\` text,
   	\`labels_kvk_nummer\` text,
-  	\`labels_vestigingsplaats\` text,
   	\`labels_website\` text,
   	\`labels_contact_naam\` text,
   	\`labels_email\` text,
@@ -52,6 +51,17 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   	\`messages_not_yet_open\` text,
   	\`messages_closed\` text,
   	\`messages_rate_limited\` text,
+  	\`messages_verify_sent_title\` text,
+  	\`messages_verify_sent_text\` text,
+  	\`messages_verified_title\` text,
+  	\`messages_verified_text\` text,
+  	\`messages_verify_expired_title\` text,
+  	\`messages_verify_expired_text\` text,
+  	\`messages_verify_confirm_title\` text,
+  	\`messages_verify_confirm_text\` text,
+  	\`messages_verify_confirm_confirm_label\` text,
+  	\`verify_email_subject\` text,
+  	\`verify_email_body\` text,
   	\`share_title\` text,
   	\`share_text\` text,
   	\`share_copy_label\` text,
@@ -77,7 +87,6 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   	\`intro\` text,
   	\`labels_bedrijfsnaam\` text,
   	\`labels_kvk_nummer\` text,
-  	\`labels_vestigingsplaats\` text,
   	\`labels_website\` text,
   	\`labels_contact_naam\` text,
   	\`labels_email\` text,
@@ -98,6 +107,17 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   	\`messages_not_yet_open\` text,
   	\`messages_closed\` text,
   	\`messages_rate_limited\` text,
+  	\`messages_verify_sent_title\` text,
+  	\`messages_verify_sent_text\` text,
+  	\`messages_verified_title\` text,
+  	\`messages_verified_text\` text,
+  	\`messages_verify_expired_title\` text,
+  	\`messages_verify_expired_text\` text,
+  	\`messages_verify_confirm_title\` text,
+  	\`messages_verify_confirm_text\` text,
+  	\`messages_verify_confirm_confirm_label\` text,
+  	\`verify_email_subject\` text,
+  	\`verify_email_body\` text,
   	\`share_title\` text,
   	\`share_text\` text,
   	\`share_copy_label\` text,
@@ -118,8 +138,6 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   	\`actie\` text NOT NULL,
   	\`bedrijfsnaam\` text NOT NULL,
   	\`kvk_nummer\` text NOT NULL,
-  	\`vestigingsplaats\` text NOT NULL,
-  	\`woerden_match\` integer DEFAULT false,
   	\`website\` text NOT NULL,
   	\`contact_naam\` text NOT NULL,
   	\`email\` text NOT NULL,
@@ -131,6 +149,9 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   	\`terms_version\` text NOT NULL,
   	\`winner\` integer DEFAULT false,
   	\`ip_hash\` text,
+  	\`verified_at\` text,
+  	\`verify_token_hash\` text,
+  	\`verify_expires_at\` text,
   	\`updated_at\` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) NOT NULL,
   	\`created_at\` text DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) NOT NULL
   );
@@ -140,6 +161,9 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   await db.run(sql`CREATE INDEX \`actie_inzendingen_ip_hash_idx\` ON \`actie_inzendingen\` (\`ip_hash\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzendingen_updated_at_idx\` ON \`actie_inzendingen\` (\`updated_at\`);`)
   await db.run(sql`CREATE INDEX \`actie_inzendingen_created_at_idx\` ON \`actie_inzendingen\` (\`created_at\`);`)
+  await db.run(sql`CREATE UNIQUE INDEX \`actie_inzendingen_actie_kvk_nummer_idx\` ON \`actie_inzendingen\` (\`actie\`,\`kvk_nummer\`);`)
+  await db.run(sql`CREATE INDEX \`actie_inzendingen_verified_at_idx\` ON \`actie_inzendingen\` (\`verified_at\`);`)
+  await db.run(sql`CREATE INDEX \`actie_inzendingen_verify_token_hash_idx\` ON \`actie_inzendingen\` (\`verify_token_hash\`);`)
   await db.run(sql`ALTER TABLE \`payload_locked_documents_rels\` ADD \`actie_inzendingen_id\` integer REFERENCES actie_inzendingen(id);`)
   await db.run(sql`CREATE INDEX \`payload_locked_documents_rels_actie_inzendingen_id_idx\` ON \`payload_locked_documents_rels\` (\`actie_inzendingen_id\`);`)
 }

@@ -4,8 +4,8 @@
  *
  *   pnpm payload run scripts/seed-contest-woerden-local.ts
  *       → clearly marked [PLACEHOLDER] texts (no real copy), NL + EN landing,
- *         NL terms only (so /en/contest/terms stays a 404, as in production
- *         until EN terms exist).
+ *         NL terms, NL + EN privacy (EN terms stay a 404 until a translation
+ *         exists; both languages are in scope at launch).
  *   pnpm payload run scripts/seed-contest-woerden-local.ts -- --fixture=/path/draft.json
  *       → a fixture of the same shape (e.g. a Marketeer DRAFT, kept outside git).
  *
@@ -20,7 +20,7 @@ import { readFileSync } from 'node:fs'
 import { getPayload } from 'payload'
 
 import config from '../src/payload.config'
-import { CONTEST_PAGES, CONTEST_WOERDEN_PRIVACY_ANCHOR, contestPath } from '../src/lib/contestSlugs'
+import { CONTEST_PAGES, contestPath } from '../src/lib/contestSlugs'
 
 type Locale = 'nl' | 'en'
 type ProseNode = { h: string } | { p: string } | { ul: string[] } | { ol: string[] }
@@ -31,13 +31,7 @@ export type ContestFormFixture = {
   title: string
   intro?: string
   labels: Record<
-    | 'bedrijfsnaam'
-    | 'kvkNummer'
-    | 'vestigingsplaats'
-    | 'website'
-    | 'contactNaam'
-    | 'email'
-    | 'motivatie',
+    'bedrijfsnaam' | 'kvkNummer' | 'website' | 'contactNaam' | 'email' | 'motivatie',
     string
   > & {
     motivatieHint?: string
@@ -55,7 +49,13 @@ export type ContestFormFixture = {
   messages: Record<
     'missing' | 'successTitle' | 'successText' | 'error' | 'notYetOpen' | 'closed' | 'rateLimited',
     string
-  >
+  > & {
+    verifySent?: { title: string; text: string }
+    verified?: { title: string; text: string }
+    verifyExpired?: { title: string; text: string }
+    verifyConfirm?: { title: string; text: string; confirmLabel: string }
+  }
+  verifyEmail?: { subject: string; body: string }
   share?: { title?: string; text?: string; copyLabel?: string; copiedLabel?: string }
   organiser: string
 }
@@ -75,6 +75,7 @@ export type ContestFixture = {
     >
   >
   terms: Partial<Record<Locale, { banner: string; pageTitle: string; sections: Section[] }>>
+  privacy: Partial<Record<Locale, { banner: string; pageTitle: string; sections: Section[] }>>
 }
 
 const env = process.env
@@ -116,7 +117,6 @@ const placeholderLocale = (locale: Locale): NonNullable<ContestFixture['landing'
     labels: {
       bedrijfsnaam: `${P} bedrijfsnaam`,
       kvkNummer: `${P} KvK-nummer`,
-      vestigingsplaats: `${P} vestigingsplaats`,
       website: `${P} website`,
       contactNaam: `${P} contactpersoon`,
       email: `${P} e-mail`,
@@ -141,6 +141,27 @@ const placeholderLocale = (locale: Locale): NonNullable<ContestFixture['landing'
       notYetOpen: `${P} nog niet open`,
       closed: `${P} gesloten`,
       rateLimited: `${P} te vaak`,
+      verifySent: {
+        title: `${P} kijk in uw e-mail`,
+        text: `${P} we hebben een bevestigingslink gestuurd (7 dagen, uiterlijk tot de sluiting)`,
+      },
+      verified: {
+        title: `${P} inzending bevestigd`,
+        text: `${P} dank u, uw inzending is bevestigd`,
+      },
+      verifyExpired: {
+        title: `${P} link niet geldig`,
+        text: `${P} deze bevestigingslink is ongeldig of verlopen`,
+      },
+      verifyConfirm: {
+        title: `${P} bevestig uw inzending`,
+        text: `${P} klik op de knop om te bevestigen`,
+        confirmLabel: `${P} bevestigen`,
+      },
+    },
+    verifyEmail: {
+      subject: `${P} bevestig je inzending`,
+      body: `${P} open deze link:\n{link}`,
     },
     share: {
       title: `${P} bedrijf aanraden`,
@@ -159,13 +180,28 @@ const placeholderFixture: ContestFixture = {
       banner: `${P} Lokale testpagina, geen echte tekst.`,
       pageTitle: `${P} Actievoorwaarden`,
       sections: [
-        { title: `${P} actievoorwaarden`, prose: [{ p: `${P} tekst` }] },
         {
-          title: `${P} privacyverklaring`,
-          anchor: CONTEST_WOERDEN_PRIVACY_ANCHOR,
-          prose: [{ p: `${P} tekst` }],
+          title: `${P} actievoorwaarden`,
+          prose: [
+            { p: `${P} tekst` },
+            {
+              p: `${P} De privacyverklaring staat op een eigen pagina: [privacyverklaring](${contestPath('privacy', 'nl')}).`,
+            },
+          ],
         },
       ],
+    },
+  },
+  privacy: {
+    nl: {
+      banner: `${P} Lokale testpagina, geen echte tekst.`,
+      pageTitle: `${P} Privacyverklaring bij deze prijsvraag`,
+      sections: [{ title: `${P} privacyverklaring`, prose: [{ p: `${P} tekst` }] }],
+    },
+    en: {
+      banner: `${P} Local test page, not real copy.`,
+      pageTitle: `${P} Privacy notice for this contest`,
+      sections: [{ title: `${P} privacy notice`, prose: [{ p: `${P} text` }] }],
     },
   },
 }
@@ -178,19 +214,45 @@ const fixture: ContestFixture = fixtureArg
 /** Lexical JSON with **bold** spans; enough for local fixtures. */
 function inline(text: string) {
   return text
-    .split(/(\*\*[^*]+\*\*)/g)
+    .split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g)
     .filter(Boolean)
-    .map((part) => {
-      const bold = part.startsWith('**') && part.endsWith('**')
-      return {
-        type: 'text',
-        text: bold ? part.slice(2, -2) : part,
-        format: bold ? 1 : 0,
-        detail: 0,
-        mode: 'normal',
-        style: '',
-        version: 1,
+    .flatMap((part): object[] => {
+      const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part)
+      if (link) {
+        return [
+          {
+            type: 'link',
+            fields: { linkType: 'custom', url: link[2], newTab: false },
+            children: [
+              {
+                type: 'text',
+                text: link[1],
+                format: 0,
+                detail: 0,
+                mode: 'normal',
+                style: '',
+                version: 1,
+              },
+            ],
+            direction: 'ltr',
+            format: '',
+            indent: 0,
+            version: 3,
+          },
+        ]
       }
+      const bold = part.startsWith('**') && part.endsWith('**')
+      return [
+        {
+          type: 'text',
+          text: bold ? part.slice(2, -2) : part,
+          format: bold ? 1 : 0,
+          detail: 0,
+          mode: 'normal',
+          style: '',
+          version: 1,
+        },
+      ]
     })
 }
 const base = { format: '', indent: 0, version: 1, direction: 'ltr' }
@@ -274,6 +336,15 @@ for (const locale of ['nl', 'en'] as const) {
 if (termsId === undefined) throw new Error('fixture has no terms page')
 
 for (const locale of ['nl', 'en'] as const) {
+  const privacy = fixture.privacy[locale]
+  if (!privacy) continue
+  await upsert(CONTEST_PAGES.privacy.cmsSlug, locale, privacy.pageTitle, [
+    { blockType: 'note', text: privacy.banner },
+    ...privacy.sections.map(sectionBlock),
+  ])
+}
+
+for (const locale of ['nl', 'en'] as const) {
   const landing = fixture.landing[locale]
   if (!landing) continue
   const { form } = landing
@@ -312,6 +383,7 @@ for (const locale of ['nl', 'en'] as const) {
       declineNote: form.declineNote,
       submitLabel: form.submitLabel,
       messages: form.messages,
+      verifyEmail: form.verifyEmail,
       share: form.share,
       organiser: form.organiser,
     },
@@ -320,8 +392,10 @@ for (const locale of ['nl', 'en'] as const) {
 
 console.log(
   `[seed-contest-woerden-local] wrote ${contestPath('landing', 'nl')}, ${contestPath('terms', 'nl')}` +
+    (fixture.privacy.nl ? `, ${contestPath('privacy', 'nl')}` : '') +
     (fixture.landing.en ? `, ${contestPath('landing', 'en')}` : '') +
     (fixture.terms.en ? `, ${contestPath('terms', 'en')}` : '') +
+    (fixture.privacy.en ? `, ${contestPath('privacy', 'en')}` : '') +
     ' (noindex)',
 )
 process.exit(0)

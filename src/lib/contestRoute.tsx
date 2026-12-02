@@ -21,9 +21,9 @@ import { readServerEnv } from './env'
 
 /**
  * Serves one contest CMS document on its localized public path (BD-20):
- * /nl/prijsvraag, /nl/prijsvraag/actievoorwaarden, /en/contest,
- * /en/contest/terms. The route folder fixes the locale, so /en/prijsvraag and
- * /nl/contest 404. An EN path renders only when the EN document has its own
+ * /nl/prijsvraag, /nl/prijsvraag/actievoorwaarden, /nl/prijsvraag/privacy,
+ * /en/contest, /en/contest/terms, /en/contest/privacy. The route folder fixes
+ * the locale, so /en/prijsvraag and /nl/contest 404. An EN path renders only when the EN document has its own
  * layout (not the Dutch fallback), so a missing EN translation is a 404, not
  * Dutch text on an English URL.
  *

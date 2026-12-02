@@ -21,7 +21,7 @@ import {
   type ContestFormStatus,
 } from '@/lib/contestForm'
 import {
-  CONTEST_WOERDEN_PRIVACY_ANCHOR,
+  contestPrivacyHref,
   contestTermsHref,
   contestWindowState,
   type ContestWindowState,
@@ -39,8 +39,7 @@ const TURNSTILE_REQUIRED = Boolean(publicString(process.env.NEXT_PUBLIC_TURNSTIL
 const inputClass =
   'w-full rounded-lg border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-accent'
 
-type TextKey =
-  'bedrijfsnaam' | 'kvkNummer' | 'vestigingsplaats' | 'website' | 'contactNaam' | 'email'
+type TextKey = 'bedrijfsnaam' | 'kvkNummer' | 'website' | 'contactNaam' | 'email'
 type BoxKey = 'bevoegd' | 'voorwaarden' | 'privacy'
 
 const TEXT_FIELDS: Array<{
@@ -51,7 +50,6 @@ const TEXT_FIELDS: Array<{
 }> = [
   { key: 'bedrijfsnaam', type: 'text', autoComplete: 'organization' },
   { key: 'kvkNummer', type: 'text', autoComplete: 'off', inputMode: 'numeric' },
-  { key: 'vestigingsplaats', type: 'text', autoComplete: 'address-level2' },
   { key: 'website', type: 'url', autoComplete: 'url' },
   { key: 'contactNaam', type: 'text', autoComplete: 'name' },
   { key: 'email', type: 'email', autoComplete: 'email' },
@@ -165,9 +163,11 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
             role="status"
             className="shadow-card flex min-h-[320px] flex-col items-center justify-center gap-4 rounded-2xl border border-good/40 bg-card p-8 text-center"
           >
-            <h3 className="text-lg font-bold text-ink">{block.messages.successTitle}</h3>
+            <h3 className="text-lg font-bold text-ink">
+              {block.messages.verifySent.title}
+            </h3>
             <p className="max-w-md whitespace-pre-line text-sm text-ink">
-              {block.messages.successText}
+              {block.messages.verifySent.text}
             </p>
           </div>
         ) : gate ? (
@@ -260,7 +260,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
                       : key === 'privacy'
                         ? {
                             label: block.boxes.privacyLinkLabel,
-                            href: contestTermsHref(formLocale, CONTEST_WOERDEN_PRIVACY_ANCHOR),
+                            href: contestPrivacyHref(formLocale),
                           }
                         : undefined
                   const parts = splitLinkToken(block.boxes[key])

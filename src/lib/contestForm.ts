@@ -37,7 +37,6 @@ export function splitLinkToken(text: string): { before: string; after: string; i
 export type ContestFormData = {
   bedrijfsnaam: string
   kvkNummer: string
-  vestigingsplaats: string
   website: string
   contactNaam: string
   email: string
@@ -52,7 +51,6 @@ export type ContestFormData = {
 export const EMPTY_CONTEST_FORM: ContestFormData = {
   bedrijfsnaam: '',
   kvkNummer: '',
-  vestigingsplaats: '',
   website: '',
   contactNaam: '',
   email: '',
@@ -68,7 +66,6 @@ export function missingContestFields(data: ContestFormData): Array<keyof Contest
   const missing: Array<keyof ContestFormData> = []
   if (!data.bedrijfsnaam.trim()) missing.push('bedrijfsnaam')
   if (!/^[0-9]{8}$/.test(data.kvkNummer.replace(/[-. ]/g, ''))) missing.push('kvkNummer')
-  if (!data.vestigingsplaats.trim()) missing.push('vestigingsplaats')
   if (!/.\../.test(data.website.trim())) missing.push('website')
   if (!data.contactNaam.trim()) missing.push('contactNaam')
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) missing.push('email')

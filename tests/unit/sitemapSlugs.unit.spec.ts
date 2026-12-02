@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
-import { SITEMAP_EXCLUDED_SLUGS, slugsForSitemap, slugsForSitemapFromPages } from '../../src/lib/sitemapSlugs'
+import {
+  PLACEHOLDER_NOINDEX_SLUGS,
+  SITEMAP_EXCLUDED_SLUGS,
+  contestSitemapPaths,
+  slugsForSitemap,
+  slugsForSitemapFromPages,
+} from '../../src/lib/sitemapSlugs'
+import { CONTEST_WOERDEN_SLUGS } from '../../src/lib/contestSlugs'
 
 /** Locs on https://rinsly.com/sitemap.xml as fetched 12 Oct 2026 (18 URLs). */
 const LIVE_SITEMAP_SLUGS = [
@@ -35,6 +42,8 @@ describe('slugsForSitemap', () => {
         'website-laten-maken-woerden',
         'prijsvraag',
         'prijsvraag-actievoorwaarden',
+        'prijsvraag-privacy',
+        'prijsvraag-bevestigen',
       ]),
     )
     expect(slugsForSitemap(['domeinnaamregistratie'])).toEqual(['home', 'domeinnaamregistratie'])
@@ -72,11 +81,7 @@ describe('slugsForSitemap', () => {
   })
 
   it('drops /cases and the Woerden page in both locales, even when those slugs are published', () => {
-    const slugs = slugsForSitemap([
-      ...LIVE_SITEMAP_SLUGS,
-      'cases',
-      'website-laten-maken-woerden',
-    ])
+    const slugs = slugsForSitemap([...LIVE_SITEMAP_SLUGS, 'cases', 'website-laten-maken-woerden'])
     const paths = localePaths(slugs)
     expect(paths).toEqual(
       expect.not.arrayContaining([
@@ -116,5 +121,38 @@ describe('slugsForSitemapFromPages', () => {
       ]),
     )
     expect(paths).toEqual(['/nl', '/en', '/nl/over', '/en/over'])
+  })
+})
+
+describe('contestSitemapPaths', () => {
+  it('adds no public contest URLs while the page flag is off', () => {
+    expect(
+      contestSitemapPaths({ pageFlagOn: false, enKinds: new Set(['landing', 'terms', 'privacy']) }),
+    ).toEqual([])
+  })
+
+  it('adds NL contest paths when the flag is on, and EN only for kinds with their own layout', () => {
+    expect(contestSitemapPaths({ pageFlagOn: true })).toEqual([
+      '/nl/prijsvraag',
+      '/nl/prijsvraag/actievoorwaarden',
+      '/nl/prijsvraag/privacy',
+    ])
+    expect(
+      contestSitemapPaths({ pageFlagOn: true, enKinds: new Set(['landing', 'terms']) }),
+    ).toEqual([
+      '/nl/prijsvraag',
+      '/en/contest',
+      '/nl/prijsvraag/actievoorwaarden',
+      '/en/contest/terms',
+      '/nl/prijsvraag/privacy',
+    ])
+  })
+
+  it('keeps CMS contest slugs in the permanent exclude set, not the placeholder set', () => {
+    expect(PLACEHOLDER_NOINDEX_SLUGS).toEqual(new Set(['cases', 'website-laten-maken-woerden']))
+    for (const slug of CONTEST_WOERDEN_SLUGS) {
+      expect(SITEMAP_EXCLUDED_SLUGS.has(slug)).toBe(true)
+      expect(PLACEHOLDER_NOINDEX_SLUGS.has(slug)).toBe(false)
+    }
   })
 })

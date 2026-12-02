@@ -1,20 +1,41 @@
 import type { CollectionConfig } from 'payload'
 
-import { authenticated } from '@rinsly-com/site-core/access'
+import { adminOnly } from '@rinsly-com/site-core/access'
+import type { FieldAccess } from 'payload'
+
+/** Field-level lock: no role may change these via REST/GraphQL (Security L4). */
+export const contestEntryNeverUpdate: FieldAccess = () => false
+
+export const LOCKED_ENTRY_FIELDS = [
+  'actie',
+  'bevoegdAt',
+  'voorwaardenAt',
+  'privacyAt',
+  'termsVersion',
+  'ipHash',
+  'locale',
+  'verifiedAt',
+  'verifyTokenHash',
+  'verifyExpiresAt',
+] as const
 
 /**
  * Actie-inzendingen — self-entries for the 'Ouderwetste website van Woerden'
  * prijsvraag (plan marketing/contest-woerden-plan.md §4, §12.3; BD-20).
  *
  * Self-entry only (D1 = Option A): a row is a business that entered itself.
- * Nothing is stored about a nominated business, and Rinsly mails nobody from
- * this collection. Rows are created only by POST /api/actie-inzending
- * (overrideAccess); direct API creation is closed and nothing here is public.
- * No public list of entrants exists (plan §4.3).
+ * Nothing is stored about a nominated business. Rows are created only by
+ * POST /api/actie-inzending (overrideAccess); direct API creation is closed
+ * and nothing here is public. No public list of entrants exists (plan §4.3).
  *
- * Retention (D7): non-winning rows are deleted 3 months after the
- * announcement by scripts/contest-retention.ts (dry-run unless --apply). The
- * jury ticks `winner` so that row is kept.
+ * Uniqueness (Yaron 2 Dec 15:06, M2): a verified row (verifiedAt set) owns
+ * the KvK. A pending row can be replaced by a later pending submit for the
+ * same KvK, or have a new confirmation mail sent. Only verified rows count
+ * for judging. Unverified rows are purged after the 7-day token expiry (capped at the entry close).
+ *
+ * Retention (D7): expired pending rows are deleted by scripts/contest-retention.ts
+ * on every run; non-winning verified rows go 3 months after the announcement
+ * (dry-run unless --apply). The jury ticks `winner` so that row is kept.
  *
  * Schema: migration 20261202_131535_contest_woerden.
  */
@@ -26,24 +47,48 @@ export const ActieInzendingen: CollectionConfig = {
   },
   admin: {
     useAsTitle: 'bedrijfsnaam',
-    defaultColumns: [
-      'bedrijfsnaam',
-      'vestigingsplaats',
-      'woerdenMatch',
-      'website',
-      'winner',
-      'createdAt',
-    ],
+    defaultColumns: ['bedrijfsnaam', 'website', 'verifiedAt', 'winner', 'createdAt'],
     description: {
-      en: 'Internal only. Never publish names, a list or screenshots of entrants (plan §12.0 F1, F3). Non-winning entries are deleted 3 months after the announcement.',
-      nl: 'Alleen intern. Publiceer nooit namen, een lijst of screenshots van deelnemers (plan §12.0 F1, F3). Niet-winnende inzendingen worden 3 maanden na de uitslag verwijderd.',
+      en: 'Internal only. Never publish names, a list or screenshots of entrants (plan §12.0 F1, F3). Only rows with “Verified at” count for judging; a pending row can be replaced until it is confirmed. Non-winning verified entries are deleted 3 months after the announcement; unverified rows go after the 7-day link expires, or at the entry close if sooner.',
+      nl: 'Alleen intern. Publiceer nooit namen, een lijst of screenshots van deelnemers (plan §12.0 F1, F3). Alleen rijen met “Bevestigd op” tellen voor de jury; een openstaande rij kan worden vervangen tot die is bevestigd. Niet-winnende bevestigde inzendingen worden 3 maanden na de uitslag verwijderd; onbevestigde rijen na 7 dagen, of bij sluiting als dat eerder is.',
     },
   },
   access: {
-    read: authenticated,
-    create: () => false, // only via the /api/actie-inzending endpoint (overrideAccess)
-    update: authenticated,
-    delete: authenticated,
+    // Security L4: PII and consent records are admin-only. Create stays closed
+    // except POST /api/actie-inzending (overrideAccess).
+    read: adminOnly,
+    create: () => false,
+    update: adminOnly,
+    delete: adminOnly,
+  },
+  indexes: [
+    // One entry per business (plan §2). Emits CREATE UNIQUE INDEX in the
+    // unmerged contest_woerden migration (Security L2, Code Review 4770530395).
+    { fields: ['actie', 'kvkNummer'], unique: true },
+  ],
+  hooks: {
+    beforeChange: [
+      ({ operation, data, originalDoc }) => {
+        if (operation !== 'update' || !originalDoc) return data
+        const next = data as Record<string, unknown>
+        const stored = originalDoc as Record<string, unknown>
+        if ('actie' in next) next.actie = stored.actie
+        // Pending rows may be replaced (new data, new token). Once verified,
+        // identity/consent stay locked; ipHash and the token hash may still be
+        // nulled after expiry (L1 / M2 retention).
+        if (stored.verifiedAt) {
+          if ('verifiedAt' in next) next.verifiedAt = stored.verifiedAt
+          for (const key of LOCKED_ENTRY_FIELDS) {
+            if (key === 'ipHash' && next.ipHash == null) continue
+            if ((key === 'verifyTokenHash' || key === 'verifyExpiresAt') && next[key] == null) {
+              continue
+            }
+            if (key in next) next[key] = stored[key]
+          }
+        }
+        return data
+      },
+    ],
   },
   fields: [
     {
@@ -52,6 +97,7 @@ export const ActieInzendingen: CollectionConfig = {
       type: 'text',
       required: true,
       index: true,
+      access: { update: contestEntryNeverUpdate },
       admin: { readOnly: true },
     },
     {
@@ -66,25 +112,6 @@ export const ActieInzendingen: CollectionConfig = {
       type: 'text',
       required: true,
       index: true,
-    },
-    {
-      name: 'vestigingsplaats',
-      label: { en: 'Place of business', nl: 'Vestigingsplaats' },
-      type: 'text',
-      required: true,
-    },
-    {
-      name: 'woerdenMatch',
-      label: { en: 'Place is Woerden', nl: 'Vestigingsplaats is Woerden' },
-      type: 'checkbox',
-      defaultValue: false,
-      admin: {
-        readOnly: true,
-        description: {
-          en: 'Automatic hint only, never a rejection. The jury checks the link with Woerden.',
-          nl: 'Alleen een automatische hint, nooit een afwijzing. De jury beoordeelt de link met Woerden.',
-        },
-      },
     },
     { name: 'website', label: { en: 'Website', nl: 'Website' }, type: 'text', required: true },
     {
@@ -108,6 +135,7 @@ export const ActieInzendingen: CollectionConfig = {
         { label: 'NL', value: 'nl' },
         { label: 'EN', value: 'en' },
       ],
+      access: { update: contestEntryNeverUpdate },
       admin: { readOnly: true },
     },
     {
@@ -122,6 +150,7 @@ export const ActieInzendingen: CollectionConfig = {
           },
           type: 'date',
           required: true,
+          access: { update: contestEntryNeverUpdate },
           admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } },
         },
         {
@@ -129,6 +158,7 @@ export const ActieInzendingen: CollectionConfig = {
           label: { en: 'Agreed to the actievoorwaarden at', nl: 'Akkoord actievoorwaarden op' },
           type: 'date',
           required: true,
+          access: { update: contestEntryNeverUpdate },
           admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } },
         },
         {
@@ -136,6 +166,7 @@ export const ActieInzendingen: CollectionConfig = {
           label: { en: 'Read the privacy notice at', nl: 'Privacyverklaring gelezen op' },
           type: 'date',
           required: true,
+          access: { update: contestEntryNeverUpdate },
           admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } },
         },
         {
@@ -143,6 +174,7 @@ export const ActieInzendingen: CollectionConfig = {
           label: { en: 'Terms version', nl: 'Versie voorwaarden' },
           type: 'text',
           required: true,
+          access: { update: contestEntryNeverUpdate },
           admin: { readOnly: true },
         },
       ],
@@ -161,10 +193,50 @@ export const ActieInzendingen: CollectionConfig = {
       label: 'IP-hash',
       type: 'text',
       index: true,
+      access: { update: contestEntryNeverUpdate },
       admin: {
         readOnly: true,
-        description: { en: 'Rate limiting only.', nl: 'Alleen voor rate limiting.' },
+        description: {
+          en: 'Rate limiting only. Cleared after 24 hours.',
+          nl: 'Alleen voor rate limiting. Na 24 uur gewist.',
+        },
       },
+    },
+    {
+      name: 'verifiedAt',
+      label: { en: 'Verified at', nl: 'Bevestigd op' },
+      type: 'date',
+      index: true,
+      access: { update: contestEntryNeverUpdate },
+      admin: {
+        readOnly: true,
+        date: { pickerAppearance: 'dayAndTime' },
+        description: {
+          en: 'Empty until the entrant confirms the e-mail link. Only verified rows count for judging.',
+          nl: 'Leeg tot de deelnemer de e-maillink bevestigt. Alleen bevestigde rijen tellen voor de jury.',
+        },
+      },
+    },
+    {
+      name: 'verifyTokenHash',
+      label: { en: 'Verify-token hash', nl: 'Hash bevestigingstoken' },
+      type: 'text',
+      index: true,
+      access: { update: contestEntryNeverUpdate },
+      admin: {
+        readOnly: true,
+        description: {
+          en: 'HMAC of the mailed token. Never the raw token. Cleared after expiry.',
+          nl: 'HMAC van het gemailede token. Nooit het token zelf. Na afloop gewist.',
+        },
+      },
+    },
+    {
+      name: 'verifyExpiresAt',
+      label: { en: 'Verify link expires at', nl: 'Bevestigingslink verloopt op' },
+      type: 'date',
+      access: { update: contestEntryNeverUpdate },
+      admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } },
     },
   ],
   timestamps: true,

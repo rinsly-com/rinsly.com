@@ -1,4 +1,6 @@
 import { normalizeKvk } from './b2bConfirmation'
+
+export { normalizeKvk }
 import { CONTEST_MOTIVATION_MAX } from './contestForm'
 import { isContestWoerdenSlug } from './contestSlugs'
 import { parseFlag } from './siteFlags'
@@ -66,23 +68,12 @@ export function contestRobotsOverride(
 }
 
 /**
- * Woerden-area check on the vestigingsplaats. Informational only: it never
- * rejects an entry (Marketeer spec: store it, validate non-empty, don't
- * hard-reject). The jury sees `woerdenMatch` and decides against the
- * actievoorwaarden ("een eigen website die een duidelijke link met Woerden
- * heeft"). Working frame is Woerden only (plan §2: Harmelen, Kamerik etc. stay
- * out until Yaron decides), so only "Woerden" itself matches.
+ * Payload 3.90.2 `fields/validations.js` email rule, copied so we reject
+ * unsavable addresses before the KvK dedupe (Security M1). Keep in sync
+ * when Payload's rule changes.
  */
-export function isWoerdenPlace(value: string): boolean {
-  const normalized = value
-    .normalize('NFKD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .replace(/[^a-z]/g, '')
-  return normalized === 'woerden'
-}
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+export const PAYLOAD_EMAIL_RE =
+  /^(?!.*\.\.)[\w!#$%&'*+/=?^`{|}~-](?:[\w!#$%&'*+/=?^`{|}~.-]*[\w!#$%&'*+/=?^`{|}~-])?@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}$/i
 
 /** Bare domains and full http(s) URLs; returns the normalized href or null. */
 export function normalizeEntryUrl(value: string): string | null {
@@ -101,7 +92,6 @@ export function normalizeEntryUrl(value: string): string | null {
 export type ContestEntryField =
   | 'bedrijfsnaam'
   | 'kvkNummer'
-  | 'vestigingsplaats'
   | 'website'
   | 'contactNaam'
   | 'email'
@@ -113,8 +103,6 @@ export type ContestEntryField =
 export type ValidContestEntry = {
   bedrijfsnaam: string
   kvkNummer: string
-  vestigingsplaats: string
-  woerdenMatch: boolean
   website: string
   contactNaam: string
   email: string
@@ -145,8 +133,10 @@ const ticked = (value: unknown): boolean => value === true
 
 /**
  * Server-side validation of a self-entry (plan §4.1, §12.3 Option A; Marketeer
- * spec 2 Dec 2026). Required: bedrijfsnaam, KvK (8 digits), vestigingsplaats,
- * website, contact name, e-mail, and the three unticked-by-default boxes.
+ * spec 2 Dec 2026; Yaron 2 Dec 14:41: no location requirement). Required:
+ * bedrijfsnaam, Dutch KvK (exactly 8 digits after spaces/dots/hyphens are
+ * stripped; there is no official checksum — Yaron 2 Dec 15:06, Q16), website,
+ * contact name, e-mail, and the three unticked-by-default boxes. No vestigingsplaats.
  * Optional: motivatie, at most {@link CONTEST_MOTIVATION_MAX} characters.
  * No phone, no publicity box, no newsletter opt-in, and nothing about any
  * other (nominated) business.
@@ -154,7 +144,6 @@ const ticked = (value: unknown): boolean => value === true
 export function validateContestEntry(raw: Record<string, unknown>, now: Date): ContestEntryResult {
   const fields: ContestEntryField[] = []
   const bedrijfsnaam = str(raw['bedrijfsnaam'])
-  const vestigingsplaats = str(raw['vestigingsplaats'])
   const contactNaam = str(raw['contactNaam'])
   const email = str(raw['email'])
   const motivatie = freeText(raw['motivatie'])
@@ -163,10 +152,9 @@ export function validateContestEntry(raw: Record<string, unknown>, now: Date): C
 
   if (!bedrijfsnaam || bedrijfsnaam.length > SHORT_TEXT_MAX) fields.push('bedrijfsnaam')
   if (!kvkNummer) fields.push('kvkNummer')
-  if (!vestigingsplaats || vestigingsplaats.length > SHORT_TEXT_MAX) fields.push('vestigingsplaats')
   if (!website) fields.push('website')
   if (!contactNaam || contactNaam.length > SHORT_TEXT_MAX) fields.push('contactNaam')
-  if (email.length > SHORT_TEXT_MAX || !EMAIL_RE.test(email)) fields.push('email')
+  if (email.length > SHORT_TEXT_MAX || !PAYLOAD_EMAIL_RE.test(email)) fields.push('email')
   if (motivatie.length > CONTEST_MOTIVATION_MAX) fields.push('motivatie')
   if (!ticked(raw['bevoegd'])) fields.push('bevoegd')
   if (!ticked(raw['voorwaarden'])) fields.push('voorwaarden')
@@ -180,8 +168,6 @@ export function validateContestEntry(raw: Record<string, unknown>, now: Date): C
     entry: {
       bedrijfsnaam,
       kvkNummer,
-      vestigingsplaats,
-      woerdenMatch: isWoerdenPlace(vestigingsplaats),
       website,
       contactNaam,
       email: email.toLowerCase(),
@@ -205,15 +191,11 @@ export function contestMailSubject(bedrijfsnaam: string): string {
   return `Nieuwe inzending Ouderwetste website van Woerden: ${stripControlChars(bedrijfsnaam)}`
 }
 
-export function contestNotificationText(input: {
-  bedrijfsnaam: string
-  woerdenMatch: boolean
-}): string {
+export function contestNotificationText(input: { bedrijfsnaam: string }): string {
   return [
     'Er is een nieuwe inzending binnengekomen voor de prijsvraag "Ouderwetste website van Woerden".',
     '',
     `Bedrijf: ${stripControlChars(input.bedrijfsnaam)}`,
-    `Vestigingsplaats is Woerden: ${input.woerdenMatch ? 'ja' : 'nee, jury controleert de link met Woerden'}`,
     '',
     'De gegevens staan in het admin-panel onder Actie-inzendingen. Niet doorsturen.',
   ].join('\n')

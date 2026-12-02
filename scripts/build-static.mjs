@@ -82,8 +82,12 @@ const DYNAMIC_ROUTES = [
   // renders notFound() at export time.
   'src/app/(frontend)/[locale]/prijsvraag/page.tsx',
   'src/app/(frontend)/[locale]/prijsvraag/actievoorwaarden/page.tsx',
+  'src/app/(frontend)/[locale]/prijsvraag/privacy/page.tsx',
+  'src/app/(frontend)/[locale]/prijsvraag/bevestigen/page.tsx',
   'src/app/(frontend)/[locale]/contest/page.tsx',
   'src/app/(frontend)/[locale]/contest/terms/page.tsx',
+  'src/app/(frontend)/[locale]/contest/privacy/page.tsx',
+  'src/app/(frontend)/[locale]/contest/confirm/page.tsx',
   // /check renders the site header/footer (CMS globals) since plan 003 K-03.
   'src/app/(frontend)/check/page.tsx',
   // sitemap.xml is force-dynamic on accp; static export reads the snapshot.
@@ -110,7 +114,10 @@ const staticizeRoutes = () => {
     // without it, a 4,8x difference for code no public visitor can ever run.
     // On accp (a Worker, not this export) preview is untouched.
     const patched = src
-      .replace(/^export const dynamic = ['"]force-dynamic['"]/m, "export const dynamic = 'force-static'")
+      .replace(
+        /^export const dynamic = ['"]force-dynamic['"]/m,
+        "export const dynamic = 'force-static'",
+      )
       .replace(/^export const dynamicParams = true\b.*$/m, 'export const dynamicParams = false')
       .replace(/^\s*\/\/ A loader[\s\S]*?\n\s*loadPreviewShell: .*$/m, '')
       .replace(/^\s*loadPreviewShell: .*$/m, '')
@@ -165,7 +172,9 @@ const snapshotContent = async () => {
       }
     }
   }
-  console.log(`✔ Snapshotted ${total} page(s) across ${LOCALES.length} locale(s) + globals from ${API_URL}`)
+  console.log(
+    `✔ Snapshotted ${total} page(s) across ${LOCALES.length} locale(s) + globals from ${API_URL}`,
+  )
 }
 
 // Clean up any leftovers from a previously interrupted run before we start.
@@ -212,7 +221,10 @@ if (existsSync(path.join(root, '.next-static'))) {
 // to the default locale at the edge (Cloudflare static-asset _redirects). The
 // /check funnel is locale-less — send locale-prefixed variants there too
 // (mirrors next.config.ts's dynamic-server redirects). See staticRedirects.mjs.
-writeFileSync(path.join(root, 'out', '_redirects'), staticRedirectLines(DEFAULT_LOCALE, LOCALES).join('\n'))
+writeFileSync(
+  path.join(root, 'out', '_redirects'),
+  staticRedirectLines(DEFAULT_LOCALE, LOCALES).join('\n'),
+)
 
 // Security AND caching headers for every static response (Workers Static Assets
 // _headers). Written here rather than committed as public/_headers, because
