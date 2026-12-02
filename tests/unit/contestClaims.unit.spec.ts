@@ -538,13 +538,14 @@ describe('Code Review: verify is a conditional update (race)', () => {
     expect((await verify(fake, tokenFromMail(fake.mails.at(-1)!))).json.result).toBe('ok')
   })
 
-  it('two concurrent verifies of one token: one wins the update, both answer ok, one notice', async () => {
+  it('two concurrent verifies of one token: exactly one wins and answers ok, the other invalid, one notice; the token is dead afterwards', async () => {
     const fake = createFakePayload()
     await submit(fake, body)
     const token = tokenFromMail(fake.mails[0]!)
     const [a, b] = await Promise.all([verify(fake, token), verify(fake, token)])
-    expect(a.json.result).toBe('ok')
-    expect(b.json.result).toBe('ok')
+    expect([a.json.result, b.json.result].sort()).toEqual(['invalid', 'ok'])
     expect(notices(fake)).toHaveLength(1)
+    expect(fake.entries()[0]!['verifyTokenHash']).toBeNull()
+    expect((await verify(fake, token)).json.result).toBe('invalid')
   })
 })

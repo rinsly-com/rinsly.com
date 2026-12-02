@@ -61,6 +61,12 @@ export function createFakePayload(options: { jitter?: boolean } = {}) {
     originalDoc: Row
     req?: unknown
   }) => Row
+  const afterHook = ActieInzendingen.hooks?.afterChange?.[0] as unknown as (a: {
+    doc: Row
+    previousDoc: Row
+    operation: string
+    req: unknown
+  }) => Promise<Row>
   const rowsOf = (collection: string) => tables[collection] ?? []
   const logger = { error: vi.fn(), warn: vi.fn(), info: vi.fn() }
   // Deferred work (everything after the first count + the submit-log create)
@@ -149,7 +155,16 @@ export function createFakePayload(options: { jitter?: boolean } = {}) {
             collection === 'actie-inzendingen'
               ? hook({ operation: 'update', data: { ...data }, originalDoc: { ...row }, req })
               : { ...data }
+          const previousDoc = { ...row }
           Object.assign(row, next, { updatedAt: new Date().toISOString() })
+          if (collection === 'actie-inzendingen') {
+            await afterHook({
+              doc: { ...row },
+              previousDoc,
+              operation: 'update',
+              req: { ...((req as object | undefined) ?? {}), payload },
+            })
+          }
         }
         return id !== undefined ? { ...targets[0] } : { docs: targets.map((r) => ({ ...r })), errors: [] }
       },

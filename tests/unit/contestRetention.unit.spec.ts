@@ -1,3 +1,4 @@
+import { CONTEST_WINDOW } from '../../src/lib/contestSlugs'
 import { describe, expect, it } from 'vitest'
 
 import { CONTEST_ANNOUNCED_AT } from '../../src/lib/contestSlugs'
@@ -111,5 +112,21 @@ describe('expired unverified entries (7 days, capped at close)', () => {
       close,
     )
     expect(plan.ids).toEqual([8])
+  })
+
+  it('keeps mailCapped unverified rows until the entry close, then lists them as due (same job)', () => {
+    const rows = [
+      { id: 1, verifiedAt: null, mailCapped: true, verifyExpiresAt: null, createdAt: '2027-02-01T10:00:00.000Z' },
+      { id: 2, verifiedAt: null, mailCapped: false, verifyExpiresAt: '2027-02-08T10:00:00.000Z' },
+      { id: 3, verifiedAt: null, verifyExpiresAt: '2027-02-08T10:00:00.000Z' },
+      { id: 4, verifiedAt: '2027-02-02T10:00:00.000Z', mailCapped: true },
+    ]
+    const before = new Date('2027-03-01T10:00:00.000Z')
+    expect(planExpiredUnverified(rows, before).ids).toEqual([2, 3])
+    const justBefore = new Date(new Date(CONTEST_WINDOW.closesAt).getTime() - 1)
+    expect(planExpiredUnverified(rows, justBefore).ids).toEqual([2, 3])
+    const atClose = new Date(CONTEST_WINDOW.closesAt)
+    expect(planExpiredUnverified(rows, atClose).ids).toEqual([1, 2, 3])
+    expect(planExpiredUnverified(rows, new Date('2027-04-13T00:00:00.000Z')).ids).toEqual([1, 2, 3])
   })
 })

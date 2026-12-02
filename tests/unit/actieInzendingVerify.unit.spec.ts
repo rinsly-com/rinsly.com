@@ -19,7 +19,7 @@ const SECRET = 'test-hmac-secret-not-for-prod'
 const NOW = new Date('2027-02-02T10:00:00.000Z')
 
 function request(token: string | Record<string, unknown>, doc?: Record<string, unknown> | null) {
-  const update = vi.fn(() => Promise.resolve({ docs: [doc ?? {}] }))
+  const update = vi.fn((_arg?: { data?: unknown }) => Promise.resolve({ docs: [doc ?? {}] }))
   const sendEmail = vi.fn((_input: { to: string; subject: string; text: string }) => Promise.resolve(undefined))
   const find = vi.fn(async () => {
     if (!doc) return { docs: [], totalDocs: 0 }
@@ -84,7 +84,7 @@ describe('POST /api/actie-inzending/bevestigen', () => {
     expect(expired.update).not.toHaveBeenCalled()
   })
 
-  it('verifies a pending row and is idempotent on a second POST', async () => {
+  it('verifies a pending row, clears the token (single use), and a second POST gets invalid', async () => {
     const token = 'b'.repeat(64)
     const hash = await hashContestVerifyToken(token, SECRET)
     const pending = {
@@ -97,12 +97,14 @@ describe('POST /api/actie-inzending/bevestigen', () => {
     const first = request(token, pending)
     expect(await call(first.req)).toEqual({ status: 200, json: { ok: true, result: 'ok' } })
     expect(first.update).toHaveBeenCalledTimes(1)
+    // Security L-2: the token dies with the confirm.
+    expect(first.update.mock.calls[0]?.[0]?.data).toEqual({ verifiedAt: NOW.toISOString(), verifyTokenHash: null })
     expect(first.sendEmail).toHaveBeenCalledTimes(1)
     expect(first.sendEmail.mock.calls[0][0].to).toBe('contact@rinsly.com')
     expect(first.sendEmail.mock.calls[0][0].text).not.toContain('Bakkerij'.toLowerCase() + '@')
 
     const already = request(token, { ...pending, verifiedAt: NOW.toISOString() })
-    expect(await call(already.req)).toEqual({ status: 200, json: { ok: true, result: 'ok' } })
+    expect(await call(already.req)).toEqual({ status: 200, json: { ok: true, result: 'invalid' } })
     expect(already.update).not.toHaveBeenCalled()
   })
 })

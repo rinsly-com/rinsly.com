@@ -128,14 +128,14 @@ describe('M-4: the owner sees what is being confirmed', () => {
     const fake = createFakePayload()
     await submit(fake, body)
     expect(fake.mails[0]!.text).toContain('Bakkerij Voorbeeld')
-    expect(fake.mails[0]!.text).toContain('https://www.bakkerij-voorbeeld.nl/')
+    expect(fake.mails[0]!.text).toContain('www[.]bakkerij-voorbeeld[.]nl') // host only, defanged (M-5)
     expect(fake.mails[0]!.text).toContain('Echte Eigenaar')
     // A third party overwrites the pending claim with other data: the next mail shows THAT.
     await submit(fake, { ...body, website: 'https://attacker.example', contactNaam: 'Concurrent' })
     const second = fake.mails[1]!.text
-    expect(second).toContain('https://attacker.example/')
+    expect(second).toContain('attacker[.]example')
     expect(second).toContain('Concurrent')
-    expect(second).not.toContain('bakkerij-voorbeeld.nl/')
+    expect(second).not.toContain('bakkerij-voorbeeld')
   })
 
   it('a refresh sets replacedBeforeConfirm; a first claim and a capped resubmit do not', async () => {
