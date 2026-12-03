@@ -13,7 +13,11 @@ import path from 'node:path'
 import { z } from 'zod'
 
 import { staticContentSecurityPolicy } from './staticCsp.mjs'
-import { contestStaticExcludeDirs } from './contestStaticExclude.mjs'
+import {
+  assertNoContestStaticOutput,
+  contestStaticExcludeDirs,
+  restoreStaticBackup,
+} from './contestStaticExclude.mjs'
 import { staticRedirectLines } from './staticRedirects.mjs'
 
 const env = z
@@ -62,13 +66,7 @@ const stash = () => {
   }
 }
 
-const restore = () => {
-  for (const { live, stashed } of EXCLUDED) {
-    const from = path.join(backupDir, stashed)
-    if (existsSync(from)) renameSync(from, path.join(root, live))
-  }
-  rmSync(backupDir, { recursive: true, force: true })
-}
+const restore = () => restoreStaticBackup(root, backupDir)
 
 // The (frontend) routes are `force-dynamic` (accp renders live). `output: export`
 // forbids dynamic routes, so for the static build only we strip that export and
@@ -270,5 +268,7 @@ writeFileSync(
     '',
   ].join('\n'),
 )
+
+assertNoContestStaticOutput(path.join(root, 'out'))
 
 console.log('\n✔ Static site built to ./out')
