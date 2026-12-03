@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 
 import {
+  CONTEST_STATIC_GUARD_PATHS,
   CONTEST_STATIC_PUBLIC_PATHS,
   CONTEST_STATIC_ROUTE_DIRS,
   STATIC_STASH_ENTRIES,
@@ -13,6 +14,7 @@ import {
   contestPathsInOut,
   contestStaticExcludeDirs,
   restoreStaticBackup,
+  sitemapMentionsPath,
 } from '../../scripts/contestStaticExclude.mjs'
 
 const root = join(import.meta.dirname, '../..')
@@ -138,6 +140,28 @@ describe('restoreStaticBackup: a killed flag-off run must not lose contest folde
     }
   })
 
+  it('pre-checks every overwrite before any rename, so a later conflict leaves earlier names in the backup', () => {
+    // Bugbot #145: the check used to run inside the move loop. If contest
+    // moved first and prijsvraag then hit a live path, the backup was already
+    // missing contest.
+    const { dir, backup, cleanup } = makeTree()
+    try {
+      mkdirSync(join(backup, 'app__frontend_locale_contest'), { recursive: true })
+      mkdirSync(join(backup, 'app__frontend_locale_prijsvraag'), { recursive: true })
+      writeFileSync(join(backup, 'app__frontend_locale_contest', 'page.tsx'), 'stashed-contest')
+      writeFileSync(join(backup, 'app__frontend_locale_prijsvraag', 'page.tsx'), 'stashed-prijsvraag')
+      mkdirSync(join(dir, 'src/app/(frontend)/[locale]/prijsvraag'), { recursive: true })
+      writeFileSync(join(dir, 'src/app/(frontend)/[locale]/prijsvraag', 'page.tsx'), 'live-prijsvraag')
+      expect(() => restoreStaticBackup(dir, backup)).toThrow(/would overwrite/)
+      expect(readFileSync(join(backup, 'app__frontend_locale_contest', 'page.tsx'), 'utf8')).toBe('stashed-contest')
+      expect(readFileSync(join(backup, 'app__frontend_locale_prijsvraag', 'page.tsx'), 'utf8')).toBe('stashed-prijsvraag')
+      expect(existsSync(join(dir, 'src/app/(frontend)/[locale]/contest'))).toBe(false)
+      expect(readFileSync(join(dir, 'src/app/(frontend)/[locale]/prijsvraag/page.tsx'), 'utf8')).toBe('live-prijsvraag')
+    } finally {
+      cleanup()
+    }
+  })
+
   it('the stash map always includes the contest folders (and build-static restores from it, not from the flag-dependent list)', () => {
     expect(STATIC_STASH_ENTRIES.map((e) => e.live)).toEqual(expect.arrayContaining([...CONTEST_STATIC_ROUTE_DIRS]))
     const build = readFileSync(join(root, 'scripts/build-static.mjs'), 'utf8')
@@ -182,6 +206,46 @@ describe('assertNoContestStaticOutput: flag-off builds must not leak contest pat
       expect(hits).toContain('sitemap:/en/contest/terms')
       expect(() => { assertNoContestStaticOutput(dir, {}); }).toThrow(/leaked contest paths/)
       expect(() => { assertNoContestStaticOutput(dir, { RINSLY_FLAG_CONTEST_WOERDEN_PAGE: '1' }); }).not.toThrow()
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('does not treat /en/contestant or /en/contests as a contest sitemap path', () => {
+    expect(sitemapMentionsPath('https://rinsly.com/en/contest', '/en/contest')).toBe(true)
+    expect(sitemapMentionsPath('https://rinsly.com/en/contest/terms', '/en/contest')).toBe(true)
+    expect(sitemapMentionsPath('https://rinsly.com/en/contestant', '/en/contest')).toBe(false)
+    expect(sitemapMentionsPath('https://rinsly.com/en/contests', '/en/contest')).toBe(false)
+    const { dir, cleanup } = makeOut()
+    try {
+      writeFileSync(
+        join(dir, 'sitemap.xml'),
+        '<?xml version="1.0"?><urlset><url><loc>https://rinsly.com/en/contestant</loc></url><url><loc>https://rinsly.com/en/contests</loc></url></urlset>',
+      )
+      expect(contestPathsInOut(dir)).toEqual([])
+      expect(() => { assertNoContestStaticOutput(dir, {}); }).not.toThrow()
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('fails when out/ has the wrong-locale paths /en/prijsvraag or /nl/contest', () => {
+    expect(CONTEST_STATIC_GUARD_PATHS).toEqual(expect.arrayContaining(['/en/prijsvraag', '/nl/contest']))
+    const { dir, cleanup } = makeOut()
+    try {
+      mkdirSync(join(dir, 'en/prijsvraag'), { recursive: true })
+      writeFileSync(join(dir, 'en/prijsvraag/index.html'), '<html>wrong locale</html>')
+      mkdirSync(join(dir, 'nl/contest/terms'), { recursive: true })
+      writeFileSync(join(dir, 'nl/contest/terms/index.html'), '<html>wrong locale</html>')
+      writeFileSync(
+        join(dir, 'sitemap.xml'),
+        '<?xml version="1.0"?><urlset><url><loc>https://rinsly.com/en/prijsvraag</loc></url></urlset>',
+      )
+      const hits = contestPathsInOut(dir)
+      expect(hits.some((h) => h === '/en/prijsvraag' || h.startsWith('/en/prijsvraag/'))).toBe(true)
+      expect(hits.some((h) => h === '/nl/contest' || h.startsWith('/nl/contest/'))).toBe(true)
+      expect(hits).toContain('sitemap:/en/prijsvraag')
+      expect(() => { assertNoContestStaticOutput(dir, {}); }).toThrow(/leaked contest paths/)
     } finally {
       cleanup()
     }

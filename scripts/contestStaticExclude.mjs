@@ -71,7 +71,8 @@ export const STATIC_STASH_ENTRIES = [
 /**
  * Put every leftover stash back, then delete the backup. The current exclude
  * list is ignored. Unknown names, or a live path that already exists, abort
- * before the backup is removed.
+ * before any rename and before the backup is removed, so a later conflict
+ * cannot leave earlier names already moved (Bugbot #145).
  *
  * @param {string} root
  * @param {string} backupDir
@@ -85,23 +86,46 @@ export function restoreStaticBackup(root, backupDir) {
   if (unknown.length > 0) {
     throw new Error(`static backup has unknown entries (left in place): ${unknown.join(', ')}`)
   }
-  const restored = []
-  for (const name of names) {
+  const planned = names.map((name) => {
     const live = liveOf.get(name)
-    const from = path.join(backupDir, name)
-    const to = path.join(root, live)
-    if (existsSync(to)) {
-      throw new Error(`static backup: ${name} would overwrite ${live} (backup left in place)`)
-    }
-    mkdirSync(path.dirname(to), { recursive: true })
-    renameSync(from, to)
-    restored.push(live)
+    return { name, live, from: path.join(backupDir, name), to: path.join(root, live) }
+  })
+  const conflicts = planned.filter((entry) => existsSync(entry.to))
+  if (conflicts.length > 0) {
+    throw new Error(
+      `static backup: ${conflicts.map((entry) => `${entry.name} would overwrite ${entry.live}`).join(', ')} (backup left in place)`,
+    )
+  }
+  const restored = []
+  for (const entry of planned) {
+    mkdirSync(path.dirname(entry.to), { recursive: true })
+    renameSync(entry.from, entry.to)
+    restored.push(entry.live)
   }
   rmSync(backupDir, { recursive: true, force: true })
   return restored
 }
 
-const CONTEST_OUT_PREFIXES = ['nl/prijsvraag', 'en/contest']
+/** Real public contest paths, plus the wrong-locale siblings the generic [slug] route must not emit either. */
+export const CONTEST_STATIC_GUARD_PATHS = [
+  ...CONTEST_STATIC_PUBLIC_PATHS,
+  '/en/prijsvraag',
+  '/nl/contest',
+]
+
+const CONTEST_OUT_PREFIXES = ['nl/prijsvraag', 'en/contest', 'en/prijsvraag', 'nl/contest']
+
+/**
+ * True when a sitemap (or other text) mentions `pub` as a full path segment,
+ * so `/en/contest` matches `/en/contest` and `/en/contest/terms` but not
+ * `/en/contestant` or `/en/contests`.
+ * @param {string} text
+ * @param {string} pub
+ */
+export function sitemapMentionsPath(text, pub) {
+  const escaped = pub.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return new RegExp(`${escaped}(?![A-Za-z0-9._~-])`).test(text)
+}
 
 /**
  * Paths under out/ (files or sitemap entries) that are contest routes.
@@ -125,8 +149,8 @@ export function contestPathsInOut(outDir) {
   const sitemap = path.join(outDir, 'sitemap.xml')
   if (existsSync(sitemap)) {
     const text = readFileSync(sitemap, 'utf8')
-    for (const pub of CONTEST_STATIC_PUBLIC_PATHS) {
-      if (text.includes(pub)) hits.push(`sitemap:${pub}`)
+    for (const pub of CONTEST_STATIC_GUARD_PATHS) {
+      if (sitemapMentionsPath(text, pub)) hits.push(`sitemap:${pub}`)
     }
   }
   return hits
