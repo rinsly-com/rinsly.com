@@ -88,9 +88,21 @@ export function pageHasPublishedLocale(locales: readonly LocaleDoc[]): boolean {
   return locales.some((doc) => doc?._status === 'published')
 }
 
+function metaRecord(meta: unknown): Record<string, unknown> | null {
+  if (!meta || typeof meta !== 'object') return null
+  return meta as Record<string, unknown>
+}
+
+/** True when meta.noindex is already on (boolean true or 1 from D1). */
+export function localeMetaNoindexIsOn(doc: LocaleDoc): boolean {
+  const value = metaRecord(doc?.meta)?.['noindex']
+  return value === true || value === 1
+}
+
 /**
  * Fields to send on a draft write. Never overwrites a non-empty title or any
- * other field that already has a value. A title-only stub keeps its title.
+ * other field that already has a value, except that `meta.noindex` is always
+ * ensured on the seeded draft (other filled meta fields are kept).
  */
 export function seedLocaleWriteData(
   existing: LocaleDoc,
@@ -99,7 +111,13 @@ export function seedLocaleWriteData(
   const data: Record<string, unknown> = {}
   if (!localeTitle(existing)) data['title'] = defaults.title
   if (!localeHasContent(existing)) data['layout'] = defaults.layout
-  if (!localeMetaIsFilled(existing)) data['meta'] = defaults.meta
+  if (!localeMetaNoindexIsOn(existing)) {
+    const defaultMeta = metaRecord(defaults.meta) ?? { noindex: true }
+    const existingMeta = metaRecord(existing?.meta)
+    data['meta'] = existingMeta
+      ? { ...existingMeta, noindex: defaultMeta['noindex'] ?? true }
+      : defaultMeta
+  }
   if (existing?._status !== 'draft') data['_status'] = defaults._status
   return data
 }

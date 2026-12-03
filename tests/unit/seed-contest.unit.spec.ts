@@ -166,8 +166,32 @@ describe('withPagesPublishHooks: a draft create/update does not fire onContentPu
     })
 
     const filledMeta = seedLocaleWriteData({ title: '', meta: { noindex: false } }, defaults)
-    expect(filledMeta).not.toHaveProperty('meta')
+    expect(filledMeta.meta).toEqual({ noindex: true })
     expect(filledMeta.title).toBe('Seed title')
+  })
+
+  it('always sets noindex on the seeded draft and keeps other filled meta fields', () => {
+    const defaults = {
+      title: 'Seed title',
+      layout: [{ blockType: 'hero' }],
+      meta: { noindex: true },
+      _status: 'draft' as const,
+    }
+    const stubWithSeo = seedLocaleWriteData(
+      { title: 'Editor stub', meta: { title: 'Existing SEO', description: 'Keep me' }, _status: 'draft' },
+      defaults,
+    )
+    expect(stubWithSeo).not.toHaveProperty('title')
+    expect(stubWithSeo.meta).toEqual({ title: 'Existing SEO', description: 'Keep me', noindex: true })
+
+    const flipped = seedLocaleWriteData({ title: 'Editor stub', meta: { noindex: false, title: 'Existing SEO' } }, defaults)
+    expect(flipped.meta).toEqual({ noindex: true, title: 'Existing SEO' })
+
+    const alreadyNoindex = seedLocaleWriteData(
+      { title: 'Editor stub', meta: { title: 'Existing SEO', noindex: true }, _status: 'draft' },
+      defaults,
+    )
+    expect(alreadyNoindex).not.toHaveProperty('meta')
   })
 })
 
