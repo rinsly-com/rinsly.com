@@ -5,7 +5,7 @@ import { join } from 'node:path'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 const getPageBySlug = vi.fn()
-const resolvePreview = vi.fn()
+const resolveContestPreview = vi.fn()
 const slugPage = vi.fn(() => Promise.resolve('page'))
 const slugMeta = vi.fn(() => Promise.resolve({ title: 'published-title' }))
 const createSlugRoute = vi.fn((_opts?: unknown) => ({ Page: slugPage, generateMetadata: slugMeta }))
@@ -20,8 +20,8 @@ vi.mock('@rinsly-com/site-core/lib/siteUrl', () => ({
 vi.mock('@rinsly-com/site-core/app', () => ({
   createSlugRoute: (opts: unknown) => createSlugRoute(opts),
 }))
-vi.mock('@/lib/siteCorePreview', () => ({
-  resolvePreview: (...args: unknown[]) => resolvePreview(...args),
+vi.mock('@/lib/contestPreviewAuth', () => ({
+  resolveContestPreview: (...args: unknown[]) => resolveContestPreview(...args),
 }))
 vi.mock('@/blockRenderers', () => ({ extraRenderers: {} }))
 vi.mock('@/site.config', () => ({ siteConfig: { origin: 'https://rinsly.com' } }))
@@ -56,14 +56,15 @@ const isNotFound = (err: unknown) =>
 
 beforeEach(() => {
   getPageBySlug.mockReset()
-  resolvePreview.mockReset()
+  resolveContestPreview.mockReset()
   slugPage.mockClear()
   slugMeta.mockClear()
-  resolvePreview.mockResolvedValue({ isPreview: false })
+  resolveContestPreview.mockResolvedValue({ isPreview: false })
   vi.stubEnv('RINSLY_FLAG_CONTEST_WOERDEN_PAGE', '')
+  vi.stubEnv('BUILD_STATIC', '')
 })
 
-describe('createContestRoute preview (resolvePreview, not draftMode)', () => {
+describe('createContestRoute preview (?preview=1 + admin JWT, not draftMode)', () => {
   it('404s a draft-only page for a public request', async () => {
     docs({ nl: { doc: nlDoc, draftOnly: true } })
     const route = createContestRoute('landing', 'nl')
@@ -78,9 +79,9 @@ describe('createContestRoute preview (resolvePreview, not draftMode)', () => {
     expect(await route.generateMetadata(params('nl'))).toEqual({})
   })
 
-  it('renders a draft-only page for an authenticated preview request', async () => {
+  it('renders a draft-only page for an authenticated admin preview request', async () => {
     docs({ nl: { doc: nlDoc, draftOnly: true } })
-    resolvePreview.mockResolvedValue({ isPreview: true })
+    resolveContestPreview.mockResolvedValue({ isPreview: true })
     const route = createContestRoute('landing', 'nl')
     const props = params('nl', { preview: '1' })
     const el = await route.Page(props)
@@ -89,16 +90,16 @@ describe('createContestRoute preview (resolvePreview, not draftMode)', () => {
     expect((el as { props: { searchParams?: unknown } }).props.searchParams).toBe(props.searchParams)
   })
 
-  it('still 404s a draft-only page when ?preview=1 is present but resolvePreview is not authenticated', async () => {
+  it('still 404s a draft-only page when ?preview=1 is present but resolveContestPreview is not an admin', async () => {
     docs({ nl: { doc: nlDoc, draftOnly: true } })
-    resolvePreview.mockResolvedValue({ isPreview: false })
+    resolveContestPreview.mockResolvedValue({ isPreview: false })
     const route = createContestRoute('landing', 'nl')
     await expect(route.Page(params('nl', { preview: '1' }))).rejects.toSatisfy(isNotFound)
     expect(getPageBySlug).toHaveBeenCalledWith(expect.anything(), 'prijsvraag', 'nl', { draft: false })
   })
 
   it('404s a draft-only EN page unless that locale has its own layout, even in preview', async () => {
-    resolvePreview.mockResolvedValue({ isPreview: true })
+    resolveContestPreview.mockResolvedValue({ isPreview: true })
     docs({
       nl: { doc: nlDoc, draftOnly: true },
       en: { doc: enFallback, draftOnly: true },
@@ -120,24 +121,52 @@ describe('createContestRoute preview (resolvePreview, not draftMode)', () => {
     expect(getPageBySlug).toHaveBeenCalledWith(expect.anything(), 'prijsvraag', 'nl', { draft: false })
   })
 
-  it('always noindexes in preview, even if the public page flag is on', async () => {
+  it('uses draft metadata and stays noindex in preview, even if the public page flag is on', async () => {
     vi.stubEnv('RINSLY_FLAG_CONTEST_WOERDEN_PAGE', '1')
-    docs({ nl: { doc: nlDoc, draftOnly: true } })
-    resolvePreview.mockResolvedValue({ isPreview: true })
-    const route = createContestRoute('landing', 'nl')
-    expect((await route.generateMetadata(params('nl', { preview: '1' }))).robots).toEqual({
-      index: false,
-      follow: false,
+    docs({
+      nl: {
+        doc: { ...nlDoc, title: 'Ouderwetste bedrijfswebsite', meta: { title: 'Draft SEO title' } },
+        draftOnly: true,
+      },
     })
+    resolveContestPreview.mockResolvedValue({ isPreview: true })
+    const route = createContestRoute('landing', 'nl')
+    const meta = await route.generateMetadata(params('nl', { preview: '1' }))
+    expect(meta.robots).toEqual({ index: false, follow: false })
+    expect(meta.title).toEqual({ absolute: 'Draft SEO title' })
+    expect(slugMeta).not.toHaveBeenCalled()
   })
 
-  it('wires loadPreviewShell into createSlugRoute and does not use Next draftMode()', () => {
+  it('404s a draft-only page for an authenticated non-admin (the gate returns isPreview: false)', async () => {
+    docs({ nl: { doc: nlDoc, draftOnly: true } })
+    resolveContestPreview.mockResolvedValue({ isPreview: false, serverURL: 'http://localhost:3000' })
+    const route = createContestRoute('landing', 'nl')
+    await expect(route.Page(params('nl', { preview: '1' }))).rejects.toSatisfy(isNotFound)
+    expect(getPageBySlug).toHaveBeenCalledWith(expect.anything(), 'prijsvraag', 'nl', { draft: false })
+  })
+
+  it('wires loadPreviewShell into createSlugRoute outside a static build, and does not use Next draftMode()', () => {
     const routeSrc = readFileSync(join(root, 'src/lib/contestRoute.tsx'), 'utf8')
     expect(routeSrc).toMatch(/loadPreviewShell:\s*\(\)\s*=>\s*import\('@\/components\/PreviewShell'\)/)
-    expect(routeSrc).toMatch(/resolvePreview/)
+    expect(routeSrc).toMatch(/resolveContestPreview/)
     expect(routeSrc).not.toMatch(/from ['"]next\/headers['"]/)
+    expect(routeSrc).not.toMatch(/draftMode/)
     const first = createSlugRoute.mock.calls[0]?.[0] as { loadPreviewShell?: unknown } | undefined
     expect(typeof first?.loadPreviewShell).toBe('function')
+  })
+
+  it('omits loadPreviewShell during a static build (BUILD_STATIC=true)', () => {
+    vi.stubEnv('BUILD_STATIC', 'true')
+    createSlugRoute.mockClear()
+    createContestRoute('landing', 'nl')
+    const opts = createSlugRoute.mock.calls[0]?.[0] as { loadPreviewShell?: unknown } | undefined
+    expect(opts?.loadPreviewShell).toBeUndefined()
+  })
+
+  it('build-static.mjs strips loadPreviewShell from contestRoute.tsx', () => {
+    const src = readFileSync(join(root, 'scripts/build-static.mjs'), 'utf8')
+    expect(src).toMatch(/['"]src\/lib\/contestRoute\.tsx['"]/)
+    expect(src).toMatch(/loadPreviewShell/)
   })
 })
 

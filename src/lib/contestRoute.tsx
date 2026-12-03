@@ -1,16 +1,17 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import config from '@payload-config'
+import { isStaticBuild } from '@rinsly-com/site-core/lib/contentSnapshot'
 
 import { createSlugRoute } from '@rinsly-com/site-core/app'
 import { getPageBySlug } from '@rinsly-com/site-core/lib/pages'
 import { absoluteUrl } from '@rinsly-com/site-core/lib/siteUrl'
-import { resolvePreview, type SearchParams } from './siteCorePreview'
 
 import { extraRenderers } from '@/blockRenderers'
 import { siteConfig } from '@/site.config'
 
 import { CONTEST_PREVIEW_ROBOTS } from './contestPreview'
+import { resolveContestPreview } from './contestPreviewAuth'
 import { contestRobotsOverride } from './contestWoerden'
 import {
   CONTEST_PAGES,
@@ -20,13 +21,14 @@ import {
   type ContestPageKind,
 } from './contestSlugs'
 import { readServerEnv } from './env'
+import type { SearchParams } from './siteCorePreview'
 
 export type ContestDraftOptions = { draft?: boolean }
 
 /**
  * Load a contest CMS document the same way the generic slug route does:
- * published-only, unless an authenticated editor asked for preview
- * (`resolvePreview` → { draft: true } for this locale and for the NL
+ * published-only, unless an authenticated admin asked for preview
+ * (`resolveContestPreview` → { draft: true } for this locale and for the NL
  * comparison used by hasOwnLocaleLayout).
  */
 function isPublishedDoc(page: { _status?: unknown } | null | undefined): boolean {
@@ -49,6 +51,27 @@ export async function loadContestPage(
   return hasOwnLocaleLayout(page, dutchForCompare) ? page : null
 }
 
+type ContestMetaPage = {
+  title?: string | null
+  meta?: { title?: string | null; description?: string | null } | null
+}
+
+/**
+ * SEO/OG for a preview request must come from the draft document. site-core's
+ * slug `generateMetadata` does not accept searchParams and always looks up the
+ * published page, so we build title/description here and still force noindex.
+ */
+export function metadataFromContestPage(page: ContestMetaPage | null | undefined): Metadata {
+  if (!page) return {}
+  const metaTitle = page.meta?.title?.trim() || undefined
+  const title = metaTitle ? { absolute: metaTitle } : page.title?.trim() || undefined
+  const description = page.meta?.description?.trim() || undefined
+  return {
+    ...(title ? { title } : {}),
+    ...(description ? { description } : {}),
+  }
+}
+
 /**
  * Serves one contest CMS document on its localized public path (BD-20):
  * /nl/prijsvraag, /nl/prijsvraag/actievoorwaarden, /nl/prijsvraag/privacy,
@@ -57,20 +80,27 @@ export async function loadContestPage(
  * layout (not the Dutch fallback), so a missing EN translation is a 404, not
  * Dutch text on an English URL.
  *
- * Preview reuses site-core's generic-route mechanism: `?preview=1` plus an
- * authenticated Payload session (`resolvePreview` in lib/preview.ts). There is
- * no Next draft-mode cookie; a visitor who sends that cookie, or
- * `?preview=1` without a session, still gets published-only data and 404s
- * when the page exists only as a draft. The prod static export is unaffected
- * (`resolvePreview` bails out on `isStaticBuild()`).
+ * Preview is `?preview=1` plus a valid Payload JWT plus the admin role
+ * (`resolveContestPreview`). There is no Next draft-mode cookie and no
+ * preview secret. A visitor who sends a draft-mode cookie, `?preview=1`
+ * without a session, or a signed-in non-admin (e.g. editor) still gets
+ * published-only data and 404s when the page exists only as a draft. The
+ * prod static export is unaffected (`resolvePreview` bails out on
+ * `isStaticBuild()`; `loadPreviewShell` is omitted during that build and
+ * stripped from this file by `scripts/build-static.mjs`).
  */
 export function createContestRoute(kind: ContestPageKind, routeLocale: ContestLocale) {
   const cmsSlug = CONTEST_PAGES[kind].cmsSlug
+  const previewShell = isStaticBuild()
+    ? {}
+    : {
+        loadPreviewShell: () => import('@/components/PreviewShell'),
+      }
   const route = createSlugRoute({
     siteConfig,
     config,
     extraRenderers,
-    loadPreviewShell: () => import('@/components/PreviewShell'),
+    ...previewShell,
   })
 
   async function available(isPreview: boolean): Promise<boolean> {
@@ -86,9 +116,11 @@ export function createContestRoute(kind: ContestPageKind, routeLocale: ContestLo
 
   async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
     const { locale } = await params
-    const { isPreview } = await resolvePreview({ config, searchParams })
+    const { isPreview } = await resolveContestPreview({ config, searchParams })
     if (locale !== routeLocale || !(await available(isPreview))) return {}
-    const base = await route.generateMetadata({ params: slugParams(locale) })
+    const base = isPreview
+      ? metadataFromContestPage(await loadContestPage(cmsSlug, routeLocale, { draft: true }))
+      : await route.generateMetadata({ params: slugParams(locale) })
     const canonical = absoluteUrl(siteConfig, contestPath(kind, routeLocale))
     const languages: Record<string, string> = {
       'nl-NL': absoluteUrl(siteConfig, contestPath(kind, 'nl')),
@@ -108,7 +140,7 @@ export function createContestRoute(kind: ContestPageKind, routeLocale: ContestLo
 
   async function Page({ params, searchParams }: Props) {
     const { locale } = await params
-    const { isPreview } = await resolvePreview({ config, searchParams })
+    const { isPreview } = await resolveContestPreview({ config, searchParams })
     if (locale !== routeLocale || !(await available(isPreview))) notFound()
     return <route.Page params={slugParams(locale)} searchParams={searchParams} />
   }
