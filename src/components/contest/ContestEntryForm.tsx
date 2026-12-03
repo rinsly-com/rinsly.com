@@ -13,6 +13,7 @@ import type { ContestEntryBlock } from '@/payload-types'
 import {
   CONTEST_ENTRY_PATH,
   CONTEST_MOTIVATION_MAX,
+  CONTEST_RATE_LIMITED_MESSAGE,
   EMPTY_CONTEST_FORM,
   contestStatusFrom,
   missingContestFields,
@@ -150,7 +151,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
   const share = block.share
   const notice: Partial<Record<ContestFormStatus, string>> = {
     error: block.messages.error,
-    rateLimited: block.messages.rateLimited,
+    rateLimited: block.messages.rateLimited.trim() || CONTEST_RATE_LIMITED_MESSAGE[formLocale],
     invalid: block.messages.missing,
   }
 

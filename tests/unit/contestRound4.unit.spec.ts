@@ -17,6 +17,7 @@ import { actieInzendingDetailsHandler } from '../../src/endpoints/actieInzending
 import { actieInzendingVerifyHandler } from '../../src/endpoints/actieInzendingVerify'
 import { normaliseContestRecipient, hashContestRecipient } from '../../src/lib/contestIp'
 import { expiredPendingWhere, purgeExpiredPending } from '../../src/lib/contestPurge'
+import { CONTEST_RATE_LIMITED_MESSAGE } from '../../src/lib/contestForm'
 import {
   CONTEST_MAIL_CAP_PER_IP_RECIPIENT,
   CONTEST_MAIL_CAP_PER_RECIPIENT,
@@ -415,5 +416,26 @@ describe('L-3: the per-address cap uses the normalised address', () => {
     const fake = createFakePayload()
     await submit(fake, { ...body, email: 'Own.er+x@gmail.com' })
     expect(fake.entries()[0]!['email']).toBe('own.er+x@gmail.com')
+  })
+})
+
+describe('rateLimited default and manualVerify Lawyer rule (copy only)', () => {
+  it('uses Marketeer rateLimited wording and does not promise a hand confirmation', () => {
+    expect(CONTEST_RATE_LIMITED_MESSAGE).toEqual({
+      nl: 'Dit is nu even niet gelukt. Probeer het later opnieuw, of mail naar contact@rinsly.com.',
+      en: 'This could not be completed just now. Please try again later, or mail contact@rinsly.com.',
+    })
+    expect(CONTEST_RATE_LIMITED_MESSAGE.nl).not.toMatch(/handmatig|bevestig/i)
+    expect(CONTEST_RATE_LIMITED_MESSAGE.en).not.toMatch(/hand.?confirm|manually confirm/i)
+  })
+
+  it('the manualVerify admin description requires a mail from the exact entered address', async () => {
+    const src = JSON.stringify(ActieInzendingen)
+    expect(src).toMatch(/exact entered address/)
+    expect(src).toMatch(/precies het ingevulde adres/)
+    expect(src).toMatch(/re-sent link, which is not a manual confirmation/)
+    expect(src).toMatch(/opnieuw verzonden link gebruikt; dat is geen handmatige bevestiging/)
+    expect(src).toMatch(/Never confirm by hand otherwise/)
+    expect(src).toMatch(/Bevestig verder nooit met de hand/)
   })
 })

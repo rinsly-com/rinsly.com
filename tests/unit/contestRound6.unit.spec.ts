@@ -167,7 +167,7 @@ describe('NEW-M1: the CMS cannot place, wrap, drop or fake the confirm link, the
     expect(mail.text).not.toContain('{')
     expect(mail.text).not.toContain('voetnoot: Door u ingevuld')
     // The fixed label sits right above the details, exactly once, before the link.
-    const at = mail.text.indexOf(LABEL_NL + ':\nBedrijf: C\nWebsite: w[.]nl\nContactpersoon: N')
+    const at = mail.text.indexOf(LABEL_NL + ':\nBedrijfsnaam: C\nWebsite: w[.]nl\nContactpersoon: N')
     expect(at).toBeGreaterThan(0)
     expect(mail.text.split(LABEL_NL)).toHaveLength(2)
     expect(at).toBeLessThan(mail.text.indexOf(tokens.link))

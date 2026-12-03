@@ -8,6 +8,15 @@ export const CONTEST_MOTIVATION_MAX = 500
 
 export const CONTEST_ENTRY_PATH = '/api/actie-inzending'
 
+/**
+ * Code default for messages.rateLimited (Marketeer, page-ui-copy.md). A 429 may
+ * store nothing, so this text must not promise a hand confirmation.
+ */
+export const CONTEST_RATE_LIMITED_MESSAGE = {
+  nl: 'Dit is nu even niet gelukt. Probeer het later opnieuw, of mail naar contact@rinsly.com.',
+  en: 'This could not be completed just now. Please try again later, or mail contact@rinsly.com.',
+} as const
+
 export type ContestFormStatus =
   'idle' | 'submitting' | 'success' | 'error' | 'closed' | 'notYetOpen' | 'rateLimited' | 'invalid'
 

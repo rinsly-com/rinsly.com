@@ -222,25 +222,27 @@ export type ContestMailTokens = {
   locale?: ContestLocale
 }
 
-/** Code-owned lines of the details block. DRAFT wording (Marketeer to review). */
+/** Code-owned lines of the details block. Marketeer's final copy (page-ui-copy.md). */
 export const CONTEST_MAIL_DETAIL_LABELS: Record<ContestLocale, { company: string; website: string; name: string }> = {
-  nl: { company: 'Bedrijf', website: 'Website', name: 'Contactpersoon' },
-  en: { company: 'Company', website: 'Website', name: 'Contact person' },
+  nl: { company: 'Bedrijfsnaam', website: 'Website', name: 'Contactpersoon' },
+  en: { company: 'Business name', website: 'Website', name: 'Contact person' },
 }
 
 /**
  * Subject used when the CMS subject is empty, empty after cleaning, or carries a
- * `[PLACEHOLDER]` marker. A neutral, real default; DRAFT wording, Marketeer to review.
+ * `[PLACEHOLDER]` marker. Marketeer's final copy (page-ui-copy.md); curly quotes are required.
  */
 export const CONTEST_MAIL_DEFAULT_SUBJECT: Record<ContestLocale, string> = {
-  nl: 'Bevestig je inschrijving',
-  en: 'Confirm your entry',
+  nl: 'Bevestig uw inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’',
+  en: 'Confirm your entry for the ‘Most old-fashioned business website’ contest',
 }
 
-/** Intro used under the same conditions as the subject. Real copy, DRAFT wording, Marketeer to review. */
+/** Intro used under the same conditions as the subject. Marketeer's final copy (page-ui-copy.md). */
 export const CONTEST_MAIL_DEFAULT_INTRO: Record<ContestLocale, string> = {
-  nl: 'Je staat op het punt een inschrijving te bevestigen. Ben jij dit niet, of klopt er iets niet? Negeer deze mail dan.',
-  en: 'You are about to confirm an entry. Not you, or something not right? Please ignore this mail.',
+  nl:
+    'Goedendag,\n\nU ontvangt deze e-mail omdat er een inzending is gedaan voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ van Rinsly, met dit e-mailadres. Uw inzending telt pas mee als u die bevestigt via de knop of de link hieronder. U hebt daar 7 dagen de tijd voor, en uiterlijk tot de sluiting van de inschrijving.\n\nHebt u zich niet aangemeld? Dan kunt u dit bericht negeren. Zonder bevestiging verwijderen wij de gegevens.',
+  en:
+    'Hello,\n\nYou are receiving this e-mail because an entry was made for Rinsly’s ‘Most old-fashioned business website’ contest, using this e-mail address. Your entry counts only after you confirm it via the button or the link below. You have 7 days to do so, and at the latest until entries close.\n\nDid you not enter? Then you can ignore this message. Without confirmation we delete the data.',
 }
 
 /**
