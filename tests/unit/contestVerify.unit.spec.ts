@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest'
 import { CONTEST_WINDOW } from '../../src/lib/contestSlugs'
 import {
   CONTEST_MAIL_DEFAULT_INTRO,
+  CONTEST_MAIL_DEFAULT_SUBJECT,
+  CONTEST_MAIL_DETAIL_LABELS,
   contestDisplayValue,
   contestMailHost,
   contestMailText,
@@ -87,7 +89,7 @@ describe('CMS copy mapping (Marketeer keys)', () => {
     expect(nl.text).toBe(
       [
         'Hallo.',
-        'Door u ingevuld, niet gecontroleerd door Rinsly:\nBedrijf: Bakkerij\nWebsite: www[.]bakkerij[.]nl\nContactpersoon: Ada',
+        'Door u ingevuld, niet gecontroleerd door Rinsly:\nBedrijfsnaam: Bakkerij\nWebsite: www[.]bakkerij[.]nl\nContactpersoon: Ada',
         'https://rinsly.com/nl/prijsvraag/bevestigen#token=abc',
         'Met vriendelijke groet, Rinsly',
         'Privacy: https://rinsly.com/nl/prijsvraag/privacy',
@@ -106,11 +108,11 @@ describe('CMS copy mapping (Marketeer keys)', () => {
       },
     )
     // Empty subject: the code default for the locale. No outro: no empty paragraph.
-    expect(en.subject).toBe('Confirm your entry')
+    expect(en.subject).toBe(CONTEST_MAIL_DEFAULT_SUBJECT.en)
     expect(en.text).toBe(
       [
         'Hello.',
-        'Entered by you, not checked by Rinsly:\nCompany: Bakkerij\nWebsite: www[.]bakkerij[.]nl\nContact person: Ada',
+        'Entered by you, not checked by Rinsly:\nBusiness name: Bakkerij\nWebsite: www[.]bakkerij[.]nl\nContact person: Ada',
         'https://rinsly.com/en/contest/confirm#token=xyz',
         'Privacy: https://rinsly.com/en/contest/privacy',
       ].join('\n\n'),
@@ -147,7 +149,7 @@ describe('confirm mail shows what is being confirmed (Security M-4)', () => {
     const mail = renderVerifyEmail({ subject: 'Bevestig', body: 'Hallo.\nU bevestigt het volgende.' }, tokens)
     expect(mail.text.split('\n\n')).toEqual([
       'Hallo.\nU bevestigt het volgende.',
-      `${LABEL_NL}:\nBedrijf: Bakkerij Voorbeeld\nWebsite: www[.]bakkerij-voorbeeld[.]nl\nContactpersoon: Echte Eigenaar`,
+      `${LABEL_NL}:\nBedrijfsnaam: Bakkerij Voorbeeld\nWebsite: www[.]bakkerij-voorbeeld[.]nl\nContactpersoon: Echte Eigenaar`,
       'https://rinsly.com/nl/prijsvraag/bevestigen#token=t',
       'Privacy: https://rinsly.com/nl/prijsvraag/privacy',
     ])
@@ -155,7 +157,7 @@ describe('confirm mail shows what is being confirmed (Security M-4)', () => {
 
   it('a CMS body with no text at all still yields label, details and link (a blind confirm mail cannot go out)', () => {
     const mail = renderVerifyEmail({ subject: '{company}', body: '{link}' }, tokens)
-    expect(mail.subject).toBe('Bevestig je inschrijving')
+    expect(mail.subject).toBe(CONTEST_MAIL_DEFAULT_SUBJECT.nl)
     // No intro left after cleaning: the neutral code default intro, then label and details.
     expect(mail.text.startsWith(`${CONTEST_MAIL_DEFAULT_INTRO.nl}\n\n${LABEL_NL}:\n`)).toBe(true)
     expect(mail.text).toContain('https://rinsly.com/nl/prijsvraag/bevestigen#token=t')
@@ -166,7 +168,7 @@ describe('confirm mail shows what is being confirmed (Security M-4)', () => {
       { subject: 's', body: 'x' },
       { ...tokens, company: 'Evil\r\nBcc: x\n{link}', name: '{privacy-link}' },
     )
-    expect(mail.text).toContain(`${LABEL_NL}:\nBedrijf: Evil Bcc: x {link}\nWebsite: `)
+    expect(mail.text).toContain(`${LABEL_NL}:\nBedrijfsnaam: Evil Bcc: x {link}\nWebsite: `)
     expect(mail.text).toContain('Contactpersoon: {privacy-link}')
   })
 })
@@ -194,7 +196,7 @@ describe('entrant text in the confirm mail is not a phishing channel (Security M
     expect(mail.text).not.toMatch(/https?:\/\/(?!rinsly\.com)/)
     expect(mail.text).toContain('rinsly-herstel[.]example')
     // The company text is cut at 80 characters.
-    const shownCompany = /Bedrijf: (.*)\n/.exec(mail.text)![1]
+    const shownCompany = /Bedrijfsnaam: (.*)\n/.exec(mail.text)![1]
     expect(shownCompany.length).toBeLessThanOrEqual(80)
   })
 
@@ -235,7 +237,7 @@ describe('entrant text in the confirm mail is not a phishing channel (Security M
   it('caps company and name at 80 characters', () => {
     expect(contestMailText('a'.repeat(200))).toHaveLength(80)
     const mail = renderVerifyEmail(copy, { ...base, company: 'c'.repeat(200), name: 'n'.repeat(200) })
-    expect(/Bedrijf: (.*)\n/.exec(mail.text)![1]).toHaveLength(80)
+    expect(/Bedrijfsnaam: (.*)\n/.exec(mail.text)![1]).toHaveLength(80)
     expect(/Contactpersoon: (.*)\n/.exec(mail.text)![1]).toHaveLength(80)
   })
 
@@ -254,5 +256,59 @@ describe('entrant text in the confirm mail is not a phishing channel (Security M
   it('the page value keeps the full text (and links) but is inert and clean', () => {
     expect(contestDisplayValue('https://www.bakkerij.nl/pad?x=1\u202E')).toBe('https://www.bakkerij.nl/pad?x=1')
     expect(contestDisplayValue('A'.repeat(500))).toHaveLength(300)
+  })
+})
+
+describe('Marketeer final confirm-mail defaults (code constants)', () => {
+  it('uses the approved labels and curly-quoted subjects, and they pass the sanitiser', () => {
+    expect(CONTEST_MAIL_DETAIL_LABELS).toEqual({
+      nl: { company: 'Bedrijfsnaam', website: 'Website', name: 'Contactpersoon' },
+      en: { company: 'Business name', website: 'Website', name: 'Contact person' },
+    })
+    expect(CONTEST_MAIL_DEFAULT_SUBJECT.nl).toBe(
+      'Bevestig uw inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’',
+    )
+    expect(CONTEST_MAIL_DEFAULT_SUBJECT.en).toBe(
+      'Confirm your entry for the ‘Most old-fashioned business website’ contest',
+    )
+    // The mail is text-only (the confirm URL is a bare link), so the intro
+    // talks about the link, not a button. Marketeer's page-ui-copy.md still
+    // says "knop of de link" / "button or the link"; other Marketeer files
+    // already say "via de link".
+    expect(CONTEST_MAIL_DEFAULT_INTRO.nl).toContain('via de link hieronder')
+    expect(CONTEST_MAIL_DEFAULT_INTRO.nl).not.toMatch(/knop/)
+    expect(CONTEST_MAIL_DEFAULT_INTRO.en).toContain('via the link below')
+    expect(CONTEST_MAIL_DEFAULT_INTRO.en).not.toMatch(/button/i)
+    const mailNl = renderVerifyEmail(
+      { subject: '', body: '', outro: '' },
+      {
+        link: 'https://rinsly.com/nl/prijsvraag/bevestigen',
+        privacyLink: 'https://rinsly.com/nl/prijsvraag/privacy',
+        company: 'Bakkerij',
+        website: 'https://www.bakkerij.nl',
+        name: 'Ada',
+        locale: 'nl',
+      },
+    )
+    expect(mailNl.subject).toBe(CONTEST_MAIL_DEFAULT_SUBJECT.nl)
+    expect(mailNl.text).toContain(CONTEST_MAIL_DEFAULT_INTRO.nl)
+    expect(mailNl.text).toContain('Bedrijfsnaam: Bakkerij')
+    expect(mailNl.subject).not.toMatch(/PLACEHOLDER/i)
+    expect(mailNl.text).not.toMatch(/PLACEHOLDER/i)
+
+    const mailEn = renderVerifyEmail(
+      { subject: '', body: '', outro: '' },
+      {
+        link: 'https://rinsly.com/en/contest/confirm',
+        privacyLink: 'https://rinsly.com/en/contest/privacy',
+        company: 'Bakkerij',
+        website: 'https://www.bakkerij.nl',
+        name: 'Ada',
+        locale: 'en',
+      },
+    )
+    expect(mailEn.subject).toBe(CONTEST_MAIL_DEFAULT_SUBJECT.en)
+    expect(mailEn.text).toContain('Business name: Bakkerij')
+    expect(mailEn.text).toContain(CONTEST_MAIL_DEFAULT_INTRO.en)
   })
 })

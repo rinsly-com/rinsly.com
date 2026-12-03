@@ -1141,7 +1141,7 @@ export interface PartnerAanvragen {
   createdAt: string;
 }
 /**
- * Internal only. Never publish names, a list or screenshots of entrants (plan §12.0 F1, F3). Only rows with “Verified at” count for judging; a pending row can be replaced until it is confirmed. Non-winning verified entries are deleted 3 months after the announcement; unverified rows go after the 7-day link expires, or at the entry close if sooner. Exception: unverified rows marked “No confirmation mail sent” are kept until the contest closes, so the jury can still confirm them by hand; after the close the normal rules apply.
+ * Internal only. Never publish names, a list or screenshots of entrants (plan §12.0 F1, F3). Only rows with “Verified at” count for judging; a pending row can be replaced until it is confirmed. Non-winning verified entries are deleted 3 months after the announcement; unverified rows go after the 7-day link expires, or at the entry close if sooner. Exception: unverified rows marked “No confirmation mail sent” are kept until the contest closes, so they can still be confirmed by hand, but only when a mail to contact@rinsly.com arrives from the exact entered address; a re-sent link the entrant uses themselves is not a manual confirmation. Never confirm by hand otherwise. After the close the normal rules apply.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "actie-inzendingen".
@@ -1166,7 +1166,7 @@ export interface ActieInzendingen {
    */
   emailDomainMismatch?: boolean | null;
   /**
-   * Set by the server when the claim was stored but no confirmation mail went out: a send cap was reached (per IP + address, or per address) or the mail provider failed, or the same address submitted again over a cap after a mail had gone out (then the new data replaced the old and the earlier link was switched off). A flagged claim has no usable link. The entrant saw the normal success view with the “no mail? contact contact@rinsly.com” line. The claim is not lost, and it is not purged after 7 days: it is kept until the contest closes, after which the normal purge rules apply. After checking with the entrant (they mail contact@rinsly.com from the claimed address; check the website and contact name with them too), the jury/contact@ can confirm it by hand with “Confirm this claim by hand” under “Manual confirmation (admin)” (admins only; records who and when), or ask the entrant to resubmit after 24 hours, when the send caps have reset.
+   * Set by the server when the claim was stored but no confirmation mail went out: a send cap was reached (per IP + address, or per address) or the mail provider failed, or the same address submitted again over a cap after a mail had gone out (then the new data replaced the old and the earlier link was switched off). A flagged claim has no usable link. The entrant saw the normal success view with the “no mail? contact contact@rinsly.com” line. The claim is not lost, and it is not purged after 7 days: it is kept until the contest closes, after which the normal purge rules apply. A mailCapped claim may be confirmed by hand only when a mail to contact@rinsly.com arrives from the exact entered address (check the website and contact name with them too). The other allowed path is the entrant using a re-sent link, which is not a manual confirmation. Never confirm by hand otherwise. Alternatively, ask the entrant to resubmit after 24 hours, when the send caps have reset.
    */
   mailCapped?: boolean | null;
   /**
@@ -1174,7 +1174,7 @@ export interface ActieInzendingen {
    */
   replacedBeforeConfirm?: boolean | null;
   /**
-   * Admins only, for a claim whose mail could not be sent (see “No confirmation mail sent”): after the entrant wrote to contact@rinsly.com from the claimed address, tick this and save. First check the website and the contact name with the entrant: the data may have been replaced by someone else after a mail went out (see “Refreshed before confirmation”), and confirming by hand makes that data count. It sets “Verified at”, records who did it, and sends the same contact@ notices as a link confirm (including the notice for a second claim on the same KvK). It only works for claims with “No confirmation mail sent” or whose link has expired; otherwise the entrant confirms through the mailed link. It does not tick itself again.
+   * Admins only. Manually confirm a send-limit-held (mailCapped) claim only when a mail to contact@rinsly.com has arrived from the exact entered address. Tick this and save after that check. First also check the website and the contact name with the entrant: the data may have been replaced by someone else after a mail went out (see “Refreshed before confirmation”), and confirming by hand makes that data count. The other allowed path is the entrant using a re-sent link, which is not a manual confirmation. Never confirm by hand otherwise. This control only operates on claims with “No confirmation mail sent” or whose link has expired; it sets “Verified at”, records who did it, and sends the same contact@ notices as a link confirm (including the notice for a second claim on the same KvK). It does not tick itself again.
    */
   manualVerify?: boolean | null;
   manualVerifiedAt?: string | null;
