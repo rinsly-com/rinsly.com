@@ -32,6 +32,7 @@ import {
 import { deployHandler } from './endpoints/deploy'
 import { triggerDeploy } from './hooks/triggerStaticDeploy'
 import { applyCasesPageReadAccess } from './lib/casesPageReadAccess'
+import { applyContestPreviewUrls } from './lib/contestPreview'
 import { withMarketingOptoutsSchema } from './lib/marketingOptoutsSchema'
 import { readServerEnv } from './lib/env'
 import { stripLocalOrigins } from './lib/productionCors'
@@ -146,5 +147,6 @@ export default buildSiteConfig({
   totp: { require: 'admin' },
 })
   .then(applyCasesPageReadAccess)
+  .then(applyContestPreviewUrls)
   .then(withMarketingOptoutsSchema)
   .then(stripLocalOrigins)
