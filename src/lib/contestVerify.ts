@@ -240,9 +240,9 @@ export const CONTEST_MAIL_DEFAULT_SUBJECT: Record<ContestLocale, string> = {
 /** Intro used under the same conditions as the subject. Marketeer's final copy (page-ui-copy.md). */
 export const CONTEST_MAIL_DEFAULT_INTRO: Record<ContestLocale, string> = {
   nl:
-    'Goedendag,\n\nU ontvangt deze e-mail omdat er een inzending is gedaan voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ van Rinsly, met dit e-mailadres. Uw inzending telt pas mee als u die bevestigt via de knop of de link hieronder. U hebt daar 7 dagen de tijd voor, en uiterlijk tot de sluiting van de inschrijving.\n\nHebt u zich niet aangemeld? Dan kunt u dit bericht negeren. Zonder bevestiging verwijderen wij de gegevens.',
+    'Goedendag,\n\nU ontvangt deze e-mail omdat er een inzending is gedaan voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ van Rinsly, met dit e-mailadres. Uw inzending telt pas mee als u die bevestigt via de link hieronder. U hebt daar 7 dagen de tijd voor, en uiterlijk tot de sluiting van de inschrijving.\n\nHebt u zich niet aangemeld? Dan kunt u dit bericht negeren. Zonder bevestiging verwijderen wij de gegevens.',
   en:
-    'Hello,\n\nYou are receiving this e-mail because an entry was made for Rinsly’s ‘Most old-fashioned business website’ contest, using this e-mail address. Your entry counts only after you confirm it via the button or the link below. You have 7 days to do so, and at the latest until entries close.\n\nDid you not enter? Then you can ignore this message. Without confirmation we delete the data.',
+    'Hello,\n\nYou are receiving this e-mail because an entry was made for Rinsly’s ‘Most old-fashioned business website’ contest, using this e-mail address. Your entry counts only after you confirm it via the link below. You have 7 days to do so, and at the latest until entries close.\n\nDid you not enter? Then you can ignore this message. Without confirmation we delete the data.',
 }
 
 /**

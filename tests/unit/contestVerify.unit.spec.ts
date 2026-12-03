@@ -271,6 +271,14 @@ describe('Marketeer final confirm-mail defaults (code constants)', () => {
     expect(CONTEST_MAIL_DEFAULT_SUBJECT.en).toBe(
       'Confirm your entry for the ‘Most old-fashioned business website’ contest',
     )
+    // The mail is text-only (the confirm URL is a bare link), so the intro
+    // talks about the link, not a button. Marketeer's page-ui-copy.md still
+    // says "knop of de link" / "button or the link"; other Marketeer files
+    // already say "via de link".
+    expect(CONTEST_MAIL_DEFAULT_INTRO.nl).toContain('via de link hieronder')
+    expect(CONTEST_MAIL_DEFAULT_INTRO.nl).not.toMatch(/knop/)
+    expect(CONTEST_MAIL_DEFAULT_INTRO.en).toContain('via the link below')
+    expect(CONTEST_MAIL_DEFAULT_INTRO.en).not.toMatch(/button/i)
     const mailNl = renderVerifyEmail(
       { subject: '', body: '', outro: '' },
       {
