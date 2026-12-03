@@ -76,6 +76,10 @@ const restore = () => restoreStaticBackup(root, backupDir)
 const DYNAMIC_ROUTES = [
   'src/app/(frontend)/[locale]/page.tsx',
   'src/app/(frontend)/[locale]/[slug]/page.tsx',
+  // Contest routes call createContestRoute() in this lib, which otherwise
+  // ships PreviewShell into the public static bundle (the strip below only
+  // rewrites files listed here).
+  'src/lib/contestRoute.tsx',
   'src/app/(frontend)/[locale]/opengraph-image.tsx',
   'src/app/(frontend)/[locale]/[slug]/opengraph-image.tsx',
   'src/app/(frontend)/[locale]/partner/page.tsx',
