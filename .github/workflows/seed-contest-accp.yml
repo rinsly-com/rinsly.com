@@ -10,6 +10,11 @@ name: Seed ACCP (contest drafts)
 # only runs when someone explicitly dispatches it — from the Actions tab, or:
 #   gh workflow run seed-contest-accp.yml --ref develop -R rinsly-com/rinsly.com
 #
+# The seed job has `if: github.ref == 'refs/heads/develop'`. Dispatching this
+# file (or the existing seed-accp.yml, which now has the same guard) from any
+# other branch is skipped, so a feature-branch checkout cannot run its copy of
+# the seed against remote D1.
+#
 # NODE_ENV=production makes the Payload CLI use the remote D1 and R2 bindings
 # in wrangler.jsonc. The D1 target is the rinsly-accp database bound there
 # (binding "D1", database_name "rinsly-accp"). That is still a remote write.
@@ -46,6 +51,9 @@ permissions:
 
 jobs:
   seed:
+    # Only the develop copy of this workflow may write remote accp D1.
+    # Dispatch from any other ref is a no-op (the job is skipped).
+    if: github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

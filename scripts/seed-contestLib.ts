@@ -59,7 +59,9 @@ export function refuseAndClearDeployDispatch(env: Env = process.env): void {
 
 export type LocaleDoc = {
   id?: number | string
+  title?: unknown
   layout?: unknown
+  meta?: unknown
   _status?: unknown
 } | null | undefined
 
@@ -68,6 +70,38 @@ export function localeHasContent(doc: LocaleDoc): boolean {
   if (!doc) return false
   const layout = doc.layout
   return Array.isArray(layout) && layout.length > 0
+}
+
+export function localeTitle(doc: LocaleDoc): string {
+  return typeof doc?.title === 'string' ? doc.title.trim() : ''
+}
+
+/** True when any meta value is already set (including explicit false / 0). */
+export function localeMetaIsFilled(doc: LocaleDoc): boolean {
+  const meta = doc?.meta
+  if (!meta || typeof meta !== 'object') return false
+  return Object.values(meta as Record<string, unknown>).some((value) => value != null && value !== '')
+}
+
+/** True if any locale of this page is already published (layout or not). */
+export function pageHasPublishedLocale(locales: readonly LocaleDoc[]): boolean {
+  return locales.some((doc) => doc?._status === 'published')
+}
+
+/**
+ * Fields to send on a draft write. Never overwrites a non-empty title or any
+ * other field that already has a value. A title-only stub keeps its title.
+ */
+export function seedLocaleWriteData(
+  existing: LocaleDoc,
+  defaults: { title: string; layout: unknown; meta: unknown; _status: 'draft' },
+): Record<string, unknown> {
+  const data: Record<string, unknown> = {}
+  if (!localeTitle(existing)) data['title'] = defaults.title
+  if (!localeHasContent(existing)) data['layout'] = defaults.layout
+  if (!localeMetaIsFilled(existing)) data['meta'] = defaults.meta
+  if (existing?._status !== 'draft') data['_status'] = defaults._status
+  return data
 }
 
 export type LocaleWritePlan = {
@@ -81,17 +115,19 @@ export type LocaleWritePlan = {
  * Never rewrite a locale that already has content. Default writes are drafts.
  * `--publish` / CONTEST_SEED_PUBLISH=1 may publish a locale after it has
  * content, but it still does not overwrite layout. A locale that is already
- * published is never updated (a write would fire onContentPublished because
- * withPagesPublishHooks treats previousDoc._status === 'published' as a
- * published-change; see @rinsly-com/site-core/src/config/buildSiteConfig.ts
- * withPagesPublishHooks, afterChange).
+ * published (even a title-only stub) is never updated: a write would fire
+ * onContentPublished because withPagesPublishHooks treats
+ * previousDoc._status === 'published' as a published-change (see
+ * @rinsly-com/site-core/src/config/buildSiteConfig.ts withPagesPublishHooks,
+ * afterChange). Callers must also skip the whole slug when any locale of
+ * the page is already published (`pageHasPublishedLocale`).
  */
 export function planLocaleWrite(
   published: LocaleDoc,
   draft: LocaleDoc,
   publishRequested: boolean,
 ): LocaleWritePlan {
-  const alreadyPublished = published?._status === 'published' && localeHasContent(published)
+  const alreadyPublished = published?._status === 'published'
   if (alreadyPublished) return { write: false, publish: false }
   const hasDraftContent = localeHasContent(draft)
   if (hasDraftContent) return { write: false, publish: publishRequested }

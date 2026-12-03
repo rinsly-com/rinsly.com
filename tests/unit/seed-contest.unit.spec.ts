@@ -9,9 +9,11 @@ import {
   DeployDispatchEnvError,
   contestSeedPublishOn,
   localeHasContent,
+  pageHasPublishedLocale,
   pagesPublishHookWouldFire,
   planLocaleWrite,
   refuseAndClearDeployDispatch,
+  seedLocaleWriteData,
 } from '../../scripts/seed-contestLib'
 import { pageLayout, reportLocaleStatus, seedContestPages } from '../../scripts/seed-contestPages'
 
@@ -39,6 +41,7 @@ describe('contest seed: draft-only by default, never a surprise publish', () => 
     const workflow = readFileSync(join(ROOT, '.github/workflows/seed-contest-accp.yml'), 'utf8')
     expect(workflow).toMatch(/workflow_dispatch/)
     expect(workflow).toMatch(/group: deploy-rinsly-accp/)
+    expect(workflow).toMatch(/if: github\.ref == 'refs\/heads\/develop'/)
     expect(workflow).toMatch(/NODE_ENV=production/)
     expect(workflow).toMatch(/pnpm seed:contest/)
     const jobEnv = workflow.slice(workflow.indexOf('Seed contest drafts'))
@@ -126,6 +129,45 @@ describe('withPagesPublishHooks: a draft create/update does not fire onContentPu
       write: false,
       publish: true,
     })
+    // Published without layout (title-only) is also never written.
+    expect(planLocaleWrite({ _status: 'published', title: 'Stub' }, { _status: 'published', title: 'Stub' }, true)).toEqual({
+      write: false,
+      publish: false,
+    })
+  })
+
+  it('pageHasPublishedLocale is true when any locale is published, even without layout', () => {
+    expect(pageHasPublishedLocale([{ _status: 'published', title: 'Stub' }, undefined])).toBe(true)
+    expect(pageHasPublishedLocale([{ _status: 'draft', layout: [{ blockType: 'hero' }] }, { _status: 'draft' }])).toBe(
+      false,
+    )
+    expect(pageHasPublishedLocale([undefined, undefined])).toBe(false)
+  })
+
+  it('seedLocaleWriteData keeps a non-empty title and any filled field', () => {
+    const defaults = {
+      title: 'Seed title',
+      layout: [{ blockType: 'hero' }],
+      meta: { noindex: true },
+      _status: 'draft' as const,
+    }
+    const titleOnly = seedLocaleWriteData({ title: 'Editor stub', _status: 'draft' }, defaults)
+    expect(titleOnly).not.toHaveProperty('title')
+    expect(titleOnly.layout).toEqual(defaults.layout)
+    expect(titleOnly.meta).toEqual({ noindex: true })
+    expect(titleOnly).not.toHaveProperty('_status')
+
+    const empty = seedLocaleWriteData(undefined, defaults)
+    expect(empty).toEqual({
+      title: 'Seed title',
+      layout: defaults.layout,
+      meta: { noindex: true },
+      _status: 'draft',
+    })
+
+    const filledMeta = seedLocaleWriteData({ title: '', meta: { noindex: false } }, defaults)
+    expect(filledMeta).not.toHaveProperty('meta')
+    expect(filledMeta.title).toBe('Seed title')
   })
 })
 
@@ -336,6 +378,65 @@ describe('seedContestPages against a fake Payload', () => {
     expect(JSON.stringify(CONTEST_SEED_COPY)).not.toMatch(/PLACEHOLDER/)
     expect(localeHasContent({ layout: [] })).toBe(false)
     expect(localeHasContent({ layout: [{ blockType: 'contestEntry' }] })).toBe(true)
+  })
+
+
+  it('skips every write when a published page with the same slug already exists (even if one locale has no layout)', async () => {
+    const { payload, pages, creates, updates, hookCalls } = fakePayload([
+      {
+        id: 1,
+        slug: 'prijsvraag',
+        locales: {
+          nl: { title: 'Existing published', layout: [{ blockType: 'hero' }], _status: 'published' },
+          en: { title: undefined, layout: [], _status: undefined },
+        },
+      },
+    ])
+    const reports = await seedContestPages(payload as never, { publish: false })
+    const landing = reports.find((r) => r.slug === 'prijsvraag')
+    expect(landing?.action).toBe('kept')
+    expect(landing?.note).toBe('skipped: a published page with this slug already exists')
+    expect(landing?.nl).toBe('published')
+    expect(updates.filter((u) => (u as { id: number }).id === 1)).toEqual([])
+    expect(creates.filter((c) => (c as { data: { slug: string } }).data.slug === 'prijsvraag')).toEqual([])
+    expect(pages.get('prijsvraag')?.locales.nl.title).toBe('Existing published')
+    expect(pages.get('prijsvraag')?.locales.nl.layout).toEqual([{ blockType: 'hero' }])
+    expect(pages.get('prijsvraag')?.locales.en.layout ?? []).toEqual([])
+    expect(hookCalls).toEqual([])
+  })
+
+  it('fills a title-only draft stub without overwriting the title, and the hook stays silent', async () => {
+    const { payload, pages, updates, hookCalls } = fakePayload([
+      {
+        id: 1,
+        slug: 'prijsvraag',
+        locales: {
+          nl: { title: 'Editor stub', _status: 'draft', draftStatus: 'draft' },
+          en: {},
+        },
+      },
+    ])
+    const reports = await seedContestPages(payload as never, { publish: false })
+    const landing = reports.find((r) => r.slug === 'prijsvraag')
+    expect(landing?.action).toBe('updated')
+    expect(landing?.note).toBeUndefined()
+    expect(pages.get('prijsvraag')?.locales.nl.title).toBe('Editor stub')
+    const nlLayout = pages.get('prijsvraag')?.locales.nl.layout ?? []
+    expect(nlLayout.some((block) => (block as { blockType?: string }).blockType === 'contestEntry')).toBe(true)
+    const nlTitleWrites = updates.filter((u) => {
+      const upd = u as { id: number; locale?: string; data: { title?: string } }
+      return upd.id === 1 && upd.locale === 'nl' && upd.data.title !== undefined
+    })
+    expect(nlTitleWrites).toEqual([])
+    expect(hookCalls).toEqual([])
+  })
+})
+
+describe('seed-accp.yml shares the develop ref guard', () => {
+  it('skips the job unless github.ref is develop', () => {
+    const workflow = readFileSync(join(ROOT, '.github/workflows/seed-accp.yml'), 'utf8')
+    expect(workflow).toMatch(/if: github\.ref == 'refs\/heads\/develop'/)
+    expect(workflow).toMatch(/workflow_dispatch/)
   })
 })
 

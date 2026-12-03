@@ -6,8 +6,10 @@
  * (off by default; the accp workflow must not set it).
  *
  * Reuses beginSeed / RINSLY_HANDED_OVER / seedLock. Touches only those three
- * pages: it never writes the header or footer globals, and it never rewrites
- * a locale that already has layout blocks.
+ * pages: it never writes the header or footer globals, it never writes a
+ * slug that already has a published page (any locale), and it never
+ * overwrites a non-empty title or any other filled field (a title-only
+ * draft stub keeps its title).
  *
  * onContentPublished (→ triggerDeploy) is not fired for a draft-only write:
  * site-core's withPagesPublishHooks only calls the callback when doc or
@@ -26,7 +28,9 @@ import { idRowSchema } from '../src/lib/rows'
 import { CONTEST_SEED_COPY, type ProseNode } from './seed-contest-copy'
 import {
   CONTEST_SEED_SLUGS,
+  pageHasPublishedLocale,
   planLocaleWrite,
+  seedLocaleWriteData,
   type LocaleDoc,
 } from './seed-contestLib'
 
@@ -183,6 +187,8 @@ export type SeededPageReport = {
   nl: string
   en: string
   action: 'created' | 'updated' | 'kept'
+  /** Present when the slug was skipped (e.g. a published page already exists). */
+  note?: string
 }
 
 async function readLocale(
@@ -271,9 +277,34 @@ export async function seedContestPages(
       en: await readLocale(payload, pageId, 'en', true),
     }
 
+    // A published page (any locale) must not be written: even filling the
+    // empty locale would fire onContentPublished because previousDoc is
+    // published. Skip the slug and report clearly.
+    let note: string | undefined
+    if (pageHasPublishedLocale([published.nl, published.en])) {
+      note = 'skipped: a published page with this slug already exists'
+      const afterPublished = published
+      const afterDraft = drafts
+      reports.push({
+        slug,
+        id: pageId,
+        nl: reportLocaleStatus(afterPublished.nl, afterDraft.nl),
+        en: reportLocaleStatus(afterPublished.en, afterDraft.en),
+        action: 'kept',
+        note,
+      })
+      continue
+    }
+
     for (const locale of ['nl', 'en'] as const) {
       const plan = planLocaleWrite(published[locale], drafts[locale], publishRequested)
       if (plan.write) {
+        const data = seedLocaleWriteData(drafts[locale] ?? published[locale], {
+          title: pageTitle(slug, locale),
+          layout: pageLayout(slug, locale),
+          meta: { noindex: true },
+          _status: 'draft',
+        })
         await payload.update({
           collection: 'pages',
           id: pageId,
@@ -281,12 +312,7 @@ export async function seedContestPages(
           draft: true,
           overrideAccess: true,
           ...(user ? { user } : {}),
-          data: {
-            title: pageTitle(slug, locale),
-            layout: pageLayout(slug, locale),
-            meta: { noindex: true },
-            _status: 'draft',
-          } as never,
+          data,
         })
         if (action === 'kept') action = 'updated'
       }
@@ -322,6 +348,7 @@ export async function seedContestPages(
       nl: reportLocaleStatus(afterPublished.nl, afterDraft.nl),
       en: reportLocaleStatus(afterPublished.en, afterDraft.en),
       action,
+      ...(note ? { note } : {}),
     })
   }
   return reports

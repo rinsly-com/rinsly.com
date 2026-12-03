@@ -13,7 +13,10 @@ import { seedContestPages, type SeededPageReport } from './seed-contestPages'
 
 function printReports(reports: readonly SeededPageReport[]) {
   for (const row of reports) {
-    console.log(`[seed-contest] ${row.slug} id=${row.id} nl=${row.nl} en=${row.en} action=${row.action}`)
+    console.log(
+      `[seed-contest] ${row.slug} id=${row.id} nl=${row.nl} en=${row.en} action=${row.action}` +
+        (row.note ? ` ${row.note}` : ''),
+    )
   }
 }
 
