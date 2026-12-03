@@ -71,6 +71,13 @@ describe('createContestRoute preview (resolvePreview, not draftMode)', () => {
     expect(getPageBySlug).toHaveBeenCalledWith(expect.anything(), 'prijsvraag', 'nl', { draft: false })
   })
 
+  it('404s a public request even if getPageBySlug returns a draft document (draft: false leak)', async () => {
+    getPageBySlug.mockResolvedValue({ ...nlDoc, _status: 'draft' })
+    const route = createContestRoute('landing', 'nl')
+    await expect(route.Page(params('nl'))).rejects.toSatisfy(isNotFound)
+    expect(await route.generateMetadata(params('nl'))).toEqual({})
+  })
+
   it('renders a draft-only page for an authenticated preview request', async () => {
     docs({ nl: { doc: nlDoc, draftOnly: true } })
     resolvePreview.mockResolvedValue({ isPreview: true })
@@ -107,7 +114,7 @@ describe('createContestRoute preview (resolvePreview, not draftMode)', () => {
   })
 
   it('renders a published page for the public, without asking for drafts', async () => {
-    docs({ nl: { doc: nlDoc } })
+    docs({ nl: { doc: { ...nlDoc, _status: 'published' } } })
     const route = createContestRoute('landing', 'nl')
     await expect(route.Page(params('nl'))).resolves.toBeTruthy()
     expect(getPageBySlug).toHaveBeenCalledWith(expect.anything(), 'prijsvraag', 'nl', { draft: false })
@@ -139,5 +146,11 @@ describe('loadContestPage', () => {
     docs({ nl: { doc: nlDoc, draftOnly: true } })
     expect(await loadContestPage('prijsvraag', 'nl')).toBeNull()
     expect(await loadContestPage('prijsvraag', 'nl', { draft: true })).toEqual(nlDoc)
+  })
+
+  it('rejects a draft _status on a public load, even when the Local API returned the row', async () => {
+    getPageBySlug.mockResolvedValue({ ...nlDoc, _status: 'draft' })
+    expect(await loadContestPage('prijsvraag', 'nl')).toBeNull()
+    expect(await loadContestPage('prijsvraag', 'nl', { draft: true })).toEqual({ ...nlDoc, _status: 'draft' })
   })
 })

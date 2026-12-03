@@ -29,6 +29,10 @@ export type ContestDraftOptions = { draft?: boolean }
  * (`resolvePreview` → { draft: true } for this locale and for the NL
  * comparison used by hasOwnLocaleLayout).
  */
+function isPublishedDoc(page: { _status?: unknown } | null | undefined): boolean {
+  return page?._status === 'published'
+}
+
 export async function loadContestPage(
   cmsSlug: string,
   locale: ContestLocale,
@@ -36,9 +40,13 @@ export async function loadContestPage(
 ) {
   const page = await getPageBySlug(config, cmsSlug, locale, options)
   if (!page) return null
+  // Public requests must not render a draft, even if the Local API returns
+  // one when `draft: false` (seen on the local D1 adapter with a draft-only row).
+  if (!options.draft && !isPublishedDoc(page)) return null
   if (locale === 'nl') return page
   const dutch = await getPageBySlug(config, cmsSlug, 'nl', options)
-  return hasOwnLocaleLayout(page, dutch) ? page : null
+  const dutchForCompare = options.draft || isPublishedDoc(dutch) ? dutch : null
+  return hasOwnLocaleLayout(page, dutchForCompare) ? page : null
 }
 
 /**
