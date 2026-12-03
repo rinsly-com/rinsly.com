@@ -79,7 +79,7 @@ function inline(text: string) {
 
 const base = { format: '', indent: 0, version: 1, direction: 'ltr' as const }
 
-function rich(nodes: readonly ProseNode[]) {
+export function proseToLexical(nodes: readonly ProseNode[]) {
   return {
     root: {
       type: 'root',
@@ -113,7 +113,7 @@ const sectionBlock = (section: { title: string; prose: readonly ProseNode[]; anc
   blockType: 'richText',
   width: 'narrow',
   header: { title: section.title },
-  content: rich(section.prose),
+  content: proseToLexical(section.prose),
   ...(section.anchor ? { anchor: section.anchor } : {}),
 })
 
@@ -137,7 +137,7 @@ function landingLayout(locale: Locale): Record<string, unknown>[] {
     header: { title: page.faq.title },
     items: page.faq.items.map((item) => ({
       title: item.q,
-      body: rich([{ p: item.a }]),
+      body: proseToLexical([{ p: item.a }]),
     })),
   })
   blocks.push({
@@ -171,7 +171,7 @@ function pageTitle(slug: string, locale: Locale): string {
   return CONTEST_SEED_COPY.privacy[locale].pageTitle
 }
 
-function pageLayout(slug: string, locale: Locale): Record<string, unknown>[] {
+export function pageLayout(slug: string, locale: Locale): Record<string, unknown>[] {
   if (slug === CONTEST_PAGES.landing.cmsSlug) return landingLayout(locale)
   if (slug === CONTEST_PAGES.terms.cmsSlug) return legalLayout('terms', locale)
   return legalLayout('privacy', locale)
@@ -202,6 +202,14 @@ async function readLocale(
     overrideAccess: true,
   })
   return found.docs[0]
+}
+
+/** Prefer the published row when a locale has been published; else the draft status. */
+export function reportLocaleStatus(published: LocaleDoc, draft: LocaleDoc): string {
+  if (published?._status === 'published') return 'published'
+  if (typeof draft?._status === 'string') return draft._status
+  if (typeof published?._status === 'string') return published._status
+  return 'unknown'
 }
 
 /**
@@ -300,17 +308,19 @@ export async function seedContestPages(
       }
     }
 
-    const after = {
+    const afterPublished = {
+      nl: await readLocale(payload, pageId, 'nl', false),
+      en: await readLocale(payload, pageId, 'en', false),
+    }
+    const afterDraft = {
       nl: await readLocale(payload, pageId, 'nl', true),
       en: await readLocale(payload, pageId, 'en', true),
     }
-    const statusOf = (doc: LocaleDoc) =>
-      typeof doc?._status === 'string' ? doc._status : 'unknown'
     reports.push({
       slug,
       id: pageId,
-      nl: statusOf(after.nl),
-      en: statusOf(after.en),
+      nl: reportLocaleStatus(afterPublished.nl, afterDraft.nl),
+      en: reportLocaleStatus(afterPublished.en, afterDraft.en),
       action,
     })
   }

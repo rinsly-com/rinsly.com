@@ -13,7 +13,7 @@ import {
   planLocaleWrite,
   refuseAndClearDeployDispatch,
 } from '../../scripts/seed-contestLib'
-import { seedContestPages } from '../../scripts/seed-contestPages'
+import { pageLayout, reportLocaleStatus, seedContestPages } from '../../scripts/seed-contestPages'
 
 const ROOT = join(import.meta.dirname, '../..')
 const SITE_CORE_HOOK = join(
@@ -129,10 +129,18 @@ describe('withPagesPublishHooks: a draft create/update does not fire onContentPu
   })
 })
 
+type LocaleSide = {
+  title?: string
+  layout?: unknown[]
+  _status?: string
+  draftStatus?: string
+  meta?: unknown
+}
+
 type Row = {
   id: number
   slug: string
-  locales: Record<'nl' | 'en', { title?: string; layout?: unknown[]; _status?: string; meta?: unknown }>
+  locales: Record<'nl' | 'en', LocaleSide>
 }
 
 function fakePayload(seed: Row[] = []) {
@@ -158,7 +166,8 @@ function fakePayload(seed: Row[] = []) {
       const loc = locale ?? 'nl'
       const side = row.locales[loc]
       const published = side._status === 'published'
-      if (!draft && !published && !side.layout) return { docs: [{ id: row.id, slug: row.slug, layout: [], _status: side._status }] }
+      const status = draft ? (side.draftStatus ?? side._status) : side._status
+      if (!draft && !published && !side.layout) return { docs: [{ id: row.id, slug: row.slug, layout: [], _status: status }] }
       return {
         docs: [
           {
@@ -166,7 +175,7 @@ function fakePayload(seed: Row[] = []) {
             slug: row.slug,
             title: side.title,
             layout: side.layout ?? [],
-            _status: side._status,
+            _status: status,
             meta: side.meta,
           },
         ],
@@ -186,6 +195,7 @@ function fakePayload(seed: Row[] = []) {
         title: data.title as string,
         layout: Array.isArray(data.layout) ? (data.layout as unknown[]) : [],
         _status: data._status as string,
+        draftStatus: data._status as string,
         meta: data.meta,
       }
       pages.set(row.slug, row)
@@ -210,13 +220,19 @@ function fakePayload(seed: Row[] = []) {
       if (!row) throw new Error(`missing page ${id}`)
       const loc = locale ?? 'nl'
       const previous = { _status: row.locales[loc]._status }
-      row.locales[loc] = {
+      const next: LocaleSide = {
         ...row.locales[loc],
         ...(data.title !== undefined ? { title: data.title as string } : {}),
         ...(data.layout !== undefined ? { layout: data.layout as unknown[] } : {}),
-        ...(data._status !== undefined ? { _status: data._status as string } : {}),
         ...(data.meta !== undefined ? { meta: data.meta } : {}),
       }
+      if (publishSpecificLocale || data._status === 'published') {
+        next._status = 'published'
+      } else if (typeof data._status === 'string') {
+        next._status = data._status
+        next.draftStatus = data._status
+      }
+      row.locales[loc] = next
       updates.push({ id, locale, draft, data, publishSpecificLocale })
       afterChange({ id, _status: row.locales[loc]._status }, previous)
       return { id, _status: row.locales[loc]._status }
@@ -320,5 +336,52 @@ describe('seedContestPages against a fake Payload', () => {
     expect(JSON.stringify(CONTEST_SEED_COPY)).not.toMatch(/PLACEHOLDER/)
     expect(localeHasContent({ layout: [] })).toBe(false)
     expect(localeHasContent({ layout: [{ blockType: 'contestEntry' }] })).toBe(true)
+  })
+})
+
+describe('seed copy is visitor-facing only, and reports print real status', () => {
+  it('fails if the copy file or generated Lexical still has editorial notes or [V] markers', () => {
+    const src = readFileSync(join(ROOT, 'scripts/seed-contest-copy.ts'), 'utf8')
+    expect(src).not.toMatch(/\(\*/)
+    expect(src).not.toMatch(/\[V\]/)
+    expect(JSON.stringify(CONTEST_SEED_COPY)).not.toMatch(/\(\*/)
+    expect(JSON.stringify(CONTEST_SEED_COPY)).not.toMatch(/\[V\]/)
+    for (const slug of CONTEST_SEED_SLUGS) {
+      for (const locale of ['nl', 'en'] as const) {
+        const dumped = JSON.stringify(pageLayout(slug, locale))
+        expect(dumped, `${slug} ${locale}`).not.toMatch(/\(\*/)
+        expect(dumped, `${slug} ${locale}`).not.toMatch(/\[V\]/)
+        expect(dumped).not.toMatch(/"type":"paragraph"[^]]*\\n- /)
+      }
+    }
+  })
+
+  it('turns the date and prize lists into Lexical ul > listitem nodes', () => {
+    const nlLanding = JSON.stringify(pageLayout('prijsvraag', 'nl'))
+    expect(nlLanding).toContain('"listType":"bullet"')
+    expect(nlLanding).toContain('"type":"listitem"')
+    expect(nlLanding).toContain('Inzendingen open: dinsdag 12 januari 2027')
+    expect(nlLanding).not.toContain('- Inzendingen open:')
+    const nlTerms = JSON.stringify(pageLayout('prijsvraag-actievoorwaarden', 'nl'))
+    expect(nlTerms).toContain('geen vast aantal pagina')
+    expect(nlTerms).not.toContain('- geen vast aantal')
+  })
+
+  it('reportLocaleStatus prefers published over a leftover draft status', () => {
+    expect(reportLocaleStatus({ _status: 'published' }, { _status: 'draft' })).toBe('published')
+    expect(reportLocaleStatus(undefined, { _status: 'draft' })).toBe('draft')
+    expect(reportLocaleStatus(undefined, undefined)).toBe('unknown')
+  })
+
+  it('prints published in the seed report after --publish, not draft', async () => {
+    const { payload, hookCalls } = fakePayload()
+    const reports = await seedContestPages(payload as never, { publish: true })
+    expect(reports).toHaveLength(3)
+    for (const row of reports) {
+      expect(row.nl, row.slug).toBe('published')
+      expect(row.en, row.slug).toBe('published')
+      expect(row.action).toBe('created')
+    }
+    expect(hookCalls.length).toBeGreaterThan(0)
   })
 })

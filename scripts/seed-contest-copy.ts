@@ -88,7 +88,14 @@ export const CONTEST_SEED_COPY = {
           "title": "Data",
           "prose": [
             {
-              "p": "- Inzendingen open: dinsdag 12 januari 2027, 09:00 (Europe/Amsterdam)\n- Inzendingen dicht: maandag 12 april 2027, 17:00 (Europe/Amsterdam)\n- Beoordeling door de jury: 13 tot en met 23 april 2027\n- Bericht aan de winnaar: in de week van 26 april 2027 (Koningsdag is dinsdag 27 april 2027)\n- Bekendmaking, alleen met akkoord op de exacte tekst: uiterlijk vrijdag 7 mei 2027\n- Start van de bouw: na ondertekening van de prijs-overeenkomst, beoogd mei 2027"
+              "ul": [
+                "Inzendingen open: dinsdag 12 januari 2027, 09:00 (Europe/Amsterdam)",
+                "Inzendingen dicht: maandag 12 april 2027, 17:00 (Europe/Amsterdam)",
+                "Beoordeling door de jury: 13 tot en met 23 april 2027",
+                "Bericht aan de winnaar: in de week van 26 april 2027 (Koningsdag is dinsdag 27 april 2027)",
+                "Bekendmaking, alleen met akkoord op de exacte tekst: uiterlijk vrijdag 7 mei 2027",
+                "Start van de bouw: na ondertekening van de prijs-overeenkomst, beoogd mei 2027"
+              ]
             },
             {
               "p": "Inzendingen die na de sluitingstijd binnenkomen, tellen niet mee. Rinsly kan de termijn alleen verlengen of eerder beëindigen om gewichtige redenen, en maakt dat bekend op de pagina van deze prijsvraag."
@@ -161,7 +168,7 @@ export const CONTEST_SEED_COPY = {
           "privacy": "Ik heb de {link} gelezen.",
           "privacyLinkLabel": "privacyverklaring bij deze prijsvraag"
         },
-        "privacyNotice": "Persoonsgegevens.\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is verantwoordelijk voor de verwerking van de gegevens die u in het inzendformulier invult.\n\nWelke gegevens.. Bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en, als u die invult, een korte toelichting. Voor de beoordeling mag Rinsly interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Wij vragen geen telefoonnummer en geen aanmelding voor een nieuwsbrief. (*Mkt edit per Lawyer 14:08*)\n\nDoel.. Het uitvoeren en beoordelen van deze prijsvraag, uw e-mailadres bevestigen, het contact over uw inzending, en het contact met de winnaar over de prijs. Meedoen is geen overeenkomst voor het bouwen van een website.\n\nGrondslag.. De uitvoering van uw deelname (artikel 6 lid 1 onder b AVG). Bekendmaking van de winnaar gebeurt alleen als de winnaar vrijwillig akkoord gaat met de exacte tekst. Medewerking aan publiciteit is vrijwillig en is geen voorwaarde voor de prijs.\n\nOntvangers.. De jury ziet uw inzending om te beoordelen. De jury bestaat uit Yaron (Rinsly) en Sven de Boer (Up2Brand, een partner van Rinsly). Inzendingen worden met Sven pas gedeeld na een verwerkersovereenkomst en een NDA (Sven/Up2Brand is dan verwerker van Rinsly). Gegevens gaan verder niet naar derden, behalve naar onze verwerkers voor hosting en e-mail, onder een verwerkersovereenkomst. De bevestigingsmail wordt verzonden via Cloudflare (Cloudflare Email Sending), vanaf noreply@rinsly.com; Cloudflare is daarbij onze verwerker. Cloudflare kan daarbij gegevens buiten de EER verwerken; dat gebeurt onder de waarborgen in de verwerkersovereenkomst van Cloudflare (standaardcontractbepalingen van de EU en/of het EU-VS Data Privacy Framework).\n\nBewaartermijn.. Een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. Gegevens van de winnaar bewaren wij onder de prijs-overeenkomst. (*Mkt edit per Builder #140 3 Dec*)\n\nUw rechten.. U hebt recht op inzage, correctie, verwijdering, beperking en overdraagbaarheid. U kunt een klacht indienen bij de Autoriteit Persoonsgegevens. Mail daarvoor naar contact@rinsly.com.\n\nDe bevestigingsmail is een servicebericht, geen marketing. Wij gebruiken deze gegevens niet voor een nieuwsbrief of andere marketing, tenzij u daar later zelf om vraagt.",
+        "privacyNotice": "Persoonsgegevens.\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is verantwoordelijk voor de verwerking van de gegevens die u in het inzendformulier invult.\n\nWelke gegevens.. Bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en, als u die invult, een korte toelichting. Voor de beoordeling mag Rinsly interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Wij vragen geen telefoonnummer en geen aanmelding voor een nieuwsbrief.\n\nDoel.. Het uitvoeren en beoordelen van deze prijsvraag, uw e-mailadres bevestigen, het contact over uw inzending, en het contact met de winnaar over de prijs. Meedoen is geen overeenkomst voor het bouwen van een website.\n\nGrondslag.. De uitvoering van uw deelname (artikel 6 lid 1 onder b AVG). Bekendmaking van de winnaar gebeurt alleen als de winnaar vrijwillig akkoord gaat met de exacte tekst. Medewerking aan publiciteit is vrijwillig en is geen voorwaarde voor de prijs.\n\nOntvangers.. De jury ziet uw inzending om te beoordelen. De jury bestaat uit Yaron (Rinsly) en Sven de Boer (Up2Brand, een partner van Rinsly). Inzendingen worden met Sven pas gedeeld na een verwerkersovereenkomst en een NDA (Sven/Up2Brand is dan verwerker van Rinsly). Gegevens gaan verder niet naar derden, behalve naar onze verwerkers voor hosting en e-mail, onder een verwerkersovereenkomst. De bevestigingsmail wordt verzonden via Cloudflare (Cloudflare Email Sending), vanaf noreply@rinsly.com; Cloudflare is daarbij onze verwerker. Cloudflare kan daarbij gegevens buiten de EER verwerken; dat gebeurt onder de waarborgen in de verwerkersovereenkomst van Cloudflare (standaardcontractbepalingen van de EU en/of het EU-VS Data Privacy Framework).\n\nBewaartermijn.. Een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. Gegevens van de winnaar bewaren wij onder de prijs-overeenkomst.\n\nUw rechten.. U hebt recht op inzage, correctie, verwijdering, beperking en overdraagbaarheid. U kunt een klacht indienen bij de Autoriteit Persoonsgegevens. Mail daarvoor naar contact@rinsly.com.\n\nDe bevestigingsmail is een servicebericht, geen marketing. Wij gebruiken deze gegevens niet voor een nieuwsbrief of andere marketing, tenzij u daar later zelf om vraagt.",
         "declineNote": "Wij kunnen een inzending weigeren als die niet aan de voorwaarden voldoet.",
         "submitLabel": "Inzenden",
         "organiser": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com",
@@ -280,7 +287,14 @@ export const CONTEST_SEED_COPY = {
           "title": "Dates",
           "prose": [
             {
-              "p": "- Entries open: Tuesday 12 January 2027, 09:00 (Europe/Amsterdam)\n- Entries close: Monday 12 April 2027, 17:00 (Europe/Amsterdam)\n- Judging: 13 to 23 April 2027\n- Winner informed: week of 26 April 2027 (King’s Day is Tuesday 27 April 2027)\n- Public announcement, only with approval of the exact wording: by Friday 7 May 2027\n- Build start: after the prize agreement is signed, planned for May 2027 (beoogd mei 2027)"
+              "ul": [
+                "Entries open: Tuesday 12 January 2027, 09:00 (Europe/Amsterdam)",
+                "Entries close: Monday 12 April 2027, 17:00 (Europe/Amsterdam)",
+                "Judging: 13 to 23 April 2027",
+                "Winner informed: week of 26 April 2027 (King’s Day is Tuesday 27 April 2027)",
+                "Public announcement, only with approval of the exact wording: by Friday 7 May 2027",
+                "Build start: after the prize agreement is signed, planned for May 2027 (beoogd mei 2027)"
+              ]
             },
             {
               "p": "Late entries are not counted. Rinsly may extend or end the entry period early only for serious reasons (gewichtige redenen), and will announce that on the action page."
@@ -353,7 +367,7 @@ export const CONTEST_SEED_COPY = {
           "privacy": "I have read the {link}.",
           "privacyLinkLabel": "privacy notice for this contest"
         },
-        "privacyNotice": "Personal data.\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is the controller for the data you enter on the entry form.\n\nWhat we collect.. Business name, Chamber of Commerce (KvK) number, website address, contact person’s name, e-mail address, and, if you add one, a short note. For judging, Rinsly may make internal screenshots of the entered website; there is no public use without a separate written OK. We do not ask for a phone number and we do not offer a newsletter sign-up on this form. (*Mkt edit per Lawyer 14:08*)\n\nPurpose.. Running and judging this contest, confirming your e-mail address, contacting you about your entry, and contacting the winner about the prize. Entering is not a contract to build a website.\n\nLegal basis.. Performance of your entry (Article 6(1)(b) GDPR). The winner is named only if they voluntarily approve the exact wording. Cooperation with publicity is voluntary and is not a condition of the prize.\n\nRecipients.. The jury sees your entry in order to judge it. The jury is Yaron (Rinsly) and Sven de Boer (Up2Brand, a Rinsly partner). Entries are shared with Sven only after a data-processing agreement and an NDA (Sven/Up2Brand would then be Rinsly’s processor). We do not give the data to other third parties, except to our processors for hosting and e-mail, under a data-processing agreement. The confirmation e-mail is sent through Cloudflare (Cloudflare Email Sending), from noreply@rinsly.com; Cloudflare is our processor for this. Cloudflare may process data outside the EEA; this happens under the safeguards in Cloudflare’s data processing addendum (EU standard contractual clauses and/or the EU-US Data Privacy Framework).\n\nRetention.. An unconfirmed entry is deleted, as a rule, after 7 days, or earlier if the entry window has already closed. If the confirmation e-mail could not be sent because of send limits, the entry stays unconfirmed until the close, Monday 12 April 2027, 17:00 (Europe/Amsterdam), so that we can still send you a confirmation link, or you can confirm by e-mailing contact@rinsly.com from the address you gave. After that we delete the data if the entry is still unconfirmed. Entries that do not win are deleted 3 months after the result is announced. The winner’s data is kept under the prize agreement. (*Mkt edit per Builder #140 3 Dec*)\n\nYour rights.. You have the right of access, rectification, erasure, restriction and portability. You may complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens). Write to contact@rinsly.com.\n\nThe confirmation e-mail is a service message, not marketing. We do not use this data for a newsletter or other marketing, unless you later ask us to.",
+        "privacyNotice": "Personal data.\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is the controller for the data you enter on the entry form.\n\nWhat we collect.. Business name, Chamber of Commerce (KvK) number, website address, contact person’s name, e-mail address, and, if you add one, a short note. For judging, Rinsly may make internal screenshots of the entered website; there is no public use without a separate written OK. We do not ask for a phone number and we do not offer a newsletter sign-up on this form.\n\nPurpose.. Running and judging this contest, confirming your e-mail address, contacting you about your entry, and contacting the winner about the prize. Entering is not a contract to build a website.\n\nLegal basis.. Performance of your entry (Article 6(1)(b) GDPR). The winner is named only if they voluntarily approve the exact wording. Cooperation with publicity is voluntary and is not a condition of the prize.\n\nRecipients.. The jury sees your entry in order to judge it. The jury is Yaron (Rinsly) and Sven de Boer (Up2Brand, a Rinsly partner). Entries are shared with Sven only after a data-processing agreement and an NDA (Sven/Up2Brand would then be Rinsly’s processor). We do not give the data to other third parties, except to our processors for hosting and e-mail, under a data-processing agreement. The confirmation e-mail is sent through Cloudflare (Cloudflare Email Sending), from noreply@rinsly.com; Cloudflare is our processor for this. Cloudflare may process data outside the EEA; this happens under the safeguards in Cloudflare’s data processing addendum (EU standard contractual clauses and/or the EU-US Data Privacy Framework).\n\nRetention.. An unconfirmed entry is deleted, as a rule, after 7 days, or earlier if the entry window has already closed. If the confirmation e-mail could not be sent because of send limits, the entry stays unconfirmed until the close, Monday 12 April 2027, 17:00 (Europe/Amsterdam), so that we can still send you a confirmation link, or you can confirm by e-mailing contact@rinsly.com from the address you gave. After that we delete the data if the entry is still unconfirmed. Entries that do not win are deleted 3 months after the result is announced. The winner’s data is kept under the prize agreement.\n\nYour rights.. You have the right of access, rectification, erasure, restriction and portability. You may complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens). Write to contact@rinsly.com.\n\nThe confirmation e-mail is a service message, not marketing. We do not use this data for a newsletter or other marketing, unless you later ask us to.",
         "declineNote": "We may decline an entry that does not meet the terms.",
         "submitLabel": "Submit",
         "organiser": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com",
@@ -421,7 +435,14 @@ export const CONTEST_SEED_COPY = {
               "h": "Periode"
             },
             {
-              "p": "- Inzendingen open: dinsdag 12 januari 2027, 09:00 (Europe/Amsterdam)\n- Inzendingen dicht: maandag 12 april 2027, 17:00 (Europe/Amsterdam)\n- Beoordeling door de jury: 13 tot en met 23 april 2027\n- Bericht aan de winnaar: in de week van 26 april 2027 (Koningsdag is dinsdag 27 april 2027)\n- Bekendmaking, alleen met akkoord op de exacte tekst: uiterlijk vrijdag 7 mei 2027\n- Start van de bouw: na ondertekening van de prijs-overeenkomst, beoogd mei 2027"
+              "ul": [
+                "Inzendingen open: dinsdag 12 januari 2027, 09:00 (Europe/Amsterdam)",
+                "Inzendingen dicht: maandag 12 april 2027, 17:00 (Europe/Amsterdam)",
+                "Beoordeling door de jury: 13 tot en met 23 april 2027",
+                "Bericht aan de winnaar: in de week van 26 april 2027 (Koningsdag is dinsdag 27 april 2027)",
+                "Bekendmaking, alleen met akkoord op de exacte tekst: uiterlijk vrijdag 7 mei 2027",
+                "Start van de bouw: na ondertekening van de prijs-overeenkomst, beoogd mei 2027"
+              ]
             },
             {
               "p": "Inzendingen die na de sluitingstijd binnenkomen, tellen niet mee. Rinsly kan de termijn alleen verlengen of eerder beëindigen om gewichtige redenen, en maakt dat bekend op de pagina van deze prijsvraag."
@@ -433,7 +454,7 @@ export const CONTEST_SEED_COPY = {
               "p": "Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Een stichting of vereniging mag alleen meedoen als zij een onderneming drijft. De campagne in en rond Woerden is geen voorwaarde voor deelname."
             },
             {
-              "p": "Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die op de openingsdatum van de actie klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden. Per bedrijf is één inzending mogelijk. (*Mkt edit per Yaron 14:41, Lawyer 14:42, Yaron 14:48, Lawyer 14:50, Yaron 15:06, Lawyer 15:07*)"
+              "p": "Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die op de openingsdatum van de actie klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden. Per bedrijf is één inzending mogelijk."
             },
             {
               "p": "De winnaar sluit de prijs-overeenkomst met Rinsly als zakelijke opdrachtgever, onder de algemene voorwaarden van Rinsly en een verwerkersovereenkomst waar Rinsly persoonsgegevens voor de winnaar verwerkt."
@@ -445,7 +466,7 @@ export const CONTEST_SEED_COPY = {
               "p": "U maakt zelf een inzending via het formulier op de pagina van deze prijsvraag. Een ander mag u alleen de link naar die pagina sturen. Rinsly bewaart zo’n tip niet en neemt zelf geen contact op met een bedrijf dat niet zelf heeft ingezonden. U bent pas deelnemer als u zelf inzendt."
             },
             {
-              "p": "Een inzending telt pas mee na bevestiging via de link die wij naar het opgegeven e-mailadres sturen. Is de inzending niet binnen 7 dagen, en uiterlijk bij sluiting, bevestigd, dan is zij niet geldig en verwijderen wij de gegevens. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. De bevestigingsmail is een servicebericht, geen marketing. (*Mkt edit per Builder #140 3 Dec*)"
+              "p": "Een inzending telt pas mee na bevestiging via de link die wij naar het opgegeven e-mailadres sturen. Is de inzending niet binnen 7 dagen, en uiterlijk bij sluiting, bevestigd, dan is zij niet geldig en verwijderen wij de gegevens. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. De bevestigingsmail is een servicebericht, geen marketing."
             },
             {
               "h": "Deelname is gratis"
@@ -475,7 +496,7 @@ export const CONTEST_SEED_COPY = {
               "p": "Uitstraling, kwaliteit/techniek en verhaal beoordeelt de jury. Vindbaarheid (SEO) en snelheid worden gemeten met Google PageSpeed Insights, mobiele meting, op dinsdag 13 april 2027."
             },
             {
-              "p": "De criteria gaan over de huidige website van de deelnemer, niet over uw bedrijf of over u, en niet over Rinsly. De jury legt de scores en de reden voor de winnaar schriftelijk vast. De jury kijkt naar de live website. Rinsly mag voor de beoordeling interne schermafbeeldingen van de ingezonden website maken. Openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Interne schermafbeeldingen blijven in het beoordelingsdossier en worden met de inzending verwijderd. (*Mkt edit per Lawyer 14:08; R13, geen extra formulier-checkbox.*) Er wordt niet geloot en er is geen publieksstem. Bij een gelijke stand beslist een stemming van de jury; bij staking van stemmen geeft Yaron de doorslag. Dat is hier bekendgemaakt."
+              "p": "De criteria gaan over de huidige website van de deelnemer, niet over uw bedrijf of over u, en niet over Rinsly. De jury legt de scores en de reden voor de winnaar schriftelijk vast. De jury kijkt naar de live website. Rinsly mag voor de beoordeling interne schermafbeeldingen van de ingezonden website maken. Openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Interne schermafbeeldingen blijven in het beoordelingsdossier en worden met de inzending verwijderd. Er wordt niet geloot en er is geen publieksstem. Bij een gelijke stand beslist een stemming van de jury; bij staking van stemmen geeft Yaron de doorslag. Dat is hier bekendgemaakt."
             },
             {
               "p": "De beslissing van de jury is bindend voor deze prijsvraag, zonder afbreuk te doen aan dwingende wettelijke rechten. Op verzoek krijgt een deelnemer een korte toelichting op de beoordeling van diens inzending."
@@ -496,10 +517,13 @@ export const CONTEST_SEED_COPY = {
               "p": "Wat de nieuwe website wel en niet omvat:"
             },
             {
-              "p": "- geen vast aantal pagina’s; de website blijft binnen de pakketlimieten hierboven;\n- geen webshop in de prijs;\n- migratie van bestaande openbare content van de oude website, maximaal 8 uur, en alleen zoals die content nu is; geen herschrijven, geen nieuwe teksten, geen nieuw ontwerp, geen loginsystemen en geen sites van derden. Werk boven die 8 uur alleen na instemming van de winnaar, tegen de dan geldende normale tarieven; (*Mkt edit per Lawyer 14:08*)\n- teksten, ontwerp en fotografie levert de winnaar (of diens ontwerper) aan; Rinsly bouwt;\n- De website wordt opgeleverd in het Nederlands en het Engels. De winnaar levert de Engelse tekst aan; Rinsly plaatst die. Vertaling is niet inbegrepen."
-            },
-            {
-              "p": "De 12 maanden gaan in op de oplevering van de nieuwe website. (*Mkt edit per Yaron 14:13; start = oplevering / go-live [V]*)"
+              "ul": [
+                "geen vast aantal pagina’s; de website blijft binnen de pakketlimieten hierboven;",
+                "geen webshop in de prijs;",
+                "migratie van bestaande openbare content van de oude website, maximaal 8 uur, en alleen zoals die content nu is; geen herschrijven, geen nieuwe teksten, geen nieuw ontwerp, geen loginsystemen en geen sites van derden. Werk boven die 8 uur alleen na instemming van de winnaar, tegen de dan geldende normale tarieven;",
+                "teksten, ontwerp en fotografie levert de winnaar (of diens ontwerper) aan; Rinsly bouwt;",
+                "De website wordt opgeleverd in het Nederlands en het Engels. De winnaar levert de Engelse tekst aan; Rinsly plaatst die. Vertaling is niet inbegrepen."
+              ]
             },
             {
               "p": "De winnaar sluit voor de uitvoering een schriftelijke prijs-overeenkomst met Rinsly. Daarop zijn de algemene voorwaarden van Rinsly van toepassing, en een verwerkersovereenkomst waar Rinsly persoonsgegevens voor de winnaar verwerkt. Voor de bouw, de migratie binnen het uurplafond van 8 uur, en de 12 maanden Managed geldt de prijs als volledige betaling in de zin van artikel 10 van die voorwaarden."
@@ -508,7 +532,7 @@ export const CONTEST_SEED_COPY = {
               "h": "Na de 12 maanden"
             },
             {
-              "p": "De 12 maanden gaan in op de oplevering van de nieuwe website. Het Managed-abonnement dat bij de prijs hoort, eindigt van rechtswege na 12 maanden, gerekend vanaf die oplevering. Er is geen stilzwijgende verlenging. Uiterlijk één maand voor die einddatum schrijft Rinsly u aan, met de einddatum, de dan geldende lijstprijs, en hoe u kunt voortzetten of stoppen. Het abonnement loopt alleen door als u vóór de einddatum schriftelijk instemt met voortzetting tegen die lijstprijs en onder de dan geldende algemene voorwaarden. Doet u dat niet, dan eindigt het abonnement op de einddatum en geldt artikel 10 van de algemene voorwaarden (afgifte van data, website en broncode; de omgeving blijft nog dertig dagen beschikbaar). (*Mkt edit per Lawyer 14:08*)"
+              "p": "De 12 maanden gaan in op de oplevering van de nieuwe website. Het Managed-abonnement dat bij de prijs hoort, eindigt van rechtswege na 12 maanden, gerekend vanaf die oplevering. Er is geen stilzwijgende verlenging. Uiterlijk één maand voor die einddatum schrijft Rinsly u aan, met de einddatum, de dan geldende lijstprijs, en hoe u kunt voortzetten of stoppen. Het abonnement loopt alleen door als u vóór de einddatum schriftelijk instemt met voortzetting tegen die lijstprijs en onder de dan geldende algemene voorwaarden. Doet u dat niet, dan eindigt het abonnement op de einddatum en geldt artikel 10 van de algemene voorwaarden (afgifte van data, website en broncode; de omgeving blijft nog dertig dagen beschikbaar)."
             },
             {
               "p": "Stopt de winnaar tijdens de 12 maanden, of beëindigt Rinsly de overeenkomst wegens een wezenlijke, niet-herstelde tekortkoming, dan vervalt het ongebruikte deel van de prijs. Daarvoor wordt geen bedrag uitbetaald. Afgifte van de website geschiedt volgens artikel 10 van de algemene voorwaarden, nadat eventuele openstaande facturen voor meerwerk of verbruik boven de limieten zijn voldaan."
@@ -584,7 +608,14 @@ export const CONTEST_SEED_COPY = {
               "h": "Period"
             },
             {
-              "p": "- Entries open: Tuesday 12 January 2027, 09:00 (Europe/Amsterdam)\n- Entries close: Monday 12 April 2027, 17:00 (Europe/Amsterdam)\n- Judging: 13 to 23 April 2027\n- Winner informed: week of 26 April 2027 (King’s Day is Tuesday 27 April 2027)\n- Public announcement, only with approval of the exact wording: by Friday 7 May 2027\n- Build start: after the prize agreement is signed, planned for May 2027 (beoogd mei 2027)"
+              "ul": [
+                "Entries open: Tuesday 12 January 2027, 09:00 (Europe/Amsterdam)",
+                "Entries close: Monday 12 April 2027, 17:00 (Europe/Amsterdam)",
+                "Judging: 13 to 23 April 2027",
+                "Winner informed: week of 26 April 2027 (King’s Day is Tuesday 27 April 2027)",
+                "Public announcement, only with approval of the exact wording: by Friday 7 May 2027",
+                "Build start: after the prize agreement is signed, planned for May 2027 (beoogd mei 2027)"
+              ]
             },
             {
               "p": "Late entries are not counted. Rinsly may extend or end the entry period early only for serious reasons (gewichtige redenen), and will announce that on the action page."
@@ -596,7 +627,7 @@ export const CONTEST_SEED_COPY = {
               "p": "Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. A foundation or association may enter only if it runs a business. The campaign in and around Woerden is not a condition of entry."
             },
             {
-              "p": "The following may not enter: consumers, hobby sites, web agencies and freelance site builders; Rinsly, the jury members and their direct blood or in-law relatives; Up2Brand and Buro J.A.Z.Z., and their employees and owners; businesses that, on the opening date of the action, are clients of Rinsly or Up2Brand; and profiles on third-party platforms. One entry per business. (*Mkt edit per Yaron 14:41, Lawyer 14:42, Yaron 14:48, Lawyer 14:50, Yaron 15:06, Lawyer 15:07*)"
+              "p": "The following may not enter: consumers, hobby sites, web agencies and freelance site builders; Rinsly, the jury members and their direct blood or in-law relatives; Up2Brand and Buro J.A.Z.Z., and their employees and owners; businesses that, on the opening date of the action, are clients of Rinsly or Up2Brand; and profiles on third-party platforms. One entry per business."
             },
             {
               "p": "The winner enters into the prize agreement with Rinsly as a business client, under Rinsly’s general terms and a data-processing agreement where Rinsly processes personal data for the winner."
@@ -608,7 +639,7 @@ export const CONTEST_SEED_COPY = {
               "p": "You submit an entry yourself through the form on this contest’s page. Someone else may only send you the link to that page. Rinsly does not store such a tip and will not itself contact a business that has not entered. You are a participant only when you enter yourself."
             },
             {
-              "p": "An entry counts only after confirmation via the link we send to the e-mail address given. If the entry is not confirmed within 7 days, and at the latest by the close, it is not valid and we delete the data. If the confirmation e-mail could not be sent because of send limits, the entry stays unconfirmed until the close, Monday 12 April 2027, 17:00 (Europe/Amsterdam), so that we can still send you a confirmation link, or you can confirm by e-mailing contact@rinsly.com from the address you gave. After that we delete the data if the entry is still unconfirmed. The confirmation e-mail is a service message, not marketing. (*Mkt edit per Builder #140 3 Dec*)"
+              "p": "An entry counts only after confirmation via the link we send to the e-mail address given. If the entry is not confirmed within 7 days, and at the latest by the close, it is not valid and we delete the data. If the confirmation e-mail could not be sent because of send limits, the entry stays unconfirmed until the close, Monday 12 April 2027, 17:00 (Europe/Amsterdam), so that we can still send you a confirmation link, or you can confirm by e-mailing contact@rinsly.com from the address you gave. After that we delete the data if the entry is still unconfirmed. The confirmation e-mail is a service message, not marketing."
             },
             {
               "h": "Entry is free"
@@ -638,7 +669,7 @@ export const CONTEST_SEED_COPY = {
               "p": "Look, quality/technique and story are assessed by the jury. Discoverability (SEO) and speed are measured with Google PageSpeed Insights, mobile measurement, on Tuesday 13 April 2027."
             },
             {
-              "p": "The criteria concern the entrant’s current website, not your business or you, and not Rinsly. The jury keeps a written record of the scores and of the reason for the winner. The jury looks at the live website. Rinsly may make internal screenshots of the entered website for judging. There is no public use without a separate written OK. Internal screenshots stay in the judging file and are deleted with the entry. (*Mkt edit per Lawyer 14:08; R13, no extra form checkbox.*) There is no draw and no public vote. A tie is broken by a jury vote; if the vote is tied, Yaron has the casting vote. That is disclosed here."
+              "p": "The criteria concern the entrant’s current website, not your business or you, and not Rinsly. The jury keeps a written record of the scores and of the reason for the winner. The jury looks at the live website. Rinsly may make internal screenshots of the entered website for judging. There is no public use without a separate written OK. Internal screenshots stay in the judging file and are deleted with the entry. There is no draw and no public vote. A tie is broken by a jury vote; if the vote is tied, Yaron has the casting vote. That is disclosed here."
             },
             {
               "p": "The jury’s decision is final for this contest, without prejudice to mandatory legal rights. On request, an entrant receives a short explanation of the assessment of that entry."
@@ -659,10 +690,13 @@ export const CONTEST_SEED_COPY = {
               "p": "What the new website does and does not include:"
             },
             {
-              "p": "- no fixed number of pages; the website stays within the package limits above;\n- no webshop in the prize;\n- migration of existing public content from the old website, for a maximum of 8 hours, and only as that content stands; no rewriting, no new copy, no new design, no login systems and no third-party sites. Work beyond those 8 hours only with the winner’s consent, at the then-current normal rates; (*Mkt edit per Lawyer 14:08*)\n- the winner (or their designer) supplies copy, design and photography; Rinsly builds;\n- The website is delivered in Dutch and in English. The winner supplies the English text; Rinsly places it. Translation is not included."
-            },
-            {
-              "p": "The 12 months start on handover (oplevering) of the new website. (*Mkt edit per Yaron 14:13; start = oplevering / go-live [V]*)"
+              "ul": [
+                "no fixed number of pages; the website stays within the package limits above;",
+                "no webshop in the prize;",
+                "migration of existing public content from the old website, for a maximum of 8 hours, and only as that content stands; no rewriting, no new copy, no new design, no login systems and no third-party sites. Work beyond those 8 hours only with the winner’s consent, at the then-current normal rates;",
+                "the winner (or their designer) supplies copy, design and photography; Rinsly builds;",
+                "The website is delivered in Dutch and in English. The winner supplies the English text; Rinsly places it. Translation is not included."
+              ]
             },
             {
               "p": "For the work, the winner enters into a written prize agreement with Rinsly. Rinsly’s general terms apply to it, and a data-processing agreement where Rinsly processes personal data for the winner. For the build, migration within the 8-hour cap, and the 12 months of Managed, the prize counts as full payment within the meaning of article 10 of those terms."
@@ -671,7 +705,7 @@ export const CONTEST_SEED_COPY = {
               "h": "After the 12 months"
             },
             {
-              "p": "The 12 months start on handover (oplevering) of the new website. The Managed subscription that comes with the prize then ends by operation of law after 12 months, counted from that handover. There is no tacit renewal. At least one month before that end date, Rinsly will write to you with the end date, the then-current list price, and how you can continue or stop. The subscription continues only if, before the end date, you give written consent to continue at that list price and under the then-current general terms. If you do not, the subscription ends on the end date and article 10 of the general terms applies (handover of data, website and source code; the environment remains available for a further thirty days). (*Mkt edit per Lawyer 14:08*)"
+              "p": "The 12 months start on handover (oplevering) of the new website. The Managed subscription that comes with the prize then ends by operation of law after 12 months, counted from that handover. There is no tacit renewal. At least one month before that end date, Rinsly will write to you with the end date, the then-current list price, and how you can continue or stop. The subscription continues only if, before the end date, you give written consent to continue at that list price and under the then-current general terms. If you do not, the subscription ends on the end date and article 10 of the general terms applies (handover of data, website and source code; the environment remains available for a further thirty days)."
             },
             {
               "p": "If the winner stops during the 12 months, or Rinsly ends the agreement because of a material, unremedied breach, the unused part of the prize lapses. No amount is paid out for that. Handover of the website takes place under article 10 of the general terms, after any outstanding invoices for additional work or usage above the limits have been paid."
@@ -740,7 +774,7 @@ export const CONTEST_SEED_COPY = {
               "p": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is verantwoordelijk voor de verwerking van de gegevens die u in het inzendformulier invult."
             },
             {
-              "p": "**Welke gegevens.** Bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en, als u die invult, een korte toelichting. Voor de beoordeling mag Rinsly interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Wij vragen geen telefoonnummer en geen aanmelding voor een nieuwsbrief. (*Mkt edit per Lawyer 14:08*)"
+              "p": "**Welke gegevens.** Bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en, als u die invult, een korte toelichting. Voor de beoordeling mag Rinsly interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Wij vragen geen telefoonnummer en geen aanmelding voor een nieuwsbrief."
             },
             {
               "p": "**Doel.** Het uitvoeren en beoordelen van deze prijsvraag, uw e-mailadres bevestigen, het contact over uw inzending, en het contact met de winnaar over de prijs. Meedoen is geen overeenkomst voor het bouwen van een website."
@@ -752,7 +786,7 @@ export const CONTEST_SEED_COPY = {
               "p": "**Ontvangers.** De jury ziet uw inzending om te beoordelen. De jury bestaat uit Yaron (Rinsly) en Sven de Boer (Up2Brand, een partner van Rinsly). Inzendingen worden met Sven pas gedeeld na een verwerkersovereenkomst en een NDA (Sven/Up2Brand is dan verwerker van Rinsly). Gegevens gaan verder niet naar derden, behalve naar onze verwerkers voor hosting en e-mail, onder een verwerkersovereenkomst. De bevestigingsmail wordt verzonden via Cloudflare (Cloudflare Email Sending), vanaf noreply@rinsly.com; Cloudflare is daarbij onze verwerker. Cloudflare kan daarbij gegevens buiten de EER verwerken; dat gebeurt onder de waarborgen in de verwerkersovereenkomst van Cloudflare (standaardcontractbepalingen van de EU en/of het EU-VS Data Privacy Framework)."
             },
             {
-              "p": "**Bewaartermijn.** Een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. Gegevens van de winnaar bewaren wij onder de prijs-overeenkomst. (*Mkt edit per Builder #140 3 Dec*)"
+              "p": "**Bewaartermijn.** Een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. Gegevens van de winnaar bewaren wij onder de prijs-overeenkomst."
             },
             {
               "p": "**Uw rechten.** U hebt recht op inzage, correctie, verwijdering, beperking en overdraagbaarheid. U kunt een klacht indienen bij de Autoriteit Persoonsgegevens. Mail daarvoor naar contact@rinsly.com."
@@ -777,7 +811,7 @@ export const CONTEST_SEED_COPY = {
               "p": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is the controller for the data you enter on the entry form."
             },
             {
-              "p": "**What we collect.** Business name, Chamber of Commerce (KvK) number, website address, contact person’s name, e-mail address, and, if you add one, a short note. For judging, Rinsly may make internal screenshots of the entered website; there is no public use without a separate written OK. We do not ask for a phone number and we do not offer a newsletter sign-up on this form. (*Mkt edit per Lawyer 14:08*)"
+              "p": "**What we collect.** Business name, Chamber of Commerce (KvK) number, website address, contact person’s name, e-mail address, and, if you add one, a short note. For judging, Rinsly may make internal screenshots of the entered website; there is no public use without a separate written OK. We do not ask for a phone number and we do not offer a newsletter sign-up on this form."
             },
             {
               "p": "**Purpose.** Running and judging this contest, confirming your e-mail address, contacting you about your entry, and contacting the winner about the prize. Entering is not a contract to build a website."
@@ -789,7 +823,7 @@ export const CONTEST_SEED_COPY = {
               "p": "**Recipients.** The jury sees your entry in order to judge it. The jury is Yaron (Rinsly) and Sven de Boer (Up2Brand, a Rinsly partner). Entries are shared with Sven only after a data-processing agreement and an NDA (Sven/Up2Brand would then be Rinsly’s processor). We do not give the data to other third parties, except to our processors for hosting and e-mail, under a data-processing agreement. The confirmation e-mail is sent through Cloudflare (Cloudflare Email Sending), from noreply@rinsly.com; Cloudflare is our processor for this. Cloudflare may process data outside the EEA; this happens under the safeguards in Cloudflare’s data processing addendum (EU standard contractual clauses and/or the EU-US Data Privacy Framework)."
             },
             {
-              "p": "**Retention.** An unconfirmed entry is deleted, as a rule, after 7 days, or earlier if the entry window has already closed. If the confirmation e-mail could not be sent because of send limits, the entry stays unconfirmed until the close, Monday 12 April 2027, 17:00 (Europe/Amsterdam), so that we can still send you a confirmation link, or you can confirm by e-mailing contact@rinsly.com from the address you gave. After that we delete the data if the entry is still unconfirmed. Entries that do not win are deleted 3 months after the result is announced. The winner’s data is kept under the prize agreement. (*Mkt edit per Builder #140 3 Dec*)"
+              "p": "**Retention.** An unconfirmed entry is deleted, as a rule, after 7 days, or earlier if the entry window has already closed. If the confirmation e-mail could not be sent because of send limits, the entry stays unconfirmed until the close, Monday 12 April 2027, 17:00 (Europe/Amsterdam), so that we can still send you a confirmation link, or you can confirm by e-mailing contact@rinsly.com from the address you gave. After that we delete the data if the entry is still unconfirmed. Entries that do not win are deleted 3 months after the result is announced. The winner’s data is kept under the prize agreement."
             },
             {
               "p": "**Your rights.** You have the right of access, rectification, erasure, restriction and portability. You may complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens). Write to contact@rinsly.com."
