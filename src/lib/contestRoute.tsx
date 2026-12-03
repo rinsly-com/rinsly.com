@@ -84,7 +84,13 @@ export function metadataFromContestPage(page: ContestMetaPage | null | undefined
  * (`resolveContestPreview`). There is no Next draft-mode cookie and no
  * preview secret. A visitor who sends a draft-mode cookie, `?preview=1`
  * without a session, or a signed-in non-admin (e.g. editor) still gets
- * published-only data and 404s when the page exists only as a draft. The
+ * published-only data and 404s when the page exists only as a draft. When a
+ * published page also has a newer draft, that editor still sees the published
+ * document: this route does not forward `searchParams` (so not `?preview=1`)
+ * to site-core's `createSlugRoute` unless the admin gate returned
+ * `isPreview: true`. Confirm routes do not take searchParams, and contest
+ * slugs 404 on the generic `[slug]` route, so this is the only contest path
+ * into site-core preview. The
  * prod static export is unaffected (`resolvePreview` bails out on
  * `isStaticBuild()`; `loadPreviewShell` is omitted during that build and
  * stripped from this file by `scripts/build-static.mjs`).
@@ -142,7 +148,11 @@ export function createContestRoute(kind: ContestPageKind, routeLocale: ContestLo
     const { locale } = await params
     const { isPreview } = await resolveContestPreview({ config, searchParams })
     if (locale !== routeLocale || !(await available(isPreview))) notFound()
-    return <route.Page params={slugParams(locale)} searchParams={searchParams} />
+    // site-core re-runs resolvePreview for any authenticated user. Only forward
+    // searchParams (including ?preview=1) when the admin gate already said yes.
+    return (
+      <route.Page params={slugParams(locale)} searchParams={isPreview ? searchParams : undefined} />
+    )
   }
 
   return { generateMetadata, Page }

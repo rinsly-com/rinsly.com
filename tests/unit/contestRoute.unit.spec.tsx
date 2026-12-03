@@ -145,6 +145,88 @@ describe('createContestRoute preview (?preview=1 + admin JWT, not draftMode)', (
     expect(getPageBySlug).toHaveBeenCalledWith(expect.anything(), 'prijsvraag', 'nl', { draft: false })
   })
 
+  it('does not forward ?preview=1 to site-core when the admin gate said no, so an editor on a published+draft page gets the published version', async () => {
+    const published = { ...nlDoc, _status: 'published', title: 'Published terms', meta: { title: 'Published SEO' } }
+    const draft = { ...nlDoc, _status: 'draft', title: 'Draft terms', meta: { title: 'Draft SEO' } }
+    getPageBySlug.mockImplementation(
+      (_config: unknown, _slug: string, _locale: string, options?: { draft?: boolean }) =>
+        Promise.resolve(options?.draft ? draft : published),
+    )
+    resolveContestPreview.mockResolvedValue({ isPreview: false, serverURL: 'http://localhost:3000' })
+    const route = createContestRoute('terms', 'nl')
+    const el = await route.Page(params('nl', { preview: '1' }))
+    expect(el).toBeTruthy()
+    expect(getPageBySlug).toHaveBeenCalledWith(
+      expect.anything(),
+      'prijsvraag-actievoorwaarden',
+      'nl',
+      { draft: false },
+    )
+    expect(getPageBySlug).not.toHaveBeenCalledWith(
+      expect.anything(),
+      'prijsvraag-actievoorwaarden',
+      'nl',
+      { draft: true },
+    )
+    expect((el as { props: { searchParams?: unknown } }).props.searchParams).toBeUndefined()
+
+    const meta = await route.generateMetadata(params('nl', { preview: '1' }))
+    expect(slugMeta).toHaveBeenCalled()
+    expect(meta.title).toBe('published-title')
+    expect(meta.title).not.toEqual({ absolute: 'Draft SEO' })
+  })
+
+  it('serves the published text to an editor on a published+draft privacy page, even with ?preview=1', async () => {
+    const published = { ...nlDoc, _status: 'published', title: 'Published privacy' }
+    const draft = { ...nlDoc, _status: 'draft', title: 'Draft privacy' }
+    getPageBySlug.mockImplementation(
+      (_config: unknown, _slug: string, _locale: string, options?: { draft?: boolean }) =>
+        Promise.resolve(options?.draft ? draft : published),
+    )
+    resolveContestPreview.mockResolvedValue({ isPreview: false, serverURL: 'http://localhost:3000' })
+    const route = createContestRoute('privacy', 'nl')
+    const el = await route.Page(params('nl', { preview: '1' }))
+    expect(el).toBeTruthy()
+    expect(getPageBySlug).toHaveBeenCalledWith(
+      expect.anything(),
+      'prijsvraag-privacy',
+      'nl',
+      { draft: false },
+    )
+    expect(getPageBySlug).not.toHaveBeenCalledWith(
+      expect.anything(),
+      'prijsvraag-privacy',
+      'nl',
+      { draft: true },
+    )
+    expect((el as { props: { searchParams?: unknown } }).props.searchParams).toBeUndefined()
+  })
+
+  it('forwards searchParams to site-core for an admin preview of a published page that also has a draft', async () => {
+    const published = { ...nlDoc, _status: 'published', title: 'Published terms' }
+    const draft = { ...nlDoc, _status: 'draft', title: 'Draft terms', meta: { title: 'Draft SEO' } }
+    getPageBySlug.mockImplementation(
+      (_config: unknown, _slug: string, _locale: string, options?: { draft?: boolean }) =>
+        Promise.resolve(options?.draft ? draft : published),
+    )
+    resolveContestPreview.mockResolvedValue({ isPreview: true })
+    const route = createContestRoute('terms', 'nl')
+    const props = params('nl', { preview: '1' })
+    const el = await route.Page(props)
+    expect(el).toBeTruthy()
+    expect(getPageBySlug).toHaveBeenCalledWith(
+      expect.anything(),
+      'prijsvraag-actievoorwaarden',
+      'nl',
+      { draft: true },
+    )
+    expect((el as { props: { searchParams?: unknown } }).props.searchParams).toBe(props.searchParams)
+
+    const meta = await route.generateMetadata(props)
+    expect(meta.title).toEqual({ absolute: 'Draft SEO' })
+    expect(meta.robots).toEqual({ index: false, follow: false })
+  })
+
   it('wires loadPreviewShell into createSlugRoute outside a static build, and does not use Next draftMode()', () => {
     const routeSrc = readFileSync(join(root, 'src/lib/contestRoute.tsx'), 'utf8')
     expect(routeSrc).toMatch(/loadPreviewShell:\s*\(\)\s*=>\s*import\('@\/components\/PreviewShell'\)/)
