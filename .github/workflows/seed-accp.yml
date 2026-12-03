@@ -44,6 +44,9 @@ permissions:
 
 jobs:
   seed:
+    # Only the develop copy of this workflow may write remote accp D1.
+    # Dispatch from any other ref is a no-op (the job is skipped).
+    if: github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

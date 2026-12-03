@@ -22,6 +22,7 @@
     "lint:migrations": "node scripts/lint-migrations.mjs",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "seed": "node scripts/lint-content.mjs && cross-env NODE_OPTIONS=--no-deprecation payload run scripts/seed.ts",
+    "seed:contest": "node scripts/lint-content.mjs && cross-env NODE_OPTIONS=--no-deprecation payload run scripts/seed-contest.ts",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview ${CLOUDFLARE_ENV:+--env=$CLOUDFLARE_ENV}",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "test": "pnpm run test:unit && pnpm run test:int && pnpm run test:e2e",
