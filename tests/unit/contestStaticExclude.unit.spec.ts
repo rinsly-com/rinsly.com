@@ -250,4 +250,52 @@ describe('assertNoContestStaticOutput: flag-off builds must not leak contest pat
       cleanup()
     }
   })
+
+  it('catches .txt and .rsc outputs, case variants, sibling slugs, encoded sitemap URLs, and sitemap-*.xml', () => {
+    const { dir, cleanup } = makeOut()
+    try {
+      mkdirSync(join(dir, 'en'), { recursive: true })
+      writeFileSync(join(dir, 'en/contest.txt'), 'rsc-sibling')
+      writeFileSync(join(dir, 'en/contest.rsc'), 'payload')
+      mkdirSync(join(dir, 'Nl/Prijsvraag'), { recursive: true })
+      writeFileSync(join(dir, 'Nl/Prijsvraag/index.html'), '<html>case</html>')
+      mkdirSync(join(dir, 'nl'), { recursive: true })
+      writeFileSync(join(dir, 'nl/prijsvraag-actievoorwaarden.html'), '<html>sibling</html>')
+      writeFileSync(
+        join(dir, 'sitemap-0.xml'),
+        '<?xml version="1.0"?><urlset><url><loc>https://rinsly.com/nl/prijs%76raag</loc></url><url><loc>https://rinsly.com/en/%63ontest</loc></url></urlset>',
+      )
+      writeFileSync(
+        join(dir, 'sitemap.xml'),
+        '<?xml version="1.0"?><urlset><url><loc>https://rinsly.com/NL/Prijsvraag</loc></url><url><loc>https://rinsly.com/nl/prijsvraag-privacy</loc></url></urlset>',
+      )
+      const hits = contestPathsInOut(dir)
+      expect(hits).toContain('/en/contest.txt')
+      expect(hits).toContain('/en/contest.rsc')
+      expect(hits.some((h) => h === '/Nl/Prijsvraag' || h.startsWith('/Nl/Prijsvraag/'))).toBe(true)
+      expect(hits).toContain('/nl/prijsvraag-actievoorwaarden.html')
+      expect(hits).toContain('sitemap-0.xml:/nl/prijsvraag')
+      expect(hits).toContain('sitemap-0.xml:/en/contest')
+      expect(hits).toContain('sitemap:/nl/prijsvraag')
+      expect(hits.some((h) => h === 'sitemap:/nl/prijsvraag-privacy' || h.endsWith('/nl/prijsvraag-privacy'))).toBe(true)
+      expect(() => { assertNoContestStaticOutput(dir, {}); }).toThrow(/leaked contest paths/)
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('still does not treat /en/contestant as a sibling slug in a sitemap-*.xml file', () => {
+    const { dir, cleanup } = makeOut()
+    try {
+      writeFileSync(
+        join(dir, 'sitemap-1.xml'),
+        '<?xml version="1.0"?><urlset><url><loc>https://rinsly.com/en/contestant</loc></url><url><loc>https://rinsly.com/en/contests</loc></url></urlset>',
+      )
+      expect(contestPathsInOut(dir)).toEqual([])
+      expect(() => { assertNoContestStaticOutput(dir, {}); }).not.toThrow()
+    } finally {
+      cleanup()
+    }
+  })
+
 })

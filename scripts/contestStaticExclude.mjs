@@ -114,55 +114,111 @@ export const CONTEST_STATIC_GUARD_PATHS = [
 ]
 
 const CONTEST_OUT_PREFIXES = ['nl/prijsvraag', 'en/contest', 'en/prijsvraag', 'nl/contest']
+const CONTEST_OUT_EXTENSIONS = ['.html', '.txt', '.rsc']
+
+/**
+ * Decode %-encoded sequences in sitemap or path text, then lowercase.
+ * Invalid sequences are left as-is.
+ * @param {string} text
+ */
+export function decodeSitemapText(text) {
+  const decoded = String(text).replace(/(?:%[0-9A-Fa-f]{2})+/g, (seq) => {
+    try {
+      return decodeURIComponent(seq)
+    } catch {
+      return seq
+    }
+  })
+  return decoded.toLowerCase()
+}
+
+/**
+ * A locale-prefixed path is a contest leak when the first slug is `prijsvraag`
+ * or `contest`, or a sibling `prijsvraag-*` / `contest-*`. `/en/contestant`
+ * and `/en/contests` are not matches.
+ * @param {string} rel posix or OS-relative path, with or without a leading slash
+ */
+export function isContestOutRel(rel) {
+  const norm = rel.split(path.sep).join('/').replace(/^\/+/, '')
+  const decoded = decodeSitemapText(norm)
+  const parts = decoded.split('/').filter(Boolean)
+  if (parts.length < 2) return false
+  if (parts[0] !== 'nl' && parts[0] !== 'en') return false
+  const base = parts[1].replace(/\.(html|txt|rsc)$/, '')
+  return base === 'prijsvraag' || base === 'contest' || base.startsWith('prijsvraag-') || base.startsWith('contest-')
+}
 
 /**
  * True when a sitemap (or other text) mentions `pub` as a full path segment,
  * so `/en/contest` matches `/en/contest` and `/en/contest/terms` but not
- * `/en/contestant` or `/en/contests`.
+ * `/en/contestant` or `/en/contests`. Case and %-encoding are ignored.
  * @param {string} text
  * @param {string} pub
  */
 export function sitemapMentionsPath(text, pub) {
-  const escaped = pub.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-  return new RegExp(`${escaped}(?![A-Za-z0-9._~-])`).test(text)
+  const haystack = decodeSitemapText(text)
+  const needle = decodeSitemapText(pub)
+  const escaped = needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return new RegExp(`${escaped}(?![A-Za-z0-9._~-])`).test(haystack)
 }
 
 /**
  * Paths under out/ (files or sitemap entries) that are contest routes.
+ * Walk is case-insensitive, includes .txt/.rsc and prijsvraag- and contest- siblings
+ * siblings, and reads every sitemap*.xml.
  * @param {string} outDir
  * @returns {string[]}
  */
 export function contestPathsInOut(outDir) {
   const hits = []
+  if (!existsSync(outDir)) return hits
+
   const walk = (rel) => {
     const abs = path.join(outDir, rel)
     if (!existsSync(abs)) return
-    hits.push('/' + rel.split(path.sep).join('/'))
+    if (isContestOutRel(rel)) hits.push('/' + rel.split(path.sep).join('/'))
     if (statSync(abs).isDirectory()) {
       for (const name of readdirSync(abs)) walk(path.join(rel, name))
     }
   }
-  for (const prefix of CONTEST_OUT_PREFIXES) {
-    walk(prefix)
-    if (existsSync(path.join(outDir, `${prefix}.html`))) hits.push(`/${prefix}.html`)
+
+  for (const name of readdirSync(outDir)) {
+    walk(name)
   }
-  const sitemap = path.join(outDir, 'sitemap.xml')
-  if (existsSync(sitemap)) {
-    const text = readFileSync(sitemap, 'utf8')
+
+  // Direct prefix files (nl/prijsvraag.html / .txt / .rsc) in case a walk
+  // of a differently-cased folder missed a sibling file next to a directory.
+  for (const prefix of CONTEST_OUT_PREFIXES) {
+    for (const ext of CONTEST_OUT_EXTENSIONS) {
+      if (existsSync(path.join(outDir, `${prefix}${ext}`))) {
+        const hit = `/${prefix}${ext}`
+        if (!hits.includes(hit)) hits.push(hit)
+      }
+    }
+  }
+
+  const sitemapFiles = readdirSync(outDir).filter((name) => /^sitemap.*\.xml$/i.test(name))
+  for (const name of sitemapFiles) {
+    const text = readFileSync(path.join(outDir, name), 'utf8')
+    const label = name.toLowerCase() === 'sitemap.xml' ? 'sitemap' : name
     for (const pub of CONTEST_STATIC_GUARD_PATHS) {
-      if (sitemapMentionsPath(text, pub)) hits.push(`sitemap:${pub}`)
+      if (sitemapMentionsPath(text, pub)) hits.push(`${label}:${pub}`)
+    }
+    // Sibling slugs (prijsvraag-*, contest-*) that are not already a guard path.
+    const decoded = decodeSitemapText(text)
+    const sibling = decoded.matchAll(/\/(?:nl|en)\/(?:prijsvraag|contest)-[A-Za-z0-9._~-]*/g)
+    for (const match of sibling) {
+      const pub = match[0]
+      const hit = `${label}:${pub}`
+      if (!hits.includes(hit)) hits.push(hit)
     }
   }
   return hits
 }
 
-/**
- * Fail a flag-off static build if out/ leaked a contest path (Security #143 L).
- * @param {string} outDir
- * @param {Record<string, string | undefined>} [env]
- */
-export function assertNoContestStaticOutput(outDir, env = process.env) {
-  if (contestPageFlagOn(env)) return
+export function assertNoContestStaticOutput(outDir, env) {
+  const resolved = env ?? process.env
+  if (contestPageFlagOn(resolved)) return
   const hits = contestPathsInOut(outDir)
   if (hits.length > 0) {
     throw new Error(
