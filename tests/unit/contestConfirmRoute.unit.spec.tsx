@@ -13,9 +13,9 @@ vi.mock('@/components/contest/ContestConfirm', () => ({ ContestConfirm: () => nu
 
 import { createContestConfirmRoute } from '@/lib/contestConfirmRoute'
 
-const nlDoc = { layout: [{ id: 'nl-1', blockType: 'contestEntry' }] }
-const enOwn = { layout: [{ id: 'en-1', blockType: 'contestEntry' }] }
-const enFallback = { layout: [{ id: 'nl-1', blockType: 'contestEntry' }] }
+const nlDoc = { _status: 'published', layout: [{ id: 'nl-1', blockType: 'contestEntry' }] }
+const enOwn = { _status: 'published', layout: [{ id: 'en-1', blockType: 'contestEntry' }] }
+const enFallback = { _status: 'published', layout: [{ id: 'nl-1', blockType: 'contestEntry' }] }
 
 function docs(map: { nl?: unknown; en?: unknown }) {
   getPageBySlug.mockImplementation((_config: unknown, _slug: string, locale: string) =>
@@ -32,11 +32,25 @@ beforeEach(() => {
 })
 
 describe('confirm routes 404 like contestRoute.available() (Code Review)', () => {
-  it('renders when the NL landing doc exists', async () => {
+  it('renders when the NL landing document is published', async () => {
     docs({ nl: nlDoc })
     const route = createContestConfirmRoute('nl')
     await expect(route.Page(params('nl'))).resolves.toBeTruthy()
     expect((await route.generateMetadata(params('nl'))).robots).toEqual({ index: false, follow: false })
+  })
+
+  it('404s when the landing document is draft-only (Bugbot 4822583838)', async () => {
+    docs({ nl: { ...nlDoc, _status: 'draft' } })
+    const route = createContestConfirmRoute('nl')
+    await expect(route.Page(params('nl'))).rejects.toSatisfy(isNotFound)
+    expect(await route.generateMetadata(params('nl'))).toEqual({})
+  })
+
+  it('404s when getPageBySlug returns a draft document (draft: false leak)', async () => {
+    getPageBySlug.mockResolvedValue({ ...nlDoc, _status: 'draft' })
+    const route = createContestConfirmRoute('nl')
+    await expect(route.Page(params('nl'))).rejects.toSatisfy(isNotFound)
+    expect(await route.generateMetadata(params('nl'))).toEqual({})
   })
 
   it('still renders when the entries flag is off or unset (Security L-3: the static build must always emit the page)', async () => {
