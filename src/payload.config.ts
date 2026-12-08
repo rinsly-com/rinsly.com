@@ -12,10 +12,7 @@ import { CheckRuns } from './collections/CheckRuns'
 import { Offertes } from './collections/Offertes'
 import { PartnerAanvragen } from './collections/PartnerAanvragen'
 import { contentAllowlist } from './contentAllowlist'
-import { contestEntryBlock } from './blocks/ContestEntry'
-import { diagramBlock } from './blocks/Diagram'
-import { productBlocks } from './blocks/product'
-import { revenueCalculatorBlock } from './blocks/RevenueCalculator'
+import { editorExtraBlocks } from './lib/editorScope'
 import { actieInzendingHandler } from './endpoints/actieInzending'
 import { actieInzendingDetailsHandler } from './endpoints/actieInzendingDetails'
 import { actieInzendingVerifyHandler } from './endpoints/actieInzendingVerify'
@@ -35,6 +32,7 @@ import { applyCasesPageReadAccess } from './lib/casesPageReadAccess'
 import { applyContestPreviewUrls } from './lib/contestPreview'
 import { withMarketingOptoutsSchema } from './lib/marketingOptoutsSchema'
 import { readServerEnv } from './lib/env'
+import { skipTotpInLocalDev, totpOptionForEnv } from './lib/localDevTotp'
 import { stripLocalOrigins } from './lib/productionCors'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -79,7 +77,7 @@ export default buildSiteConfig({
   // 20261127_200000_redesign_v5_blocks), so they stay app-side rather than
   // going into the shared engine.
   // contestEntry: the prijsvraag entry form (BD-20, same migration as above).
-  extraBlocks: [revenueCalculatorBlock, diagramBlock, ...productBlocks, contestEntryBlock],
+  extraBlocks: editorExtraBlocks,
   extraEndpoints: [
     { path: '/offerte', method: 'post', handler: offerteHandler },
     // POST /api/check-aanvraag — lead form on the generic /check page.
@@ -142,10 +140,12 @@ export default buildSiteConfig({
   // Last rinsly-backups run plus the D1 Time Travel line:
   // RINSLY_BACKUPS_TOKEN + RINSLY_BACKUPS_SITE.
   dashboardBackups: true,
-  // TOTP enrolment for admins (steered in, never locked out). This is what
-  // makes the DPA's "tweefactorauthenticatie voor beheertoegang" true.
-  totp: { require: 'admin' },
+  // TOTP for admins on accp. Local `next dev` skips the code and the setup
+  // redirect. The login hook is removed below; this flag only controls the
+  // admin UI. Production still steers unenrolled admins into enrolment.
+  totp: totpOptionForEnv(),
 })
+  .then((config) => skipTotpInLocalDev(config))
   .then(applyCasesPageReadAccess)
   .then(applyContestPreviewUrls)
   .then(withMarketingOptoutsSchema)

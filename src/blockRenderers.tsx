@@ -5,6 +5,10 @@ import { Contact } from '@/components/custom/Contact'
 import { Diagram } from '@/components/custom/Diagram'
 import { RevenueCalculator } from '@/components/custom/RevenueCalculator'
 import { productRenderers } from '@/components/custom/product/renderers'
+import { storyRenderers } from '@/components/custom/StoryHero'
+import { closeRenderers } from '@/components/custom/pageClose'
+import { serviceRenderers } from '@/components/custom/serviceRenderers'
+import { ContestOrRichText } from '@/components/contest/ContestProse'
 import { contestRenderers } from '@/components/contest/renderers'
 import { isKvkCollectionEnabled } from '@/lib/kvkCollectionFlag'
 
@@ -37,6 +41,14 @@ export const extraRenderers: Record<string, BlockRenderer> = {
   diagram: (block, locale) => <Diagram {...as<BlockOf<'diagram'>>(block)} locale={locale} />,
   // The product-led blocks; the same list feeds live preview (PreviewShell).
   ...productRenderers,
+  ...storyRenderers,
+  ...closeRenderers,
+  ...serviceRenderers,
   // The prijsvraag entry form (BD-20); same list in both maps.
   ...contestRenderers,
+  // Landing only: the contest page marks itself. Every other rich text
+  // block still uses the engine renderer.
+  richText: (block, locale, edit) => (
+    <ContestOrRichText {...as<BlockOf<'richText'>>(block)} locale={locale} edit={edit} />
+  ),
 }

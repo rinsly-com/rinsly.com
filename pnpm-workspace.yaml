@@ -18,9 +18,11 @@ overrides:
   #   nanoid     GHSA (high) — fixed 3.3.16
   #   dompurify  GHSA (moderate) — fixed 3.4.13
   'js-yaml@4': ^4.3.2
-  'fast-uri@3': ^3.1.7
+  # 3.1.9: scheme spoofing, host confusion, path equivalence (2026-12 audit).
+  'fast-uri@3': ^3.1.9
   'nanoid@3': ^3.3.18
-  'dompurify@3': ^3.4.13
+  # 3.5.0: SAFE_FOR_TEMPLATES bypass (high). Monaco in the Payload admin.
+  'dompurify@3': ^3.5.0
   # 2026-10-19 floors (pnpm audit --prod, site-core 0.22.1 prepare):
   #   undici 7.29.1, brace-expansion 2.1.6 / 5.0.11, js-yaml 4.3.2,
   #   fast-uri 3.1.7, nanoid 3.3.18 — raised in place above.
@@ -30,7 +32,29 @@ overrides:
   'proxy-addr@2': ^2.0.8
   # source-map-js GHSA-68fv-2mgg-jv7q (event-loop DoS) — fixed in 1.2.2.
   'source-map-js@1': ^1.2.2
+  # 2026-12-07 audit floors. Range-keyed so a major is not dragged across.
+  # cross-spawn 7.1.1: Windows command injection (critical) via cross-env and node-minify.
+  'cross-spawn@7': ^7.1.1
+  # glob 10.5.0: CLI -c injection (high). 14.0.6: later ignore/brace advisories.
+  'glob@10': ^10.5.0
+  'glob@14': ^14.0.6
+  'browserslist': ^4.28.7
+  'body-parser@2': ^2.4.0
+  # 21.0.4 closes the incomplete happy-dom host-execution fix. Lexical headless.
+  'happy-dom': ^21.0.4
+  'ws@8': ^8.23.0
+  'qs@6': ^6.16.1
+  'fast-copy@3': ^3.1.0
+  'baseline-browser-mapping': ^2.11.0
+  'terser@5': ^5.51.3
+  # Advisory floor is 11.0.8. 9.x and 10.x have no patched release.
+  'minimatch@>=7.0.0 <11.0.8': ^11.0.8
+  # 0.24.2 is the last 0.24 release and is still vulnerable. Floor is 0.25.
+  'esbuild@<=0.24.2': ^0.25.0
+  # Vite 7.3.6 is the only copy (vitest + wrangler). 7.3.7 is the patched floor.
+  vite: 7.3.7
 allowBuilds:
+  '@parcel/watcher': true
   core-js-pure: true
   esbuild: true
   sharp: true
@@ -38,6 +62,18 @@ allowBuilds:
   workerd: true
 minimumReleaseAgeExclude:
   - '@rinsly-com/site-core'
-  - '@rinsly-com/ui@0.3.1'
+  - '@rinsly-com/ui@0.3.3'
+  - '@next/env@16.5.1'
+  - '@next/eslint-plugin-next@16.5.1'
+  - '@next/swc-darwin-arm64@16.5.1'
+  - '@next/swc-darwin-x64@16.5.1'
+  - '@next/swc-linux-arm64-gnu@16.5.1'
+  - '@next/swc-linux-arm64-musl@16.5.1'
+  - '@next/swc-linux-x64-gnu@16.5.1'
+  - '@next/swc-linux-x64-musl@16.5.1'
+  - '@next/swc-win32-arm64-msvc@16.5.1'
+  - '@next/swc-win32-x64-msvc@16.5.1'
+  - eslint-config-next@16.5.1
+  - next@16.5.1
 patchedDependencies:
   '@payloadcms/drizzle@3.90.2': patches/@payloadcms__drizzle@3.90.2.patch

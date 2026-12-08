@@ -48,10 +48,11 @@ const TEXT_FIELDS: Array<{
   type: string
   autoComplete: string
   inputMode?: 'numeric'
+  wide?: boolean
 }> = [
   { key: 'bedrijfsnaam', type: 'text', autoComplete: 'organization' },
   { key: 'kvkNummer', type: 'text', autoComplete: 'off', inputMode: 'numeric' },
-  { key: 'website', type: 'url', autoComplete: 'url' },
+  { key: 'website', type: 'url', autoComplete: 'url', wide: true },
   { key: 'contactNaam', type: 'text', autoComplete: 'name' },
   { key: 'email', type: 'email', autoComplete: 'email' },
 ]
@@ -83,13 +84,14 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
   const [copied, setCopied] = useState(false)
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   const turnstileRef = useRef<TurnstileHandle | null>(null)
-  // The page is static, so the window state comes from the visitor's clock
-  // once hydrated (null in the prerender: form shown, send disabled). The
-  // server enforces the same window; its answer wins (status below).
+  // The visitor's clock picks the window. Accp renders the same instant
+  // on the server. A static export freezes the build-time window in the
+  // HTML; hydration replaces it, so a December build still opens in January.
+  // The server enforces the same window on POST; its answer wins (status below).
   const windowState = useSyncExternalStore<ContestWindowState | null>(
     noSubscribe,
     () => contestWindowState(new Date()),
-    () => null,
+    () => contestWindowState(new Date()),
   )
   const gate: 'notYetOpen' | 'closed' | null =
     status === 'notYetOpen' || windowState === 'notYetOpen'
@@ -156,13 +158,14 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
   }
 
   return (
-    <Section className="py-14 sm:py-20">
+    <Section id="inzending" className="scroll-mt-20 border-t border-hair py-8 sm:py-10">
+      <div className="mx-auto max-w-2xl">
       <SectionHeading header={header} />
-      <div className="mt-8 grid gap-6 lg:grid-cols-[3fr_2fr]">
+      <div className="mt-6 grid gap-8">
         {status === 'success' ? (
           <div
             role="status"
-            className="shadow-card flex min-h-[320px] flex-col items-center justify-center gap-4 rounded-2xl border border-good/40 bg-card p-8 text-center"
+            className="flex flex-col items-start gap-3 border-t border-good/40 pt-6"
           >
             <h3 className="text-lg font-bold text-ink">
               {block.messages.verifySent.title}
@@ -180,7 +183,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
           <div
             role="status"
             data-testid={`contest-${gate}`}
-            className="shadow-card flex min-h-[240px] flex-col justify-center gap-3 rounded-2xl border border-hair bg-card p-8"
+            className="flex flex-col gap-3 border-t border-hair pt-6"
           >
             <p className="whitespace-pre-line text-base font-semibold text-ink">
               {gate === 'notYetOpen' ? block.messages.notYetOpen : block.messages.closed}
@@ -195,7 +198,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
             </p>
           </div>
         ) : (
-          <div className="shadow-card rounded-2xl border border-hair bg-card p-6 sm:p-8">
+          <div>
             <form
               onSubmit={(event) => {
                 void submit(event)
@@ -215,10 +218,14 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
                 aria-hidden
                 className="hidden"
               />
-              {TEXT_FIELDS.map(({ key, type, autoComplete, inputMode }) => (
+              <div className="grid gap-4 sm:grid-cols-2">
+              {TEXT_FIELDS.map(({ key, type, autoComplete, inputMode, wide }) => (
                 <Field.Root
                   key={key}
-                  className="flex flex-col gap-1.5 text-sm font-semibold text-ink"
+                  className={[
+                    'flex flex-col gap-1.5 text-sm font-semibold text-ink',
+                    wide ? 'sm:col-span-2' : '',
+                  ].join(' ')}
                 >
                   <Field.Label>{block.labels[key]}</Field.Label>
                   <Input
@@ -235,6 +242,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
                   />
                 </Field.Root>
               ))}
+              </div>
               <Field.Root className="flex flex-col gap-1.5 text-sm font-semibold text-ink">
                 <Field.Label>{block.labels.motivatie}</Field.Label>
                 <textarea
@@ -335,7 +343,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
               </div>
 
               <div
-                className="rounded-xl bg-accent-soft/40 px-4 py-3 text-xs text-ink"
+                className="border-t border-hair pt-4 text-xs leading-relaxed text-ink"
                 data-testid="contest-privacy-notice"
               >
                 <p className="whitespace-pre-line">{block.privacyNotice}</p>
@@ -376,9 +384,9 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
           </div>
         )}
 
-        <aside className="flex flex-col gap-6">
+        <aside className="flex flex-col gap-4 border-t border-hair pt-6">
           {share?.title || share?.text ? (
-            <div className="rounded-2xl border border-hair bg-card p-6">
+            <div>
               {share.title ? <h3 className="text-base font-bold text-ink">{share.title}</h3> : null}
               {share.text ? (
                 <p className="mt-2 whitespace-pre-line text-sm text-ink">{share.text}</p>
@@ -400,6 +408,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
             {block.organiser}
           </p>
         </aside>
+      </div>
       </div>
     </Section>
   )

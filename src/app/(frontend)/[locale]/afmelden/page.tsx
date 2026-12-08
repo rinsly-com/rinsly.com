@@ -66,7 +66,7 @@ export default async function AfmeldenPage({
   const { view } = await resolveUnsubscribeDocument(token, secret)
 
   return (
-    <Section className="flex min-h-[calc(100vh-12rem)] items-center justify-center py-16 sm:py-24">
+    <Section className="flex min-h-[calc(100vh-12rem)] items-center justify-center py-block-lg">
       <div className="w-full max-w-lg">
         {view === 'confirm' ? (
           <UnsubscribeConfirmForm locale={locale} token={token} />

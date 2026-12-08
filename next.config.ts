@@ -39,6 +39,8 @@ const nextConfig: NextConfig = {
   // https://opennext.js.org/cloudflare/howtos/workerd
   serverExternalPackages: ['jose', 'pg-cloudflare'],
   experimental: {
+    // Security-advisory upgrade reminders during next dev / next build.
+    agentUpgrade: 'security',
     // Page-data collection / prerender workers each open wrangler's local D1
     // mock; parallel workerd instances race on WAL recovery of the same SQLite
     // file (SQLITE_BUSY_RECOVERY) and abort the build. Collect serially.
@@ -60,6 +62,23 @@ const nextConfig: NextConfig = {
   },
   turbopack: {
     root: path.resolve(dirname),
+    // Webpack client builds stub Node builtins. Turbopack errors instead.
+    // site-core's editor overlay is a client chunk that imports block configs,
+    // and those import Payload's dependency checker (`fs`, `module`, `url`).
+    // native-url, Turbopack's browser `url`, has no `fileURLToPath`, so the
+    // checker throws while the module loads. The overlay is a dynamic import.
+    // Public HTML does not load it; Turbopack still compiles the chunk once
+    // aiEditor is on. Browser-only, so the server still resolves the real
+    // modules.
+    // https://nextjs.org/docs/app/guides/upgrading/version-16#resolve-alias-fallback
+    resolveAlias: {
+      fs: { browser: './src/lib/turbopack-node-stub.ts' },
+      'node:fs': { browser: './src/lib/turbopack-node-stub.ts' },
+      module: { browser: './src/lib/turbopack-node-stub.ts' },
+      'node:module': { browser: './src/lib/turbopack-node-stub.ts' },
+      url: { browser: './src/lib/turbopack-url-stub.ts' },
+      'node:url': { browser: './src/lib/turbopack-url-stub.ts' },
+    },
   },
 }
 

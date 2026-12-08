@@ -154,6 +154,14 @@ export interface User {
    * Editors manage content. Admins also manage users.
    */
   roles: ('admin' | 'editor')[];
+  /**
+   * Site ids this user may edit in the AI editor. Empty means no site claim. Only an admin can change it.
+   */
+  editorSites?: string[] | null;
+  /**
+   * Tenant id for the AI editor. Empty means no tenant claim. Only an admin can change it.
+   */
+  tenant?: string | null;
   totpSecret?: string | null;
   totpLastCounter?: number | null;
   totpRecovery?:
@@ -1388,6 +1396,8 @@ export interface PayloadMigration {
  */
 export interface UsersSelect<T extends boolean = true> {
   roles?: T;
+  editorSites?: T;
+  tenant?: T;
   totpSecret?: T;
   totpLastCounter?: T;
   totpRecovery?: T;

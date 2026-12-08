@@ -136,7 +136,7 @@ export default async function CheckTokenPage({ params }: Params) {
       </div>
 
       {/* Report grades — the e-mail's score pills, as cards. */}
-      <Section className="py-10 sm:py-14">
+      <Section className="py-block-md">
         <SectionHeading
           header={{
             eyebrow: 'Rapport',
@@ -166,7 +166,7 @@ export default async function CheckTokenPage({ params }: Params) {
 
       {/* Findings — the concrete observations, ready-made in Dutch. */}
       {scorecard.findings.length > 0 && (
-        <Section className="py-6 sm:py-8">
+        <Section className="py-block-sm">
           <div data-reveal className="shadow-card rounded-2xl border border-hair bg-card p-6 sm:p-8">
             <SectionHeading
               header={{ eyebrow: 'Bevindingen', title: 'Wat we concreet zagen' }}
@@ -185,7 +185,7 @@ export default async function CheckTokenPage({ params }: Params) {
 
       {/* Screenshots — omitted per image when LeadLens didn't upload one. */}
       {hasScreenshots && (
-        <Section className="py-10 sm:py-14">
+        <Section className="py-block-md">
           <SectionHeading
             header={{ eyebrow: 'Momentopname', title: 'Zo ziet uw site er nu uit' }}
           />
@@ -227,7 +227,7 @@ export default async function CheckTokenPage({ params }: Params) {
       )}
 
       {/* The fix — three steps, homepage card style. */}
-      <Section className="py-10 sm:py-14">
+      <Section className="py-block-md">
         <SectionHeading
           header={{
             eyebrow: 'Zo lossen we het op',
@@ -254,7 +254,7 @@ export default async function CheckTokenPage({ params }: Params) {
       </Section>
 
       {/* Transparent price indication (conversion requirement, handoff §2.6). */}
-      <Section className="py-6 sm:py-8">
+      <Section className="py-block-sm">
         <div data-reveal className="shadow-card rounded-2xl border border-hair bg-card p-6 sm:p-8">
           <SectionHeading
             header={{ eyebrow: 'Prijsindicatie', title: checkConfig.pricing.title }}

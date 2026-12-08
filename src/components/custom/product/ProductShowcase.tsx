@@ -12,7 +12,7 @@ type Props = Omit<ProductShowcaseBlock, 'blockType'> & { locale: Locale }
 export function ProductShowcase({ eyebrow, title, sub, bullets, layout, frame, invoiceRows, button, locale }: Props) {
   const copyRight = layout === 'copyRight'
   return (
-    <Section className="py-12 sm:py-16">
+    <Section className="py-block-md">
       <div data-reveal className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
         <div className={copyRight ? 'lg:order-2' : undefined}>
           {eyebrow && <p className="text-xs font-bold tracking-[0.14em] text-accent uppercase">{eyebrow}</p>}
