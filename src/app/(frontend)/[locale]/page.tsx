@@ -3,6 +3,7 @@ import config from '@payload-config'
 import { createHomeRoute } from '@rinsly-com/site-core/app'
 import { siteConfig } from '@/site.config'
 import { extraRenderers } from '@/blockRenderers'
+import { EDITOR_SITE_ID, EDITOR_TENANT } from '@/lib/editorScope'
 import { withXDefault } from '@/lib/siteJsonLd'
 
 // force-dynamic on the accp worker (render live). The static prod build
@@ -18,6 +19,8 @@ const home = createHomeRoute({
   // block renderers and, through them, the whole icon barrel; importing it here
   // would ship all of that to every public visitor.
   loadPreviewShell: () => import('@/components/PreviewShell'),
+  siteId: EDITOR_SITE_ID,
+  tenant: EDITOR_TENANT,
 })
 
 // hreflang x-default → the Dutch home (plan 003 T-02).

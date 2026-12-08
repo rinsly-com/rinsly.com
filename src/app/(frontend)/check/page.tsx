@@ -79,7 +79,7 @@ export default function CheckPage() {
         </Section>
       </div>
 
-      <Section className="pb-12 sm:pb-16">
+      <Section className="pb-block-md">
         <div className="grid items-start gap-8 lg:grid-cols-[3fr_2fr]">
           <div className="order-2 lg:order-1">
             <CheckRunner />
@@ -104,7 +104,7 @@ export default function CheckPage() {
         </div>
       </Section>
 
-      <Section className="pb-16 sm:pb-20">
+      <Section className="pb-block-lg">
         <SectionHeading
           header={{
             eyebrow: 'Liever persoonlijk?',

@@ -32,11 +32,7 @@ import { PreviewComponent as PreviewComponent_a8a977ebc872c5d5ea7ee689724c0860 }
 import { VisualEditBridge as VisualEditBridge_f080d585fcf30ba912897804a22f2f48 } from '../../../components/RinslyAdmin'
 import { AdminIcon as AdminIcon_f080d585fcf30ba912897804a22f2f48 } from '../../../components/RinslyAdmin'
 import { AdminLogo as AdminLogo_f080d585fcf30ba912897804a22f2f48 } from '../../../components/RinslyAdmin'
-import { TotpNavLink as TotpNavLink_f080d585fcf30ba912897804a22f2f48 } from '../../../components/RinslyAdmin'
 import { DeployNavLink as DeployNavLink_49051cef4f4f73eec296efbbf5e2838c } from '../../../components/DeployNavLink'
-import { TotpGate as TotpGate_f080d585fcf30ba912897804a22f2f48 } from '../../../components/RinslyAdmin'
-import { TotpLoginView as TotpLoginView_f080d585fcf30ba912897804a22f2f48 } from '../../../components/RinslyAdmin'
-import { TotpSetupView as TotpSetupView_f080d585fcf30ba912897804a22f2f48 } from '../../../components/RinslyAdmin'
 import { ResetPasswordView as ResetPasswordView_f080d585fcf30ba912897804a22f2f48 } from '../../../components/RinslyAdmin'
 import { DeployView as DeployView_703d11826258ff65bac24c5c38c83090 } from '../../../components/DeployView'
 import { BackupsPanel as BackupsPanel_f080d585fcf30ba912897804a22f2f48 } from '../../../components/RinslyAdmin'
@@ -81,11 +77,7 @@ export const importMap = {
   "/components/RinslyAdmin#VisualEditBridge": VisualEditBridge_f080d585fcf30ba912897804a22f2f48,
   "/components/RinslyAdmin#AdminIcon": AdminIcon_f080d585fcf30ba912897804a22f2f48,
   "/components/RinslyAdmin#AdminLogo": AdminLogo_f080d585fcf30ba912897804a22f2f48,
-  "/components/RinslyAdmin#TotpNavLink": TotpNavLink_f080d585fcf30ba912897804a22f2f48,
   "/components/DeployNavLink#DeployNavLink": DeployNavLink_49051cef4f4f73eec296efbbf5e2838c,
-  "/components/RinslyAdmin#TotpGate": TotpGate_f080d585fcf30ba912897804a22f2f48,
-  "/components/RinslyAdmin#TotpLoginView": TotpLoginView_f080d585fcf30ba912897804a22f2f48,
-  "/components/RinslyAdmin#TotpSetupView": TotpSetupView_f080d585fcf30ba912897804a22f2f48,
   "/components/RinslyAdmin#ResetPasswordView": ResetPasswordView_f080d585fcf30ba912897804a22f2f48,
   "/components/DeployView#DeployView": DeployView_703d11826258ff65bac24c5c38c83090,
   "/components/RinslyAdmin#BackupsPanel": BackupsPanel_f080d585fcf30ba912897804a22f2f48,

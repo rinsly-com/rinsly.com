@@ -67,7 +67,7 @@ export function createContestConfirmRoute(routeLocale: ContestLocale) {
     if (!page) notFound()
     const copy = verifyPageCopyFromBlock(contestEntryBlockFromPage(page))
     return (
-      <Section className="flex min-h-[calc(100vh-12rem)] items-center justify-center py-16 sm:py-24">
+      <Section className="flex min-h-[calc(100vh-12rem)] items-center justify-center py-block-lg">
         <div className="w-full max-w-lg">
           <ContestConfirm copy={copy} />
         </div>

@@ -1,0 +1,649 @@
+'use client'
+
+import { useLayoutEffect } from 'react'
+
+/**
+ * The contest page starts as the dated site. This paints the same page again,
+ * in the current Rinsly skin, and shows it only inside a blob that follows
+ * the pointer. Near a screen edge the blob eases flat against that edge.
+ * A switch grows that blob across the screen, then opens a new one with the
+ * skins swapped: Rinsly everywhere, the 2000s site inside the blob.
+ * Clicks pass through the blob. The effect leaves with this component.
+ */
+export function ContestLens() {
+  useLayoutEffect(() => {
+    const main = document.querySelector('body > main')
+    const header = document.querySelector('body > header')
+    if (!(main instanceof HTMLElement)) return
+    if (!window.CSS?.supports?.('mask-image', 'radial-gradient(circle, black, transparent)')) return
+
+    const motionOk = window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+
+    const page = document.createElement('div')
+    page.className = 'contest-lens-reveal contest-lens-page'
+    page.setAttribute('aria-hidden', 'true')
+    page.style.pointerEvents = 'none'
+
+    const head = document.createElement('div')
+    head.className = 'contest-lens-reveal contest-lens-header'
+    head.setAttribute('aria-hidden', 'true')
+    head.style.pointerEvents = 'none'
+
+    const SVG_NS = 'http://www.w3.org/2000/svg'
+    const svg = document.createElementNS(SVG_NS, 'svg')
+    svg.setAttribute('width', '0')
+    svg.setAttribute('height', '0')
+    svg.setAttribute('aria-hidden', 'true')
+    svg.style.cssText = 'position:fixed;top:0;left:0;pointer-events:none;overflow:visible'
+    const mask = document.createElementNS(SVG_NS, 'mask')
+    mask.id = 'contest-lens-mask'
+    mask.setAttribute('maskUnits', 'userSpaceOnUse')
+    mask.setAttribute('maskContentUnits', 'userSpaceOnUse')
+    const maskPath = document.createElementNS(SVG_NS, 'path')
+    maskPath.setAttribute('fill', 'white')
+    mask.append(maskPath)
+    const defs = document.createElementNS(SVG_NS, 'defs')
+    defs.append(mask)
+    svg.append(defs)
+
+    const ring = document.createElementNS(SVG_NS, 'svg')
+    ring.setAttribute('class', 'contest-lens-ring')
+    ring.setAttribute('aria-hidden', 'true')
+    const ringPath = document.createElementNS(SVG_NS, 'path')
+    ringPath.id = 'contest-lens-ring-path'
+    const label = document.createElementNS(SVG_NS, 'text')
+    const textPath = document.createElementNS(SVG_NS, 'textPath')
+    label.setAttribute('dy', '-10')
+    textPath.setAttribute('href', '#contest-lens-ring-path')
+    textPath.setAttribute('startOffset', '18')
+    textPath.textContent = document.documentElement.lang.toLowerCase().startsWith('en')
+      ? 'Double click - to switch'
+      : 'Dubbelklik - om te wisselen'
+    label.append(textPath)
+    ring.append(ringPath, label)
+
+    const clipFor = (host: HTMLElement) => {
+      const clip = document.createElement('div')
+      clip.className = 'contest-lens-clip'
+      host.append(clip)
+      return clip
+    }
+    const pageClip = clipFor(page)
+    const headClip = clipFor(head)
+    document.body.append(page, head, svg, ring)
+    const maskRef = 'url(#contest-lens-mask)'
+    // Setting this to none, even for a moment, is the lens disappearing.
+    // The clip keeps the masked box at the viewport, so a taller accordion
+    // cannot rescale the hole to the document.
+    let maskStale = true
+    const bindMask = () => {
+      for (const el of [page, head]) {
+        el.style.maskImage = maskRef
+        el.style.setProperty('-webkit-mask-image', maskRef)
+      }
+    }
+
+    let vx = 0
+    let vy = 0
+    let ox = 0
+    let oy = 0
+    let sx = 0
+    let sy = 0
+    let prevCursorX = 0
+    let prevCursorY = 0
+    let lastPaint = 0
+    let inverted = false
+    let play: 'idle' | 'cover' | 'reveal' = 'idle'
+    let playT = 0
+    let wobbleTime = 0
+    let waiting = true
+    let syncFrame = 0
+    let paintFrame = 0
+    let paintQueued = false
+    let queued = false
+    let alive = true
+
+    const parkOnCta = () => {
+      const cta = main.querySelector('.contest-cta')
+      if (!(cta instanceof HTMLElement)) return
+      const box = cta.getBoundingClientRect()
+      vx = box.left + box.width / 2
+      vy = box.top + box.height / 2
+    }
+
+    const baseRadius = () =>
+      window.innerWidth < 640
+        ? Math.max(176, Math.min(window.innerWidth, window.innerHeight) * 0.46)
+        : 336
+
+    const shownRadius = () => {
+      const base = baseRadius()
+      if (play === 'idle') return base
+      const eased = smoother(playT)
+      if (play === 'reveal') return Math.max(18, base * eased)
+      const cover = Math.max(window.innerWidth, window.innerHeight) / 0.82
+      return base + (cover - base) * eased
+    }
+
+    const smoother = (u: number) => {
+      const t = Math.max(0, Math.min(1, u))
+      return t * t * t * (t * (t * 6 - 15) + 10)
+    }
+
+    // Flatten on the way in, and be seated as the rim arrives, so the edge
+    // eases on instead of the circle getting sliced by the screen.
+    const approach = (distance: number, radius: number) => {
+      const start = radius * 1.28
+      const end = radius * 0.86
+      return smoother((start - distance) / (start - end))
+    }
+
+    // At rest this is a breathing rounded blob. Toward a screen edge that side
+    // eases out to the edge and its corners square off, so the join is flat.
+    // Two edges at once fill the corner between them.
+    const blobPath = (cx: number, cy: number, radius: number, time: number, stretchX: number, stretchY: number) => {
+      const w = window.innerWidth
+      const h = window.innerHeight
+      const pad = 18
+      const tL = approach(cx, radius)
+      const tR = approach(w - cx, radius)
+      const tT = approach(cy, radius)
+      const tB = approach(h - cy, radius)
+      const calm = 1 - Math.max(tL, tR, tT, tB)
+      const breathe = (phase: number) =>
+        motionOk ? Math.sin(time * 0.85 + phase) * radius * 0.055 * calm : 0
+
+      const slide = (natural: number, wall: number, t: number) => natural + (wall - natural) * t
+      let left = slide(cx - radius + breathe(0), -pad, tL)
+      let right = slide(cx + radius + breathe(1.4), w + pad, tR)
+      let top = slide(cy - radius + breathe(2.2), -pad, tT)
+      let bottom = slide(cy + radius + breathe(3.1), h + pad, tB)
+
+      // The outline eases into the direction of travel. The center stays on
+      // the cursor. A side already flat on the screen does not bulge.
+      const flat = (t: number) => smoother(Math.min(1, t * 1.15))
+      const give = (t: number) => 1 - flat(t)
+      const drag = radius * 0.42
+      const tuck = drag * 0.22
+      left += give(tL) * (-drag * Math.max(stretchX, 0) + tuck * Math.max(-stretchX, 0))
+      right += give(tR) * (drag * Math.max(-stretchX, 0) - tuck * Math.max(stretchX, 0))
+      top += give(tT) * (-drag * Math.max(stretchY, 0) + tuck * Math.max(-stretchY, 0))
+      bottom += give(tB) * (drag * Math.max(-stretchY, 0) - tuck * Math.max(stretchY, 0))
+      const squashX = Math.abs(stretchY) * radius * 0.14
+      const squashY = Math.abs(stretchX) * radius * 0.14
+      left += squashX * give(tL) * 0.5
+      right -= squashX * give(tR) * 0.5
+      top += squashY * give(tT) * 0.5
+      bottom -= squashY * give(tB) * 0.5
+
+      // Corners square off a little ahead of the side reaching the edge.
+      // Resting corners differ so the cursor shape reads as a blob, not a disc.
+      const cap = (v: number, hw: number, hh: number) => Math.max(0, Math.min(v, hw, hh))
+      const hw = Math.max(0, (right - left) / 2)
+      const hh = Math.max(0, (bottom - top) / 2)
+      const wob = (phase: number, lobe: number) =>
+        lobe * (motionOk ? 1 + 0.1 * Math.sin(time * 0.95 + phase) * Math.max(calm, 0) : 1)
+      const rtl = cap(radius * (1 - Math.max(flat(tL), flat(tT))) * wob(0, 1.08), hw, hh)
+      const rtr = cap(radius * (1 - Math.max(flat(tR), flat(tT))) * wob(1.7, 0.9), hw, hh)
+      const rbr = cap(radius * (1 - Math.max(flat(tR), flat(tB))) * wob(3.1, 1.06), hw, hh)
+      const rbl = cap(radius * (1 - Math.max(flat(tL), flat(tB))) * wob(4.4, 0.88), hw, hh)
+
+      const n = (v: number) => v.toFixed(1)
+      const arc = (rad: number, x: number, y: number) =>
+        rad < 1.5 ? `L ${n(x)} ${n(y)}` : `A ${n(rad)} ${n(rad)} 0 0 1 ${n(x)} ${n(y)}`
+      return [
+        `M ${n(left + rtl)} ${n(top)}`,
+        `H ${n(right - rtr)}`,
+        arc(rtr, right, top + rtr),
+        `V ${n(bottom - rbr)}`,
+        arc(rbr, right - rbr, bottom),
+        `H ${n(left + rbl)}`,
+        arc(rbl, left, bottom - rbl),
+        `V ${n(top + rtl)}`,
+        arc(rtl, left + rtl, top),
+        'Z',
+      ].join(' ')
+    }
+
+    const place = () => {
+      const mainBox = main.getBoundingClientRect()
+      const boxW = window.innerWidth
+      const boxH = window.innerHeight
+      for (const el of [page, head]) {
+        el.style.left = '0px'
+        el.style.width = `${boxW}px`
+        el.style.top = '0px'
+        el.style.height = `${boxH}px`
+        el.style.transform = 'none'
+      }
+      head.style.background = 'transparent'
+      // Viewport pixels, not a percentage of the document. Opening an
+      // accordion makes the page taller and was rescaling the hole off screen.
+      const view = `0 0 ${boxW} ${boxH}`
+      for (const el of [svg, ring]) {
+        el.setAttribute('viewBox', view)
+        el.setAttribute('width', String(boxW))
+        el.setAttribute('height', String(boxH))
+        el.style.width = `${boxW}px`
+        el.style.height = `${boxH}px`
+      }
+      if (maskStale) {
+        bindMask()
+        maskStale = false
+      }
+      mask.setAttribute('x', '-80')
+      mask.setAttribute('y', '-80')
+      mask.setAttribute('width', String(boxW + 160))
+      mask.setAttribute('height', String(boxH + 160))
+
+      const radius = shownRadius()
+      const live = play === 'idle'
+      const d = blobPath(ox, oy, radius, wobbleTime, live ? sx : 0, live ? sy : 0)
+      maskPath.setAttribute('d', d)
+      ringPath.setAttribute('d', d)
+
+      const clone = pageClip.firstElementChild
+      if (clone instanceof HTMLElement) {
+        clone.style.position = 'absolute'
+        clone.style.left = `${mainBox.left}px`
+        clone.style.width = `${mainBox.width}px`
+        clone.style.right = 'auto'
+        clone.style.margin = '0'
+        clone.style.top = `${mainBox.top}px`
+        clone.style.background = inverted ? '' : 'var(--paper)'
+      }
+    }
+
+    const sterilize = (root: HTMLElement) => {
+      root.querySelectorAll('script, noscript').forEach((node) => node.remove())
+      root.querySelectorAll<HTMLElement>('[id]').forEach((el) => el.removeAttribute('id'))
+      root.querySelectorAll<HTMLElement>('[data-testid]').forEach((el) => el.removeAttribute('data-testid'))
+      root.querySelectorAll<HTMLElement>('a, button, input, textarea, select').forEach((el) => {
+        el.tabIndex = -1
+        if (el instanceof HTMLAnchorElement) el.removeAttribute('href')
+      })
+    }
+
+    const sync = () => {
+      maskStale = true
+      const mainClone = main.cloneNode(true) as HTMLElement
+      sterilize(mainClone)
+      pageClip.replaceChildren(mainClone)
+      if (header instanceof HTMLElement) {
+        const headerClone = header.cloneNode(true) as HTMLElement
+        sterilize(headerClone)
+        headClip.replaceChildren(headerClone)
+      }
+      place()
+      mirrorSelection()
+    }
+
+    const highlight =
+      typeof Highlight === 'function' && CSS.highlights ? new Highlight() : null
+    if (highlight) CSS.highlights.set('contest-lens-selection', highlight)
+
+    const textWalker = (root: Node) =>
+      document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          if (node.parentElement?.closest('script, noscript')) return NodeFilter.FILTER_REJECT
+          return NodeFilter.FILTER_ACCEPT
+        },
+      })
+
+    // The blob is a copy of the page, so a selection on the real text is
+    // mirrored onto that copy. Otherwise the highlight sits under the blob.
+    const charOffset = (root: Node, container: Node, offset: number) => {
+      const range = document.createRange()
+      try {
+        range.setStart(root, 0)
+        range.setEnd(container, offset)
+      } catch {
+        return null
+      }
+      const fragment = range.cloneContents()
+      fragment.querySelectorAll('script, noscript').forEach((node) => node.remove())
+      return fragment.textContent?.length ?? 0
+    }
+
+    const pointAt = (root: Node, chars: number) => {
+      const walker = textWalker(root)
+      let left = chars
+      let last: Text | null = null
+      let current = walker.nextNode()
+      while (current) {
+        if (!(current instanceof Text)) break
+        last = current
+        const length = current.data.length
+        if (left <= length) return { node: current, offset: left }
+        left -= length
+        current = walker.nextNode()
+      }
+      return last ? { node: last, offset: last.data.length } : null
+    }
+
+    const mirrorSelection = () => {
+      if (!highlight) return
+      highlight.clear()
+      const selection = document.getSelection()
+      if (!selection || selection.isCollapsed) return
+      const roots: Array<[HTMLElement, Element | null]> = [[main, pageClip.firstElementChild]]
+      if (header instanceof HTMLElement) roots.push([header, headClip.firstElementChild])
+      for (let i = 0; i < selection.rangeCount; i++) {
+        const range = selection.getRangeAt(i)
+        for (const [real, clone] of roots) {
+          if (!(clone instanceof HTMLElement)) continue
+          if (!real.contains(range.startContainer) || !real.contains(range.endContainer)) continue
+          const start = charOffset(real, range.startContainer, range.startOffset)
+          const end = charOffset(real, range.endContainer, range.endOffset)
+          if (start == null || end == null || start === end) break
+          const from = pointAt(clone, Math.min(start, end))
+          const to = pointAt(clone, Math.max(start, end))
+          if (!from || !to) break
+          const mapped = document.createRange()
+          try {
+            mapped.setStart(from.node, from.offset)
+            mapped.setEnd(to.node, to.offset)
+            highlight.add(mapped)
+          } catch {
+            // The copy was just replaced.
+          }
+          break
+        }
+      }
+    }
+
+    const scheduleSync = () => {
+      if (!alive || queued) return
+      queued = true
+      syncFrame = requestAnimationFrame(() => {
+        queued = false
+        if (alive) sync()
+      })
+    }
+
+    const switcher = document.createElement('button')
+    switcher.type = 'button'
+    switcher.className = 'contest-lens-switch'
+    switcher.setAttribute('aria-pressed', 'false')
+    switcher.setAttribute(
+      'aria-label',
+      document.documentElement.lang.toLowerCase().startsWith('en') ? 'Switch style' : 'Andere stijl',
+    )
+    const oldSwatch = document.createElement('i')
+    oldSwatch.className = 'contest-lens-switch-old'
+    const newSwatch = document.createElement('i')
+    newSwatch.className = 'contest-lens-switch-new'
+    switcher.append(oldSwatch, newSwatch)
+    document.body.append(switcher)
+
+    const beginSwap = () => {
+      if (play !== 'idle') return
+      if (!motionOk) {
+        inverted = !inverted
+        document.body.classList.toggle('contest-inverted', inverted)
+        switcher.setAttribute('aria-pressed', String(inverted))
+        sx = 0
+        sy = 0
+        place()
+        return
+      }
+      play = 'cover'
+      playT = 0
+      sx = 0
+      sy = 0
+    }
+
+    const requestPaint = () => {
+      if (!alive || paintQueued) return
+      paintQueued = true
+      paintFrame = requestAnimationFrame((now) => {
+        paintQueued = false
+        if (!alive) return
+        wobbleTime = now / 1000
+        if (motionOk) {
+          const dt = lastPaint ? Math.min(2.2, (now - lastPaint) / 16.67) : 1
+          lastPaint = now
+          if (now - pointerAt < 1500) {
+            vx = pointerX
+            vy = pointerY
+          }
+          ox = vx
+          oy = vy
+          const aimX = Math.max(-1, Math.min(1, (vx - prevCursorX) / dt / 26))
+          const aimY = Math.max(-1, Math.min(1, (vy - prevCursorY) / dt / 26))
+          prevCursorX = vx
+          prevCursorY = vy
+          const ease = Math.min(1, 0.34 * dt)
+          sx += (aimX - sx) * ease
+          sy += (aimY - sy) * ease
+          if (play === 'cover') {
+            playT = Math.min(1, playT + dt * 0.022)
+            if (playT >= 1) {
+              inverted = !inverted
+              document.body.classList.toggle('contest-inverted', inverted)
+              switcher.setAttribute('aria-pressed', String(inverted))
+              play = 'reveal'
+              playT = 0
+              sx = 0
+              sy = 0
+            }
+          } else if (play === 'reveal') {
+            playT = Math.min(1, playT + dt * 0.03)
+            if (playT >= 1) play = 'idle'
+          }
+        } else {
+          ox = vx
+          oy = vy
+          sx = 0
+          sy = 0
+          prevCursorX = vx
+          prevCursorY = vy
+        }
+        place()
+        if (motionOk) requestPaint()
+      })
+    }
+
+    parkOnCta()
+    ox = vx
+    oy = vy
+    prevCursorX = vx
+    prevCursorY = vy
+    sync()
+    if (motionOk) requestPaint()
+
+    const follow = (x: number, y: number) => {
+      vx = x
+      vy = y
+      waiting = false
+      if (!motionOk) {
+        ox = vx
+        oy = vy
+        place()
+      }
+    }
+
+    // A click focuses the control under the cursor. Following that focus
+    // parks the blob on the middle of the button until the pointer is released.
+    let pointerHeld = false
+    let pointerX = vx
+    let pointerY = vy
+    let pointerAt = 0
+    const trackPointer = (event: PointerEvent) => {
+      pointerX = event.clientX
+      pointerY = event.clientY
+      pointerAt = event.timeStamp
+      follow(event.clientX, event.clientY)
+    }
+    const onPointerMove = (event: PointerEvent) => trackPointer(event)
+    const onPointerDown = (event: PointerEvent) => {
+      pointerHeld = true
+      trackPointer(event)
+    }
+    const endPointer = (event: PointerEvent) => {
+      pointerHeld = false
+      trackPointer(event)
+    }
+    const onPointerUp = (event: PointerEvent) => {
+      endPointer(event)
+      onTap(event)
+    }
+    const interactive = (target: EventTarget | null) =>
+      target instanceof Element &&
+      Boolean(target.closest('a, button, input, textarea, select, label, summary, [role="button"], p, h1, h2, h3, li, section'))
+    const onDouble = (event: MouseEvent) => {
+      if (interactive(event.target)) return
+      beginSwap()
+    }
+    let lastTap = 0
+    const onTap = (event: PointerEvent) => {
+      if (event.pointerType === 'mouse' || interactive(event.target)) return
+      const now = event.timeStamp
+      if (now - lastTap < 320) {
+        lastTap = 0
+        beginSwap()
+      } else {
+        lastTap = now
+      }
+    }
+    const onSwitch = (event: Event) => {
+      event.preventDefault()
+      event.stopPropagation()
+      beginSwap()
+    }
+    const onScroll = () => {
+      if (waiting) {
+        parkOnCta()
+        ox = vx
+        oy = vy
+      }
+      if (!motionOk) place()
+    }
+    const onFocus = (event: FocusEvent) => {
+      if (pointerHeld || event.timeStamp - pointerAt < 1500) return
+      const target = event.target
+      if (!(target instanceof HTMLElement)) return
+      if (!main.contains(target) && !(header instanceof HTMLElement && header.contains(target))) return
+      const box = target.getBoundingClientRect()
+      if (box.width < 2 && box.height < 2) return
+      follow(box.left + box.width / 2, box.top + box.height / 2)
+    }
+
+    // An accordion open only changes classes. Rebuilding the masked copy on
+    // that tears the hole down and skips the height transition, so the copy
+    // and the page disagree while the page grows. Copy the attribute onto the
+    // matching node instead. A real DOM change still rebuilds the copy.
+    const elementIndex = (node: Element) => {
+      const parent = node.parentElement
+      if (!parent) return -1
+      let index = 0
+      for (const child of parent.children) {
+        if (child.tagName === 'SCRIPT' || child.tagName === 'NOSCRIPT') continue
+        if (child === node) return index
+        index += 1
+      }
+      return -1
+    }
+    const elementPath = (node: Element, root: Element) => {
+      const path: number[] = []
+      let current: Element | null = node
+      while (current && current !== root) {
+        const index = elementIndex(current)
+        if (index < 0 || !current.parentElement) return null
+        path.push(index)
+        current = current.parentElement
+      }
+      return current === root ? path.reverse() : null
+    }
+    const nodeAt = (root: Element, path: number[]) => {
+      let current: Element = root
+      for (const index of path) {
+        let seen = 0
+        let next: Element | null = null
+        for (const child of current.children) {
+          if (child.tagName === 'SCRIPT' || child.tagName === 'NOSCRIPT') continue
+          if (seen === index) {
+            next = child
+            break
+          }
+          seen += 1
+        }
+        if (!next) return null
+        current = next
+      }
+      return current
+    }
+    const mirrorAttribute = (record: MutationRecord) => {
+      if (record.type !== 'attributes' || !record.attributeName) return false
+      const target = record.target
+      if (!(target instanceof Element)) return false
+      const realRoot = main.contains(target) ? main : header instanceof HTMLElement && header.contains(target) ? header : null
+      if (!realRoot) return false
+      const cloneRoot = (realRoot === main ? pageClip : headClip).firstElementChild
+      if (!(cloneRoot instanceof Element)) return false
+      const path = elementPath(target, realRoot)
+      if (!path) return false
+      const twin = path.length === 0 ? cloneRoot : nodeAt(cloneRoot, path)
+      if (!(twin instanceof Element) || twin === cloneRoot && path.length > 0) return false
+      const name = record.attributeName
+      if (target.hasAttribute(name)) twin.setAttribute(name, target.getAttribute(name) ?? '')
+      else twin.removeAttribute(name)
+      return true
+    }
+    const onMutate = (records: MutationRecord[]) => {
+      for (const record of records) {
+        if (record.type === 'childList' || !mirrorAttribute(record)) {
+          scheduleSync()
+          return
+        }
+      }
+    }
+    const observed = { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open', 'aria-expanded', 'data-state', 'hidden'] } as const
+    const observer = new MutationObserver(onMutate)
+    observer.observe(main, observed)
+    if (header instanceof HTMLElement) observer.observe(header, observed)
+    const resized = new ResizeObserver(() => {
+      if (!motionOk) place()
+    })
+    resized.observe(main)
+    if (header instanceof HTMLElement) resized.observe(header)
+
+    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    window.addEventListener('pointerdown', onPointerDown, { passive: true })
+    window.addEventListener('pointerup', onPointerUp, { passive: true })
+    window.addEventListener('pointercancel', endPointer, { passive: true })
+    window.addEventListener('dblclick', onDouble)
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    document.addEventListener('focusin', onFocus)
+    document.addEventListener('selectionchange', mirrorSelection)
+    switcher.addEventListener('click', onSwitch)
+    void document.fonts?.ready.then(() => scheduleSync())
+
+    return () => {
+      alive = false
+      observer.disconnect()
+      resized.disconnect()
+      cancelAnimationFrame(syncFrame)
+      cancelAnimationFrame(paintFrame)
+      window.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('pointerdown', onPointerDown)
+      window.removeEventListener('pointerup', onPointerUp)
+      window.removeEventListener('pointercancel', endPointer)
+      window.removeEventListener('dblclick', onDouble)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      document.removeEventListener('focusin', onFocus)
+      document.removeEventListener('selectionchange', mirrorSelection)
+      CSS.highlights?.delete('contest-lens-selection')
+      switcher.remove()
+      document.body.classList.remove('contest-inverted')
+      page.remove()
+      head.remove()
+      ring.remove()
+      svg.remove()
+    }
+  }, [])
+
+  return null
+}

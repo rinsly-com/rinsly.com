@@ -8,6 +8,7 @@ import { getPageBySlug } from '@rinsly-com/site-core/lib/pages'
 import { absoluteUrl } from '@rinsly-com/site-core/lib/siteUrl'
 
 import { extraRenderers } from '@/blockRenderers'
+import { EDITOR_SITE_ID, EDITOR_TENANT } from '@/lib/editorScope'
 import { siteConfig } from '@/site.config'
 
 import { CONTEST_PREVIEW_ROBOTS } from './contestPreview'
@@ -107,6 +108,8 @@ export function createContestRoute(kind: ContestPageKind, routeLocale: ContestLo
     config,
     extraRenderers,
     ...previewShell,
+    siteId: EDITOR_SITE_ID,
+    tenant: EDITOR_TENANT,
   })
 
   async function available(isPreview: boolean): Promise<boolean> {

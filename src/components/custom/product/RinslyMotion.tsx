@@ -38,7 +38,7 @@ export function RinslyMotion() {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
     if (/[?&]preview=(1|true)(&|$)/.test(window.location.search)) return
     if (!document.documentElement.classList.contains('anim')) return
-    if (!document.querySelector('[data-assemble], [data-frame-morph]')) return
+    if (!document.querySelector('[data-assemble], [data-frame-morph], [data-doors], [data-trust]')) return
 
     let cancelled = false
     let ctx: { revert: () => void } | undefined
@@ -105,8 +105,9 @@ export function RinslyMotion() {
         })
 
         gsap.utils.toArray<HTMLElement>('[data-frame-morph]').forEach((group) => {
+          const lines = gsap.utils.toArray<HTMLElement>(group.querySelectorAll('[data-step-line]'))
           const overlays = gsap.utils.toArray<HTMLElement>(group.querySelectorAll('[data-morph-overlay]'))
-          if (!overlays.length) return
+          if (!lines.length && !overlays.length) return
           ScrollTrigger.create({
             trigger: group,
             start: 'top 82%',
@@ -114,13 +115,57 @@ export function RinslyMotion() {
             // onEnter fires after the context callback returned: re-enter it so revert() kills these too.
             onEnter: () => {
               self.add(() => {
+                // The line draws from number 1 toward the next step, then that
+                // step's wireframe clears. Not a staggered fade of the cards.
+                lines.forEach((line, i) => {
+                  gsap.to(line, { scaleX: 1, duration: 0.45, ease: 'power2.out', delay: 0.42 * i })
+                })
                 overlays.forEach((overlay, i) => {
-                  gsap.to(overlay, { opacity: 0, duration: 0.55, ease: 'power2.out', delay: 0.15 * (i + 1) })
+                  gsap.to(overlay, { opacity: 0, duration: 0.45, ease: 'power2.out', delay: 0.32 + 0.42 * i })
                 })
               })
             },
           })
         })
+
+        gsap.utils.toArray<HTMLElement>('[data-doors]').forEach((group) => {
+          const doors = gsap.utils.toArray<HTMLElement>(group.querySelectorAll('[data-door]'))
+          if (!doors.length) return
+          doors.forEach((door, i) => gsap.set(door, { x: i === 0 ? -20 : 20 }))
+          ScrollTrigger.create({
+            trigger: group,
+            start: 'top 84%',
+            once: true,
+            onEnter: () => {
+              self.add(() => {
+                gsap.to(doors, {
+                  x: 0,
+                  opacity: 1,
+                  duration: 0.7,
+                  stagger: 0.1,
+                  ease: 'power3.out',
+                  clearProps: 'transform',
+                })
+              })
+            },
+          })
+        })
+
+        gsap.utils.toArray<HTMLElement>('[data-trust]').forEach((group) => {
+          const cells = gsap.utils.toArray<HTMLElement>(group.children)
+          if (!cells.length) return
+          ScrollTrigger.create({
+            trigger: group,
+            start: 'top 88%',
+            once: true,
+            onEnter: () => {
+              self.add(() => {
+                gsap.to(cells, { opacity: 1, duration: 0.4, stagger: 0.06, ease: 'power1.out' })
+              })
+            },
+          })
+        })
+
       })
     })()
 

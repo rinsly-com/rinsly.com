@@ -69,6 +69,20 @@ export function MiniBusinessSite() {
  * other (no second price list). The two labels are CMS content
  * (showcase.liveLabel / stagingLabel); without a label the window is drawn alone.
  */
+/** Prijzen hero: the same two windows beside each other, not stacked in one frame. */
+export function StagePair({ liveLabel, stagingLabel }: { liveLabel?: string | null; stagingLabel?: string | null }) {
+  return (
+    <div className="grid grid-cols-2 gap-4">
+      <div className="rounded-2xl border border-hair bg-paper p-3 shadow-card">
+        <EnvWindow label={liveLabel} />
+      </div>
+      <div className="rounded-2xl border border-hair bg-paper p-3 shadow-card">
+        <EnvWindow label={stagingLabel} staging />
+      </div>
+    </div>
+  )
+}
+
 export function MiniEnvironments({ liveLabel, stagingLabel }: { liveLabel?: string | null; stagingLabel?: string | null }) {
   return (
     <div aria-hidden className="flex h-full flex-col gap-1.5 bg-paper px-3 pt-2">

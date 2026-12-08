@@ -5,6 +5,7 @@ import { createSlugRoute } from '@rinsly-com/site-core/app'
 import { JsonLd } from '@rinsly-com/site-core/components/frontend/JsonLd'
 import { siteConfig } from '@/site.config'
 import { extraRenderers } from '@/blockRenderers'
+import { EDITOR_SITE_ID, EDITOR_TENANT } from '@/lib/editorScope'
 import { getPayload } from 'payload'
 
 import { excludeHiddenCasesParams, isCasesPublicRouteHidden } from '@/lib/casesPagePublicRoute'
@@ -27,6 +28,8 @@ const route = createSlugRoute({
   extraRenderers,
   // A loader, not an import — see the home route.
   loadPreviewShell: () => import('@/components/PreviewShell'),
+  siteId: EDITOR_SITE_ID,
+  tenant: EDITOR_TENANT,
 })
 
 export const generateStaticParams = async () => {
