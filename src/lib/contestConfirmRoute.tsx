@@ -24,9 +24,12 @@ import {
  * is pre-rendered, so `searchParams` would always be empty. The token travels in
  * the URL fragment and is read in the browser (see ContestConfirm).
  *
- * Gated ONLY on the landing document, like the landing routes: 404 unless it
- * exists in this locale (EN: with its own layout), so the page never shows
- * placeholder copy before the content is there (Code Review 4771382746). It is
+ * Gated ONLY on the landing document, like the landing routes: 404 unless a
+ * published document exists in this locale (EN: with its own layout), so the
+ * page never shows placeholder or draft confirm copy (Code Review 4771382746,
+ * Bugbot 4822583838). The confirm route does not take searchParams (the token
+ * is in the fragment), so it has no admin preview path and stays published-only.
+ * It is
  * deliberately NOT gated on RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: that is an
  * accp runtime flag, and the static prod build would otherwise drop the page
  * (and every mailed link with it) whenever the build env lacks the flag
@@ -38,7 +41,9 @@ export function createContestConfirmRoute(routeLocale: ContestLocale) {
 
   async function landing() {
     const page = await getPageBySlug(config, cmsSlug, routeLocale)
-    if (!page) return null
+    // Public requests must not render a draft, even if the Local API returns
+    // one when `draft: false` (same gate as loadContestPage).
+    if (!page || page._status !== 'published') return null
     if (routeLocale === 'en' && !hasOwnLocaleLayout(page, await getPageBySlug(config, cmsSlug, 'nl'))) {
       return null
     }
