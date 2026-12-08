@@ -41,10 +41,10 @@ export function ContestLens() {
     mask.setAttribute('maskContentUnits', 'userSpaceOnUse')
     const maskPath = document.createElementNS(SVG_NS, 'path')
     maskPath.setAttribute('fill', 'white')
-    mask.append(maskPath)
+    mask.appendChild(maskPath)
     const defs = document.createElementNS(SVG_NS, 'defs')
-    defs.append(mask)
-    svg.append(defs)
+    defs.appendChild(mask)
+    svg.appendChild(defs)
 
     const ring = document.createElementNS(SVG_NS, 'svg')
     ring.setAttribute('class', 'contest-lens-ring')
@@ -59,18 +59,22 @@ export function ContestLens() {
     textPath.textContent = document.documentElement.lang.toLowerCase().startsWith('en')
       ? 'Double click - to switch'
       : 'Dubbelklik - om te wisselen'
-    label.append(textPath)
-    ring.append(ringPath, label)
+    label.appendChild(textPath)
+    ring.appendChild(ringPath)
+    ring.appendChild(label)
 
     const clipFor = (host: HTMLElement) => {
       const clip = document.createElement('div')
       clip.className = 'contest-lens-clip'
-      host.append(clip)
+      host.appendChild(clip)
       return clip
     }
     const pageClip = clipFor(page)
     const headClip = clipFor(head)
-    document.body.append(page, head, svg, ring)
+    document.body.appendChild(page)
+    document.body.appendChild(head)
+    document.body.appendChild(svg)
+    document.body.appendChild(ring)
     const maskRef = 'url(#contest-lens-mask)'
     // Setting this to none, even for a moment, is the lens disappearing.
     // The clip keeps the masked box at the viewport, so a taller accordion
@@ -373,8 +377,9 @@ export function ContestLens() {
     oldSwatch.className = 'contest-lens-switch-old'
     const newSwatch = document.createElement('i')
     newSwatch.className = 'contest-lens-switch-new'
-    switcher.append(oldSwatch, newSwatch)
-    document.body.append(switcher)
+    switcher.appendChild(oldSwatch)
+    switcher.appendChild(newSwatch)
+    document.body.appendChild(switcher)
 
     const beginSwap = () => {
       if (play !== 'idle') return
@@ -598,7 +603,12 @@ export function ContestLens() {
         }
       }
     }
-    const observed = { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'open', 'aria-expanded', 'data-state', 'hidden'] } as const
+    const observed: MutationObserverInit = {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'open', 'aria-expanded', 'data-state', 'hidden'],
+    }
     const observer = new MutationObserver(onMutate)
     observer.observe(main, observed)
     if (header instanceof HTMLElement) observer.observe(header, observed)
