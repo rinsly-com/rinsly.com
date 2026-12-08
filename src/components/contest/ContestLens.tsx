@@ -15,7 +15,11 @@ export function ContestLens() {
     const main = document.querySelector('body > main')
     const header = document.querySelector('body > header')
     if (!(main instanceof HTMLElement)) return
-    if (!window.CSS?.supports?.('mask-image', 'radial-gradient(circle, black, transparent)')) return
+    // A url(#id) mask is snapshotted on first use in mobile browsers, so the
+    // ring moves with the finger and the hole stays where it first painted.
+    // clip-path: path() carries the shape in the style, so it has to update.
+    const holeByClip = window.CSS?.supports?.('clip-path', 'path("M0 0H1V1H0Z")') === true
+    if (!holeByClip && !window.CSS?.supports?.('mask-image', 'radial-gradient(circle, black, transparent)')) return
 
     const motionOk = window.matchMedia('(prefers-reduced-motion: no-preference)').matches
 
@@ -75,15 +79,25 @@ export function ContestLens() {
     document.body.appendChild(head)
     document.body.appendChild(svg)
     document.body.appendChild(ring)
-    const maskRef = 'url(#contest-lens-mask)'
-    // Setting this to none, even for a moment, is the lens disappearing.
-    // The clip keeps the masked box at the viewport, so a taller accordion
-    // cannot rescale the hole to the document.
-    let maskStale = true
-    const bindMask = () => {
+    let maskFlip = 0
+    const paintHole = (d: string) => {
+      if (holeByClip) {
+        const clip = `path('${d}')`
+        for (const el of [page, head]) {
+          el.style.clipPath = clip
+          el.style.setProperty('-webkit-clip-path', clip)
+        }
+        return
+      }
+      // Fallback for a browser without path(). Flip the mask id so a
+      // snapshot of url(#id) is resolved again instead of reused.
+      maskFlip ^= 1
+      const id = maskFlip ? 'contest-lens-mask-a' : 'contest-lens-mask-b'
+      mask.id = id
+      const ref = `url(#${id})`
       for (const el of [page, head]) {
-        el.style.maskImage = maskRef
-        el.style.setProperty('-webkit-mask-image', maskRef)
+        el.style.maskImage = ref
+        el.style.setProperty('-webkit-mask-image', ref)
       }
     }
 
@@ -231,10 +245,6 @@ export function ContestLens() {
         el.style.width = `${boxW}px`
         el.style.height = `${boxH}px`
       }
-      if (maskStale) {
-        bindMask()
-        maskStale = false
-      }
       mask.setAttribute('x', '-80')
       mask.setAttribute('y', '-80')
       mask.setAttribute('width', String(boxW + 160))
@@ -245,6 +255,7 @@ export function ContestLens() {
       const d = blobPath(ox, oy, radius, wobbleTime, live ? sx : 0, live ? sy : 0)
       maskPath.setAttribute('d', d)
       ringPath.setAttribute('d', d)
+      paintHole(d)
 
       const clone = pageClip.firstElementChild
       if (clone instanceof HTMLElement) {
@@ -269,7 +280,6 @@ export function ContestLens() {
     }
 
     const sync = () => {
-      maskStale = true
       const mainClone = main.cloneNode(true) as HTMLElement
       sterilize(mainClone)
       pageClip.replaceChildren(mainClone)
