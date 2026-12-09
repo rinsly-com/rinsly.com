@@ -194,6 +194,10 @@ export const contentAllowlist = {
       'layout.v5-20261127-en-home-hero.priceChip.amount', // en v2 / hero price chip
       'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-2.price', // nl v2 / door 2 price
       'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-2.price', // en v2 / door 2 price
+      'layout.v5-20261127-nl-prijzen-hero.eyebrow', // nl BD-31 /prijzen hero eyebrow
+      'layout.v5-20261127-en-prijzen-hero.eyebrow', // en BD-31 /prijzen hero eyebrow
+      'layout.6b087189bb5dd40a0f68b0fa.header.eyebrow', // nl BD-31 /over data eyebrow
+      'layout.6b08718bbb5dd40a0f68b105.header.eyebrow', // en BD-31 /over data eyebrow
     ],
   },
   globals: {
