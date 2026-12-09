@@ -50,8 +50,46 @@ describe('/api/offerte subscription values', () => {
     }
   })
 
-  it('refuses Managed (beheerd) and unknown values for new requests', async () => {
-    for (const subscription of ['beheerd', 'managed', 'one-pager', '']) {
+  it('hotfix: accepts legacy Managed (beheerd) from the 3 Dec prod form, stores Care, logs only the plan values', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    try {
+      const { req, create } = request({ ...quote, subscription: 'beheerd' })
+      const res = await offerteHandler(req)
+      expect(res.status).toBe(200)
+      expect(create).toHaveBeenCalledTimes(1)
+      expect(create.mock.calls[0][0].data.subscription).toBe('care')
+      expect(warn).toHaveBeenCalledTimes(1)
+      const line = String(warn.mock.calls[0][0])
+      expect(line).toContain('"beheerd"')
+      expect(line).toContain('"care"')
+      for (const personal of [quote.bedrijf, quote.naam, quote.email]) {
+        expect(line).not.toContain(personal)
+      }
+    } finally {
+      warn.mockRestore()
+    }
+  })
+
+  it('hotfix: every plan value of the prod static form at 1ef0ae7 is accepted', async () => {
+    // src/components/OfferteForm.tsx at 1ef0ae7: care, beheerd, partner, opmaat, onbekend.
+    for (const subscription of ['care', 'beheerd', 'partner', 'opmaat', 'onbekend']) {
+      const { req, create } = request({ ...quote, subscription })
+      const res = await offerteHandler(req)
+      expect(res.status, subscription).toBe(200)
+      expect(create).toHaveBeenCalledTimes(1)
+    }
+  })
+
+  it('still refuses unknown values', async () => {
+    for (const subscription of [
+      'managed',
+      'one-pager',
+      'groei',
+      'growth',
+      'toString',
+      '__proto__',
+      '',
+    ]) {
       const { req, create } = request({ ...quote, subscription })
       const res = await offerteHandler(req)
       expect(res.status, subscription).toBe(422)

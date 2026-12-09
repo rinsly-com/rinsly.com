@@ -9,9 +9,19 @@ import { asJsonObject, asText, readRequestJson } from '../lib/json'
 import { offerteFieldsTooLong, offerteMailSubject, offerteNotificationText } from '../lib/submissionLimits'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-// Pricelist v2 (9 Dec 2026): `onepager` added; `beheerd` (Managed) is no longer
-// accepted for new requests. Old Offertes rows keep it (see Offertes.ts).
+// Pricelist v2 (9 Dec 2026): `onepager` added.
 const SUBSCRIPTIONS = ['onepager', 'care', 'partner', 'opmaat', 'onbekend'] as const
+/**
+ * Hotfix (Yaron, 9 Dec 2026 13:52): the prod static /nl/contact built at 1ef0ae7 (3 Dec)
+ * still offers Managed and posts `beheerd`, which pricelist v2 stopped accepting (#157), so
+ * those quote requests got 422. Accept it again as a legacy value and store it as the closest
+ * v2 plan, Care. The other values the 1ef0ae7 form sends (`care`, `partner`, `opmaat`,
+ * `onbekend`) are still accepted unchanged. The new form does not offer Managed.
+ * TODO: remove this shim once prod static is rebuilt with the v2 form.
+ */
+const LEGACY_SUBSCRIPTIONS: Readonly<Record<string, (typeof SUBSCRIPTIONS)[number]>> = {
+  beheerd: 'care',
+}
 const ADDITIONS = ['localization', 'email', 'design', 'seo', 'content', 'other'] as const
 
 const text = z.unknown().optional().transform((value) => asText(value))
@@ -70,7 +80,15 @@ export const offerteHandler: PayloadHandler = async (req: PayloadRequest) => {
   if (offerteFieldsTooLong({ bedrijf, naam, email, bericht, additionsOther })) {
     return json({ ok: false, error: 'validation' }, 422)
   }
-  const chosen = subscription.safeParse(body.subscription)
+  const legacy =
+    typeof body.subscription === 'string' && Object.hasOwn(LEGACY_SUBSCRIPTIONS, body.subscription)
+      ? LEGACY_SUBSCRIPTIONS[body.subscription]
+      : undefined
+  if (legacy) {
+    // Only the two plan values, never the submitted personal data.
+    console.warn(`[offerte] legacy subscription "${body.subscription}" stored as "${legacy}"`)
+  }
+  const chosen = subscription.safeParse(legacy ?? body.subscription)
   const runtime = await getRuntime()
   const collectKvk = isKvkCollectionEnabled(kvkCollectionFlagFrom(runtime.env))
   const b2b = b2bFromSubmission(rawObject, new Date(), { collectKvk })
