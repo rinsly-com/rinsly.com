@@ -20,12 +20,16 @@ import type { PageDoc } from './pages'
  * - the u text (`from`) is still there: this swap is not migrated;
  * - otherwise the je text (`to`) is there, or neither text is there (the sentence was edited by
  *   hand): this swap does not show the old text.
- * The published page holds the migrated text when no swap still has its u text. A page without
+ * The published page holds the migrated text when no swap still has its u text AND at least one
+ * swap's je text is still there. A page with neither (every swapped sentence removed by hand, or an
+ * empty page) counts as not migrated, so down() reverts (Security Low on a50bb1f). A page without
  * swaps (EN) uses the default check.
  */
 export function jePublishedHoldsMigrated(published: PageDoc, swaps: readonly Swap[]): boolean {
   if (swaps.length === 0) return false
-  return swaps.every((swap) => countText(published, swap.from) === 0)
+  const noOldText = swaps.every((swap) => countText(published, swap.from) === 0)
+  const someNewText = swaps.some((swap) => countText(published, swap.to) > 0)
+  return noOldText && someNewText
 }
 
 export const CONTEST_C1V3_JE_PLANS: readonly PagePlan[] = (

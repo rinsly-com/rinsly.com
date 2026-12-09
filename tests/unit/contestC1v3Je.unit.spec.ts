@@ -277,6 +277,50 @@ describe('migration 20261209_173000_contest_c1v3_je (fake Payload)', () => {
     }
   })
 
+  /** Replace every swapped sentence (u and je text) by unrelated text: neither is left on the page. */
+  function removeAllSwappedText(doc: PageDoc, slug: JeSlug): PageDoc {
+    let json = JSON.stringify(doc)
+    CONTEST_C1V3_JE_SWAPS[slug].nl.forEach((swap, i) => {
+      for (const text of [swap.from, swap.to]) {
+        const needle = JSON.stringify(text).slice(1, -1)
+        json = json.split(needle).join(`Redactie heeft deze zin vervangen ${i}.`)
+      }
+    })
+    return JSON.parse(json) as PageDoc
+  }
+
+  async function downAfterUp(publishedFor: (slug: JeSlug, je: PageDoc) => PageDoc) {
+    const state = pages()
+    const { payload } = pagesFakePayload(state)
+    await runContestC1v3Je({ payload, direction: 'up' })
+    for (const p of state) {
+      const slug = p.slug as JeSlug
+      const je = run(slug, 'nl', c1v3Doc(slug, 'nl')).out
+      expect(sameValue(p.draft.nl, je), slug).toBe(true)
+      p.published.nl = publishedFor(slug, je)
+    }
+    const report = await runContestC1v3Je({ payload, direction: 'down' })
+    return { state, report }
+  }
+
+  it('Security Low on a50bb1f (a): published with neither u nor je text (every swapped sentence removed by hand), so down reverts the NL drafts', async () => {
+    const { state, report } = await downAfterUp((slug, je) => removeAllSwappedText(clone(je), slug))
+    for (const p of state) {
+      const slug = p.slug as JeSlug
+      expect(report.written, slug).toContain(`${slug}.nl (draft)`)
+      expect(sameValue(p.draft.nl, c1v3Doc(slug, 'nl')), slug).toBe(true)
+    }
+  })
+
+  it('Security Low on a50bb1f (b): empty published page, so down reverts the NL drafts', async () => {
+    const { state, report } = await downAfterUp(() => ({ layout: [], meta: {} }))
+    for (const p of state) {
+      const slug = p.slug as JeSlug
+      expect(report.written, slug).toContain(`${slug}.nl (draft)`)
+      expect(sameValue(p.draft.nl, c1v3Doc(slug, 'nl')), slug).toBe(true)
+    }
+  })
+
   it('is registered after contest_c1_v3, with a snapshot copy', () => {
     const index = readFileSync('src/migrations/index.ts', 'utf8')
     const names = [...index.matchAll(/name: '([^']+)'/g)].map((m) => m[1])
