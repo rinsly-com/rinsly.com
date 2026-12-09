@@ -1,12 +1,12 @@
 /**
- * C1 v3 contest copy edits (Yaron 9 Dec 2026 14:14 / 14:19 / 14:21 / 14:23, Lawyer GO after
- * fixes 14:32, Marketeer's final spec C1-v3-change-spec.md of 14:38): three winners, the first
- * contract year of Care free under a 36-month agreement, the prize value shown, a 30%
- * participant discount, the 8 contest meta descriptions. Generated from the final copy files
- * against the pre-v3 seed, so the texts are Marketeer's verbatim (two em dashes in Lawyer's
- * purpose line became brackets: lint:content bans em dashes). Placeholders stay visible:
- * [datum publicatie], [START-EERSTE-JAAR], [WINNAAR-KORTING-JAREN], [alle pakketten / het pakket
- * Care], [OPEN opzegging], [OPEN scope bouw] (and their English twins).
+ * C1 v3 contest copy edits (Yaron 9 Dec 2026 14:14 to 14:23; Lawyer final GO 16:05 on
+ * Marketeer's FINAL spec C1-v3-change-spec.md section 9): three winners, the first contract
+ * year of Care free under a 36-month agreement that starts when the website goes live, the
+ * prize value shown, a 30% participant discount (all plans, any deal length, winners excluded),
+ * the contest meta descriptions. Generated from the final copy files against the pre-v3 seed,
+ * so the texts are Marketeer's verbatim; the tie line "Dat is hier bekendgemaakt." is in the
+ * terms only. The one placeholder left in public text is [datum publicatie] / [publication
+ * date] (the date of the list price of the prize value).
  *
  * Runs replace consecutive blocks (headings, paragraphs, lists) of rich text; swaps replace
  * strings (hero intro, FAQ titles, the short privacy notice on the form); fields replace a whole
@@ -90,6 +90,18 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
         {
           "old": [
             {
+              "p": "De jury beoordeelt de huidige, live website van de deelnemer: niet het bedrijf of de mensen erachter, en niet de websites of de dienst van Rinsly. De vijf criteria tellen even zwaar:"
+            }
+          ],
+          "new": [
+            {
+              "p": "De jury beoordeelt de huidige, live website van de deelnemer, niet het bedrijf of de mensen erachter, en niet de websites of de dienst van Rinsly. De vijf criteria tellen even zwaar:"
+            }
+          ]
+        },
+        {
+          "old": [
+            {
               "p": "De criteria gaan over de huidige website van de deelnemer, niet over uw bedrijf of over u, en niet over Rinsly. De jury legt de scores en de reden voor de winnaar schriftelijk vast. De jury kijkt naar de live website. Rinsly mag voor de beoordeling interne schermafbeeldingen van de ingezonden website maken. Openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Interne schermafbeeldingen blijven in het beoordelingsdossier en worden met de inzending verwijderd. Er wordt niet geloot en er is geen publieksstem. Bij een gelijke stand beslist een stemming van de jury; bij staking van stemmen geeft Yaron de doorslag. Dat is hier bekendgemaakt."
             }
           ],
@@ -107,7 +119,7 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
           ],
           "new": [
             {
-              "p": "Wil of kan een winnaar de prijs niet aanvaarden, of wordt een winnaar gediskwalificeerd, dan gaat die prijs naar de inzending met de volgende hoogste score die nog geen winnaar is, of vervalt die prijs. Er wordt niet geloot. Zijn er minder dan drie geldige inzendingen, dan zijn er evenveel winnaars als geldige inzendingen; het aantal prijzen is nooit hoger dan het aantal geldige inzendingen. Staan meerdere inzendingen gelijk voor een vervangende plaats, dan geldt dezelfde regel. Een jurylid beoordeelt geen inzending waarbij hij een belang heeft."
+              "p": "Wil of kan een winnaar de prijs niet aanvaarden, of wordt een winnaar gediskwalificeerd, dan gaat die prijs naar de inzending met de volgende hoogste score die nog geen winnaar is, of vervalt die prijs. Er wordt niet geloot. Zijn er minder dan drie geldige inzendingen, dan wint elke geldige inzending. Staan meerdere inzendingen gelijk voor een vervangende plaats, dan geldt dezelfde regel. Een jurylid beoordeelt geen inzending waarbij hij een belang heeft."
             }
           ]
         },
@@ -161,19 +173,19 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
           ],
           "new": [
             {
-              "p": "Wat de bouw van de website omvat, staat in het voorstel, zoals voor elke klant. [OPEN scope bouw: gelden ook voor deze bouw “geen webshop”, “teksten, ontwerp en fotografie levert de winnaar (of diens ontwerper)” en “opgeleverd in het Nederlands en het Engels, Engelse tekst door de winnaar, vertaling niet inbegrepen”? Voorstel: ja, via het standaardvoorstel.]"
+              "p": "Wat de bouw van de website omvat, staat in het voorstel, zoals voor elke klant."
             },
             {
-              "p": "Het eerste contractjaar gaat in op [START-EERSTE-JAAR]."
+              "p": "Het eerste contractjaar begint wanneer de website live gaat, zoals voor elke klant."
             },
             {
               "h": "Na het eerste contractjaar"
             },
             {
-              "p": "Vanaf het tweede contractjaar betaalt u de dan geldende prijs van Care, volgens artikel 4 van de algemene voorwaarden (facturatie vooraf, per maand of per jaar naar uw keuze; jaarlijkse aanpassing per 1 januari aan de consumentenprijsindex van het CBS). Voor winnaars geldt op die betaalde maanden de deelnemerskorting, zie hieronder. De overeenkomst heeft een minimumlooptijd van 36 maanden. Na afloop loopt zij door voor onbepaalde tijd en is zij maandelijks opzegbaar met een opzegtermijn van één maand (artikel 9 van de algemene voorwaarden)."
+              "p": "Vanaf het tweede contractjaar betaalt u de dan geldende prijs van Care, volgens artikel 4 van de algemene voorwaarden (facturatie vooraf, per maand of per jaar naar uw keuze; jaarlijkse aanpassing per 1 januari aan de consumentenprijsindex van het CBS). De overeenkomst heeft een minimumlooptijd van 36 maanden. Na afloop loopt zij door voor onbepaalde tijd en is zij maandelijks opzegbaar met een opzegtermijn van één maand (artikel 9 van de algemene voorwaarden)."
             },
             {
-              "p": "Zegt een winnaar tijdens de 36 maanden op, dan geldt artikel 9 lid 2: tussentijdse opzegging is mogelijk via een afkoop, of de winnaar betaalt de resterende maanden van de minimumlooptijd en behoudt de website. [OPEN opzegging: het gratis eerste contractjaar telt bij die berekening [niet / wel] als te betalen maanden mee.]"
+              "p": "Zegt een winnaar tijdens de 36 maanden op, dan geldt artikel 9 lid 2: tussentijdse opzegging is mogelijk via een afkoop, of de winnaar betaalt de resterende maanden van de minimumlooptijd en behoudt de website. Het gratis eerste contractjaar telt bij die berekening niet als te betalen maanden mee. De afkoop volgt de standaardregeling voor elke klant; hoe de afkoop wordt berekend, staat in het voorstel van de winnaar."
             },
             {
               "p": "Stopt een winnaar tijdens het gratis eerste contractjaar, of beëindigt Rinsly de overeenkomst wegens een wezenlijke, niet-herstelde tekortkoming, dan vervalt het ongebruikte deel van de prijs. Daarvoor wordt geen bedrag uitbetaald. Afgifte van de website geschiedt volgens artikel 10 van de algemene voorwaarden, nadat eventuele openstaande facturen voor meerwerk, verbruik boven de limieten of betaalde maanden zijn voldaan."
@@ -182,17 +194,17 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
               "h": "Deelnemerskorting (dit is geen prijs)"
             },
             {
-              "p": "Iedere onderneming met een bevestigde inzending kan 30% korting krijgen op het abonnement. Dit is geen prijs: het is een aanbod aan alle deelnemers, ongeacht de uitslag. De korting wordt niet verloot en niet beoordeeld. Voor de korting is een overeenkomst met Rinsly nodig; meedoen verplicht u nergens toe."
+              "p": "Iedere onderneming met een bevestigde inzending kan 30% korting krijgen op het abonnement. Dit is geen prijs: het is een aanbod aan alle deelnemers. De korting wordt niet verloot en niet beoordeeld. Voor de korting is een overeenkomst met Rinsly nodig, maar geen overeenkomst voor 36 maanden; meedoen verplicht u nergens toe."
             },
             {
               "ul": [
                 "**Wie:** een onderneming die aan “Wie mag meedoen” voldoet en van wie vóór de sluiting een inzending is bevestigd. Alleen zakelijk.",
-                "**Waarop:** alleen op de abonnementsprijs van [alle pakketten / het pakket Care], niet op de bouw en niet op meerwerk of verbruik boven de limieten.",
+                "**Waarop:** alleen op de abonnementsprijs van alle pakketten, niet op de bouw en niet op meerwerk of verbruik boven de limieten.",
                 "**Berekening:** 30% van de prijs uit de prijslijst van Rinsly die op de dag van uw bestelling geldt, excl. btw.",
-                "**Hoe lang:** de eerste 12 maanden van het abonnement. Voor een winnaar geldt de korting niet op het gratis eerste contractjaar, maar op de betaalde maanden daarna: [WINNAAR-KORTING-JAREN].",
+                "**Hoe lang:** het eerste contractjaar van het abonnement, voor iedereen gelijk. Is het eerste contractjaar gratis omdat u de prijsvraag wint, dan geldt de 30% niet voor u.",
                 "**Bestellen vóór:** uiterlijk 31 mei 2027. Uw schriftelijke aanvaarding van ons voorstel moet dan bij Rinsly binnen zijn.",
                 "**Aanvragen:** vermeld bij uw bestelling dat u hebt meegedaan, met het KvK-nummer en het e-mailadres van uw inzending. Wij sturen u geen aparte actiemail.",
-                "**Niet overdraagbaar**, geen contante waarde, en niet te combineren met andere kortingen of acties, tenzij in deze voorwaarden of schriftelijk door Rinsly anders is bepaald.",
+                "**Niet overdraagbaar**, geen contante waarde, en niet te combineren met andere kortingen of acties van Rinsly, tenzij in deze voorwaarden of schriftelijk door Rinsly anders is bepaald.",
                 "**Na de kortingsperiode** geldt de dan geldende prijs uit de prijslijst. Op de overeenkomst zijn de algemene voorwaarden van Rinsly van toepassing, met onder meer de jaarlijkse indexatie per 1 januari (artikel 4) en, bij een bouw zonder eenmalige bouwkosten, de minimumlooptijd van 36 maanden (artikel 9 lid 2)."
               ]
             }
@@ -236,7 +248,7 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
           ],
           "new": [
             {
-              "p": "Zie de [privacyverklaring bij deze prijsvraag](/nl/prijsvraag/privacy), op een eigen pagina en bij het formulier. Rinsly is verantwoordelijk voor de verwerking van de gegevens die u invult: bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en eventueel uw toelichting. Doel: het uitvoeren en beoordelen van de prijsvraag, uw e-mailadres bevestigen, en het contact met de winnaars over de prijs en (alleen als u de deelnemerskorting aanvraagt) het controleren van uw deelname voor die korting. Wij sturen geen aparte actiemail. Grondslag: de uitvoering van deze deelname (artikel 6 lid 1 onder b AVG). Bekendmaking alleen met vrijwillig akkoord op de exacte tekst. Bewaartermijn: een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. U hebt recht op inzage, correctie, verwijdering, beperking en overdraagbaarheid, en u kunt een klacht indienen bij de Autoriteit Persoonsgegevens. De jury ziet de inzending om te beoordelen. Rinsly mag daarvoor interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik niet zonder een apart schriftelijk akkoord. Gegevens gaan met Sven de Boer (Up2Brand) pas over nadat een verwerkersovereenkomst en een NDA zijn gesloten. Gegevens gaan niet naar andere derden, behalve naar onze verwerkers (hosting en e-mail) onder een verwerkersovereenkomst. De bevestigingsmail wordt verzonden via Cloudflare (Cloudflare Email Sending); Cloudflare is daarbij onze verwerker. De bevestigingsmail is een servicebericht, geen marketing. Wij gebruiken deze gegevens niet voor een nieuwsbrief."
+              "p": "Zie de [privacyverklaring bij deze prijsvraag](/nl/prijsvraag/privacy), op een eigen pagina en bij het formulier. Rinsly is verantwoordelijk voor de verwerking van de gegevens die u invult: bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en eventueel uw toelichting. Doel: het uitvoeren en beoordelen van de prijsvraag, uw e-mailadres bevestigen, en het contact met de winnaars over de prijs en, alleen als u de deelnemerskorting aanvraagt, het controleren van uw deelname voor die korting. Wij sturen geen aparte actiemail. Grondslag: de uitvoering van deze deelname (artikel 6 lid 1 onder b AVG). Bekendmaking alleen met vrijwillig akkoord op de exacte tekst. Bewaartermijn: een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. U hebt recht op inzage, correctie, verwijdering, beperking en overdraagbaarheid, en u kunt een klacht indienen bij de Autoriteit Persoonsgegevens. De jury ziet de inzending om te beoordelen. Rinsly mag daarvoor interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik niet zonder een apart schriftelijk akkoord. Gegevens gaan met Sven de Boer (Up2Brand) pas over nadat een verwerkersovereenkomst en een NDA zijn gesloten. Gegevens gaan niet naar andere derden, behalve naar onze verwerkers (hosting en e-mail) onder een verwerkersovereenkomst. De bevestigingsmail wordt verzonden via Cloudflare (Cloudflare Email Sending); Cloudflare is daarbij onze verwerker. De bevestigingsmail is een servicebericht, geen marketing. Wij gebruiken deze gegevens niet voor een nieuwsbrief."
             }
           ]
         }
@@ -307,6 +319,18 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
         {
           "old": [
             {
+              "p": "The jury assesses the entrant’s current, live website: not the business or the people behind it, and not Rinsly’s websites or service. The five criteria carry equal weight:"
+            }
+          ],
+          "new": [
+            {
+              "p": "The jury assesses the entrant’s current, live website, not the business or the people behind it, and not Rinsly’s websites or service. The five criteria carry equal weight:"
+            }
+          ]
+        },
+        {
+          "old": [
+            {
               "p": "The criteria concern the entrant’s current website, not your business or you, and not Rinsly. The jury keeps a written record of the scores and of the reason for the winner. The jury looks at the live website. Rinsly may make internal screenshots of the entered website for judging. There is no public use without a separate written OK. Internal screenshots stay in the judging file and are deleted with the entry. There is no draw and no public vote. A tie is broken by a jury vote; if the vote is tied, Yaron has the casting vote. That is disclosed here."
             }
           ],
@@ -324,7 +348,7 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
           ],
           "new": [
             {
-              "p": "If a winner is unwilling or unable to accept the prize, or is disqualified, that prize goes to the entry with the next-highest score that is not already a winner, or that prize lapses. There is no draw. If there are fewer than three valid entries, there are as many winners as valid entries; the number of prizes is never higher than the number of valid entries. If several entries tie for a replacement place, the same rule applies. A jury member does not assess an entry in which he has an interest."
+              "p": "If a winner is unwilling or unable to accept the prize, or is disqualified, that prize goes to the entry with the next-highest score that is not already a winner, or that prize lapses. There is no draw. If there are fewer than three valid entries, every valid entry wins. If several entries tie for a replacement place, the same rule applies. A jury member does not assess an entry in which he has an interest."
             }
           ]
         },
@@ -378,19 +402,19 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
           ],
           "new": [
             {
-              "p": "What the build of the website includes is set out in the proposal, as for every client. [OPEN build scope: do “no webshop”, “the winner (or their designer) supplies copy, design and photography” and “delivered in Dutch and English, English text from the winner, translation not included” also apply to this build? Proposal: yes, through the standard proposal.]"
+              "p": "What the build of the website includes is set out in the proposal, as for every client."
             },
             {
-              "p": "The first contract year starts on [START-EERSTE-JAAR]."
+              "p": "The first contract year starts when the website goes live, as for every client."
             },
             {
               "h": "After the first contract year"
             },
             {
-              "p": "From the second contract year you pay the then-current price of Care, under article 4 of the general terms (invoicing in advance, monthly or yearly at your choice; yearly adjustment on 1 January to the CBS consumer price index). For winners, the participant discount applies to those paid months, see below. The agreement has a minimum term of 36 months. After that it continues for an indefinite period and can be cancelled monthly with one month’s notice (article 9 of the general terms)."
+              "p": "From the second contract year you pay the then-current price of Care, under article 4 of the general terms (invoicing in advance, monthly or yearly at your choice; yearly adjustment on 1 January to the CBS consumer price index). The agreement has a minimum term of 36 months. After that it continues for an indefinite period and can be cancelled monthly with one month’s notice (article 9 of the general terms)."
             },
             {
-              "p": "If a winner cancels during the 36 months, article 9 paragraph 2 applies: early cancellation is possible through a buy-out, or the winner pays the remaining months of the minimum term and keeps the website. [OPEN termination: for that calculation the free first contract year [does not / does] count as months to be paid.]"
+              "p": "If a winner cancels during the 36 months, article 9 paragraph 2 applies: early cancellation is possible through a buy-out, or the winner pays the remaining months of the minimum term and keeps the website. For that calculation, the free first contract year does not count as months to be paid. The buy-out follows the standard arrangement for every client; how the buy-out is calculated is set out in the winner’s proposal."
             },
             {
               "p": "If a winner stops during the free first contract year, or Rinsly ends the agreement because of a material, unremedied breach, the unused part of the prize lapses. No amount is paid out for that. Handover of the website takes place under article 10 of the general terms, after any outstanding invoices for additional work, usage above the limits or paid months have been paid."
@@ -399,17 +423,17 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
               "h": "Participant discount (this is not a prize)"
             },
             {
-              "p": "Every business with a confirmed entry can receive a 30% discount on the subscription. This is not a prize: it is an offer to all participants, whatever the result. The discount is not drawn and not judged. The discount requires an agreement with Rinsly; entering does not oblige you to anything."
+              "p": "Every business with a confirmed entry can receive a 30% discount on the subscription. This is not a prize: it is an offer to all participants. The discount is not drawn and not judged. The discount requires an agreement with Rinsly, but not an agreement for 36 months; entering does not oblige you to anything."
             },
             {
               "ul": [
                 "**Who:** a business that meets “Who may enter” and whose entry was confirmed before the close. Business customers only.",
-                "**What it applies to:** the subscription price of [all plans / the Care plan] only, not the build and not additional work or usage above the limits.",
+                "**What it applies to:** the subscription price of all plans only, not the build and not additional work or usage above the limits.",
                 "**Calculation:** 30% of the price in Rinsly’s price list in force on the day of your order, excl. VAT.",
-                "**How long:** the first 12 months of the subscription. For a winner, the discount does not apply to the free first contract year but to the paid months after it: [WINNAAR-KORTING-JAREN].",
+                "**How long:** the first contract year of the subscription, the same for everyone. If the first contract year is free because you won the contest, the 30% does not apply to you.",
                 "**Order by:** 31 May 2027 at the latest. Your written acceptance of our proposal must have reached Rinsly by then.",
                 "**How to claim:** state when you order that you took part, with the KvK number and the e-mail address of your entry. We do not send you a separate promotional e-mail.",
-                "**Not transferable**, no cash value, and not combinable with other discounts or offers, unless these terms or Rinsly in writing say otherwise.",
+                "**Not transferable**, no cash value, and not combinable with other discounts or offers from Rinsly, unless these terms or Rinsly in writing say otherwise.",
                 "**After the discount period** the price in the price list then in force applies. Rinsly’s general terms apply to the agreement, including the yearly indexation on 1 January (article 4) and, for a build without a one-off build fee, the 36-month minimum term (article 9 paragraph 2)."
               ]
             }
@@ -453,7 +477,7 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
           ],
           "new": [
             {
-              "p": "See the [privacy notice for this contest](/en/contest/privacy), on its own page and with the form. Rinsly is the controller for the data you enter: business name, Chamber of Commerce (KvK) number, website address, contact person’s name, e-mail address and, if you add one, a short note. Purpose: running and judging the contest, confirming your e-mail address, contacting the winners about the prize and (only if you claim the participant discount) checking your entry for that discount. We do not send a separate promotional e-mail. Legal basis: performance of this entry (Article 6(1)(b) GDPR). Announcement only with voluntary approval of the exact wording. Retention: an unconfirmed entry is deleted, as a rule, after 7 days, or earlier if the entry window has already closed. If the confirmation e-mail could not be sent because of send limits, the entry stays unconfirmed until the close, Monday 12 April 2027, 17:00 (Europe/Amsterdam), so that we can still send you a confirmation link, or you can confirm by e-mailing contact@rinsly.com from the address you gave. After that we delete the data if the entry is still unconfirmed. Entries that do not win are deleted 3 months after the result is announced. You have the right of access, rectification, erasure, restriction and portability, and you may complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens). The jury sees the entry in order to judge it. Rinsly may make internal screenshots of the entered website for that purpose; there is no public use without a separate written OK. Data are shared with Sven de Boer (Up2Brand) only after a data-processing agreement and an NDA have been signed. We do not give the data to other third parties, except to our processors for hosting and e-mail, under a data-processing agreement. The confirmation e-mail is sent through Cloudflare (Cloudflare Email Sending); Cloudflare is our processor for this. The confirmation e-mail is a service message, not marketing. We do not use this data for a newsletter."
+              "p": "See the [privacy notice for this contest](/en/contest/privacy), on its own page and with the form. Rinsly is the controller for the data you enter: business name, Chamber of Commerce (KvK) number, website address, contact person’s name, e-mail address and, if you add one, a short note. Purpose: running and judging the contest, confirming your e-mail address, contacting the winners about the prize and, only if you claim the participant discount, checking your entry for that discount. We do not send a separate promotional e-mail. Legal basis: performance of this entry (Article 6(1)(b) GDPR). Announcement only with voluntary approval of the exact wording. Retention: an unconfirmed entry is deleted, as a rule, after 7 days, or earlier if the entry window has already closed. If the confirmation e-mail could not be sent because of send limits, the entry stays unconfirmed until the close, Monday 12 April 2027, 17:00 (Europe/Amsterdam), so that we can still send you a confirmation link, or you can confirm by e-mailing contact@rinsly.com from the address you gave. After that we delete the data if the entry is still unconfirmed. Entries that do not win are deleted 3 months after the result is announced. You have the right of access, rectification, erasure, restriction and portability, and you may complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens). The jury sees the entry in order to judge it. Rinsly may make internal screenshots of the entered website for that purpose; there is no public use without a separate written OK. Data are shared with Sven de Boer (Up2Brand) only after a data-processing agreement and an NDA have been signed. We do not give the data to other third parties, except to our processors for hosting and e-mail, under a data-processing agreement. The confirmation e-mail is sent through Cloudflare (Cloudflare Email Sending); Cloudflare is our processor for this. The confirmation e-mail is a service message, not marketing. We do not use this data for a newsletter."
             }
           ]
         }
@@ -478,7 +502,7 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
           ],
           "new": [
             {
-              "p": "**Doel.** Het uitvoeren en beoordelen van deze prijsvraag, uw e-mailadres bevestigen, het contact over uw inzending, het contact met de winnaars over de prijs, en (alleen als u de deelnemerskorting aanvraagt) het controleren van uw deelname voor die korting. Wij sturen geen aparte actiemail. Meedoen is geen overeenkomst voor het bouwen van een website."
+              "p": "**Doel.** Het uitvoeren en beoordelen van deze prijsvraag, uw e-mailadres bevestigen, het contact over uw inzending, het contact met de winnaars over de prijs, en, alleen als u de deelnemerskorting aanvraagt, het controleren van uw deelname voor die korting. Wij sturen geen aparte actiemail. Meedoen is geen overeenkomst voor het bouwen van een website."
             },
             {
               "p": "**Grondslag.** De uitvoering van uw deelname (artikel 6 lid 1 onder b AVG). Bekendmaking van een winnaar gebeurt alleen als die winnaar vrijwillig akkoord gaat met de exacte tekst. Medewerking aan publiciteit is vrijwillig en is geen voorwaarde voor de prijs."
@@ -516,7 +540,7 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
           ],
           "new": [
             {
-              "p": "**Purpose.** Running and judging this contest, confirming your e-mail address, contacting you about your entry, contacting the winners about the prize, and (only if you claim the participant discount) checking your entry for that discount. We do not send a separate promotional e-mail. Entering is not a contract to build a website."
+              "p": "**Purpose.** Running and judging this contest, confirming your e-mail address, contacting you about your entry, contacting the winners about the prize, and, only if you claim the participant discount, checking your entry for that discount. We do not send a separate promotional e-mail. Entering is not a contract to build a website."
             },
             {
               "p": "**Legal basis.** Performance of your entry (Article 6(1)(b) GDPR). A winner is named only if that winner voluntarily approves the exact wording. Cooperation with publicity is voluntary and is not a condition of the prize."
@@ -565,7 +589,7 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
                 "Kent u een bedrijf waarvan de website in aanmerking komt? Stuur zelf de link naar deze pagina door. Rinsly bewaart uw tip niet en neemt zelf geen contact op.",
                 "Een jury beoordeelt de live website aan de hand van gepubliceerde criteria. Er wordt niet geloot. De drie hoogste scores winnen.",
                 "Alleen de drie winnaars worden bekendgemaakt, en alleen met akkoord op de exacte tekst. **Medewerking aan publiciteit is vrijwillig.**",
-                "Los van de prijs kan iedereen met een bevestigde inzending 30% korting op het abonnement krijgen (geen prijs), bij een bestelling uiterlijk 31 mei 2027."
+                "Los van de prijs kan iedereen met een bevestigde inzending 30% korting krijgen op het abonnement van alle pakketten, voor het eerste contractjaar van het abonnement (geen prijs), bij een bestelling uiterlijk 31 mei 2027."
               ]
             }
           ]
@@ -608,7 +632,19 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
               "h": "Deelnemerskorting (geen prijs)"
             },
             {
-              "p": "Los van de prijs kan iedereen met een bevestigde inzending 30% deelnemerskorting op het abonnement krijgen, voor de eerste 12 maanden van het abonnement. Winnaars krijgen de korting op de betaalde maanden na het gratis eerste contractjaar: [WINNAAR-KORTING-JAREN]. De korting geldt niet voor de bouw en niet voor meerwerk, en alleen bij een overeenkomst met Rinsly waarvan uw schriftelijke aanvaarding uiterlijk 31 mei 2027 bij ons binnen is. De korting is geen prijs. De [actievoorwaarden](/nl/prijsvraag/actievoorwaarden) beschrijven wie, waarop, hoe lang en hoe u de korting aanvraagt. De korting kan niet worden omgezet in geld."
+              "p": "Los van de prijs kan iedereen met een bevestigde inzending 30% deelnemerskorting op het abonnement van alle pakketten krijgen, voor het eerste contractjaar van het abonnement. Is het eerste contractjaar gratis omdat u de prijsvraag wint, dan geldt de 30% niet voor u. De korting geldt niet voor de bouw en niet voor meerwerk, en alleen bij een overeenkomst met Rinsly waarvan uw schriftelijke aanvaarding uiterlijk 31 mei 2027 bij ons binnen is. De korting is geen prijs. De [actievoorwaarden](/nl/prijsvraag/actievoorwaarden) beschrijven wie, waarop, hoe lang en hoe u de korting aanvraagt. De korting kan niet worden omgezet in geld."
+            }
+          ]
+        },
+        {
+          "old": [
+            {
+              "p": "De jury beoordeelt de huidige, live website van de deelnemer: niet het bedrijf of de mensen erachter, en niet de websites of de dienst van Rinsly. De vijf criteria tellen even zwaar:"
+            }
+          ],
+          "new": [
+            {
+              "p": "De jury beoordeelt de huidige, live website van de deelnemer, niet het bedrijf of de mensen erachter, en niet de websites of de dienst van Rinsly. De vijf criteria tellen even zwaar:"
             }
           ]
         },
@@ -702,7 +738,7 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
       "swaps": [
         {
           "from": "Kent u een bedrijfswebsite die er gedateerd uitziet? Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. De winnaar krijgt een nieuwe website plus 12 maanden het Care-pakket, zonder kosten voor de winnaar. Meerwerk buiten het pakket en verbruik boven de limieten tegen de dan geldende normale tarieven. De actievoorwaarden beschrijven de prijs.",
-          "to": "Kent u een bedrijfswebsite die er gedateerd uitziet? Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Er zijn drie winnaars. De prijs is het eerste contractjaar van het pakket Care (jaarabonnement) gratis, ter waarde van €439,45 excl. btw (lijstprijs jaarabonnement Care op [datum publicatie]), bij een overeenkomst voor 36 maanden. Jaar 2 en 3 betaalt u de dan geldende prijs van Care. De bouw van de website is gratis, zoals voor elke klant die voor 36 maanden afneemt; die bouw hoort niet bij de prijs. U bent niet verplicht de prijs aan te nemen. Los van de prijs kan iedereen met een bevestigde inzending 30% deelnemerskorting op het abonnement krijgen, bij een bestelling uiterlijk 31 mei 2027; dat is geen prijs. Meerwerk buiten het pakket en verbruik boven de limieten worden berekend tegen de dan geldende normale tarieven. De actievoorwaarden beschrijven de prijs en de deelnemerskorting.",
+          "to": "Kent u een bedrijfswebsite die er gedateerd uitziet? Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Er zijn drie winnaars. De prijs is het eerste contractjaar van het pakket Care (jaarabonnement) gratis, ter waarde van €439,45 excl. btw (lijstprijs jaarabonnement Care op [datum publicatie]), bij een overeenkomst voor 36 maanden. Jaar 2 en 3 betaalt u de dan geldende prijs van Care. De bouw van de website is gratis, zoals voor elke klant die voor 36 maanden afneemt; die bouw hoort niet bij de prijs. U bent niet verplicht de prijs aan te nemen. Los van de prijs kan iedereen met een bevestigde inzending 30% deelnemerskorting krijgen op het abonnement van alle pakketten, voor het eerste contractjaar van het abonnement, bij een bestelling uiterlijk 31 mei 2027; dat is geen prijs. Meerwerk buiten het pakket en verbruik boven de limieten worden berekend tegen de dan geldende normale tarieven. De actievoorwaarden beschrijven de prijs en de deelnemerskorting.",
           "count": 1
         },
         {
@@ -727,7 +763,7 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
         },
         {
           "from": "Doel.. Het uitvoeren en beoordelen van deze prijsvraag, uw e-mailadres bevestigen, het contact over uw inzending, en het contact met de winnaar over de prijs. Meedoen is geen overeenkomst voor het bouwen van een website.",
-          "to": "Doel.. Het uitvoeren en beoordelen van deze prijsvraag, uw e-mailadres bevestigen, het contact over uw inzending, het contact met de winnaars over de prijs, en (alleen als u de deelnemerskorting aanvraagt) het controleren van uw deelname voor die korting. Wij sturen geen aparte actiemail. Meedoen is geen overeenkomst voor het bouwen van een website.",
+          "to": "Doel.. Het uitvoeren en beoordelen van deze prijsvraag, uw e-mailadres bevestigen, het contact over uw inzending, het contact met de winnaars over de prijs, en, alleen als u de deelnemerskorting aanvraagt, het controleren van uw deelname voor die korting. Wij sturen geen aparte actiemail. Meedoen is geen overeenkomst voor het bouwen van een website.",
           "count": 1
         },
         {
@@ -744,14 +780,14 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
       "fields": [
         {
           "from": "Dank u. Uw inzending is bevestigd. Als u de prijsvraag wint, nemen wij per e-mail contact met u op.",
-          "to": "Dank u. Uw inzending is bevestigd. Als u de prijsvraag wint, nemen wij per e-mail contact met u op. Alle deelnemers met een bevestigde inzending kunnen 30% korting op het abonnement krijgen bij een bestelling uiterlijk 31 mei 2027; zie de actievoorwaarden. Wij sturen u geen aparte actiemail."
+          "to": "Dank u. Uw inzending is bevestigd. Als u de prijsvraag wint, nemen wij per e-mail contact met u op. Alle deelnemers met een bevestigde inzending kunnen 30% korting krijgen op het abonnement van alle pakketten, voor het eerste contractjaar van het abonnement, bij een bestelling uiterlijk 31 mei 2027; zie de actievoorwaarden. Wij sturen u geen aparte actiemail."
         }
       ],
       "inserts": [
         {
           "after": "Wat gebeurt er na het eerste contractjaar?",
           "q": "Krijg ik als deelnemer ook iets?",
-          "a": "Los van de prijs kan iedereen met een bevestigde inzending 30% deelnemerskorting op het abonnement krijgen, voor de eerste 12 maanden van het abonnement. Winnaars krijgen de korting op de betaalde maanden na het gratis eerste contractjaar: [WINNAAR-KORTING-JAREN]. De korting geldt niet voor de bouw en niet voor meerwerk, en alleen bij een overeenkomst met Rinsly waarvan uw schriftelijke aanvaarding uiterlijk 31 mei 2027 bij ons binnen is. De korting is geen prijs. De actievoorwaarden beschrijven wie, waarop, hoe lang en hoe u de korting aanvraagt."
+          "a": "Los van de prijs kan iedereen met een bevestigde inzending 30% deelnemerskorting op het abonnement van alle pakketten krijgen, voor het eerste contractjaar van het abonnement. Is het eerste contractjaar gratis omdat u de prijsvraag wint, dan geldt de 30% niet voor u. De korting geldt niet voor de bouw en niet voor meerwerk, en alleen bij een overeenkomst met Rinsly waarvan uw schriftelijke aanvaarding uiterlijk 31 mei 2027 bij ons binnen is. De korting is geen prijs. De actievoorwaarden beschrijven wie, waarop, hoe lang en hoe u de korting aanvraagt."
         }
       ],
       "metaDescription": "Prijsvraag van Rinsly uit Woerden: 3 winnaars krijgen het eerste jaar Care gratis, bij een overeenkomst voor 36 maanden. Alleen met KvK-nummer."
@@ -778,7 +814,7 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
                 "Know a business whose website may qualify? Send the link to this page yourself. Rinsly does not store your tip and will not make contact.",
                 "A jury scores the live website against published criteria. There is no draw. The three highest scores win.",
                 "Only the three winners are announced, and only with approval of the exact wording. **Cooperation with publicity is voluntary.**",
-                "Separately from the prize, everyone with a confirmed entry can receive a 30% discount on the subscription (not a prize), for an order by 31 May 2027."
+                "Separately from the prize, everyone with a confirmed entry can receive a 30% discount on the subscription of all plans, for the first contract year of the subscription (not a prize), for an order by 31 May 2027."
               ]
             }
           ]
@@ -821,7 +857,19 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
               "h": "Participant discount (not a prize)"
             },
             {
-              "p": "Separately from the prize, everyone with a confirmed entry can receive a 30% participant discount on the subscription, for the first 12 months of the subscription. Winners receive the discount on the paid months after the free first contract year: [WINNAAR-KORTING-JAREN]. The discount does not apply to the build or to additional work, and only under an agreement with Rinsly for which your written acceptance reaches us by 31 May 2027 at the latest. The discount is not a prize. The [contest terms](/en/contest/terms) describe who, what, how long and how to claim. The discount cannot be exchanged for cash."
+              "p": "Separately from the prize, everyone with a confirmed entry can receive a 30% participant discount on the subscription of all plans, for the first contract year of the subscription. If the first contract year is free because you won the contest, the 30% does not apply to you. The discount does not apply to the build or to additional work, and only under an agreement with Rinsly for which your written acceptance reaches us by 31 May 2027 at the latest. The discount is not a prize. The [contest terms](/en/contest/terms) describe who, what, how long and how to claim. The discount cannot be exchanged for cash."
+            }
+          ]
+        },
+        {
+          "old": [
+            {
+              "p": "The jury assesses the entrant’s current, live website: not the business or the people behind it, and not Rinsly’s websites or service. The five criteria carry equal weight:"
+            }
+          ],
+          "new": [
+            {
+              "p": "The jury assesses the entrant’s current, live website, not the business or the people behind it, and not Rinsly’s websites or service. The five criteria carry equal weight:"
             }
           ]
         },
@@ -915,7 +963,7 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
       "swaps": [
         {
           "from": "Know a business website that looks dated? Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. The winner receives a new website plus 12 months of the Care plan, at no cost to the winner. Additional work outside the plan, and usage above the limits, is charged at the then-current normal rates. The contest terms describe the prize.",
-          "to": "Know a business website that looks dated? Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. There are three winners. The prize is the first contract year of the Care plan (yearly subscription) free, worth €439.45 excl. VAT (list price of the yearly Care subscription on [publication date]), under an agreement for 36 months. In years 2 and 3 you pay the then-current price of Care. Building the website is free, as it is for every client who signs up for 36 months; that build is not part of the prize. You are not obliged to accept the prize. Separately from the prize, everyone with a confirmed entry can receive a 30% participant discount on the subscription, for an order by 31 May 2027; that is not a prize. Additional work outside the plan, and usage above the limits, is charged at the then-current normal rates. The contest terms describe the prize and the participant discount.",
+          "to": "Know a business website that looks dated? Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. There are three winners. The prize is the first contract year of the Care plan (yearly subscription) free, worth €439.45 excl. VAT (list price of the yearly Care subscription on [publication date]), under an agreement for 36 months. In years 2 and 3 you pay the then-current price of Care. Building the website is free, as it is for every client who signs up for 36 months; that build is not part of the prize. You are not obliged to accept the prize. Separately from the prize, everyone with a confirmed entry can receive a 30% participant discount on the subscription of all plans, for the first contract year of the subscription, for an order by 31 May 2027; that is not a prize. Additional work outside the plan, and usage above the limits, is charged at the then-current normal rates. The contest terms describe the prize and the participant discount.",
           "count": 1
         },
         {
@@ -940,7 +988,7 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
         },
         {
           "from": "Purpose.. Running and judging this contest, confirming your e-mail address, contacting you about your entry, and contacting the winner about the prize. Entering is not a contract to build a website.",
-          "to": "Purpose.. Running and judging this contest, confirming your e-mail address, contacting you about your entry, contacting the winners about the prize, and (only if you claim the participant discount) checking your entry for that discount. We do not send a separate promotional e-mail. Entering is not a contract to build a website.",
+          "to": "Purpose.. Running and judging this contest, confirming your e-mail address, contacting you about your entry, contacting the winners about the prize, and, only if you claim the participant discount, checking your entry for that discount. We do not send a separate promotional e-mail. Entering is not a contract to build a website.",
           "count": 1
         },
         {
@@ -957,14 +1005,14 @@ export const CONTEST_C1V3_EDITS: Record<C1Slug, Record<'nl' | 'en', C1Page>> = {
       "fields": [
         {
           "from": "Thank you. Your entry has been confirmed. If you win the contest, we will contact you by e-mail.",
-          "to": "Thank you. Your entry has been confirmed. If you win the contest, we will contact you by e-mail. All participants with a confirmed entry can receive a 30% discount on the subscription for an order by 31 May 2027; see the contest terms. We do not send you a separate promotional e-mail."
+          "to": "Thank you. Your entry has been confirmed. If you win the contest, we will contact you by e-mail. All participants with a confirmed entry can receive a 30% discount on the subscription of all plans, for the first contract year of the subscription, for an order by 31 May 2027; see the contest terms. We do not send you a separate promotional e-mail."
         }
       ],
       "inserts": [
         {
           "after": "What happens after the first contract year?",
           "q": "Do I get something as a participant too?",
-          "a": "Separately from the prize, everyone with a confirmed entry can receive a 30% participant discount on the subscription, for the first 12 months of the subscription. Winners receive the discount on the paid months after the free first contract year: [WINNAAR-KORTING-JAREN]. The discount does not apply to the build or to additional work, and only under an agreement with Rinsly for which your written acceptance reaches us by 31 May 2027 at the latest. The discount is not a prize. The contest terms describe who, what, how long and how to claim."
+          "a": "Separately from the prize, everyone with a confirmed entry can receive a 30% participant discount on the subscription of all plans, for the first contract year of the subscription. If the first contract year is free because you won the contest, the 30% does not apply to you. The discount does not apply to the build or to additional work, and only under an agreement with Rinsly for which your written acceptance reaches us by 31 May 2027 at the latest. The discount is not a prize. The contest terms describe who, what, how long and how to claim."
         }
       ],
       "metaDescription": "A contest by Rinsly from Woerden: 3 winners get the first year of Care free, under a 36-month agreement. Only for undertakings with a KvK number."

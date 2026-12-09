@@ -59,12 +59,6 @@ const META = {
   },
 } as const
 
-const PLACEHOLDERS = [
-  '[datum publicatie]',
-  '[START-EERSTE-JAAR]',
-  '[WINNAAR-KORTING-JAREN]',
-  '[alle pakketten / het pakket Care]',
-]
 
 describe('seed helpers', () => {
   it('proseNodesToLexical builds the same nodes as scripts/seed-contestPages proseToLexical', () => {
@@ -171,23 +165,81 @@ describe('what the pages say after the migration', () => {
       for (const l of LOCALES) expect(after(slug, l).meta.description).toBe(META[slug][l])
   })
 
-  it('leaves the placeholders visible and verbatim, and adds no L9 migration-hours sentence', () => {
-    const nl = text(after('prijsvraag-actievoorwaarden', 'nl')) + text(after('prijsvraag', 'nl'))
-    const en = text(after('prijsvraag-actievoorwaarden', 'en')) + text(after('prijsvraag', 'en'))
-    for (const p of PLACEHOLDERS) expect(nl, p).toContain(p)
-    expect(nl).toMatch(/\[OPEN opzegging/)
-    expect(nl).toMatch(/\[OPEN scope bouw/)
-    expect(en).toContain('[START-EERSTE-JAAR]')
-    expect(en).toContain('[WINNAAR-KORTING-JAREN]')
-    expect(en).toContain('[all plans / the Care plan]')
-    expect(en).toMatch(/\[OPEN termination/)
-    expect(en).toMatch(/\[OPEN build scope/)
+  it('leaves exactly one placeholder in public text, [datum publicatie] / [publication date], and adds no L9 migration-hours sentence', () => {
+    const brackets = (slug: C1Slug, l: Locale) => {
+      // Link labels are Lexical link children (no brackets in the node text); every bracket left
+      // in a text node is a visible placeholder.
+      const all = text(after(slug, l)).match(/\[[^\]"]+\]/g)
+      return all ?? []
+    }
+    for (const [slug, l, expected] of [
+      ['prijsvraag', 'nl', '[datum publicatie]'],
+      ['prijsvraag-actievoorwaarden', 'nl', '[datum publicatie]'],
+      ['prijsvraag', 'en', '[publication date]'],
+      ['prijsvraag-actievoorwaarden', 'en', '[publication date]'],
+    ] as const) {
+      const found = brackets(slug, l)
+      expect(found.length, `${slug}.${l}`).toBeGreaterThan(0)
+      expect(new Set(found), `${slug}.${l}`).toEqual(new Set([expected]))
+    }
+    expect(brackets('prijsvraag-privacy', 'nl')).toEqual([])
+    expect(brackets('prijsvraag-privacy', 'en')).toEqual([])
     for (const l of LOCALES) {
       const all = text(after('prijsvraag-actievoorwaarden', l)) + text(after('prijsvraag', l))
       expect(all).not.toMatch(/Migratie boven 8 uur|Migration above 8 hours/i)
+      expect(all).not.toMatch(/OPEN opzegging|OPEN scope|OPEN termination|OPEN build/)
+      expect(all).not.toMatch(/START-EERSTE-JAAR|WINNAAR-KORTING-JAREN|alle pakketten \/|all plans \//)
       expect(all).not.toContain('Managed')
       expect(all).not.toContain('—')
     }
+  })
+
+  it('has the final section 9 rules: contract year starts at go-live, buy-out, winners excluded from the 30%, all plans, any deal length', () => {
+    const t = (slug: C1Slug, l: Locale) => text(after(slug, l))
+    // R1 / R2: the free first contract year starts when the website goes live
+    expect(t('prijsvraag-actievoorwaarden', 'nl')).toContain(
+      'Het eerste contractjaar begint wanneer de website live gaat, zoals voor elke klant.',
+    )
+    expect(t('prijsvraag-actievoorwaarden', 'en')).toContain(
+      'The first contract year starts when the website goes live, as for every client.',
+    )
+    expect(t('prijsvraag-actievoorwaarden', 'nl')).not.toContain('gaat in op de oplevering')
+    // R3 / R4: buy-out
+    expect(t('prijsvraag-actievoorwaarden', 'nl')).toContain(
+      'De afkoop volgt de standaardregeling voor elke klant; hoe de afkoop wordt berekend, staat in het voorstel van de winnaar.',
+    )
+    expect(t('prijsvraag-actievoorwaarden', 'en')).toContain(
+      'The buy-out follows the standard arrangement for every client; how the buy-out is calculated is set out in the winner’s proposal.',
+    )
+    // winners excluded from the 30%, in the terms and on the landing
+    for (const slug of ['prijsvraag-actievoorwaarden', 'prijsvraag'] as const) {
+      expect(t(slug, 'nl'), slug).toContain(
+        'Is het eerste contractjaar gratis omdat u de prijsvraag wint, dan geldt de 30% niet voor u.',
+      )
+      expect(t(slug, 'en'), slug).toContain(
+        'If the first contract year is free because you won the contest, the 30% does not apply to you.',
+      )
+    }
+    // all plans and the first contract year (not "first 12 months"), not combinable with offers from Rinsly
+    expect(t('prijsvraag-actievoorwaarden', 'nl')).toContain('alleen op de abonnementsprijs van alle pakketten')
+    expect(t('prijsvraag-actievoorwaarden', 'en')).toMatch(/subscription price of all plans only/)
+    expect(t('prijsvraag-actievoorwaarden', 'nl')).toContain('andere kortingen of acties van Rinsly')
+    expect(t('prijsvraag-actievoorwaarden', 'en')).toContain('other discounts or offers from Rinsly')
+    for (const l of LOCALES) {
+      const all = t('prijsvraag', l) + t('prijsvraag-actievoorwaarden', l)
+      expect(all).not.toMatch(/eerste jaar \(de eerste 12 maanden\)|first year \(the first 12 months\)/)
+      expect(all).not.toMatch(/36-maanden(overeenkomst)? is (vereist|nodig)|requires a 36-month/i)
+    }
+    // the confirm-page message (page-ui-copy UI-1 / UI-2)
+    expect(t('prijsvraag', 'nl')).toContain('Alle deelnemers met een bevestigde inzending kunnen 30% korting krijgen')
+    expect(t('prijsvraag', 'en')).toContain('All participants with a confirmed entry can receive a 30% discount')
+  })
+
+  it('puts the tie disclosure "Dat is hier bekendgemaakt." / "That is disclosed here." in the terms only, not on the landing', () => {
+    expect(text(after('prijsvraag-actievoorwaarden', 'nl'))).toContain('Dat is hier bekendgemaakt.')
+    expect(text(after('prijsvraag-actievoorwaarden', 'en'))).toContain('That is disclosed here.')
+    expect(text(after('prijsvraag', 'nl'))).not.toContain('Dat is hier bekendgemaakt')
+    expect(text(after('prijsvraag', 'en'))).not.toContain('That is disclosed here')
   })
 
   it('says three winners, 30% discount, the prize value, and no longer "at no cost"/"zonder kosten voor de winnaar"', () => {

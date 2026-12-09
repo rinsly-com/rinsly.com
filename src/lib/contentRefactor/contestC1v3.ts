@@ -1,8 +1,8 @@
 /**
  * Contest C1 v3 (Yaron, 9 Dec 2026): three winners, the first contract year of Care free under
  * a 36-month agreement, the prize value shown, a 30% participant discount, and the SEO
- * descriptions of the contest pages. Marketeer's final spec (C1-v3-change-spec.md, 14:38) and
- * Lawyer's GO after fixes (14:32). The edits are data in contestC1v3Edits.ts.
+ * descriptions of the contest pages. Marketeer's final spec (C1-v3-change-spec.md section 9) and
+ * Lawyer's final GO (16:05). The edits are data in contestC1v3Edits.ts.
  *
  * It runs after migration 20261209_130000_contest_prize_care, so it starts from the Care text
  * that migration writes. Guarded like the other content migrations: every edit names what it
