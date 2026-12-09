@@ -1,0 +1,319 @@
+/**
+ * Pricelist v2 (Yaron, 9 Dec 2026), the content the content endpoint cannot
+ * write: row removals, the Op maat card without a price, rich-text FAQ
+ * answers, and three non-allowlisted lines Lawyer · Legal asked for
+ * (9 Dec 12:16 and 12:19). Spec: /home/box/Rinsly/marketing/pricelist-v2-change-plan.md.
+ *
+ *  /prijzen (NL + EN)
+ *   - B2: remove One-pager (card 1) rows "Staging-omgeving" (f8) and
+ *     "Wijzigingen niet inbegrepen" (f9), and Growth (card 3) row
+ *     "Kwartaalreview & roadmap" (f7).
+ *   - B4: Op maat (card 4) gets no price and no period; button
+ *     "Neem contact op" / "Get in contact" (link unchanged: contact page).
+ *   - B5: FAQ "inbegrepen wijzigingen" answer (P48), tier names in bold.
+ *   - Lawyer: FAQ question "e-mailondersteuning" → "ticketondersteuning".
+ *  /platform (NL + EN)
+ *   - B5 / Lawyer L6: backups FAQ "elk pakket, vanaf Care, zonder onderscheid"
+ *     → "elk pakket, zonder onderscheid" (One-pager has the same backups).
+ *   - Lawyer B9: staging is "vanaf Care" (One-pager has no staging).
+ *  /website (NL + EN)
+ *   - Lawyer B9: "Staging vóór elke livegang (vanaf Care)".
+ *
+ * Every other v2 field (titles, prices, taglines, feature texts, hero badge,
+ * invoice rows, SEO) goes through the content endpoint once the allowlist
+ * refresh is merged. Migration 20261209_140000_pricelist_v2_content writes
+ * drafts only; nothing is published.
+ */
+import type { Payload, PayloadRequest } from 'payload'
+
+import { byId, EditLog, insertAfter, type Obj, removeById, setField } from './edit'
+import type { Locale, PageDoc } from './pages'
+import {
+  type Direction,
+  type PagePlan,
+  type Swap,
+  applySwaps,
+  runGuardedPageEdits,
+} from './textSwaps'
+
+const plansId = (l: Locale) => `v5-20261127-${l}-prijzen-plans`
+const planId = (l: Locale, n: number) => `v5-20261127-${l}-prijzen-plan-${n}`
+const featureId = (l: Locale, n: number, f: number) => `${planId(l, n)}-f${f}`
+const FAQ_BLOCK: Record<Locale, string> = {
+  nl: '6b087164bb5dd40a0f68b089',
+  en: '6b087167bb5dd40a0f68b0b4',
+}
+const FAQ_SUPPORT: Record<Locale, string> = {
+  nl: '6b087164bb5dd40a0f68b088',
+  en: '6b087167bb5dd40a0f68b0b3',
+}
+const FAQ_CHANGES: Record<Locale, string> = {
+  nl: '6b087164bb5dd40a0f68b086',
+  en: '6b087167bb5dd40a0f68b0b1',
+}
+
+type Row = { id: string; text: string; included: boolean }
+/** Rows removed by B2, with the row before each (for down). */
+export const REMOVED_ROWS: Record<Locale, { plan: number; after: string; row: Row }[]> = {
+  nl: [
+    {
+      plan: 1,
+      after: featureId('nl', 1, 7),
+      row: { id: featureId('nl', 1, 8), text: 'Staging-omgeving', included: true },
+    },
+    {
+      plan: 1,
+      after: featureId('nl', 1, 8),
+      row: { id: featureId('nl', 1, 9), text: 'Wijzigingen niet inbegrepen', included: false },
+    },
+    {
+      plan: 3,
+      after: featureId('nl', 3, 6),
+      row: { id: featureId('nl', 3, 7), text: 'Kwartaalreview & roadmap', included: true },
+    },
+  ],
+  en: [
+    {
+      plan: 1,
+      after: featureId('en', 1, 7),
+      row: { id: featureId('en', 1, 8), text: 'Staging environment', included: true },
+    },
+    {
+      plan: 1,
+      after: featureId('en', 1, 8),
+      row: { id: featureId('en', 1, 9), text: 'Changes not included', included: false },
+    },
+    {
+      plan: 3,
+      after: featureId('en', 3, 6),
+      row: { id: featureId('en', 3, 7), text: 'Quarterly review & roadmap', included: true },
+    },
+  ],
+}
+
+export const OP_MAAT: Record<Locale, { price: string; period: string; label: [string, string] }> = {
+  nl: {
+    price: 'vanaf €499',
+    period: '/ mnd, excl. btw',
+    label: ['Vraag een offerte aan', 'Neem contact op'],
+  },
+  en: {
+    price: 'from €499',
+    period: '/ mo, excl. VAT',
+    label: ['Request a quote', 'Get in contact'],
+  },
+}
+
+export const SUPPORT_QUESTION: Record<Locale, [string, string]> = {
+  nl: ['Wat houdt e-mailondersteuning bij Care in?', 'Wat houdt ticketondersteuning bij Care in?'],
+  en: ['What does email support on Care include?', 'What does ticket support on Care include?'],
+}
+
+type Segment = [text: string, bold?: boolean]
+const node = ([text, bold]: Segment): Obj => ({
+  detail: 0,
+  format: bold ? 1 : 0,
+  mode: 'normal',
+  style: '',
+  text,
+  type: 'text',
+  version: 1,
+})
+
+/** P48: the "inbegrepen wijzigingen" answer, old and new, as Lexical text nodes of its one paragraph. */
+export const CHANGES_ANSWER: Record<Locale, { old: Segment[]; next: Segment[] }> = {
+  nl: {
+    old: [
+      ['Bij '],
+      ['Managed', true],
+      [' en '],
+      ['Growth', true],
+      [
+        ' zit een vast aantal uren per maand voor klein layout- en bugfixwerk door ons. Teksten, foto’s en pagina’s beheert u zelf in het CMS; dat is de bedoeling. Wilt u dat wij content aanpassen, dan kan dat binnen die uren, maar het komt uit dezelfde pot. Ongebruikte uren vervallen aan het eind van de maand. Bij ',
+      ],
+      ['Care', true],
+      [' zit geen inbegrepen tijd: u doet content zelf, en technisch werk offreren we apart.'],
+    ],
+    next: [
+      ['Bij '],
+      ['Growth', true],
+      [
+        ' zit 1 uur per maand voor klein layout- en bugfixwerk door ons. Teksten, foto’s en pagina’s beheert u zelf in het CMS; dat is de bedoeling. Wilt u dat wij content aanpassen, dan kan dat binnen dat uur, maar het komt uit dezelfde pot. Ongebruikte uren vervallen aan het eind van de maand. Bij ',
+      ],
+      ['One-pager', true],
+      [' en '],
+      ['Care', true],
+      [' zit geen inbegrepen tijd: u doet content zelf, en technisch werk offreren we apart.'],
+    ],
+  },
+  en: {
+    old: [
+      ['On '],
+      ['Managed', true],
+      [' and '],
+      ['Growth', true],
+      [
+        ', a fixed number of hours each month covers small layout and bugfix work by us. Words, pictures and pages you manage yourself in the CMS; that is the design. If you want us to change content, we can do that within those hours, but it draws from the same pool. Unused hours expire at the end of the month. ',
+      ],
+      ['Care', true],
+      [
+        ' has no included time: you handle content yourself, and we quote technical work separately.',
+      ],
+    ],
+    next: [
+      ['On '],
+      ['Growth', true],
+      [
+        ', 1 hour each month covers small layout and bugfix work by us. Words, pictures and pages you manage yourself in the CMS; that is the design. If you want us to change content, we can do that within that hour, but it draws from the same pool. Unused hours expire at the end of the month. ',
+      ],
+      ['One-pager', true],
+      [' and '],
+      ['Care', true],
+      [
+        ' have no included time: you handle content yourself, and we quote technical work separately.',
+      ],
+    ],
+  },
+}
+
+export const PLATFORM_SWAPS: Record<Locale, readonly Swap[]> = {
+  nl: [
+    {
+      from: 'Dagelijkse back-ups horen bij elk pakket, vanaf Care, zonder onderscheid',
+      to: 'Dagelijkse back-ups horen bij elk pakket, zonder onderscheid',
+      count: 1,
+    },
+    {
+      from: 'Daarnaast krijgt elke site een staging-omgeving',
+      to: 'Vanaf Care krijgt elke site daarnaast een staging-omgeving',
+      count: 1,
+    },
+  ],
+  en: [
+    {
+      from: 'Daily backups come with every plan, from Care up, with no distinction',
+      to: 'Daily backups come with every plan, with no distinction',
+      count: 1,
+    },
+    {
+      from: 'Each site also gets a staging environment',
+      to: 'From Care, each site also gets a staging environment',
+      count: 1,
+    },
+  ],
+}
+
+const WEBSITE_STAGING: Record<
+  Locale,
+  { block: string; card: string; row: string; text: [string, string] }
+> = {
+  nl: {
+    block: '6b087172bb5dd40a0f68b0c1',
+    card: '6b087172bb5dd40a0f68b0bd',
+    row: '6b087172bb5dd40a0f68b0bc',
+    text: ['Staging vóór elke livegang', 'Staging vóór elke livegang (vanaf Care)'],
+  },
+  en: {
+    block: '6b087175bb5dd40a0f68b0d2',
+    card: '6b087175bb5dd40a0f68b0ce',
+    row: '6b087175bb5dd40a0f68b0cd',
+    text: ['Staging before every go-live', 'Staging before every go-live (from Care)'],
+  },
+}
+
+const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T
+const pair = <T>(direction: Direction, [a, b]: [T, T]): [T, T] =>
+  direction === 'up' ? [a, b] : [b, a]
+const sub = (obj: Obj | undefined, key: string): Obj | undefined => {
+  const value = obj?.[key]
+  return value && typeof value === 'object' && !Array.isArray(value) ? value : undefined
+}
+
+export function editPrijzen(base: PageDoc, l: Locale, direction: Direction, log: EditLog): PageDoc {
+  const doc = clone(base)
+  const where = `prijzen.${l}`
+  const plans = byId(doc.layout, plansId(l))
+  if (!plans) {
+    log.conflict(where, `block ${plansId(l)} missing`)
+    return doc
+  }
+  // B2: remove (up) or restore (down) the three rows.
+  for (const { plan, after, row } of REMOVED_ROWS[l]) {
+    const card = byId(plans.plans, planId(l, plan))
+    if (!card || !Array.isArray(card.features)) {
+      log.conflict(where, `${planId(l, plan)} missing`)
+      continue
+    }
+    card.features =
+      direction === 'up'
+        ? removeById(log, `${where}.${planId(l, plan)}.features`, card.features, row.id, row)
+        : insertAfter(log, `${where}.${planId(l, plan)}.features`, card.features, after, row)
+  }
+  // B4: Op maat without a price, contact button.
+  const custom = byId(plans.plans, planId(l, 4))
+  const o = OP_MAAT[l]
+  const [price, nextPrice] = pair(direction, [o.price, ''])
+  const [period, nextPeriod] = pair(direction, [o.period, ''])
+  setField(log, `${where}.${planId(l, 4)}`, custom, 'price', price, nextPrice)
+  setField(log, `${where}.${planId(l, 4)}`, custom, 'period', period, nextPeriod)
+  const [label, nextLabel] = pair(direction, o.label)
+  setField(log, `${where}.${planId(l, 4)}.button`, sub(custom, 'button'), 'label', label, nextLabel)
+  // FAQ: ticket support question; P48 answer.
+  const faq = byId(doc.layout, FAQ_BLOCK[l])
+  const support = byId(faq?.items, FAQ_SUPPORT[l])
+  const [question, nextQuestion] = pair(direction, SUPPORT_QUESTION[l])
+  setField(log, `${where}.faq.${FAQ_SUPPORT[l]}`, support, 'title', question, nextQuestion)
+  const changes = byId(faq?.items, FAQ_CHANGES[l])
+  const root = sub(sub(changes, 'body'), 'root')
+  const paragraphs = Array.isArray(root?.children) ? root.children : []
+  if (paragraphs.length !== 1)
+    log.conflict(
+      `${where}.faq.${FAQ_CHANGES[l]}`,
+      `expected one paragraph, found ${paragraphs.length}`,
+    )
+  else {
+    const [from, to] = pair(direction, [
+      CHANGES_ANSWER[l].old.map(node),
+      CHANGES_ANSWER[l].next.map(node),
+    ])
+    setField(log, `${where}.faq.${FAQ_CHANGES[l]}.body`, paragraphs[0] as Obj, 'children', from, to)
+  }
+  return doc
+}
+
+export function editWebsite(base: PageDoc, l: Locale, direction: Direction, log: EditLog): PageDoc {
+  const doc = clone(base)
+  const s = WEBSITE_STAGING[l]
+  const card = byId(byId(doc.layout, s.block)?.cards, s.card)
+  const row = byId(card?.features, s.row)
+  const [text, next] = pair(direction, s.text)
+  setField(log, `website.${l}.${s.block}.${s.card}.${s.row}`, row, 'text', text, next)
+  return doc
+}
+
+const LOCALES: Locale[] = ['nl', 'en']
+export const PRICELIST_V2_PLANS: readonly PagePlan[] = [
+  ...LOCALES.map((locale): PagePlan => ({
+    slug: 'prijzen',
+    locale,
+    edit: (doc, d, log) => editPrijzen(doc, locale, d, log),
+  })),
+  ...LOCALES.map((locale): PagePlan => ({
+    slug: 'platform',
+    locale,
+    edit: (doc, d, log) => applySwaps(doc, PLATFORM_SWAPS[locale], d, log, `platform.${locale}`),
+  })),
+  ...LOCALES.map((locale): PagePlan => ({
+    slug: 'website',
+    locale,
+    edit: (doc, d, log) => editWebsite(doc, locale, d, log),
+  })),
+]
+
+export function runPricelistV2Content(args: {
+  payload: Payload
+  req?: PayloadRequest
+  direction: Direction
+}) {
+  return runGuardedPageEdits({ ...args, tag: 'pricelist-v2-content', plans: PRICELIST_V2_PLANS })
+}
