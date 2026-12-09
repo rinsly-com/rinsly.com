@@ -132,11 +132,13 @@ const COPY = {
 // a design studio, never a subscription tier. Renaming the stored value needs a
 // migration; see FACILITATOR-MIGRATION.md in the repo root.
 const SUBSCRIPTIONS = [
-  { value: 'care', nl: 'Care', en: 'Care', price: '€49 / mnd', priceEn: '€49 / mo', recommended: false },
-  { value: 'beheerd', nl: 'Managed', en: 'Managed', price: '€99 / mnd', priceEn: '€99 / mo', recommended: true },
-  { value: 'partner', nl: 'Growth', en: 'Growth', price: '€249 / mnd', priceEn: '€249 / mo', recommended: false },
-  // C-02: Op maat shows its starting price; "Weet ik nog niet" lets a visitor go on without choosing.
-  { value: 'opmaat', nl: 'Op maat', en: 'Custom', price: 'vanaf €499 / mnd', priceEn: 'from €499 / mo', recommended: false },
+  // Pricelist v2 (Yaron, 9 Dec 2026): One-pager added, Managed (`beheerd`) no longer offered,
+  // Care recommended, Op maat without a price.
+  { value: 'onepager', nl: 'One-pager', en: 'One-pager', price: '€19,95 / mnd', priceEn: '€19.95 / mo', recommended: false },
+  { value: 'care', nl: 'Care', en: 'Care', price: '€39,95 / mnd', priceEn: '€39.95 / mo', recommended: true },
+  { value: 'partner', nl: 'Growth', en: 'Growth', price: '€99,95 / mnd', priceEn: '€99.95 / mo', recommended: false },
+  // C-02: "Weet ik nog niet" lets a visitor go on without choosing. Op maat has no price (v2).
+  { value: 'opmaat', nl: 'Op maat', en: 'Custom', price: '', priceEn: '', recommended: false },
   { value: 'onbekend', nl: 'Weet ik nog niet', en: 'Not sure yet', price: '', priceEn: '', recommended: false },
 ] as const
 
@@ -558,7 +560,9 @@ export function OfferteForm({
                       </span>
                     )}
                   </span>
-                  <span className="text-xs text-muted">{locale === 'nl' ? s.price : s.priceEn}</span>
+                  {(locale === 'nl' ? s.price : s.priceEn) && (
+                    <span className="text-xs text-muted">{locale === 'nl' ? s.price : s.priceEn}</span>
+                  )}
                 </span>
                 <span
                   className={[

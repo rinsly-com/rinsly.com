@@ -9,7 +9,9 @@ import { asJsonObject, asText, readRequestJson } from '../lib/json'
 import { offerteFieldsTooLong, offerteMailSubject, offerteNotificationText } from '../lib/submissionLimits'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const SUBSCRIPTIONS = ['care', 'beheerd', 'partner', 'opmaat', 'onbekend'] as const
+// Pricelist v2 (9 Dec 2026): `onepager` added; `beheerd` (Managed) is no longer
+// accepted for new requests. Old Offertes rows keep it (see Offertes.ts).
+const SUBSCRIPTIONS = ['onepager', 'care', 'partner', 'opmaat', 'onbekend'] as const
 const ADDITIONS = ['localization', 'email', 'design', 'seo', 'content', 'other'] as const
 
 const text = z.unknown().optional().transform((value) => asText(value))
