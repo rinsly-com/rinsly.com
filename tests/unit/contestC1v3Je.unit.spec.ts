@@ -88,13 +88,18 @@ describe('contest C1 v3 je-redo edits on the c1_v3 pages', () => {
     }
   })
 
-  it('does not touch the EN pages', () => {
+  it('EN: only the landing and the terms change, by the one prize-sentence swap; privacy EN is untouched', () => {
     for (const slug of SLUGS) {
       const start = c1v3Doc(slug, 'en')
       const { out, log } = run(slug, 'en', start)
-      expect(log.applied).toEqual([])
-      expect(log.conflicts).toEqual([])
-      expect(sameValue(out, start)).toBe(true)
+      expect(log.conflicts, slug).toEqual([])
+      if (slug === 'prijsvraag-privacy') {
+        expect(log.applied).toEqual([])
+        expect(sameValue(out, start)).toBe(true)
+      } else {
+        expect(log.applied.length, slug).toBe(1)
+        expect(CONTEST_C1V3_JE_SWAPS[slug].en.length, slug).toBe(1)
+      }
     }
   })
 
@@ -147,10 +152,79 @@ describe('seed copy is the je end state', () => {
     expect(strings(nl).filter((s) => s.includes('—'))).toEqual([])
   })
 
-  it('only [datum publicatie] / [publication date] is left as a placeholder', () => {
+  it('has no placeholder left: no [datum publicatie] / [publication date]', () => {
     const all = strings(CONTEST_SEED_COPY).flatMap((s) => s.match(/\[[^\]]+\]/g) ?? [])
     const placeholders = all.filter((s) => /datum|date|OPEN|START|WINNAAR|pakket/i.test(s))
-    expect(new Set(placeholders)).toEqual(new Set(['[datum publicatie]', '[publication date]']))
+    expect(placeholders).toEqual([])
+  })
+})
+
+describe('prize sentence without the euro value (Yaron 9 Dec 2026 21:58, Lawyer prize-text-final)', () => {
+  // Copied character for character from prize-text-final-2026-12-09.md section 1; the find text is
+  // the one as it stands in the c1_v3 output (placeholder instead of the date).
+  const NL_OLD = ", ter waarde van €439,45 excl. btw (lijstprijs jaarabonnement Care op [datum publicatie]), bij een overeenkomst voor 36 maanden. Jaar 2 en 3"
+  const NL_LANDING = ", bij een overeenkomst voor 36 maanden. Een deelnemer die niet wint en uiterlijk 31 mei 2027 bestelt, betaalt voor dat jaar met de deelnemerskorting 70% van de lijstprijs van het jaarabonnement Care; de winnaar betaalt voor dat jaar niets. Jaar 2 en 3"
+  const NL_TERMS = ", bij een overeenkomst voor 36 maanden. Een deelnemer die niet wint en uiterlijk 31 mei 2027 bestelt, betaalt voor dat jaar met de deelnemerskorting 70% van de lijstprijs van het jaarabonnement Care (zie Deelnemerskorting); de winnaar betaalt voor dat jaar niets. Jaar 2 en 3"
+  const EN_OLD = ", worth €439.45 excl. VAT (list price of the yearly Care subscription on [publication date]), under an agreement for 36 months. In years 2 and 3"
+  const EN_LANDING = ", under an agreement for 36 months. A participant who does not win and orders by 31 May 2027 pays, for that year, 70% of the list price of the yearly Care subscription with the participant discount; the winner pays nothing for that year. In years 2 and 3"
+  const EN_TERMS = ", under an agreement for 36 months. A participant who does not win and orders by 31 May 2027 pays, for that year, 70% of the list price of the yearly Care subscription (see Participant discount) with the participant discount; the winner pays nothing for that year. In years 2 and 3"
+  const BANNED = ['€439', '439,45', '439.45', '[datum publicatie]', '[publication date]', '1 januari 2027', '1 January 2027']
+  const pageText = (doc: PageDoc) => strings(doc).join('\n')
+  const occurrences = (haystack: string, needle: string) => haystack.split(needle).length - 1
+  const expected = (slug: JeSlug, l: Locale) =>
+    l === 'nl'
+      ? slug === 'prijsvraag-actievoorwaarden'
+        ? NL_TERMS
+        : NL_LANDING
+      : slug === 'prijsvraag-actievoorwaarden'
+        ? EN_TERMS
+        : EN_LANDING
+  const old = (l: Locale) => (l === 'nl' ? NL_OLD : EN_OLD)
+  const pagesWithPrize: JeSlug[] = ['prijsvraag', 'prijsvraag-actievoorwaarden']
+
+  it('the je swaps hold exactly Lawyer\'s strings', () => {
+    for (const slug of pagesWithPrize)
+      for (const l of LOCALES) {
+        const prize = CONTEST_C1V3_JE_SWAPS[slug][l].filter((x) => x.from === old(l))
+        expect(prize.length, `${slug}.${l}`).toBe(1)
+        expect(prize[0].to, `${slug}.${l}`).toBe(expected(slug, l))
+      }
+  })
+
+  it('the je end state of the pages has the exact new sentence (NL+EN, landing and terms variants), no euro value and no placeholder', () => {
+    for (const slug of pagesWithPrize)
+      for (const l of LOCALES) {
+        const start = c1v3Doc(slug, l)
+        const before = occurrences(pageText(start), old(l))
+        expect(before, `${slug}.${l} start`).toBe(slug === 'prijsvraag' ? 3 : 1)
+        const { out, log } = run(slug, l, start)
+        expect(log.conflicts, `${slug}.${l}`).toEqual([])
+        const text = pageText(out)
+        expect(occurrences(text, expected(slug, l)), `${slug}.${l}`).toBe(before)
+        expect(text.includes(old(l)), `${slug}.${l}`).toBe(false)
+        for (const banned of BANNED) expect(text.includes(banned), `${slug}.${l} ${banned}`).toBe(false)
+      }
+  })
+
+  it('the seed has the exact new sentence (NL+EN, landing and terms variants), no euro value and no placeholder', () => {
+    const seed = (part: unknown) => strings(part).join('\n')
+    expect(occurrences(seed(CONTEST_SEED_COPY.landing.nl), NL_LANDING)).toBe(3)
+    expect(occurrences(seed(CONTEST_SEED_COPY.terms.nl), NL_TERMS)).toBe(1)
+    expect(occurrences(seed(CONTEST_SEED_COPY.landing.en), EN_LANDING)).toBe(3)
+    expect(occurrences(seed(CONTEST_SEED_COPY.terms.en), EN_TERMS)).toBe(1)
+    const all = seed(CONTEST_SEED_COPY)
+    for (const banned of BANNED) expect(all.includes(banned), banned).toBe(false)
+  })
+
+  it('down() restores the c1_v3 pages exactly, in NL and EN', () => {
+    for (const slug of SLUGS)
+      for (const l of LOCALES) {
+        const start = c1v3Doc(slug, l)
+        const up = run(slug, l, start).out
+        const down = run(slug, l, up, 'down')
+        expect(down.log.conflicts, `${slug}.${l}`).toEqual([])
+        expect(sameValue(down.out, start), `${slug}.${l} down`).toBe(true)
+      }
   })
 })
 
@@ -181,7 +255,13 @@ describe('migration 20261209_173000_contest_c1v3_je (fake Payload)', () => {
     const state = pages()
     const { payload, update } = pagesFakePayload(state)
     const report = await runContestC1v3Je({ payload, direction: 'up' })
-    expect(report.written.sort()).toEqual(SLUGS.map((s) => `${s}.nl (draft)`).sort())
+    expect(report.written.sort()).toEqual(
+      [
+        ...SLUGS.map((s) => `${s}.nl (draft)`),
+        'prijsvraag.en (draft)',
+        'prijsvraag-actievoorwaarden.en (draft)',
+      ].sort(),
+    )
     expect(report.skipped).toEqual([])
     for (const call of update.mock.calls) {
       const args = call[0] as { data: { _status?: string } }
@@ -318,6 +398,49 @@ describe('migration 20261209_173000_contest_c1v3_je (fake Payload)', () => {
       const slug = p.slug as JeSlug
       expect(report.written, slug).toContain(`${slug}.nl (draft)`)
       expect(sameValue(p.draft.nl, c1v3Doc(slug, 'nl')), slug).toBe(true)
+    }
+  })
+
+  it('EN prize swap: down() reverts the EN landing and terms drafts when published is the c1_v3 (euro) text, and skips them when published holds the new prize sentence', async () => {
+    const enPages: JeSlug[] = ['prijsvraag', 'prijsvraag-actievoorwaarden']
+    // published = c1_v3 (euro value) -> down reverts the EN drafts
+    {
+      const state = pages()
+      const { payload } = pagesFakePayload(state)
+      await runContestC1v3Je({ payload, direction: 'up' })
+      const report = await runContestC1v3Je({ payload, direction: 'down' })
+      for (const slug of enPages) {
+        const p = must(state.find((x) => x.slug === slug))
+        expect(report.written, slug).toContain(`${slug}.en (draft)`)
+        expect(sameValue(p.draft.en, c1v3Doc(slug, 'en')), slug).toBe(true)
+      }
+    }
+    // published = migrated (new prize sentence), newer draft = migrated + meta.title edit -> down skips
+    {
+      const state = pages()
+      const { payload } = pagesFakePayload(state)
+      await runContestC1v3Je({ payload, direction: 'up' })
+      const before = new Map<string, unknown>()
+      for (const slug of enPages) {
+        const p = must(state.find((x) => x.slug === slug))
+        p.published.en = clone(p.draft.en)
+        const newer = clone(p.draft.en) as PageDoc
+        newer.meta.title = 'Editorial: extra SEO title in a newer draft'
+        p.draft.en = newer
+        before.set(slug, clone(newer))
+      }
+      const report = await runContestC1v3Je({ payload, direction: 'down' })
+      for (const slug of enPages) {
+        const p = must(state.find((x) => x.slug === slug))
+        expect(report.written.some((x) => x.startsWith(`${slug}.en`)), slug).toBe(false)
+        expect(
+          report.skipped.some(
+            (x) => x.startsWith(`${slug}.en`) && x.includes('already holds the migrated text'),
+          ),
+          `${slug}: ${report.skipped.join(' | ')}`,
+        ).toBe(true)
+        expect(sameValue(p.draft.en, before.get(slug)), slug).toBe(true)
+      }
     }
   })
 

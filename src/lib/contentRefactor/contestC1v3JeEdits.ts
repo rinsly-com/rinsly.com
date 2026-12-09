@@ -7,8 +7,17 @@
  * Runs after migration 20261209_150000_contest_c1_v3, so the `from` of every swap is the text
  * that migration writes (its published new/to/answer text). The match strings of c1_v3 itself are
  * not changed. Each swap is guarded by its exact current text and an exact count: a page whose
- * text differs is skipped as a whole and logged. Only NL pages change; EN is empty.
- * Tone only: no other word changes. The one placeholder left in public text is [datum publicatie].
+ * text differs is skipped as a whole and logged.
+ *
+ * Prize sentence (Yaron 9 Dec 2026 21:58: "drop the euro value from the pages"): the last swap of
+ * the landing and of the terms, in NL and in EN, replaces the euro prize value and the
+ * publication-date placeholder with Lawyer's final text
+ * (/workspace/legal/contest-woerden/v3-2026-12-09/prize-text-final-2026-12-09.md, sections 1 and 6).
+ * The landing uses the standard variant, the terms the AV variant ("(zie Deelnemerskorting)" /
+ * "(see Participant discount)"). EN now changes too (only this prize swap). The find text is the
+ * text as it stands in the c1_v3 output, with the placeholder instead of the date in Lawyer's file.
+ * The prize swap ends with "Jaar 2 en 3" / "In years 2 and 3", which the je swaps that follow it in
+ * the same sentence leave as they are, so the order of the swaps does not matter.
  */
 import type { Swap } from './textSwaps'
 
@@ -251,9 +260,20 @@ export const CONTEST_C1V3_JE_SWAPS: Record<JeSlug, Record<'nl' | 'en', readonly 
         "from": "U mag toelichten waarom deze huidige website in aanmerking komt, bijvoorbeeld op uitstraling, vindbaarheid (SEO), snelheid, kwaliteit/techniek of verhaal.",
         "to": "Je mag toelichten waarom deze huidige website in aanmerking komt, bijvoorbeeld op uitstraling, vindbaarheid (SEO), snelheid, kwaliteit/techniek of verhaal.",
         "count": 1
+      },
+      {
+        "from": ", ter waarde van €439,45 excl. btw (lijstprijs jaarabonnement Care op [datum publicatie]), bij een overeenkomst voor 36 maanden. Jaar 2 en 3",
+        "to": ", bij een overeenkomst voor 36 maanden. Een deelnemer die niet wint en uiterlijk 31 mei 2027 bestelt, betaalt voor dat jaar met de deelnemerskorting 70% van de lijstprijs van het jaarabonnement Care; de winnaar betaalt voor dat jaar niets. Jaar 2 en 3",
+        "count": 3
       }
     ],
-    "en": []
+    "en": [
+      {
+        "from": ", worth €439.45 excl. VAT (list price of the yearly Care subscription on [publication date]), under an agreement for 36 months. In years 2 and 3",
+        "to": ", under an agreement for 36 months. A participant who does not win and orders by 31 May 2027 pays, for that year, 70% of the list price of the yearly Care subscription with the participant discount; the winner pays nothing for that year. In years 2 and 3",
+        "count": 3
+      }
+    ]
   },
   "prijsvraag-actievoorwaarden": {
     "nl": [
@@ -386,9 +406,20 @@ export const CONTEST_C1V3_JE_SWAPS: Record<JeSlug, Record<'nl' | 'en', readonly 
         "from": "“Ouderwetst” gaat over hoe de website eruitziet, niet over uw bedrijf of over u.",
         "to": "“Ouderwetst” gaat over hoe de website eruitziet, niet over je bedrijf of over jou.",
         "count": 1
+      },
+      {
+        "from": ", ter waarde van €439,45 excl. btw (lijstprijs jaarabonnement Care op [datum publicatie]), bij een overeenkomst voor 36 maanden. Jaar 2 en 3",
+        "to": ", bij een overeenkomst voor 36 maanden. Een deelnemer die niet wint en uiterlijk 31 mei 2027 bestelt, betaalt voor dat jaar met de deelnemerskorting 70% van de lijstprijs van het jaarabonnement Care (zie Deelnemerskorting); de winnaar betaalt voor dat jaar niets. Jaar 2 en 3",
+        "count": 1
       }
     ],
-    "en": []
+    "en": [
+      {
+        "from": ", worth €439.45 excl. VAT (list price of the yearly Care subscription on [publication date]), under an agreement for 36 months. In years 2 and 3",
+        "to": ", under an agreement for 36 months. A participant who does not win and orders by 31 May 2027 pays, for that year, 70% of the list price of the yearly Care subscription (see Participant discount) with the participant discount; the winner pays nothing for that year. In years 2 and 3",
+        "count": 1
+      }
+    ]
   },
   "prijsvraag-privacy": {
     "nl": [
