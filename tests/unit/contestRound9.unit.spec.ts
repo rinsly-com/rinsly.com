@@ -199,7 +199,7 @@ describe('no published landing page: fail closed (same answer as entries off)', 
 
 describe('no [PLACEHOLDER] string can reach a real mail', () => {
   it('the code defaults are real, neutral and placeholder-free, per locale', () => {
-    expect(CONTEST_MAIL_DEFAULT_SUBJECT).toEqual({ nl: 'Bevestig uw inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’', en: 'Confirm your entry for the ‘Most old-fashioned business website’ contest' })
+    expect(CONTEST_MAIL_DEFAULT_SUBJECT).toEqual({ nl: 'Bevestig je inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’', en: 'Confirm your entry for the ‘Most old-fashioned business website’ contest' })
     for (const locale of ['nl', 'en'] as const) {
       expect(CONTEST_MAIL_DEFAULT_SUBJECT[locale]).not.toMatch(PLACEHOLDER)
       expect(CONTEST_MAIL_DEFAULT_INTRO[locale]).not.toMatch(PLACEHOLDER)

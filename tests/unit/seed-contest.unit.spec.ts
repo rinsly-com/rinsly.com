@@ -399,7 +399,7 @@ describe('seedContestPages against a fake Payload', () => {
     const nl = CONTEST_SEED_COPY.landing.nl.form
     const en = CONTEST_SEED_COPY.landing.en.form
     expect(nl.verifyEmail.subject).toBe(
-      'Bevestig uw inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’',
+      'Bevestig je inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’',
     )
     expect(en.verifyEmail.subject).toBe(
       "Confirm your entry for the ‘Most old-fashioned business website’ contest",

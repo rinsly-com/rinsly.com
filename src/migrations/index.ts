@@ -24,6 +24,7 @@ import * as migration_20261207_190000_editor_drafts from './20261207_190000_edit
 import * as migration_20261209_130000_contest_prize_care from './20261209_130000_contest_prize_care';
 import * as migration_20261209_140000_pricelist_v2_content from './20261209_140000_pricelist_v2_content';
 import * as migration_20261209_150000_contest_c1_v3 from './20261209_150000_contest_c1_v3';
+import * as migration_20261209_173000_contest_c1v3_je from './20261209_173000_contest_c1v3_je';
 
 export const migrations = [
   {
@@ -155,5 +156,10 @@ export const migrations = [
     up: migration_20261209_150000_contest_c1_v3.up,
     down: migration_20261209_150000_contest_c1_v3.down,
     name: '20261209_150000_contest_c1_v3',
+  },
+  {
+    up: migration_20261209_173000_contest_c1v3_je.up,
+    down: migration_20261209_173000_contest_c1v3_je.down,
+    name: '20261209_173000_contest_c1v3_je',
   },
 ];
