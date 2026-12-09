@@ -579,8 +579,8 @@ body.contest-inverted .contest-lens-clip > main :is(input, textarea) {
   border-color: #000080;
   border-radius: 0;
 }
-body:has(.contest-dated):not(.contest-inverted) > main button,
-body.contest-inverted .contest-lens-clip > main button {
+body:has(.contest-dated):not(.contest-inverted) > main button:not(.contest-lens-switch),
+body.contest-inverted .contest-lens-clip > main button:not(.contest-lens-switch) {
   background-color: #ffe14a;
   color: #001a66;
   border-radius: 0;
@@ -707,6 +707,33 @@ body.contest-inverted .contest-lens-page {
   left: 22px;
   border: 2px solid var(--ink);
   background: var(--accent);
+}
+.contest-lens-switch.contest-lens-switch-docked {
+  position: relative;
+  z-index: auto;
+  left: auto;
+  bottom: auto;
+  flex-shrink: 0;
+}
+.contest-lens-switch-label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+/* The dated skin forces white behind main, also in dark mode where --ink is
+   light. Pin the docked caption like the other dated copy (#001a66). Inside
+   the lens copy the skins are swapped by body.contest-inverted. */
+body:has(.contest-dated):not(.contest-inverted) > main .contest-lens-switch-label,
+body.contest-inverted .contest-lens-clip > main .contest-lens-switch-label {
+  color: #001a66;
+}
+/* Phones: no label on the ring; it sits beside the docked switch (BD-31). */
+@media (max-width: 639.98px) {
+  .contest-lens-ring text {
+    display: none;
+  }
 }
 body.contest-inverted .contest-lens-switch-old {
   left: 22px;

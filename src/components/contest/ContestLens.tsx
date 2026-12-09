@@ -9,7 +9,26 @@ import { useLayoutEffect } from 'react'
  * A switch grows that blob across the screen, then opens a new one with the
  * skins swapped: Rinsly everywhere, the 2000s site inside the blob.
  * Clicks pass through the blob. The effect leaves with this component.
+ *
+ * Phones (< 640px, BD-31): the blob only shows while a finger is down and
+ * during a switch, so at rest no ring or label lies across the mockups or the
+ * eligibility text. The ring carries no label there; the switch button and
+ * its label sit in a reserved slot in the hero (`data-contest-switch-slot`),
+ * in the page flow, instead of floating over the text.
+ * The copy of the page moves with a transform, not `top`, so following the
+ * scroll is not counted as a layout shift (CLS).
  */
+/** Below this width (px) the phone layout applies (Tailwind `sm`). */
+export const SMALL_SCREEN = 640
+
+/**
+ * Ring and switch label. Lawyer GO 9 Dec 2026 13:33 (Marketeer's M1): phones
+ * have no double-click, so the label names both.
+ */
+export function switchLabel(lang: string): string {
+  return lang.toLowerCase().startsWith('en') ? 'Tap or double-click to switch' : 'Tik of dubbelklik om te wisselen'
+}
+
 export function ContestLens() {
   useLayoutEffect(() => {
     const main = document.querySelector('body > main')
@@ -22,6 +41,8 @@ export function ContestLens() {
     if (!holeByClip && !window.CSS?.supports?.('mask-image', 'radial-gradient(circle, black, transparent)')) return
 
     const motionOk = window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+    const small = () => window.innerWidth < SMALL_SCREEN
+    const switchText = switchLabel(document.documentElement.lang)
 
     const page = document.createElement('div')
     page.className = 'contest-lens-reveal contest-lens-page'
@@ -60,9 +81,7 @@ export function ContestLens() {
     label.setAttribute('dy', '-10')
     textPath.setAttribute('href', '#contest-lens-ring-path')
     textPath.setAttribute('startOffset', '18')
-    textPath.textContent = document.documentElement.lang.toLowerCase().startsWith('en')
-      ? 'Double click - to switch'
-      : 'Dubbelklik - om te wisselen'
+    textPath.textContent = switchText
     label.appendChild(textPath)
     ring.appendChild(ringPath)
     ring.appendChild(label)
@@ -82,7 +101,8 @@ export function ContestLens() {
     let maskFlip = 0
     const paintHole = (d: string) => {
       if (holeByClip) {
-        const clip = `path('${d}')`
+        // An empty path() is invalid CSS and would drop the clip (whole copy shown).
+        const clip = d ? `path('${d}')` : 'polygon(0 0, 0 0, 0 0)'
         for (const el of [page, head]) {
           el.style.clipPath = clip
           el.style.setProperty('-webkit-clip-path', clip)
@@ -120,6 +140,10 @@ export function ContestLens() {
     let paintQueued = false
     let queued = false
     let alive = true
+    let fingerDown = false
+    // 0..1: how much of the blob shows at rest. Always 1 on wide screens.
+    let presence = small() ? 0 : 1
+    const presenceTarget = () => (!small() || fingerDown || play !== 'idle' ? 1 : 0)
 
     const parkOnCta = () => {
       const cta = main.querySelector('.contest-cta')
@@ -136,11 +160,14 @@ export function ContestLens() {
 
     const shownRadius = () => {
       const base = baseRadius()
-      if (play === 'idle') return base
+      if (play === 'idle') return base * presence
       const eased = smoother(playT)
       if (play === 'reveal') return Math.max(18, base * eased)
       const cover = Math.max(window.innerWidth, window.innerHeight) / 0.82
-      return base + (cover - base) * eased
+      // Phones hide the blob at rest (presence 0). Start the cover from what is
+      // on screen, so a swap grows out of nothing instead of popping in at base.
+      const start = base * presence
+      return start + (cover - start) * eased
     }
 
     const smoother = (u: number) => {
@@ -250,9 +277,10 @@ export function ContestLens() {
       mask.setAttribute('width', String(boxW + 160))
       mask.setAttribute('height', String(boxH + 160))
 
+      if (!motionOk) presence = presenceTarget()
       const radius = shownRadius()
       const live = play === 'idle'
-      const d = blobPath(ox, oy, radius, wobbleTime, live ? sx : 0, live ? sy : 0)
+      const d = radius < 2 ? '' : blobPath(ox, oy, radius, wobbleTime, live ? sx : 0, live ? sy : 0)
       maskPath.setAttribute('d', d)
       ringPath.setAttribute('d', d)
       paintHole(d)
@@ -260,11 +288,14 @@ export function ContestLens() {
       const clone = pageClip.firstElementChild
       if (clone instanceof HTMLElement) {
         clone.style.position = 'absolute'
-        clone.style.left = `${mainBox.left}px`
+        clone.style.left = '0px'
+        clone.style.top = '0px'
         clone.style.width = `${mainBox.width}px`
         clone.style.right = 'auto'
         clone.style.margin = '0'
-        clone.style.top = `${mainBox.top}px`
+        // A transform is not a layout shift; moving `top` on every scroll
+        // frame was (contest NL 390px CLS 0.16 in Marketeer's review).
+        clone.style.transform = `translate3d(${mainBox.left}px, ${mainBox.top}px, 0)`
         clone.style.background = inverted ? '' : 'var(--paper)'
       }
     }
@@ -389,7 +420,25 @@ export function ContestLens() {
     newSwatch.className = 'contest-lens-switch-new'
     switcher.appendChild(oldSwatch)
     switcher.appendChild(newSwatch)
-    document.body.appendChild(switcher)
+    const caption = document.createElement('span')
+    caption.className = 'contest-lens-switch-label'
+    caption.textContent = switchText
+    const slot = main.querySelector('[data-contest-switch-slot]')
+    // Phones: the button and its label go in the hero slot (fixed height, so
+    // no shift). Wide screens: the button floats bottom-left as before.
+    const dock = () => {
+      if (small() && slot instanceof HTMLElement) {
+        if (switcher.parentElement === slot) return
+        switcher.classList.add('contest-lens-switch-docked')
+        slot.appendChild(switcher)
+        slot.appendChild(caption)
+      } else if (switcher.parentElement !== document.body) {
+        switcher.classList.remove('contest-lens-switch-docked')
+        caption.remove()
+        document.body.appendChild(switcher)
+      }
+    }
+    dock()
 
     const beginSwap = () => {
       if (play !== 'idle') return
@@ -418,6 +467,9 @@ export function ContestLens() {
         if (motionOk) {
           const dt = lastPaint ? Math.min(2.2, (now - lastPaint) / 16.67) : 1
           lastPaint = now
+          const aim = presenceTarget()
+          presence += (aim - presence) * Math.min(1, 0.2 * dt)
+          if (Math.abs(aim - presence) < 0.01) presence = aim
           if (now - pointerAt < 1500) {
             vx = pointerX
             vy = pointerY
@@ -493,10 +545,12 @@ export function ContestLens() {
     const onPointerMove = (event: PointerEvent) => trackPointer(event)
     const onPointerDown = (event: PointerEvent) => {
       pointerHeld = true
+      fingerDown = event.pointerType !== 'mouse'
       trackPointer(event)
     }
     const endPointer = (event: PointerEvent) => {
       pointerHeld = false
+      fingerDown = false
       trackPointer(event)
     }
     const onPointerUp = (event: PointerEvent) => {
@@ -525,6 +579,10 @@ export function ContestLens() {
       event.preventDefault()
       event.stopPropagation()
       beginSwap()
+    }
+    const onResize = () => {
+      dock()
+      onScroll()
     }
     const onScroll = () => {
       if (waiting) {
@@ -634,7 +692,7 @@ export function ContestLens() {
     window.addEventListener('pointercancel', endPointer, { passive: true })
     window.addEventListener('dblclick', onDouble)
     window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
+    window.addEventListener('resize', onResize)
     document.addEventListener('focusin', onFocus)
     document.addEventListener('selectionchange', mirrorSelection)
     switcher.addEventListener('click', onSwitch)
@@ -652,11 +710,12 @@ export function ContestLens() {
       window.removeEventListener('pointercancel', endPointer)
       window.removeEventListener('dblclick', onDouble)
       window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
+      window.removeEventListener('resize', onResize)
       document.removeEventListener('focusin', onFocus)
       document.removeEventListener('selectionchange', mirrorSelection)
       CSS.highlights?.delete('contest-lens-selection')
       switcher.remove()
+      caption.remove()
       document.body.classList.remove('contest-inverted')
       page.remove()
       head.remove()

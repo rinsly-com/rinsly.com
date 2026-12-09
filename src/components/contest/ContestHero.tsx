@@ -101,6 +101,9 @@ export function ContestHero({ block, locale }: { block: HeroBlock; locale: Local
             <p className="text-[15px] leading-relaxed text-muted lg:col-span-2 lg:row-start-3">{rest}</p>
           )}
         </div>
+        {/* Phones: ContestLens puts the style switch and its label here, in the
+            page flow, so nothing floats over the text. Fixed height: no shift. */}
+        <div data-contest-switch-slot className="mt-6 flex h-12 items-center gap-3 sm:hidden" />
         <ContestJump />
       </Section>
     </div>
