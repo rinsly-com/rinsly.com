@@ -331,7 +331,7 @@ describe('migration 20261209_150000_contest_c1_v3 (fake Payload)', () => {
     newer.meta.title = 'Redactie: extra SEO-titel in een nieuwer concept'
     terms.draft.nl = newer
     const draftOnly = new EditLog()
-    plan('prijsvraag-actievoorwaarden', 'nl').edit(newer, 'down', draftOnly)
+    plan('prijsvraag-actievoorwaarden', 'nl').edit(newer as unknown as PageDoc, 'down', draftOnly)
     expect(draftOnly.conflicts).toEqual([])
     expect(draftOnly.applied.length).toBeGreaterThan(0)
 
