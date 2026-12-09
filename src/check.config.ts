@@ -27,7 +27,8 @@ export const checkConfig: CheckConfig = {
   email: 'contact@rinsly.com',
   /**
    * Transparent price indication shown on the scorecard page. Kept in line
-   * with the public pricing section (build from €2,500; Care from €49/mo).
+   * with the public pricing section (build from €2,500; One-pager from €19,95/mo,
+   * pricelist v2, 9 Dec 2026; Lawyer's from-price wording).
    * TODO(yaron): confirm wording/amounts for this funnel (handoff §6.3).
    */
   pricing: {
@@ -35,7 +36,7 @@ export const checkConfig: CheckConfig = {
     lines: [
       'Kiest u een hostingabonnement met een minimumlooptijd van 36 maanden? Dan rekenen we geen bouwkosten voor een bedrijfs- of brochuresite binnen de pakketgrenzen. Stopt u binnen die 36 maanden, dan geldt artikel 9 van de algemene voorwaarden: afkoop, of u betaalt de resterende maanden en behoudt de website. Alleen voor zakelijke opdrachtgevers.',
       'Liever niet vastzitten? Dan bouwen we vanaf €2.500 eenmalig (desgewenst in overleg gespreid over het eerste jaar) en kunt u maandelijks opzeggen.',
-      'Het beheer is vanaf €49 per maand, alles inbegrepen: hosting, beveiliging, updates en dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up).',
+      'Het beheer: One-pager (website van één pagina) vanaf €19,95 per maand, excl. btw. Alles inbegrepen: hosting, beveiliging, updates en dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up).',
     ],
     note: 'Zakelijke tarieven, excl. 21% btw. Bij beëindiging krijgt u de gegevens, de website en de broncode mee, mits openstaande facturen zijn betaald (art. 10 algemene voorwaarden).',
   },
