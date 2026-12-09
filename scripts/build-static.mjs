@@ -15,10 +15,11 @@ import { z } from 'zod'
 import { staticContentSecurityPolicy } from './staticCsp.mjs'
 import {
   assertNoContestStaticOutput,
+  contestPageFlagOn,
   contestStaticExcludeDirs,
   restoreStaticBackup,
 } from './contestStaticExclude.mjs'
-import { staticRedirectLines } from './staticRedirects.mjs'
+import { contestSwapRedirectLines, staticRedirectLines } from './staticRedirects.mjs'
 
 const env = z
   .object({
@@ -229,7 +230,10 @@ if (existsSync(path.join(root, '.next-static'))) {
 // (mirrors next.config.ts's dynamic-server redirects). See staticRedirects.mjs.
 writeFileSync(
   path.join(root, 'out', '_redirects'),
-  staticRedirectLines(DEFAULT_LOCALE, LOCALES).join('\n'),
+  [
+    ...contestSwapRedirectLines(contestPageFlagOn()),
+    ...staticRedirectLines(DEFAULT_LOCALE, LOCALES),
+  ].join('\n'),
 )
 
 // Security AND caching headers for every static response (Workers Static Assets

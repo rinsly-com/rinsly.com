@@ -50,6 +50,38 @@ export function isContestWoerdenSlug(slug: string | null | undefined): boolean {
   return typeof slug === 'string' && CONTEST_WOERDEN_SLUGS.includes(slug)
 }
 
+/**
+ * BD-31 C4. site-core's header language switch swaps only the locale segment
+ * ("/nl/diensten" → "/en/diensten"), so the NL contest page linked to
+ * /en/prijsvraag and the EN page to /nl/contest, both 404. Each pair maps the
+ * other locale's path under this locale to this locale's real path. Confirm
+ * paths mirror CONTEST_CONFIRM in src/lib/contestVerify.ts (a test keeps
+ * them equal). Used by src/middleware.ts (accp) and, as plain lines, by
+ * scripts/staticRedirects.mjs (prod static export, only when the contest
+ * pages are in the export).
+ */
+export const CONTEST_LOCALE_SWAP_REDIRECTS: readonly (readonly [from: string, to: string])[] =
+  (() => {
+    const pairs: Record<string, Record<ContestLocale, string>> = {
+      ...Object.fromEntries(
+        Object.entries(CONTEST_PAGES).map(([kind, page]) => [kind, page.paths]),
+      ),
+      confirm: { nl: 'prijsvraag/bevestigen', en: 'contest/confirm' },
+    }
+    const out: [string, string][] = []
+    for (const paths of Object.values(pairs)) {
+      out.push([`/en/${paths.nl}`, `/en/${paths.en}`])
+      out.push([`/nl/${paths.en}`, `/nl/${paths.nl}`])
+    }
+    return out
+  })()
+
+/** Real contest path for a language-switch path that would 404, else null. Ignores one trailing slash. */
+export function contestLocaleSwapRedirect(pathname: string): string | null {
+  const clean = pathname.length > 1 ? pathname.replace(/\/$/, '') : pathname
+  return CONTEST_LOCALE_SWAP_REDIRECTS.find(([from]) => from === clean)?.[1] ?? null
+}
+
 /** `/nl/prijsvraag`, `/en/contest/terms`, … */
 export function contestPath(kind: ContestPageKind, locale: ContestLocale): string {
   return `/${locale}/${CONTEST_PAGES[kind].paths[locale]}`
