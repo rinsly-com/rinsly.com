@@ -28,7 +28,7 @@ function hrefFor(item: Item): string | undefined {
 
 export function Contact({ header, items, buttons, locale, kvkCollectionEnabled = false }: Props) {
   return (
-    <Section className="py-16 sm:py-20">
+    <Section className="py-block-lg">
       <div className="grid gap-10 lg:grid-cols-2">
         <div className="flex flex-col gap-6">
           <SectionHeading header={header} />

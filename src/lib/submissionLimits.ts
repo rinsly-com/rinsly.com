@@ -7,10 +7,13 @@ export const SHORT_TEXT_MAX = 200
 export const FREE_TEXT_MAX = 4000
 
 /**
- * C0 controls, DEL, NEL (U+0085), and the Unicode line/paragraph separators.
- * Stripping these keeps a value on one mail-header line.
+ * C0 controls, DEL, NEL (U+0085), the Unicode line/paragraph separators, and
+ * every invisible format character (`\p{Cf}`: bidi overrides and isolates,
+ * zero-width space/joiners, word joiner, BOM, soft hyphen, tag characters).
+ * Stripping these keeps a value on one mail-header line and stops a value from
+ * reordering or hiding the text around it (Security round 6, NEW-L2).
  */
-const CONTROL_CHARS = /[\u0000-\u001F\u007F\u0085\u2028\u2029]/gu
+const CONTROL_CHARS = /[\u0000-\u001F\u007F\u0085\u2028\u2029\p{Cf}\u061C\u180E]/gu
 
 export function stripControlChars(value: string): string {
   return value.replace(CONTROL_CHARS, '')

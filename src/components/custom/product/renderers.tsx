@@ -23,8 +23,8 @@ const as = <T,>(block: unknown): T => block as T
  *
  * No `'use client'` here on purpose: this is a plain module, so each side
  * bundles its own copy of these functions (functions cannot cross the
- * server/client boundary). The components are plain, synchronous and
- * hook-free, so they render in both. One list means a new product block
+ * server/client boundary). Interactive blocks (`LadderSteps`, `PricingCards`)
+ * are client components imported from here. One list means a new product block
  * cannot render on the site and be missing from live preview again.
  */
 export const productRenderers: Record<string, BlockRenderer> = {

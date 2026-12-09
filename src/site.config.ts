@@ -36,4 +36,7 @@ export const siteConfig = {
     defaultLocale: 'nl',
     og: { nl: 'nl_NL', en: 'en_GB' } as Record<string, string>,
   },
+  // v2 editor (site-core 0.40+). Exactly `true` loads it. Off until we
+  // turn it back on. There is no env twin.
+  aiEditor: false,
 } as const

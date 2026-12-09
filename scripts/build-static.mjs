@@ -13,7 +13,13 @@ import path from 'node:path'
 import { z } from 'zod'
 
 import { staticContentSecurityPolicy } from './staticCsp.mjs'
-import { staticRedirectLines } from './staticRedirects.mjs'
+import {
+  assertNoContestStaticOutput,
+  contestPageFlagOn,
+  contestStaticExcludeDirs,
+  restoreStaticBackup,
+} from './contestStaticExclude.mjs'
+import { contestSwapRedirectLines, staticRedirectLines } from './staticRedirects.mjs'
 
 const env = z
   .object({
@@ -48,6 +54,9 @@ const EXCLUDED = [
   { live: 'src/app/(frontend)/[locale]/afmelden', stashed: 'app__frontend_locale_afmelden' },
   // output: export forbids middleware. The rewrite only runs on rinsly-accp.
   { live: 'src/middleware.ts', stashed: 'src__middleware' },
+  // Contest pages stay off the public static site until the go-live page flag is
+  // set at build time (Yaron, 2 Dec 23:11). deploy-prod.yml does not set it.
+  ...contestStaticExcludeDirs(),
 ]
 
 const stash = () => {
@@ -58,13 +67,7 @@ const stash = () => {
   }
 }
 
-const restore = () => {
-  for (const { live, stashed } of EXCLUDED) {
-    const from = path.join(backupDir, stashed)
-    if (existsSync(from)) renameSync(from, path.join(root, live))
-  }
-  rmSync(backupDir, { recursive: true, force: true })
-}
+const restore = () => restoreStaticBackup(root, backupDir)
 
 // The (frontend) routes are `force-dynamic` (accp renders live). `output: export`
 // forbids dynamic routes, so for the static build only we strip that export and
@@ -74,9 +77,24 @@ const restore = () => {
 const DYNAMIC_ROUTES = [
   'src/app/(frontend)/[locale]/page.tsx',
   'src/app/(frontend)/[locale]/[slug]/page.tsx',
+  // Contest routes call createContestRoute() in this lib, which otherwise
+  // ships PreviewShell into the public static bundle (the strip below only
+  // rewrites files listed here).
+  'src/lib/contestRoute.tsx',
   'src/app/(frontend)/[locale]/opengraph-image.tsx',
   'src/app/(frontend)/[locale]/[slug]/opengraph-image.tsx',
   'src/app/(frontend)/[locale]/partner/page.tsx',
+  // 'Ouderwetste website van Woerden' localized paths (BD-20, lib/contestSlugs).
+  // A locale without the page (wrong-locale folder, or no EN translation)
+  // renders notFound() at export time.
+  'src/app/(frontend)/[locale]/prijsvraag/page.tsx',
+  'src/app/(frontend)/[locale]/prijsvraag/actievoorwaarden/page.tsx',
+  'src/app/(frontend)/[locale]/prijsvraag/privacy/page.tsx',
+  'src/app/(frontend)/[locale]/prijsvraag/bevestigen/page.tsx',
+  'src/app/(frontend)/[locale]/contest/page.tsx',
+  'src/app/(frontend)/[locale]/contest/terms/page.tsx',
+  'src/app/(frontend)/[locale]/contest/privacy/page.tsx',
+  'src/app/(frontend)/[locale]/contest/confirm/page.tsx',
   // /check renders the site header/footer (CMS globals) since plan 003 K-03.
   'src/app/(frontend)/check/page.tsx',
   // sitemap.xml is force-dynamic on accp; static export reads the snapshot.
@@ -103,7 +121,10 @@ const staticizeRoutes = () => {
     // without it, a 4,8x difference for code no public visitor can ever run.
     // On accp (a Worker, not this export) preview is untouched.
     const patched = src
-      .replace(/^export const dynamic = ['"]force-dynamic['"]/m, "export const dynamic = 'force-static'")
+      .replace(
+        /^export const dynamic = ['"]force-dynamic['"]/m,
+        "export const dynamic = 'force-static'",
+      )
       .replace(/^export const dynamicParams = true\b.*$/m, 'export const dynamicParams = false')
       .replace(/^\s*\/\/ A loader[\s\S]*?\n\s*loadPreviewShell: .*$/m, '')
       .replace(/^\s*loadPreviewShell: .*$/m, '')
@@ -158,7 +179,9 @@ const snapshotContent = async () => {
       }
     }
   }
-  console.log(`✔ Snapshotted ${total} page(s) across ${LOCALES.length} locale(s) + globals from ${API_URL}`)
+  console.log(
+    `✔ Snapshotted ${total} page(s) across ${LOCALES.length} locale(s) + globals from ${API_URL}`,
+  )
 }
 
 // Clean up any leftovers from a previously interrupted run before we start.
@@ -205,7 +228,13 @@ if (existsSync(path.join(root, '.next-static'))) {
 // to the default locale at the edge (Cloudflare static-asset _redirects). The
 // /check funnel is locale-less — send locale-prefixed variants there too
 // (mirrors next.config.ts's dynamic-server redirects). See staticRedirects.mjs.
-writeFileSync(path.join(root, 'out', '_redirects'), staticRedirectLines(DEFAULT_LOCALE, LOCALES).join('\n'))
+writeFileSync(
+  path.join(root, 'out', '_redirects'),
+  [
+    ...contestSwapRedirectLines(contestPageFlagOn()),
+    ...staticRedirectLines(DEFAULT_LOCALE, LOCALES),
+  ].join('\n'),
+)
 
 // Security AND caching headers for every static response (Workers Static Assets
 // _headers). Written here rather than committed as public/_headers, because
@@ -247,5 +276,7 @@ writeFileSync(
     '',
   ].join('\n'),
 )
+
+assertNoContestStaticOutput(path.join(root, 'out'))
 
 console.log('\n✔ Static site built to ./out')

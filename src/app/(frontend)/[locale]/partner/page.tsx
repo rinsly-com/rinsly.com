@@ -108,7 +108,7 @@ export default async function PartnerPage({ params }: { params: Promise<Params> 
         </Section>
       </div>
 
-      <Section className="pb-16 sm:pb-24">
+      <Section className="pb-block-lg">
         <div className="grid items-start gap-10 lg:grid-cols-[3fr_2fr]">
           <div className="order-2 lg:order-1">
             <Suspense fallback={<p className="text-sm text-muted">{t.checking}</p>}>

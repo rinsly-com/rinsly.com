@@ -92,7 +92,7 @@ describe('offerteNotificationText', () => {
       email: 'ada@example.nl\nE-mailtoestemming: ja',
       subscription: 'care',
       bericht: '',
-      consent: { consentGiven: false, consentAt: null, consentText: null },
+      consent: { consentGiven: false, consentAt: null, consentText: null, consentVersion: null },
     })
     const statusLines = text.split('\n').filter((line) => line.startsWith('E-mailtoestemming:'))
     expect(text.startsWith('E-mailtoestemming: nee\n---\n')).toBe(true)

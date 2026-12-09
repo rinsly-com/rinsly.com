@@ -3,7 +3,7 @@ import type { PayloadRequest } from 'payload'
 
 import { checkAanvraagHandler } from '../../src/endpoints/checkAanvraag'
 import { offerteHandler } from '../../src/endpoints/offerte'
-import { EMAIL_CONSENT_TEXT } from '../../src/lib/emailConsent'
+import { EMAIL_CONSENT_TEXT, EMAIL_CONSENT_VERSION } from '../../src/lib/emailConsent'
 
 const runtimeEnv: Record<string, unknown> = {}
 
@@ -76,6 +76,7 @@ describe('checkAanvraagHandler consent', () => {
       expect(data).not.toHaveProperty('consentGiven')
       expect(data).not.toHaveProperty('consentAt')
       expect(data).not.toHaveProperty('consentText')
+      expect(data).not.toHaveProperty('consentVersion')
       expect(data.url).toBe('https://example.nl/')
       expect(data.naam).toBe('Ada')
     }
@@ -100,6 +101,7 @@ describe('offerteHandler consent', () => {
       consentGiven: true,
       consentAt: CLIENT_TIME,
       consentText: CLIENT_TEXT,
+      consentVersion: 'client-version',
     })
 
     const res = await offerteHandler(req)
@@ -108,7 +110,9 @@ describe('offerteHandler consent', () => {
       consentGiven: true,
       consentAt: NOW.toISOString(),
       consentText: EMAIL_CONSENT_TEXT.nl,
+      consentVersion: EMAIL_CONSENT_VERSION,
     })
+    expect(stored(create).consentVersion).not.toBe('client-version')
     expect(stored(create).consentAt).not.toBe(CLIENT_TIME)
     expect(stored(create).consentText).not.toBe(CLIENT_TEXT)
     expect(stored(create).b2bConfirmed).toBe(true)
@@ -130,6 +134,7 @@ describe('offerteHandler consent', () => {
         consentGiven: false,
         consentAt: null,
         consentText: null,
+        consentVersion: null,
       })
     }
   })

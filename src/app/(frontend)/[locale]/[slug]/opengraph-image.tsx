@@ -5,6 +5,7 @@ import { createOgImage } from '@rinsly-com/site-core/app'
 import { getPayload } from 'payload'
 
 import { excludeHiddenCasesParams, isCasesPublicRouteHidden } from '@/lib/casesPagePublicRoute'
+import { isContestWoerdenSlug } from '@/lib/contestSlugs'
 import { siteConfig } from '@/site.config'
 
 const loadPayload = () => getPayload({ config })
@@ -25,12 +26,13 @@ export const contentType = og.contentType
 export const alt = og.alt
 
 export const generateStaticParams = async () => {
-  const params = await og.generateStaticParams()
+  // Contest documents are not served on /{locale}/{cmsSlug} (BD-20).
+  const params = (await og.generateStaticParams()).filter((p) => !isContestWoerdenSlug(p.slug))
   return excludeHiddenCasesParams(params, loadPayload)
 }
 
 export default async function Image(props: Parameters<typeof og.Image>[0]) {
   const { slug } = await props.params
-  if (typeof slug !== 'string' || (await isCasesPublicRouteHidden(slug, loadPayload))) notFound()
+  if (typeof slug !== 'string' || isContestWoerdenSlug(slug) || (await isCasesPublicRouteHidden(slug, loadPayload))) notFound()
   return og.Image(props)
 }

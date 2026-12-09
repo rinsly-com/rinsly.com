@@ -35,8 +35,13 @@ export const Offertes: CollectionConfig = {
       label: { en: 'Subscription', nl: 'Abonnement' },
       type: 'select',
       options: [
+        // Pricelist v2 (9 Dec 2026). The column is plain text (no CHECK constraint, see the
+        // drizzle snapshot), so a new option needs no SQL migration.
+        { label: { en: 'One-pager', nl: 'One-pager' }, value: 'onepager' },
         { label: { en: 'Care', nl: 'Care' }, value: 'care' },
-        { label: { en: 'Managed', nl: 'Managed' }, value: 'beheerd' },
+        // Managed is discontinued: the form and /api/offerte no longer offer it. The option
+        // stays so requests stored before v2 still validate and show a label in the admin.
+        { label: { en: 'Managed (discontinued)', nl: 'Managed (vervallen)' }, value: 'beheerd' },
         // Label only — the stored value stays `partner` until the enum migration
         // (see FACILITATOR-MIGRATION.md). "Partner" now means a design studio.
         { label: { en: 'Growth', nl: 'Growth' }, value: 'partner' },

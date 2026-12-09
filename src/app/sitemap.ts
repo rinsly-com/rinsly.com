@@ -1,9 +1,16 @@
 import type { MetadataRoute } from 'next'
 import config from '@payload-config'
 
-import { getRenderablePages } from '@rinsly-com/site-core/lib/pages'
+import { getPageBySlug, getRenderablePages } from '@rinsly-com/site-core/lib/pages'
 import { absoluteUrl } from '@rinsly-com/site-core/lib/siteUrl'
-import { lastModifiedBySlug, slugsForSitemapFromPages } from '@/lib/sitemapSlugs'
+import { CONTEST_PAGES, hasOwnLocaleLayout, type ContestPageKind } from '@/lib/contestSlugs'
+import { contestFlagOn, CONTEST_WOERDEN_PAGE_FLAG } from '@/lib/contestWoerden'
+import { readServerEnv } from '@/lib/env'
+import {
+  contestSitemapPaths,
+  lastModifiedBySlug,
+  slugsForSitemapFromPages,
+} from '@/lib/sitemapSlugs'
 import { siteConfig } from '@/site.config'
 
 export const dynamic = 'force-dynamic'
@@ -40,6 +47,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         alternates: { languages },
       })
     }
+  }
+  const pageFlagOn = contestFlagOn(CONTEST_WOERDEN_PAGE_FLAG, readServerEnv())
+  const enKinds = new Set<ContestPageKind>()
+  if (pageFlagOn) {
+    for (const kind of Object.keys(CONTEST_PAGES) as ContestPageKind[]) {
+      const cmsSlug = CONTEST_PAGES[kind].cmsSlug
+      const [en, nl] = await Promise.all([
+        getPageBySlug(config, cmsSlug, 'en'),
+        getPageBySlug(config, cmsSlug, 'nl'),
+      ])
+      if (hasOwnLocaleLayout(en, nl)) enKinds.add(kind)
+    }
+  }
+  for (const path of contestSitemapPaths({ pageFlagOn, enKinds })) {
+    entries.push({
+      url: absoluteUrl(siteConfig, path),
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    })
   }
   return entries
 }

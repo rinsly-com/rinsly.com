@@ -1,0 +1,675 @@
+{
+  "capturedFrom": "GET https://accp.rinsly.com/api/pages?depth=0&draft=false&locale=nl (public, published), 9 Dec 2026 12:19 Europe/Amsterdam",
+  "id": 6,
+  "slug": "prijzen",
+  "updatedAt": "2026-12-03T18:13:04.551Z",
+  "layout": [
+    {
+      "id": "v5-20261127-nl-prijzen-hero",
+      "eyebrow": "Prijzen",
+      "title": "Prijzen: hosting vanaf €49 per maand",
+      "sub": "Vier pakketten, excl. 21% btw. De bouwkosten en de looptijd staan in de offerte.",
+      "variant": "split",
+      "anchor": null,
+      "blockName": null,
+      "buttons": [
+        {
+          "id": "v5-20261127-nl-prijzen-hero-b1",
+          "label": "Vraag een offerte aan",
+          "variant": "primary",
+          "type": "internal",
+          "page": 9,
+          "url": null,
+          "anchor": null,
+          "newTab": false
+        }
+      ],
+      "blockType": "productHero",
+      "priceChip": {
+        "amount": null,
+        "suffix": null
+      },
+      "showcase": {
+        "kind": "environments",
+        "url": "example.nl",
+        "badge": "Managed · Aanbevolen €99 / mnd, excl. btw",
+        "caption": "Voorbeeldindeling",
+        "showPhone": false,
+        "saveLabel": null,
+        "liveLabel": "Live",
+        "stagingLabel": "Staging"
+      }
+    },
+    {
+      "id": "v5-20261127-nl-prijzen-plans",
+      "eyebrow": null,
+      "title": null,
+      "sharedLine": "Verwerkersovereenkomst (AVG) bij elk pakket · Alleen voor zakelijke opdrachtgevers",
+      "limitsNote": "Over een limiet? Dan melden we dat vooraf en kiest u: bijbetalen per eenheid (€1 per extra GB media, €5 per extra GB database, €2 per extra miljoen requests per maand) of een pakket omhoog.",
+      "anchor": "pakketten",
+      "blockName": null,
+      "plans": [
+        {
+          "id": "v5-20261127-nl-prijzen-plan-1",
+          "title": "Care",
+          "tag": null,
+          "tagline": "Voor sites die wij bouwden",
+          "price": "€49",
+          "period": "/ mnd, excl. btw",
+          "priceNote": "of €539 per jaar (1 maand gratis)",
+          "featured": false,
+          "features": [
+            {
+              "id": "v5-20261127-nl-prijzen-plan-1-f1",
+              "text": "Tot 5 GB media",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-1-f2",
+              "text": "Tot 250 MB database",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-1-f3",
+              "text": "Tot 1 miljoen requests per maand",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-1-f4",
+              "text": "Edge-hosting & SSL",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-1-f5",
+              "text": "Beveiligings- & CMS-updates",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-1-f6",
+              "text": "Eén omgeving per site, aan de edge",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-1-f7",
+              "text": "E-mailondersteuning bij vragen",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-1-f8",
+              "text": "Staging-omgeving",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-1-f9",
+              "text": "Wijzigingen niet inbegrepen",
+              "included": false
+            }
+          ],
+          "button": {
+            "label": "Vraag een offerte aan",
+            "variant": "secondary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        },
+        {
+          "id": "v5-20261127-nl-prijzen-plan-2",
+          "title": "Managed",
+          "tag": "Aanbevolen",
+          "tagline": "Ontzorgd, inclusief 1 uur wijzigingen per maand",
+          "price": "€99",
+          "period": "/ mnd, excl. btw",
+          "priceNote": "of €1.089 per jaar (1 maand gratis)",
+          "featured": true,
+          "features": [
+            {
+              "id": "v5-20261127-nl-prijzen-plan-2-f1",
+              "text": "Tot 25 GB media",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-2-f2",
+              "text": "Tot 1 GB database",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-2-f3",
+              "text": "Tot 5 miljoen requests per maand",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-2-f4",
+              "text": "Alles uit Care",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-2-f5",
+              "text": "Tot 1 uur/mnd wijzigingen",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-2-f6",
+              "text": "Eén vast aanspreekpunt",
+              "included": true
+            }
+          ],
+          "button": {
+            "label": "Vraag een offerte aan",
+            "variant": "primary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        },
+        {
+          "id": "v5-20261127-nl-prijzen-plan-3",
+          "title": "Growth",
+          "tag": null,
+          "tagline": "Voor sites die moeten groeien",
+          "price": "€249",
+          "period": "/ mnd, excl. btw",
+          "priceNote": "of €2.490 per jaar (2 maanden gratis)",
+          "featured": false,
+          "features": [
+            {
+              "id": "v5-20261127-nl-prijzen-plan-3-f1",
+              "text": "Tot 100 GB media",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-3-f2",
+              "text": "Tot 5 GB database",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-3-f3",
+              "text": "Tot 25 miljoen requests per maand",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-3-f4",
+              "text": "Alles uit Managed",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-3-f5",
+              "text": "Tot 4 uur/mnd doorontwikkeling",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-3-f6",
+              "text": "SEO- & performance-optimalisatie",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-3-f7",
+              "text": "Kwartaalreview & roadmap",
+              "included": true
+            }
+          ],
+          "button": {
+            "label": "Vraag een offerte aan",
+            "variant": "secondary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        },
+        {
+          "id": "v5-20261127-nl-prijzen-plan-4",
+          "title": "Op maat",
+          "tag": null,
+          "tagline": "Grotere organisaties",
+          "price": "vanaf €499",
+          "period": "/ mnd, excl. btw",
+          "priceNote": "opslag en verkeer naar volume",
+          "featured": false,
+          "features": [
+            {
+              "id": "v5-20261127-nl-prijzen-plan-4-f1",
+              "text": "Opslag, database en verkeer op maat",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-4-f2",
+              "text": "Alles uit Growth",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-nl-prijzen-plan-4-f3",
+              "text": "SLA met vastgelegde reactietijden, indien overeengekomen",
+              "included": true
+            }
+          ],
+          "button": {
+            "label": "Vraag een offerte aan",
+            "variant": "secondary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        }
+      ],
+      "blockType": "pricingCards"
+    },
+    {
+      "id": "6b087164bb5dd40a0f68b062",
+      "text": "Of betaal de bouw: vanaf €2.500, daarna doorlopend en maandelijks opzegbaar met een opzegtermijn van één maand. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar. Alle prijzen exclusief 21% btw. Een betaalde bouw schaalt met de complexiteit.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "note"
+    },
+    {
+      "id": "v5-20261127-nl-prijzen-showcase",
+      "eyebrow": "Wat de klant betaalt",
+      "title": "Vier pakketten",
+      "sub": "Dit is het abonnement dat de eindklant bij Rinsly afsluit: ook als een partner de site heeft ontworpen.",
+      "layout": "copyLeft",
+      "anchor": "wat-de-klant-betaalt",
+      "blockName": null,
+      "bullets": [],
+      "invoiceRows": [
+        {
+          "id": "v5-20261127-nl-prijzen-row-1",
+          "label": "Care",
+          "amount": "€49"
+        },
+        {
+          "id": "v5-20261127-nl-prijzen-row-2",
+          "label": "Managed",
+          "amount": "€99"
+        },
+        {
+          "id": "v5-20261127-nl-prijzen-row-3",
+          "label": "Growth",
+          "amount": "€249"
+        },
+        {
+          "id": "v5-20261127-nl-prijzen-row-4",
+          "label": "Op maat",
+          "amount": "vanaf €499"
+        }
+      ],
+      "blockType": "productShowcase",
+      "frame": {
+        "kind": "invoice",
+        "url": "rinsly.com/prijzen",
+        "title": "Maandelijks, excl. 21% btw"
+      },
+      "button": {
+        "label": null,
+        "variant": "primary",
+        "type": "internal",
+        "page": null,
+        "url": null,
+        "anchor": null,
+        "newTab": false
+      }
+    },
+    {
+      "id": "6b087164bb5dd40a0f68b089",
+      "anchor": "faq",
+      "blockName": null,
+      "items": [
+        {
+          "id": "refactor-20261127-nl-prijzen-faq-dpa",
+          "title": "Is er een verwerkersovereenkomst?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Ja. Bij elk pakket sluiten we een verwerkersovereenkomst, zoals de AVG vereist.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b087164bb5dd40a0f68b088",
+          "title": "Wat houdt e-mailondersteuning bij Care in?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Bij Care beantwoorden we gewone vragen per e-mail. Voor storingen is geen vaste reactietijd afgesproken. Een SLA met vastgelegde reactietijden is alleen mogelijk bij Op maat, en alleen als die is overeengekomen.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b087164bb5dd40a0f68b086",
+          "title": "Wat valt onder de inbegrepen wijzigingen?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Bij ",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 1,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Managed",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": " en ",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 1,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Growth",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": " zit een vast aantal uren per maand voor klein layout- en bugfixwerk door ons. Teksten, foto’s en pagina’s beheert u zelf in het CMS; dat is de bedoeling. Wilt u dat wij content aanpassen, dan kan dat binnen die uren, maar het komt uit dezelfde pot. Ongebruikte uren vervallen aan het eind van de maand. Bij ",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 1,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Care",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": " zit geen inbegrepen tijd: u doet content zelf, en technisch werk offreren we apart.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b087164bb5dd40a0f68b087",
+          "title": "Wat kost werk buiten het abonnement?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Alles buiten de inbegrepen uren, en al het werk op ",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 1,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Care",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": ", is ",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 1,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "meerwerk",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": " tegen ",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 1,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "€95 per uur",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": " (excl. btw), vooraf afgestemd. Grote uitbreidingen of nieuwe functionaliteit offreren we apart, met een heldere scope.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b087164bb5dd40a0f68b085",
+          "title": "Van wie krijgen we de factuur?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Van Rinsly, of van de ontwerpstudio die uw site maakte. Dat kiest de studio. Factureert de studio zelf, dan spreekt u de prijs met haar af. Uw overeenkomst over de website loopt in beide gevallen via Rinsly. Stopt de studio ermee, dan gaat uw site bij ons verder; we zorgen dat de overgang soepel verloopt.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "v5-20261127-nl-prijzen-faq-indexation",
+          "title": "Worden de prijzen geïndexeerd?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Rinsly mag de vergoeding jaarlijks per 1 januari aanpassen aan de consumentenprijsindex (CBS). Een verdergaande verhoging kondigen we ten minste één maand van tevoren aan; bent u het daarmee niet eens, dan kunt u opzeggen tegen de ingangsdatum. Zie de algemene voorwaarden.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "blockType": "accordion",
+      "header": {
+        "eyebrow": "Veelgestelde vragen",
+        "title": "Over prijs en looptijd",
+        "subtitle": null,
+        "intro": null
+      }
+    },
+    {
+      "id": "6b087164bb5dd40a0f68b08a",
+      "eyebrow": null,
+      "title": "Vraag een offerte aan",
+      "text": "Vier pakketten, excl. 21% btw. De bouwkosten en de looptijd staan in de offerte.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "cta",
+      "button": {
+        "label": "Vraag een offerte aan",
+        "variant": "primary",
+        "type": "internal",
+        "page": 9,
+        "url": null,
+        "anchor": null,
+        "newTab": false
+      }
+    }
+  ],
+  "meta": {
+    "title": "Hosting vanaf €49 per maand excl. btw · Rinsly",
+    "description": "Hosting vanaf €49 per maand. Limieten in gigabytes en requests, niet in bijvoeglijke naamwoorden.",
+    "image": null,
+    "noindex": false
+  }
+}

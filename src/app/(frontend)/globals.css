@@ -30,6 +30,12 @@
 
   --radius-pill: 999px;
 
+  /* py-block-sm / pb-block-md / gap-block-lg — values live on :root so they
+   * can step up at the desktop breakpoint. */
+  --spacing-block-sm: var(--space-between-blocks-sm);
+  --spacing-block-md: var(--space-between-blocks-md);
+  --spacing-block-lg: var(--space-between-blocks-lg);
+
   --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
     sans-serif;
 }
@@ -59,6 +65,12 @@
   --warn: #b45309;
   --bad: #b3261e;
   --shadow: 0 1px 2px rgba(21, 43, 60, 0.06), 0 12px 32px -18px rgba(21, 43, 60, 0.3);
+
+  /* Air on each side of a stacked block. The visible gap between two blocks
+   * is the sum of their paddings. Mobile is the default; 768px+ opens up. */
+  --space-between-blocks-sm: 1rem; /* 16 */
+  --space-between-blocks-md: 2.5rem; /* 40 */
+  --space-between-blocks-lg: 3.5rem; /* 56 */
 }
 
 @media (prefers-color-scheme: dark) {
@@ -78,6 +90,14 @@
     --warn: #f0a84b;
     --bad: #ef7b72;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --space-between-blocks-sm: 1.5rem; /* 24 */
+    --space-between-blocks-md: 4rem; /* 64 */
+    --space-between-blocks-lg: 6rem; /* 96 */
   }
 }
 
@@ -117,10 +137,36 @@
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -20px rgba(0, 0, 0, 0.7);
 }
 
+/*
+ * Engine blocks still ship fixed padding (py-8 / py-12 / py-16 and the note's
+ * pb-6). These sit outside Tailwind's layer so the tokens win, including over
+ * the sm: step-up on the same element.
+ */
+section.py-8,
+section.pb-6 {
+  padding-bottom: var(--space-between-blocks-sm);
+}
+section.py-8 {
+  padding-top: var(--space-between-blocks-sm);
+}
+section.py-12,
+section.py-14 {
+  padding-block: var(--space-between-blocks-md);
+}
+section.py-16 {
+  padding-block: var(--space-between-blocks-lg);
+}
+
 body {
   background: var(--paper);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
+}
+
+/* The engine footer follows <main>. The site footer is rendered inside the
+ * layout instead, so the engine one does not show a second time. */
+body > footer {
+  display: none;
 }
 
 h1,
@@ -235,9 +281,10 @@ h3 {
 }
 
 /*
- * Motion layer. The inline head script adds `.anim` to <html> only when JS is on
- * AND motion is allowed, so these rules never apply for reduced-motion or no-JS
- * users — content renders fully visible and static.
+ * Motion layer. `<html class="anim">` is set by the document shell on every
+ * request except a live preview. No-JS users get the same class, and a
+ * `<noscript>` stylesheet in SiteDocument puts the finished picture back.
+ * Reduced motion is the block at the bottom of this file.
  *
  * Scroll-driven reveals (below) start hidden and are shown by GSAP once they
  * enter the viewport (see SiteAnimator.tsx). The hero entrance, by contrast, is
@@ -246,6 +293,16 @@ h3 {
 .anim [data-reveal],
 .anim [data-reveal-group] > * {
   opacity: 0;
+}
+
+/* Homepage motions that are not a generic rise. Start states only; GSAP
+ * finishes them. Reduced motion never gets `.anim`, so these stay visible. */
+.anim [data-door],
+.anim [data-trust] > li {
+  opacity: 0;
+}
+.anim [data-step-line] {
+  transform: scaleX(0);
 }
 
 /* will-change only where motion is continuous (scrubbed parallax). Applying it
@@ -334,6 +391,29 @@ html {
   html {
     scroll-behavior: auto;
   }
+
+  /* `.anim` is on the server HTML. These start states would otherwise stick,
+   * because SiteAnimator and RinslyMotion both bail before GSAP loads. */
+  .anim [data-reveal],
+  .anim [data-reveal-group] > *,
+  .anim [data-door],
+  .anim [data-trust] > li,
+  .anim [data-hero-el],
+  .anim [data-assemble="frame"],
+  .anim [data-assemble="phone"] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .anim [data-step-line],
+  .anim [data-hero-title],
+  .anim [data-hero-glow] {
+    transform: none !important;
+    animation: none !important;
+  }
+  .anim [data-morph-overlay] {
+    opacity: 0 !important;
+  }
 }
 
 /* Form-success check circle: the circle pops in, then the tick draws itself. */
@@ -374,5 +454,305 @@ html {
   .rinsly-check-path {
     animation: none;
     stroke-dashoffset: 0;
+  }
+}
+
+/*
+ * Prijsvraag. The page starts as the dated site. A second copy, without
+ * these rules, shows through the blob. `body.contest-inverted` swaps that:
+ * the real page is current Rinsly, and these rules paint the copy instead.
+ * Colour, shadow and radius only, or the two skins stop lining up.
+ */
+body:has(.contest-dated):not(.contest-inverted) > header,
+body.contest-inverted .contest-lens-header header {
+  background: #000080;
+  border-bottom-color: #ffe14a;
+  backdrop-filter: none;
+}
+body:has(.contest-dated):not(.contest-inverted) > header :is(a, button, span),
+body.contest-inverted .contest-lens-header header :is(a, button, span) {
+  color: #ffe14a;
+}
+body:has(.contest-dated):not(.contest-inverted) > header a,
+body.contest-inverted .contest-lens-header header a {
+  background-color: transparent;
+}
+body:has(.contest-dated):not(.contest-inverted) > #mobile-menu {
+  background: #000080;
+  border-bottom-color: #ffe14a;
+  backdrop-filter: none;
+}
+body:has(.contest-dated):not(.contest-inverted) > #mobile-menu a {
+  color: #ffe14a;
+  background: transparent;
+}
+
+body:has(.contest-dated):not(.contest-inverted) > main,
+body.contest-inverted .contest-lens-clip > main {
+  background-color: #ffffff;
+  background-image:
+    radial-gradient(circle at 10px 10px, #b7d4f5 0 1.4px, transparent 1.8px),
+    radial-gradient(circle at 3px 18px, #ffe14a 0 1px, transparent 1.5px);
+  background-size: 22px 22px, 26px 26px;
+  color: #001a66;
+}
+body:has(.contest-dated):not(.contest-inverted) > main :is(.bg-paper, .bg-card),
+body.contest-inverted .contest-lens-clip > main :is(.bg-paper, .bg-card) {
+  background-color: #ffffff;
+}
+body:has(.contest-dated):not(.contest-inverted) > main :is(.text-ink, .text-muted, .text-accent, .text-accent-strong, .text-accent-ink, p, li, label, .rich-text),
+body.contest-inverted .contest-lens-clip > main :is(.text-ink, .text-muted, .text-accent, .text-accent-strong, .text-accent-ink, p, li, label, .rich-text) {
+  color: #001a66;
+}
+body:has(.contest-dated):not(.contest-inverted) > main :is(h1, h2, h3),
+body.contest-inverted .contest-lens-clip > main :is(h1, h2, h3),
+body:has(.contest-dated):not(.contest-inverted) > main :is(h1.text-ink, h2.text-ink, h3.text-ink),
+body.contest-inverted .contest-lens-clip > main :is(h1.text-ink, h2.text-ink, h3.text-ink) {
+  color: #ffe14a;
+  background-color: #000080;
+  text-shadow: 2px 2px 0 #ff1493;
+}
+body:has(.contest-dated):not(.contest-inverted) > main a,
+body.contest-inverted .contest-lens-clip > main a {
+  color: #0000ee;
+  text-decoration-line: underline;
+  text-underline-offset: 2px;
+}
+body:has(.contest-dated):not(.contest-inverted) > main a:visited,
+body.contest-inverted .contest-lens-clip > main a:visited {
+  color: #551a8b;
+}
+body:has(.contest-dated):not(.contest-inverted) > main .contest-cta,
+body.contest-inverted .contest-lens-clip > main .contest-cta {
+  color: #001a66;
+  background-color: #ffe14a;
+  background-image: none;
+  border-color: #001a66;
+  border-radius: 0;
+  box-shadow: 8px 8px 0 #ff1493;
+  text-decoration: none;
+  text-shadow: none;
+}
+body:has(.contest-dated):not(.contest-inverted) > main section,
+body.contest-inverted .contest-lens-clip > main section {
+  border-top-color: #000080;
+}
+body:has(.contest-dated):not(.contest-inverted) > main .contest-figure,
+body.contest-inverted .contest-lens-clip > main .contest-figure {
+  border-color: #000080;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: 6px 6px 0 #ff1493;
+}
+body:has(.contest-dated):not(.contest-inverted) > main .contest-figure .border-ink,
+body.contest-inverted .contest-lens-clip > main .contest-figure .border-ink {
+  border-color: #000080;
+}
+body:has(.contest-dated):not(.contest-inverted) > main .contest-swatch,
+body.contest-inverted .contest-lens-clip > main .contest-swatch {
+  background-color: #000080;
+}
+body:has(.contest-dated):not(.contest-inverted) > main .contest-line,
+body.contest-inverted .contest-lens-clip > main .contest-line {
+  background-color: #8eb4e8;
+}
+body:has(.contest-dated):not(.contest-inverted) > main .contest-hot,
+body.contest-inverted .contest-lens-clip > main .contest-hot {
+  background-color: #ff1493;
+}
+body:has(.contest-dated):not(.contest-inverted) > main .contest-old,
+body.contest-inverted .contest-lens-clip > main .contest-old {
+  border-radius: 0;
+  border-style: ridge;
+  background: #ffffff;
+  box-shadow: 5px 5px 0 #000080;
+}
+body:has(.contest-dated):not(.contest-inverted) > main .contest-new,
+body.contest-inverted .contest-lens-clip > main .contest-new {
+  border-radius: 0;
+  box-shadow: 5px 5px 0 #ff1493;
+}
+body:has(.contest-dated):not(.contest-inverted) > main :is(input, textarea),
+body.contest-inverted .contest-lens-clip > main :is(input, textarea) {
+  background: #ffffff;
+  color: #001a66;
+  border-color: #000080;
+  border-radius: 0;
+}
+body:has(.contest-dated):not(.contest-inverted) > main button:not(.contest-lens-switch),
+body.contest-inverted .contest-lens-clip > main button:not(.contest-lens-switch) {
+  background-color: #ffe14a;
+  color: #001a66;
+  border-radius: 0;
+  box-shadow: 4px 4px 0 #ff1493;
+}
+
+.contest-swatch {
+  background: var(--ink);
+}
+.contest-line {
+  background: var(--hair);
+}
+.contest-hot {
+  background: var(--accent);
+}
+
+.contest-lens-page,
+.contest-lens-header {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  width: 100%;
+  height: 100%;
+  max-height: 100vh;
+  overflow: clip;
+  contain: paint;
+  pointer-events: none;
+  background: var(--paper);
+}
+.contest-lens-clip {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+body.contest-inverted .contest-lens-page {
+  background: #ffffff;
+}
+.contest-lens-clip > main {
+  position: absolute;
+  right: 0;
+  left: 0;
+  margin: 0;
+  background: var(--paper);
+}
+.contest-lens-header {
+  z-index: 45;
+  background: transparent;
+}
+.contest-lens-header header {
+  background: var(--paper);
+  backdrop-filter: none;
+}
+.contest-lens-reveal {
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.contest-lens-ring {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  width: 100%;
+  height: 100%;
+  max-height: 100vh;
+  overflow: visible;
+  contain: paint;
+  pointer-events: none;
+}
+.contest-lens-ring path {
+  fill: none;
+  stroke: #ff1493;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-dasharray: 7 8;
+}
+.contest-lens-ring text {
+  fill: #ff1493;
+  stroke: #ffffff;
+  stroke-width: 6px;
+  paint-order: stroke fill;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+::highlight(contest-lens-selection) {
+  background-color: Highlight;
+  color: HighlightText;
+}
+
+
+.contest-lens-switch {
+  position: fixed;
+  z-index: 70;
+  left: 16px;
+  bottom: 16px;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: 3px 3px 0 var(--accent);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.contest-lens-switch i {
+  position: absolute;
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 3px;
+}
+.contest-lens-switch-old {
+  top: 15px;
+  left: 8px;
+  border: 2px solid #000080;
+  background: #ffe14a;
+  box-shadow: 2px 2px 0 #ff1493;
+}
+.contest-lens-switch-new {
+  top: 17px;
+  left: 22px;
+  border: 2px solid var(--ink);
+  background: var(--accent);
+}
+.contest-lens-switch.contest-lens-switch-docked {
+  position: relative;
+  z-index: auto;
+  left: auto;
+  bottom: auto;
+  flex-shrink: 0;
+}
+.contest-lens-switch-label {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+}
+/* The dated skin forces white behind main, also in dark mode where --ink is
+   light. Pin the docked caption like the other dated copy (#001a66). Inside
+   the lens copy the skins are swapped by body.contest-inverted. */
+body:has(.contest-dated):not(.contest-inverted) > main .contest-lens-switch-label,
+body.contest-inverted .contest-lens-clip > main .contest-lens-switch-label {
+  color: #001a66;
+}
+/* Phones: no label on the ring; it sits beside the docked switch (BD-31). */
+@media (max-width: 639.98px) {
+  .contest-lens-ring text {
+    display: none;
+  }
+}
+body.contest-inverted .contest-lens-switch-old {
+  left: 22px;
+  z-index: 1;
+}
+body.contest-inverted .contest-lens-switch-new {
+  left: 8px;
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  body:has(.contest-dated):not(.contest-inverted) > main .contest-cta,
+  body.contest-inverted .contest-lens-clip > main .contest-cta {
+    animation: contest-cta-blink 0.85s steps(2, jump-none) infinite;
+  }
+}
+@keyframes contest-cta-blink {
+  50% {
+    background-color: #ff4da6;
+    box-shadow: 8px 8px 0 #000080;
   }
 }

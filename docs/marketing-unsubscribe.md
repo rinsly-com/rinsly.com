@@ -31,9 +31,9 @@ this PR cannot do.
   `?token=` URL is not stored in caches or sent as a same-origin Referer.
 - The URL and the token contain no email address or other PII.
 
-Until the D1 table and the HMAC secret exist, POST cannot persist and returns
-503. Do not send marketing mail until those steps and the mail-script link
-are in place, and Lawyer has checked one sample mail.
+Until Fleet sets `UNSUBSCRIBE_TOKEN_SECRET` and this migration is applied to
+accp D1, POST cannot persist and returns 503. Do not send marketing mail until
+those steps, the zone routes, and the mail-script link are in place, and Lawyer has checked one sample mail.
 
 ## Token contract
 
@@ -71,10 +71,25 @@ Plus a visible afmeldlink in the body (the helper under the offerte tick
 already promises one). Tw 11.7 lid 7 identity belongs in the mail, not on
 this page; that footer is owned by the mail script.
 
-## Proposed migrations (not in this PR)
+## Secret rotation
 
-Yaron's OK is required before any migration is written or applied. No
-remote D1 write in this work.
+`UNSUBSCRIBE_TOKEN_SECRET` signs both the email hash stored in
+`marketing_optouts.email_hash` and the token in the mail link
+(`token_version` is 1). Rotating that secret in place breaks two things:
+existing afmeld links no longer verify, and the mail script can no longer
+match a recipient to a stored hash.
+
+To rotate safely, bump `token_version` and re-hash stored rows (and mint
+new links) under the new secret, or run a dual-secret window: accept and
+match with both the old and the new secret until old links and hashes
+have been migrated, then drop the old secret. That work is not in this PR.
+
+## Migrations (this PR)
+
+Yaron approved adding the table and column on 1 Dec 2026, 17:50 (Europe/Amsterdam).
+This PR contains the migration; it is not applied to remote D1 here. Yaron
+merges the PR himself. People apply the migration through the normal site
+deploy path after merge. No hand `d1 execute` against accp or prod.
 
 ### 1. `marketing_optouts` (new table)
 
@@ -108,24 +123,28 @@ CREATE UNIQUE INDEX `marketing_optouts_email_hash_idx`
 - Retain for as long as needed to honour the objection (art. 21(3)); do not
   expire these rows with the 12-month lead cleanup.
 
-After the table exists, replace `UnavailableUnsubscribeStore` with a D1
-adapter and add an authenticated pull of the hash list for `build_dnc.py` /
-`send_smtp.py`. That pull can wait for the same migration PR.
+The one-click POST uses a D1 adapter (`D1UnsubscribeStore`) that writes
+these columns. A missing secret or a D1 failure still fails closed (503).
 
 ### 2. `offertes.consent_version` (new column)
 
 The offerte form already stores the exact label in `consent_text` (#96).
 There is no version id today. Lawyer called this a should, not a merge
-blocker. Proposed additive, nullable column only (existing rows stay NULL):
+blocker. Additive, nullable column only (existing rows stay NULL):
 
 ```sql
 ALTER TABLE `offertes` ADD `consent_version` TEXT;
 ```
 
-Code already has `EMAIL_CONSENT_VERSION` (`2026-11-26`) and
-`EMAIL_CONSENT_CHANGELOG` (label + withdrawal helper). Once the column
-exists, `emailConsentFromSubmission` should also store that version when
-the box is ticked. Do not change already-stored `consent_text`.
+`emailConsentFromSubmission` stores `EMAIL_CONSENT_VERSION` (`2026-11-26`)
+when the box is ticked, and null otherwise. Already-stored `consent_text`
+is not changed.
+
+### Not in this PR: hash-list pull
+
+Getting the hashes to `build_dnc.py` / `send_smtp.py` needs an authenticated
+read route (a new bearer secret). That is a separate decision and a separate
+PR; nothing here reads the table back.
 
 ## People's / Fleet setup steps
 
@@ -141,8 +160,9 @@ Do not do these from this PR.
    - `rinsly.com/nl/afmelden*`
    - `rinsly.com/en/afmelden*`
    - the same paths on `www.rinsly.com` if www is served
-3. **Migration apply** only after Yaron OKs the schema and the follow-up
-   PR is merged: normal Outreach/site deploy path. No hand `d1 execute`.
+3. **Migration apply** only after Yaron merges this PR: normal site deploy
+   path. No hand `d1 execute`. Yaron merges migrations himself; do not
+   auto-merge.
 4. **Mail script** (parallel work, not this PR): mint the token, add the
    HTTPS link + `List-Unsubscribe` / `List-Unsubscribe-Post`, keep Tw 11.7
    lid 7 identity, and later suppress sends whose HMAC is in the opt-out
@@ -159,17 +179,17 @@ Approved by Lawyer + Marketeer on 27 Nov 2026, 23:36 (Europe/Amsterdam).
 Strings live in `src/lib/unsubscribeCopy.ts` (`approved-lawyer-marketeer`).
 Dutch uses je, not u.
 
-| Key | NL | EN |
-|---|---|---|
-| title | Afmelden | Unsubscribe |
-| confirm | Wil je geen marketingberichten van Rinsly meer ontvangen? | Do you want to stop receiving marketing messages from Rinsly? |
-| button | Ja, meld mij af | Yes, unsubscribe me |
-| cancel | Annuleren | Cancel |
-| success | Je bent afgemeld voor marketingberichten van Rinsly. | You have been unsubscribed from Rinsly marketing messages. |
+| Key               | NL                                                                                                                                            | EN                                                                                                                                      |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| title             | Afmelden                                                                                                                                      | Unsubscribe                                                                                                                             |
+| confirm           | Wil je geen marketingberichten van Rinsly meer ontvangen?                                                                                     | Do you want to stop receiving marketing messages from Rinsly?                                                                           |
+| button            | Ja, meld mij af                                                                                                                               | Yes, unsubscribe me                                                                                                                     |
+| cancel            | Annuleren                                                                                                                                     | Cancel                                                                                                                                  |
+| success           | Je bent afgemeld voor marketingberichten van Rinsly.                                                                                          | You have been unsubscribed from Rinsly marketing messages.                                                                              |
 | success follow-up | Je ontvangt alleen nog berichten die nodig zijn voor een lopende opdracht, zoals facturen. Meer informatie: rinsly.com/nl/privacy (sectie 8). | You will only receive messages needed for an ongoing assignment, such as invoices. More information: rinsly.com/en/privacy (section 8). |
-| home link | Terug naar rinsly.com | Back to rinsly.com |
-| invalid | Deze link is niet geldig. Je kunt je ook afmelden via contact@rinsly.com. | This link is not valid. You can also unsubscribe by emailing contact@rinsly.com. |
-| unavailable | Afmelden is nu niet mogelijk. Mail naar contact@rinsly.com. We lossen dit zo snel mogelijk op. | Unsubscribe is not available just now. Email contact@rinsly.com and we will fix this as soon as we can. |
+| home link         | Terug naar rinsly.com                                                                                                                         | Back to rinsly.com                                                                                                                      |
+| invalid           | Deze link is niet geldig. Je kunt je ook afmelden via contact@rinsly.com.                                                                     | This link is not valid. You can also unsubscribe by emailing contact@rinsly.com.                                                        |
+| unavailable       | Afmelden is nu niet mogelijk. Mail naar contact@rinsly.com. We lossen dit zo snel mogelijk op.                                                | Unsubscribe is not available just now. Email contact@rinsly.com and we will fix this as soon as we can.                                 |
 
 The follow-up's "rinsly.com/nl/privacy" / "rinsly.com/en/privacy" is a link
 to `/nl/privacy` or `/en/privacy`. The wording is otherwise unchanged.
@@ -180,4 +200,10 @@ automatic (Lawyer). The pending sentences are documented as a comment on
 
 ## Rollback
 
-Revert the PR. There is no migration to undo and no secret set by this work.
+Revert only the code (the adapter, the consent_version write, and this doc).
+After the first real opt-out, do not run this migration's `down()`. `down()`
+drops `marketing_optouts`, which erases the record that people objected
+(AVG art. 21(3)); they could then be mailed again. Export the hashes first
+and re-import them (or a replacement table) immediately afterwards, or leave
+the table in place. `down()` also drops `offertes.consent_version`. Secrets
+are not created or deleted by this work.

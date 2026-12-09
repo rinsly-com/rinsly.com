@@ -9,12 +9,25 @@ import { asJsonObject, asText, readRequestJson } from '../lib/json'
 import { offerteFieldsTooLong, offerteMailSubject, offerteNotificationText } from '../lib/submissionLimits'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const SUBSCRIPTIONS = ['care', 'beheerd', 'partner', 'opmaat', 'onbekend'] as const
+// Pricelist v2 (9 Dec 2026): `onepager` added.
+const SUBSCRIPTIONS = ['onepager', 'care', 'partner', 'opmaat', 'onbekend'] as const
+/**
+ * Hotfix (Yaron, 9 Dec 2026 13:52): the prod static /nl/contact built at 1ef0ae7 (3 Dec)
+ * still offers Managed and posts `beheerd`, which pricelist v2 stopped accepting (#157), so
+ * those quote requests got 422. Accept it again as a legacy value and store it as `beheerd`
+ * (Code Review suggestion 4856984863): the Offertes admin already has the option
+ * "Managed (vervallen)", and the column is plain text, so no migration is needed. The admin
+ * row and the contact@ mail then show the stored value `beheerd`. The other values the 1ef0ae7
+ * form sends (`care`, `partner`, `opmaat`, `onbekend`) are still accepted unchanged. The new
+ * form does not offer Managed.
+ * TODO: remove this shim once prod static is rebuilt with the v2 form.
+ */
+const LEGACY_SUBSCRIPTIONS = ['beheerd'] as const
 const ADDITIONS = ['localization', 'email', 'design', 'seo', 'content', 'other'] as const
 
 const text = z.unknown().optional().transform((value) => asText(value))
 const addition = z.enum(ADDITIONS)
-const subscription = z.enum(SUBSCRIPTIONS)
+const subscription = z.enum([...SUBSCRIPTIONS, ...LEGACY_SUBSCRIPTIONS])
 
 const offerteSchema = z.object({
   website: z.unknown().optional(),
@@ -68,6 +81,7 @@ export const offerteHandler: PayloadHandler = async (req: PayloadRequest) => {
   if (offerteFieldsTooLong({ bedrijf, naam, email, bericht, additionsOther })) {
     return json({ ok: false, error: 'validation' }, 422)
   }
+  const legacy = (LEGACY_SUBSCRIPTIONS as readonly unknown[]).includes(body.subscription)
   const chosen = subscription.safeParse(body.subscription)
   const runtime = await getRuntime()
   const collectKvk = isKvkCollectionEnabled(kvkCollectionFlagFrom(runtime.env))
@@ -77,6 +91,15 @@ export const offerteHandler: PayloadHandler = async (req: PayloadRequest) => {
   }
   if (b2b === null) {
     return json({ ok: false, error: 'b2b' }, 422)
+  }
+
+  if (legacy) {
+    // After every validation (Security I1 on #160), so a request that ends in 422 is not
+    // logged as accepted. Only the plan value and the Cloudflare ray id, never personal data.
+    const ray = req.headers.get('cf-ray')
+    console.warn(
+      `[offerte] legacy subscription "${body.subscription}" accepted and stored as sent${ray ? ` (cf-ray ${ray})` : ''}`,
+    )
   }
 
   // Server clock and the locale constant. Client consentAt / consentText are ignored.

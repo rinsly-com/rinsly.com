@@ -16,6 +16,15 @@ import * as migration_20261127_200000_redesign_v5_blocks from './20261127_200000
 import * as migration_20261127_200500_redesign_v5_content from './20261127_200500_redesign_v5_content';
 import * as migration_20261127_225200_redesign_v8_frame_labels from './20261127_225200_redesign_v8_frame_labels';
 import * as migration_20261127_225300_redesign_v8_content from './20261127_225300_redesign_v8_content';
+import * as migration_20261201_174500_home_drop_exit_faq from './20261201_174500_home_drop_exit_faq';
+import * as migration_20261201_190000_marketing_optouts from './20261201_190000_marketing_optouts';
+import * as migration_20261202_150447_contest_woerden from './20261202_150447_contest_woerden';
+import * as migration_20261207_180000_editor_users_site_claims from './20261207_180000_editor_users_site_claims';
+import * as migration_20261207_190000_editor_drafts from './20261207_190000_editor_drafts';
+import * as migration_20261209_130000_contest_prize_care from './20261209_130000_contest_prize_care';
+import * as migration_20261209_140000_pricelist_v2_content from './20261209_140000_pricelist_v2_content';
+import * as migration_20261209_150000_contest_c1_v3 from './20261209_150000_contest_c1_v3';
+import * as migration_20261209_173000_contest_c1v3_je from './20261209_173000_contest_c1v3_je';
 
 export const migrations = [
   {
@@ -76,7 +85,7 @@ export const migrations = [
   {
     up: migration_20261126_232114_content_endpoint.up,
     down: migration_20261126_232114_content_endpoint.down,
-    name: '20261126_232114_content_endpoint'
+    name: '20261126_232114_content_endpoint',
   },
   {
     up: migration_20261127_170000_content_refactor.up,
@@ -107,5 +116,50 @@ export const migrations = [
     up: migration_20261127_225300_redesign_v8_content.up,
     down: migration_20261127_225300_redesign_v8_content.down,
     name: '20261127_225300_redesign_v8_content',
+  },
+  {
+    up: migration_20261201_174500_home_drop_exit_faq.up,
+    down: migration_20261201_174500_home_drop_exit_faq.down,
+    name: '20261201_174500_home_drop_exit_faq',
+  },
+  {
+    up: migration_20261201_190000_marketing_optouts.up,
+    down: migration_20261201_190000_marketing_optouts.down,
+    name: '20261201_190000_marketing_optouts',
+  },
+  {
+    up: migration_20261202_150447_contest_woerden.up,
+    down: migration_20261202_150447_contest_woerden.down,
+    name: '20261202_150447_contest_woerden',
+  },
+  {
+    up: migration_20261207_180000_editor_users_site_claims.up,
+    down: migration_20261207_180000_editor_users_site_claims.down,
+    name: '20261207_180000_editor_users_site_claims',
+  },
+  {
+    up: migration_20261207_190000_editor_drafts.up,
+    down: migration_20261207_190000_editor_drafts.down,
+    name: '20261207_190000_editor_drafts',
+  },
+  {
+    up: migration_20261209_130000_contest_prize_care.up,
+    down: migration_20261209_130000_contest_prize_care.down,
+    name: '20261209_130000_contest_prize_care',
+  },
+  {
+    up: migration_20261209_140000_pricelist_v2_content.up,
+    down: migration_20261209_140000_pricelist_v2_content.down,
+    name: '20261209_140000_pricelist_v2_content',
+  },
+  {
+    up: migration_20261209_150000_contest_c1_v3.up,
+    down: migration_20261209_150000_contest_c1_v3.down,
+    name: '20261209_150000_contest_c1_v3',
+  },
+  {
+    up: migration_20261209_173000_contest_c1v3_je.up,
+    down: migration_20261209_173000_contest_c1v3_je.down,
+    name: '20261209_173000_contest_c1v3_je',
   },
 ];

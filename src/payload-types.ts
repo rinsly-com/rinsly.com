@@ -74,6 +74,8 @@ export interface Config {
     'check-aanvragen': CheckAanvragen;
     'check-runs': CheckRun;
     'partner-aanvragen': PartnerAanvragen;
+    'actie-inzendingen': ActieInzendingen;
+    'actie-inzending-pogingen': ActieInzendingPogingen;
     'content-audit': ContentAudit;
     'content-replay': ContentReplay;
     'payload-kv': PayloadKv;
@@ -90,6 +92,8 @@ export interface Config {
     'check-aanvragen': CheckAanvragenSelect<false> | CheckAanvragenSelect<true>;
     'check-runs': CheckRunsSelect<false> | CheckRunsSelect<true>;
     'partner-aanvragen': PartnerAanvragenSelect<false> | PartnerAanvragenSelect<true>;
+    'actie-inzendingen': ActieInzendingenSelect<false> | ActieInzendingenSelect<true>;
+    'actie-inzending-pogingen': ActieInzendingPogingenSelect<false> | ActieInzendingPogingenSelect<true>;
     'content-audit': ContentAuditSelect<false> | ContentAuditSelect<true>;
     'content-replay': ContentReplaySelect<false> | ContentReplaySelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -150,6 +154,14 @@ export interface User {
    * Editors manage content. Admins also manage users.
    */
   roles: ('admin' | 'editor')[];
+  /**
+   * Site ids this user may edit in the AI editor. Empty means no site claim. Only an admin can change it.
+   */
+  editorSites?: string[] | null;
+  /**
+   * Tenant id for the AI editor. Empty means no tenant claim. Only an admin can change it.
+   */
+  tenant?: string | null;
   totpSecret?: string | null;
   totpLastCounter?: number | null;
   totpRecovery?:
@@ -243,6 +255,7 @@ export interface Page {
         | PricingCardsBlock
         | ProductShowcaseBlock
         | LadderStepsBlock
+        | ContestEntryBlock
       )[]
     | null;
   meta?: {
@@ -952,6 +965,101 @@ export interface LadderStepsBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContestEntryBlock".
+ */
+export interface ContestEntryBlock {
+  eyebrow?: string | null;
+  title: string;
+  intro?: string | null;
+  labels: {
+    bedrijfsnaam: string;
+    kvkNummer: string;
+    website: string;
+    contactNaam: string;
+    email: string;
+    motivatie: string;
+    motivatieHint?: string | null;
+  };
+  /**
+   * Write {link} in a box text where its link goes. Without {link} the link follows the text. The link targets are fixed in code (src/lib/contestSlugs.ts): the actievoorwaarden page and the privacy page.
+   */
+  boxes: {
+    bevoegd: string;
+    voorwaarden: string;
+    voorwaardenLinkLabel: string;
+    privacy: string;
+    privacyLinkLabel: string;
+  };
+  /**
+   * Plan §12.2: the short notice must be visible before Send. Link to the full notice through box 3.
+   */
+  privacyNotice: string;
+  declineNote?: string | null;
+  submitLabel: string;
+  messages: {
+    missing: string;
+    successTitle: string;
+    successText: string;
+    error: string;
+    notYetOpen: string;
+    closed: string;
+    /**
+     * Shown on HTTP 429. The server decides it from the visitor’s IP address alone (never from the KvK number or e-mail address), so keep the text generic, and shared networks can hit it: e.g. “Try again later, or mail contact@rinsly.com.”
+     */
+    rateLimited: string;
+    verifySent: {
+      title: string;
+      text: string;
+      noMail: string;
+    };
+    verified: {
+      title: string;
+      text: string;
+    };
+    verifyExpired: {
+      title: string;
+      text: string;
+    };
+    /**
+     * Shown at /nl/prijsvraag/bevestigen and /en/contest/confirm with the button. POST does the verify so a mail scanner cannot auto-confirm. No Marketeer draft for this state yet.
+     */
+    verifyConfirm: {
+      title: string;
+      text: string;
+      confirmLabel: string;
+    };
+  };
+  /**
+   * Plain text only. The confirm link, the fixed line “Entered by you, not checked by Rinsly”, the entry details and the privacy link are added by the code, in that order: your intro, the line and details, the confirm link, your outro, the privacy link. Placeholders such as {link} or {company} do nothing and are removed, and web addresses and e-mail addresses (except contact@rinsly.com) are removed from the texts. Sender is noreply@rinsly.com via the existing EMAIL (Cloudflare Email Sending) binding.
+   */
+  verifyEmail: {
+    subject: string;
+    body: string;
+    outro?: string | null;
+  };
+  /**
+   * D1 = Option A: a visitor can only copy the page link and send it himself. Rinsly stores nothing about the recommended business and contacts nobody.
+   */
+  share?: {
+    title?: string | null;
+    text?: string | null;
+    copyLabel?: string | null;
+    copiedLabel?: string | null;
+  };
+  /**
+   * Plan §12.6: Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com. No personal name.
+   */
+  organiser: string;
+  /**
+   * Optional. Public hash for menu links. Lowercase letters, numbers and dashes.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contestEntry';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "offertes".
  */
 export interface Offerte {
@@ -959,13 +1067,14 @@ export interface Offerte {
   bedrijf: string;
   naam: string;
   email: string;
-  subscription?: ('care' | 'beheerd' | 'partner' | 'opmaat' | 'onbekend') | null;
+  subscription?: ('onepager' | 'care' | 'beheerd' | 'partner' | 'opmaat' | 'onbekend') | null;
   additions?: ('localization' | 'email' | 'design' | 'seo' | 'content' | 'other')[] | null;
   additionsOther?: string | null;
   bericht?: string | null;
   consentGiven?: boolean | null;
   consentAt?: string | null;
   consentText?: string | null;
+  consentVersion?: string | null;
   b2bConfirmed?: boolean | null;
   b2bConfirmedAt?: string | null;
   kvkNummer?: string | null;
@@ -1036,6 +1145,83 @@ export interface PartnerAanvragen {
    * Set to "imported" by Ledger once the application has been turned into a tenant, so it stops appearing in the review queue.
    */
   status?: ('new' | 'imported' | 'declined') | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Internal only. Never publish names, a list or screenshots of entrants (plan §12.0 F1, F3). Only rows with “Verified at” count for judging; a pending row can be replaced until it is confirmed. Non-winning verified entries are deleted 3 months after the announcement; unverified rows go after the 7-day link expires, or at the entry close if sooner. Exception: unverified rows marked “No confirmation mail sent” are kept until the contest closes, so they can still be confirmed by hand, but only when a mail to contact@rinsly.com arrives from the exact entered address; a re-sent link the entrant uses themselves is not a manual confirmation. Never confirm by hand otherwise. After the close the normal rules apply.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "actie-inzendingen".
+ */
+export interface ActieInzendingen {
+  id: number;
+  actie: string;
+  bedrijfsnaam: string;
+  kvkNummer: string;
+  website: string;
+  contactNaam: string;
+  email: string;
+  motivatie?: string | null;
+  locale?: ('nl' | 'en') | null;
+  bevoegdAt: string;
+  voorwaardenAt: string;
+  privacyAt: string;
+  termsVersion: string;
+  winner?: boolean | null;
+  /**
+   * Set by the server when the entry is stored: the e-mail’s domain is not the website’s domain (www. ignored), or it is a free-mail address such as gmail.com. A hint for the jury, never shown to the entrant.
+   */
+  emailDomainMismatch?: boolean | null;
+  /**
+   * Set by the server when the claim was stored but no confirmation mail went out: a send cap was reached (per IP + address, or per address) or the mail provider failed, or the same address submitted again over a cap after a mail had gone out (then the new data replaced the old and the earlier link was switched off). A flagged claim has no usable link. The entrant saw the normal success view with the “no mail? contact contact@rinsly.com” line. The claim is not lost, and it is not purged after 7 days: it is kept until the contest closes, after which the normal purge rules apply. A mailCapped claim may be confirmed by hand only when a mail to contact@rinsly.com arrives from the exact entered address (check the website and contact name with them too). The other allowed path is the entrant using a re-sent link, which is not a manual confirmation. Never confirm by hand otherwise. Alternatively, ask the entrant to resubmit after 24 hours, when the send caps have reset.
+   */
+  mailCapped?: boolean | null;
+  /**
+   * Set by the server when the same e-mail address submitted this KvK again while the claim was still unconfirmed: the data (website, contact name, …) may have been replaced by whoever submitted last. Check the website and contact name against the KvK register.
+   */
+  replacedBeforeConfirm?: boolean | null;
+  /**
+   * Admins only. Manually confirm a send-limit-held (mailCapped) claim only when a mail to contact@rinsly.com has arrived from the exact entered address. Tick this and save after that check. First also check the website and the contact name with the entrant: the data may have been replaced by someone else after a mail went out (see “Refreshed before confirmation”), and confirming by hand makes that data count. The other allowed path is the entrant using a re-sent link, which is not a manual confirmation. Never confirm by hand otherwise. This control only operates on claims with “No confirmation mail sent” or whose link has expired; it sets “Verified at”, records who did it, and sends the same contact@ notices as a link confirm (including the notice for a second claim on the same KvK). It does not tick itself again.
+   */
+  manualVerify?: boolean | null;
+  manualVerifiedAt?: string | null;
+  manualVerifiedBy?: string | null;
+  /**
+   * Computed on read: how many rows (claims) share this KvK number. More than 1 means several people claimed the same business; check which one is real.
+   */
+  claimCount?: number | null;
+  /**
+   * Empty until the entrant confirms the e-mail link. Only verified rows count for judging.
+   */
+  verifiedAt?: string | null;
+  /**
+   * HMAC of the mailed token. Never the raw token. Cleared after expiry.
+   */
+  verifyTokenHash?: string | null;
+  verifyExpiresAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Rate-limit log (HMACs only). Rows are removed after 24 hours.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "actie-inzending-pogingen".
+ */
+export interface ActieInzendingPogingen {
+  id: number;
+  actie: string;
+  ipHash: string;
+  recipientHash: string;
+  /**
+   * Mail slot: a verification mail was attempted for this submit (reserved on insert, given back when capped, nothing to send or the send failed).
+   */
+  mailReserved?: boolean | null;
+  /**
+   * The mail provider accepted the verification mail.
+   */
+  mailSent?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1147,6 +1333,14 @@ export interface PayloadLockedDocument {
         value: number | PartnerAanvragen;
       } | null)
     | ({
+        relationTo: 'actie-inzendingen';
+        value: number | ActieInzendingen;
+      } | null)
+    | ({
+        relationTo: 'actie-inzending-pogingen';
+        value: number | ActieInzendingPogingen;
+      } | null)
+    | ({
         relationTo: 'content-audit';
         value: number | ContentAudit;
       } | null)
@@ -1202,6 +1396,8 @@ export interface PayloadMigration {
  */
 export interface UsersSelect<T extends boolean = true> {
   roles?: T;
+  editorSites?: T;
+  tenant?: T;
   totpSecret?: T;
   totpLastCounter?: T;
   totpRecovery?: T;
@@ -1272,6 +1468,7 @@ export interface PagesSelect<T extends boolean = true> {
         pricingCards?: T | PricingCardsBlockSelect<T>;
         productShowcase?: T | ProductShowcaseBlockSelect<T>;
         ladderSteps?: T | LadderStepsBlockSelect<T>;
+        contestEntry?: T | ContestEntryBlockSelect<T>;
       };
   meta?:
     | T
@@ -1767,6 +1964,94 @@ export interface LadderStepsBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContestEntryBlock_select".
+ */
+export interface ContestEntryBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  title?: T;
+  intro?: T;
+  labels?:
+    | T
+    | {
+        bedrijfsnaam?: T;
+        kvkNummer?: T;
+        website?: T;
+        contactNaam?: T;
+        email?: T;
+        motivatie?: T;
+        motivatieHint?: T;
+      };
+  boxes?:
+    | T
+    | {
+        bevoegd?: T;
+        voorwaarden?: T;
+        voorwaardenLinkLabel?: T;
+        privacy?: T;
+        privacyLinkLabel?: T;
+      };
+  privacyNotice?: T;
+  declineNote?: T;
+  submitLabel?: T;
+  messages?:
+    | T
+    | {
+        missing?: T;
+        successTitle?: T;
+        successText?: T;
+        error?: T;
+        notYetOpen?: T;
+        closed?: T;
+        rateLimited?: T;
+        verifySent?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              noMail?: T;
+            };
+        verified?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+            };
+        verifyExpired?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+            };
+        verifyConfirm?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              confirmLabel?: T;
+            };
+      };
+  verifyEmail?:
+    | T
+    | {
+        subject?: T;
+        body?: T;
+        outro?: T;
+      };
+  share?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        copyLabel?: T;
+        copiedLabel?: T;
+      };
+  organiser?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "offertes_select".
  */
 export interface OffertesSelect<T extends boolean = true> {
@@ -1780,6 +2065,7 @@ export interface OffertesSelect<T extends boolean = true> {
   consentGiven?: T;
   consentAt?: T;
   consentText?: T;
+  consentVersion?: T;
   b2bConfirmed?: T;
   b2bConfirmedAt?: T;
   kvkNummer?: T;
@@ -1832,6 +2118,50 @@ export interface PartnerAanvragenSelect<T extends boolean = true> {
   landen?: T;
   opmerking?: T;
   status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "actie-inzendingen_select".
+ */
+export interface ActieInzendingenSelect<T extends boolean = true> {
+  actie?: T;
+  bedrijfsnaam?: T;
+  kvkNummer?: T;
+  website?: T;
+  contactNaam?: T;
+  email?: T;
+  motivatie?: T;
+  locale?: T;
+  bevoegdAt?: T;
+  voorwaardenAt?: T;
+  privacyAt?: T;
+  termsVersion?: T;
+  winner?: T;
+  emailDomainMismatch?: T;
+  mailCapped?: T;
+  replacedBeforeConfirm?: T;
+  manualVerify?: T;
+  manualVerifiedAt?: T;
+  manualVerifiedBy?: T;
+  claimCount?: T;
+  verifiedAt?: T;
+  verifyTokenHash?: T;
+  verifyExpiresAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "actie-inzending-pogingen_select".
+ */
+export interface ActieInzendingPogingenSelect<T extends boolean = true> {
+  actie?: T;
+  ipHash?: T;
+  recipientHash?: T;
+  mailReserved?: T;
+  mailSent?: T;
   updatedAt?: T;
   createdAt?: T;
 }

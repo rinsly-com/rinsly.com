@@ -1,12 +1,38 @@
-import { NextResponse, type NextRequest } from 'next/server'
+import { NextRequest, NextResponse } from 'next/server'
 
+import { createEditorProxy } from '@rinsly-com/site-core/app'
+import { siteConfig } from '@/site.config'
+
+import { contestLocaleSwapRedirect } from '@/lib/contestSlugs'
 import { unsubscribeBareRedirect } from '@/lib/unsubscribeBareRedirect'
 import { unsubscribeDocumentStatusRewrite } from '@/lib/unsubscribeDocumentStatus'
 import { applyUnsubscribeHeaders } from '@/lib/unsubscribeHeaders'
 import { unsubscribePostRewrite } from '@/lib/unsubscribePostRewrite'
 import { readUnsubscribeTokenSecret } from '@/lib/unsubscribeSecret'
 
+// Next still runs this file as middleware. A sibling proxy.ts is refused
+// while middleware.ts exists. The editor commitment has to be set here, on
+// document routes, or the page never stamps.
+const editorProxy = createEditorProxy(siteConfig)
+
+/** Preview documents must not get `.anim`. The layout reads this header. */
+function withPreviewAnimHeader(req: NextRequest): NextRequest {
+  const preview = req.nextUrl.searchParams.get('preview')
+  if (preview !== '1' && preview !== 'true') return req
+  const headers = new Headers(req.headers)
+  headers.set('x-rinsly-no-anim', '1')
+  return new NextRequest(req, { headers })
+}
+
 export async function middleware(req: NextRequest) {
+  // BD-31 C4: the header language switch on a contest page (see contestSlugs).
+  const contestSwap = contestLocaleSwapRedirect(req.nextUrl.pathname)
+  if (contestSwap) {
+    const url = req.nextUrl.clone()
+    url.pathname = contestSwap
+    return NextResponse.redirect(url, 308)
+  }
+
   const bare = unsubscribeBareRedirect(req.nextUrl.pathname)
   if (bare) {
     const url = req.nextUrl.clone()
@@ -46,9 +72,15 @@ export async function middleware(req: NextRequest) {
     // on the document response. The App Router page cannot set these itself.
     return NextResponse.rewrite(req.nextUrl, { status: statusRewrite.status })
   }
-  return NextResponse.next()
+  return editorProxy(withPreviewAnimHeader(req))
 }
 
 export const config = {
-  matcher: ['/nl/afmelden/:path*', '/en/afmelden/:path*', '/afmelden', '/afmelden/'],
+  matcher: [
+    '/((?!_next/static|_next/image|favicon.ico).*)',
+    '/nl/afmelden/:path*',
+    '/en/afmelden/:path*',
+    '/afmelden',
+    '/afmelden/',
+  ],
 }

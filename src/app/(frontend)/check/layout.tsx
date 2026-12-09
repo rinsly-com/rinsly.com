@@ -6,6 +6,7 @@ import { createLocaleLayout } from '@rinsly-com/site-core/app'
 import { JsonLd } from '@rinsly-com/site-core/components/frontend/JsonLd'
 import { siteConfig } from '@/site.config'
 import { buildProfessionalServiceJsonLd } from '@/lib/siteJsonLd'
+import { SiteDocument } from '@/components/SiteDocument'
 
 import '../globals.css'
 
@@ -35,9 +36,9 @@ export const metadata: Metadata = {
 
 export default function CheckLayout({ children }: { children: React.ReactNode }) {
   return (
-    <siteLayout.Layout params={Promise.resolve({ locale: 'nl' })}>
+    <SiteDocument params={Promise.resolve({ locale: 'nl' })}>
       <JsonLd data={buildProfessionalServiceJsonLd(siteConfig.url, 'nl')} />
       {children}
-    </siteLayout.Layout>
+    </SiteDocument>
   )
 }

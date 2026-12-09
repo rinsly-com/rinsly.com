@@ -30,10 +30,13 @@ export function BrowserFrame({ url, children, className }: { url?: string | null
   )
 }
 
-/** Home: a business site (nav, a two-line headline, brand art, three cards with an icon, a button). v8 mockup. */
-export function MiniBusinessSite() {
+/**
+ * Home: a business site (nav, a two-line headline, brand art, three cards with an icon, a button). v8 mockup.
+ * `withPhone={false}` drops the right gutter the overlapping CMS phone needs (the phone-width mockup).
+ */
+export function MiniBusinessSite({ withPhone = true }: { withPhone?: boolean } = {}) {
   return (
-    <div aria-hidden className="flex h-full flex-col gap-2 bg-paper py-3 pr-[96px] pl-3.5">
+    <div aria-hidden className={['flex h-full flex-col gap-2 bg-paper py-3 pl-3.5', withPhone ? 'pr-[96px]' : 'pr-3.5'].join(' ')}>
       <div className="flex items-center gap-2">
         <span className="block size-2.5 shrink-0 rounded-[3px] bg-accent" />
         {bar('22px', 'bg-hair', 'h-[5px]')}
@@ -69,6 +72,20 @@ export function MiniBusinessSite() {
  * other (no second price list). The two labels are CMS content
  * (showcase.liveLabel / stagingLabel); without a label the window is drawn alone.
  */
+/** Prijzen hero: the same two windows beside each other, not stacked in one frame. */
+export function StagePair({ liveLabel, stagingLabel }: { liveLabel?: string | null; stagingLabel?: string | null }) {
+  return (
+    <div className="grid grid-cols-2 gap-4">
+      <div className="rounded-2xl border border-hair bg-paper p-3 shadow-card">
+        <EnvWindow label={liveLabel} />
+      </div>
+      <div className="rounded-2xl border border-hair bg-paper p-3 shadow-card">
+        <EnvWindow label={stagingLabel} staging />
+      </div>
+    </div>
+  )
+}
+
 export function MiniEnvironments({ liveLabel, stagingLabel }: { liveLabel?: string | null; stagingLabel?: string | null }) {
   return (
     <div aria-hidden className="flex h-full flex-col gap-1.5 bg-paper px-3 pt-2">
@@ -238,13 +255,32 @@ export function CmsPhone({ saveLabel }: { saveLabel?: string | null }) {
   )
 }
 
-/** stepsShowcase frames (fixed 120px tall). */
+/**
+ * stepsShowcase frames (fixed 120px tall). Each step shows its own small
+ * picture: the brief (a request with a short checklist and a send button),
+ * the site going live, and the CMS where the client edits their own texts.
+ * Bars and shapes only, no words (BD-31: no empty hatched boxes).
+ */
 export function StepWireframe() {
+  const tick = <i className="block size-2.5 shrink-0 rounded-[3px] bg-accent" />
   return (
     <div aria-hidden className="flex h-full flex-col gap-2 p-4">
-      {bar('36%', 'bg-muted/40', 'h-2')}
-      {bar('64%', 'bg-muted/30', 'h-2')}
-      <span className="block flex-1 rounded-lg border-2 border-dashed border-hair bg-[repeating-linear-gradient(135deg,transparent_0_6px,var(--hair)_6px_7px)]" />
+      <span className="flex h-5 shrink-0 items-center rounded-md border border-hair bg-card px-2">{bar('52%', 'bg-muted/40', 'h-1.5')}</span>
+      <span className="flex items-center gap-2">
+        {tick}
+        {bar('44%', 'bg-muted/30', 'h-1.5')}
+      </span>
+      <span className="flex items-center gap-2">
+        {tick}
+        {bar('58%', 'bg-muted/30', 'h-1.5')}
+      </span>
+      <span className="mt-auto flex items-center justify-between gap-2">
+        <span className="flex flex-1 items-center gap-2">
+          <i className="block size-2.5 shrink-0 rounded-[3px] border border-hair bg-card" />
+          {bar('46%', 'bg-hair', 'h-1.5')}
+        </span>
+        <span className="block h-3.5 w-12 shrink-0 rounded-pill bg-accent" />
+      </span>
     </div>
   )
 }
@@ -252,24 +288,46 @@ export function StepWireframe() {
 export function StepLive() {
   return (
     <div aria-hidden className="flex h-full flex-col gap-2 p-4">
-      {bar('46%', 'bg-accent', 'h-2')}
+      <span className="flex items-center gap-2">
+        <i className="block size-2.5 shrink-0 rounded-full bg-accent shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_22%,transparent)]" />
+        {bar('46%', 'bg-accent', 'h-2')}
+      </span>
       <span className="grid flex-1 grid-cols-2 gap-2">
-        <span className="block rounded-lg border border-hair bg-card" />
-        <span className="block rounded-lg border border-hair bg-card" />
+        {[0, 1].map((i) => (
+          <span key={i} className="flex flex-col gap-1.5 rounded-lg border border-hair bg-card p-2">
+            <span className="block h-5 rounded-md bg-gradient-to-br from-accent-soft to-accent/30" />
+            {bar('78%', 'bg-hair', 'h-1.5')}
+            {bar('52%', 'bg-hair/70', 'h-1')}
+          </span>
+        ))}
       </span>
     </div>
   )
 }
 
 export function StepCms() {
+  const field = (w: string, focus = false) => (
+    <span
+      className={[
+        'flex h-3.5 items-center rounded border bg-card px-1.5',
+        focus ? 'border-accent shadow-[0_0_0_2px_color-mix(in_srgb,var(--accent)_22%,transparent)]' : 'border-hair',
+      ].join(' ')}
+    >
+      {bar(w, focus ? 'bg-muted/60' : 'bg-hair', 'h-1')}
+    </span>
+  )
   return (
     <div aria-hidden className="grid h-full grid-cols-[22%_1fr] gap-2 p-4">
-      <span className="block rounded-md bg-slate" />
+      <span className="flex flex-col gap-1.5 rounded-md bg-slate p-1.5">
+        {bar('70%', 'bg-slate-ink/40', 'h-1')}
+        {bar('54%', 'bg-slate-ink/25', 'h-1')}
+        {bar('62%', 'bg-slate-ink/25', 'h-1')}
+      </span>
       <span className="flex flex-col gap-1.5">
-        <span className="block h-3 rounded border border-hair bg-card" />
-        <span className="block h-3 rounded border border-hair bg-card" />
-        <span className="block h-3 rounded border border-hair bg-card" />
-        <span className="block h-3 w-[70%] rounded border border-hair bg-card" />
+        {field('46%')}
+        {field('62%', true)}
+        {field('38%')}
+        <span className="mt-auto block h-3.5 w-12 self-end rounded-pill bg-accent" />
       </span>
     </div>
   )

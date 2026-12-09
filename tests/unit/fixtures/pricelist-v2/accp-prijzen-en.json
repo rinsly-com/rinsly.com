@@ -1,0 +1,675 @@
+{
+  "capturedFrom": "GET https://accp.rinsly.com/api/pages?depth=0&draft=false&locale=en (public, published), 9 Dec 2026 12:19 Europe/Amsterdam",
+  "id": 6,
+  "slug": "prijzen",
+  "updatedAt": "2026-12-03T18:13:04.551Z",
+  "layout": [
+    {
+      "id": "v5-20261127-en-prijzen-hero",
+      "eyebrow": "Pricing",
+      "title": "Pricing: hosting from €49 a month",
+      "sub": "Four plans, excl. 21% VAT. The build fee and the term are in the quote.",
+      "variant": "split",
+      "anchor": null,
+      "blockName": null,
+      "buttons": [
+        {
+          "id": "v5-20261127-en-prijzen-hero-b1",
+          "label": "Request a quote",
+          "variant": "primary",
+          "type": "internal",
+          "page": 9,
+          "url": null,
+          "anchor": null,
+          "newTab": false
+        }
+      ],
+      "blockType": "productHero",
+      "priceChip": {
+        "amount": null,
+        "suffix": null
+      },
+      "showcase": {
+        "kind": "environments",
+        "url": "example.com",
+        "badge": "Managed · Recommended €99 / mo, excl. VAT",
+        "caption": "Example layout",
+        "showPhone": false,
+        "saveLabel": null,
+        "liveLabel": "Live",
+        "stagingLabel": "Staging"
+      }
+    },
+    {
+      "id": "v5-20261127-en-prijzen-plans",
+      "eyebrow": null,
+      "title": null,
+      "sharedLine": "Data processing agreement (GDPR) with every plan · Business clients only",
+      "limitsNote": "Over a limit? We tell you in advance and you choose: pay per unit (€1 per extra GB of media, €5 per extra GB of database, €2 per extra million requests a month) or move up a plan.",
+      "anchor": "pakketten",
+      "blockName": null,
+      "plans": [
+        {
+          "id": "v5-20261127-en-prijzen-plan-1",
+          "title": "Care",
+          "tag": null,
+          "tagline": "For sites we built",
+          "price": "€49",
+          "period": "/ mo, excl. VAT",
+          "priceNote": "or €539 per year (1 month free)",
+          "featured": false,
+          "features": [
+            {
+              "id": "v5-20261127-en-prijzen-plan-1-f1",
+              "text": "Up to 5 GB media",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-1-f2",
+              "text": "Up to 250 MB database",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-1-f3",
+              "text": "Up to 1 million requests a month",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-1-f4",
+              "text": "Edge hosting & SSL",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-1-f5",
+              "text": "Security & CMS updates",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-1-f6",
+              "text": "One environment per site, at the edge",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-1-f7",
+              "text": "Email support for questions",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-1-f8",
+              "text": "Staging environment",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-1-f9",
+              "text": "Changes not included",
+              "included": false
+            }
+          ],
+          "button": {
+            "label": "Request a quote",
+            "variant": "secondary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        },
+        {
+          "id": "v5-20261127-en-prijzen-plan-2",
+          "title": "Managed",
+          "tag": "Recommended",
+          "tagline": "Taken care of, including 1 hour of changes per month",
+          "price": "€99",
+          "period": "/ mo, excl. VAT",
+          "priceNote": "or €1,089 per year (1 month free)",
+          "featured": true,
+          "features": [
+            {
+              "id": "v5-20261127-en-prijzen-plan-2-f1",
+              "text": "Up to 25 GB media",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-2-f2",
+              "text": "Up to 1 GB database",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-2-f3",
+              "text": "Up to 5 million requests a month",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-2-f4",
+              "text": "Everything in Care",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-2-f5",
+              "text": "Up to 1 hr/mo changes",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-2-f6",
+              "text": "One dedicated point of contact",
+              "included": true
+            }
+          ],
+          "button": {
+            "label": "Request a quote",
+            "variant": "primary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        },
+        {
+          "id": "v5-20261127-en-prijzen-plan-3",
+          "title": "Growth",
+          "tag": null,
+          "tagline": "For sites that need to grow",
+          "price": "€249",
+          "period": "/ mo, excl. VAT",
+          "priceNote": "or €2,490 per year (2 months free)",
+          "featured": false,
+          "features": [
+            {
+              "id": "v5-20261127-en-prijzen-plan-3-f1",
+              "text": "Up to 100 GB media",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-3-f2",
+              "text": "Up to 5 GB database",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-3-f3",
+              "text": "Up to 25 million requests a month",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-3-f4",
+              "text": "Everything in Managed",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-3-f5",
+              "text": "Up to 4 hrs/mo development",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-3-f6",
+              "text": "SEO & performance optimisation",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-3-f7",
+              "text": "Quarterly review & roadmap",
+              "included": true
+            }
+          ],
+          "button": {
+            "label": "Request a quote",
+            "variant": "secondary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        },
+        {
+          "id": "v5-20261127-en-prijzen-plan-4",
+          "title": "Custom",
+          "tag": null,
+          "tagline": "Larger organisations",
+          "price": "from €499",
+          "period": "/ mo, excl. VAT",
+          "priceNote": "storage and traffic to volume",
+          "featured": false,
+          "features": [
+            {
+              "id": "v5-20261127-en-prijzen-plan-4-f1",
+              "text": "Storage, database and traffic to measure",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-4-f2",
+              "text": "Everything in Growth",
+              "included": true
+            },
+            {
+              "id": "v5-20261127-en-prijzen-plan-4-f3",
+              "text": "SLA with specified response times, if agreed",
+              "included": true
+            }
+          ],
+          "button": {
+            "label": "Request a quote",
+            "variant": "secondary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        }
+      ],
+      "blockType": "pricingCards"
+    },
+    {
+      "id": "6b087167bb5dd40a0f68b08d",
+      "text": "Or pay for the build: from €2,500, then ongoing and cancellable monthly with one month’s notice. A paid build can, by arrangement, be spread over the first year. All prices excl. 21% VAT. A paid build scales with complexity.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "note"
+    },
+    {
+      "id": "v5-20261127-en-prijzen-showcase",
+      "eyebrow": "What the client pays",
+      "title": "Four plans",
+      "sub": "This is the subscription the end client takes with Rinsly: including when a partner designed the site.",
+      "layout": "copyLeft",
+      "anchor": "wat-de-klant-betaalt",
+      "blockName": null,
+      "bullets": [],
+      "invoiceRows": [
+        {
+          "id": "v5-20261127-en-prijzen-row-1",
+          "label": "Care",
+          "amount": "€49"
+        },
+        {
+          "id": "v5-20261127-en-prijzen-row-2",
+          "label": "Managed",
+          "amount": "€99"
+        },
+        {
+          "id": "v5-20261127-en-prijzen-row-3",
+          "label": "Growth",
+          "amount": "€249"
+        },
+        {
+          "id": "v5-20261127-en-prijzen-row-4",
+          "label": "Custom",
+          "amount": "from €499"
+        }
+      ],
+      "blockType": "productShowcase",
+      "frame": {
+        "kind": "invoice",
+        "url": "rinsly.com/en/prijzen",
+        "title": "Monthly, excl. 21% VAT"
+      },
+      "button": {
+        "label": null,
+        "variant": "primary",
+        "type": "internal",
+        "page": null,
+        "url": null,
+        "anchor": null,
+        "newTab": false
+      }
+    },
+    {
+      "id": "6b087167bb5dd40a0f68b0b4",
+      "anchor": "faq",
+      "blockName": null,
+      "items": [
+        {
+          "id": "v5-20261127-en-prijzen-faq-dpa",
+          "title": "Is there a data processing agreement?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Yes. Every plan includes a data processing agreement, as the GDPR requires.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b087167bb5dd40a0f68b0b3",
+          "title": "What does email support on Care include?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "On Care we answer ordinary questions by email. No fixed response time has been agreed for outages. An SLA with specified response times is only possible on Custom, and only if agreed.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b087167bb5dd40a0f68b0b1",
+          "title": "What counts as included changes?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "On ",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 1,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Managed",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": " and ",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 1,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Growth",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": ", a fixed number of hours each month covers small layout and bugfix work by us. Words, pictures and pages you manage yourself in the CMS; that is the design. If you want us to change content, we can do that within those hours, but it draws from the same pool. Unused hours expire at the end of the month. ",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 1,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Care",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": " has no included time: you handle content yourself, and we quote technical work separately.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b087167bb5dd40a0f68b0b2",
+          "title": "What does work outside the plan cost?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Anything beyond the included hours, and all work on ",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 1,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Care",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": ", is ",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 1,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "additional work",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": " at ",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 1,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "€95 an hour",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": " (excl. VAT), agreed up front. Larger extensions or new functionality we quote separately, with a clear scope.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b087167bb5dd40a0f68b0b0",
+          "title": "Who sends us the invoice?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "From Rinsly, or from the design studio that made your site: the studio chooses. Where the studio invoices you, you agree the price with them. Your agreement about the website runs through Rinsly either way. If the studio stops, your site carries on with us; we make sure the transition goes smoothly.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "v5-20261127-en-prijzen-faq-indexation",
+          "title": "Are prices indexed?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Rinsly may adjust the fee each 1 January in line with the CBS consumer price index. A further increase is announced at least one month in advance; if you do not agree, you may cancel effective on the date it starts. See the general terms.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "blockType": "accordion",
+      "header": {
+        "eyebrow": "FAQ",
+        "title": "On price and term",
+        "subtitle": null,
+        "intro": null
+      }
+    },
+    {
+      "id": "6b087167bb5dd40a0f68b0b5",
+      "eyebrow": null,
+      "title": "Request a quote",
+      "text": "Four plans, excl. 21% VAT. The build fee and the term are in the quote.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "cta",
+      "button": {
+        "label": "Request a quote",
+        "variant": "primary",
+        "type": "internal",
+        "page": 9,
+        "url": null,
+        "anchor": null,
+        "newTab": false
+      }
+    }
+  ],
+  "meta": {
+    "title": "Hosting from €49 a month excl. VAT · Rinsly",
+    "description": "Hosting from €49 per month. Limits in gigabytes and requests, not in adjectives.",
+    "image": null,
+    "noindex": false
+  }
+}
