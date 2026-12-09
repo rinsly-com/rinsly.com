@@ -341,11 +341,12 @@ describe('migration 20261209_150000_contest_c1_v3 (fake Payload)', () => {
     )
   })
 
-  it('is registered last, right after contest_prize_care, with a snapshot copy and draft-only wording', () => {
+  it('is registered last, after contest_prize_care, with a snapshot copy and draft-only wording', () => {
     const index = readFileSync('src/migrations/index.ts', 'utf8')
     const names = [...index.matchAll(/name: '([^']+)'/g)].map((m) => m[1])
-    expect(names.indexOf('20261209_150000_contest_c1_v3')).toBe(
-      names.indexOf('20261209_130000_contest_prize_care') + 1,
+    expect(names.at(-1)).toBe('20261209_150000_contest_c1_v3')
+    expect(names.indexOf('20261209_150000_contest_c1_v3')).toBeGreaterThan(
+      names.indexOf('20261209_130000_contest_prize_care'),
     )
     expect(readFileSync('src/migrations/20261209_150000_contest_c1_v3.json', 'utf8')).toBe(
       readFileSync('src/migrations/20261209_130000_contest_prize_care.json', 'utf8'),
