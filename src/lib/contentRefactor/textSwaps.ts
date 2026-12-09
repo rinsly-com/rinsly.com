@@ -119,8 +119,16 @@ export type PagePlan = {
    * Optional, used only by the published check on down(). Default: the published page holds the
    * migrated text when running `edit(published, 'up')` changes nothing and finds no conflict. A plan
    * whose swaps can be hand-edited one by one can judge differently (see contestC1v3Je.ts).
+   * Checked first when a plan sets it.
    */
   publishedHoldsMigrated?: (published: PageDoc) => boolean
+  /**
+   * Optional replay of the up() edit used only by the published check on down(). Use it when one
+   * guarded edit should not decide migrated-ness on its own (a later hand edit of that one text
+   * must not read as "not migrated"). Prijzen leaves the outside-work answer out of the replay.
+   * Used when the plan sets no `publishedHoldsMigrated`. Defaults to `edit(doc, 'up', log)`.
+   */
+  publishedProbe?: (doc: PageDoc, log: EditLog) => PageDoc
 }
 
 export type GuardedReport = { written: string[]; unchanged: string[]; skipped: string[] }
@@ -186,12 +194,16 @@ export async function runGuardedPageEdits({
       // text written back (Security F1 / Bugbot on #158). The published page holds the migrated
       // text when running the edit forward on it changes nothing and finds no conflict.
       const published = await read(false)
+      // Published check, in this order: the plan's own publishedHoldsMigrated, else the plan's
+      // publishedProbe replay of up(), else the default replay of up().
       let publishedHoldsMigrated: boolean
       if (plan.publishedHoldsMigrated) {
         publishedHoldsMigrated = plan.publishedHoldsMigrated(published)
       } else {
         const publishedLog = new EditLog()
-        const publishedUp = plan.edit(published, 'up', publishedLog)
+        const publishedUp = plan.publishedProbe
+          ? plan.publishedProbe(published, publishedLog)
+          : plan.edit(published, 'up', publishedLog)
         publishedHoldsMigrated =
           publishedLog.conflicts.length === 0 &&
           (publishedLog.applied.length === 0 || sameValue(published, publishedUp))
