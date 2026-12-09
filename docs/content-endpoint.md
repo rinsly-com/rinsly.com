@@ -87,6 +87,14 @@ one shape next to 24-char hex.
 | `layout.<heroId>.priceChip.amount`                                  | `/` hero price chip (€49)                         | That one `productHero`, per locale                                                                          |
 | `layout.<doorsId>.doors.<doorId>.price`                             | `/` door card 2 price (vanaf €49)                 | That one door, per locale                                                                                   |
 
+Eyebrows (BD-31, Marketeer's accp review of 9 Dec 2026; an eyebrow must not repeat its heading). The
+`/woerden` hero eyebrow was already pinned. The `/check` eyebrow is code (that route has no CMS page).
+
+| Path                                | Meaning                    | Scope                              |
+| ----------------------------------- | -------------------------- | ---------------------------------- |
+| `layout.<heroId>.eyebrow`           | `/prijzen` hero eyebrow    | That one `productHero`, per locale |
+| `layout.<contactId>.header.eyebrow` | `/over` data block eyebrow | That one block, per locale         |
+
 Footer global (`kind: global`, slug `footer`). The endpoint and site-core already support
 globals: the allowlist has a `globals` map, and the footer is an unversioned global that is
 written in place with a pending audit row before the write (no draft or version step). Only these

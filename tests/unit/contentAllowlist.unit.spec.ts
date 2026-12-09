@@ -907,6 +907,9 @@ function expectedPricelistV2Paths(): string[] {
   }
   paths.push(...both((l) => `layout.${bid(l, '0b')}.priceChip.amount`))
   paths.push(...both((l) => `layout.${bid(l, '15')}.doors.${bid(l, '16', 1)}.price`))
+  // BD-31: /prijzen hero eyebrow and /over data eyebrow
+  paths.push(...both((l) => `layout.${bid(l, '13')}.eyebrow`))
+  paths.push(...both((l) => `layout.${bid(l, '0e')}.header.eyebrow`))
   return paths
 }
 

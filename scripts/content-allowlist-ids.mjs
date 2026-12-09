@@ -301,6 +301,10 @@ export const PINNED_BLOCKS = [
     field: 'price',
     label: 'v2 / door 2 price',
   },
+  // BD-31 eyebrows (Marketeer's accp review, 9 Dec 2026; Yaron 13:31): an eyebrow
+  // must not repeat its heading. Marketeer writes the new texts after merge.
+  { page: 'prijzen', blockType: 'productHero', field: 'eyebrow', label: 'BD-31 /prijzen hero eyebrow' },
+  { page: 'over', blockType: 'contact', field: 'header.eyebrow', label: 'BD-31 /over data eyebrow' },
 ]
 
 /**

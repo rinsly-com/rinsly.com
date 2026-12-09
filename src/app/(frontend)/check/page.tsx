@@ -58,7 +58,7 @@ export default function CheckPage() {
         <Section className="relative pt-32 pb-10 sm:pt-40 sm:pb-14">
           <div className="flex max-w-3xl flex-col items-start gap-6">
             <span data-hero-el style={{ animationDelay: '0.05s' }}>
-              <Eyebrow>Gratis websitecheck</Eyebrow>
+              <Eyebrow>Voor u beslist</Eyebrow>
             </span>
             <h1
               data-hero-title
