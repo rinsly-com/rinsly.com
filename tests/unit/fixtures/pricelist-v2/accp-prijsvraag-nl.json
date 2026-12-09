@@ -1,0 +1,1241 @@
+{
+  "capturedFrom": "GET https://accp.rinsly.com/api/pages?depth=0&draft=false&locale=nl (public, published), 9 Dec 2026 12:19 Europe/Amsterdam",
+  "id": 12,
+  "slug": "prijsvraag",
+  "updatedAt": "2026-12-03T18:12:37.533Z",
+  "layout": [
+    {
+      "id": "6b1123a535427b093bc4e8b9",
+      "variant": "default",
+      "anchor": null,
+      "blockName": null,
+      "buttons": [],
+      "blockType": "hero",
+      "header": {
+        "eyebrow": "Een prijsvraag van Rinsly uit Woerden.",
+        "title": "Ouderwetste bedrijfswebsite",
+        "intro": "Kent u een bedrijfswebsite die er gedateerd uitziet? Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. De winnaar krijgt een nieuwe website plus 12 maanden het Managed-pakket, zonder kosten voor de winnaar. Meerwerk buiten het pakket en verbruik boven de limieten tegen de dan geldende normale tarieven. De actievoorwaarden beschrijven de prijs.\n\nDit is een actie van Rinsly, om ons lokaal bekend te maken. Rinsly bouwt en host websites. Alleen bedrijven kunnen meedoen."
+      }
+    },
+    {
+      "id": "6b1123a535427b093bc4e8ba",
+      "content": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "list",
+              "listType": "number",
+              "tag": "ol",
+              "start": 1,
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "listitem",
+                  "value": 1,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Een bedrijf zendt zelf in, via het formulier op deze pagina. Deelname is gratis. Meedoen is geen overeenkomst voor het bouwen van een website.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 2,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Na het verzenden sturen wij een e-mail naar het opgegeven adres. Een inzending telt pas mee na bevestiging via de link in die e-mail. Is de inzending niet binnen 7 dagen, en uiterlijk bij sluiting, bevestigd, dan is zij niet geldig en verwijderen wij de gegevens. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 3,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Kent u een bedrijf waarvan de website in aanmerking komt? Stuur zelf de link naar deze pagina door. Rinsly bewaart uw tip niet en neemt zelf geen contact op.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 4,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Een jury beoordeelt de live website aan de hand van gepubliceerde criteria. Er wordt niet geloot.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 5,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Alleen de winnaar wordt bekendgemaakt, en alleen met akkoord op de exacte tekst. ",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "text": "Medewerking aan publiciteit is vrijwillig.",
+                      "format": 1,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "width": "narrow",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "richText",
+      "header": {
+        "eyebrow": null,
+        "title": "Hoe het werkt",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b1123a535427b093bc4e8bb",
+      "content": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Een nieuwe website plus 12 maanden het Managed-pakket, zonder kosten voor de winnaar. Meerwerk buiten het pakket en verbruik boven de limieten tegen de dan geldende normale tarieven. De ",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                },
+                {
+                  "type": "link",
+                  "fields": {
+                    "linkType": "custom",
+                    "url": "/nl/prijsvraag/actievoorwaarden",
+                    "newTab": false
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "actievoorwaarden",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ],
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 3
+                },
+                {
+                  "type": "text",
+                  "text": " beschrijven de prijs.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Bij de nieuwe website hoort migratie van bestaande openbare content van de oude site, maximaal 8 uur, en alleen zoals die content nu is. Geen herschrijven, geen nieuwe teksten, geen nieuw ontwerp, geen loginsystemen en geen sites van derden. Werk boven die 8 uur alleen na uw instemming, tegen de dan geldende normale tarieven. Teksten, ontwerp en fotografie levert de winnaar (of diens ontwerper) aan; Rinsly bouwt. Een webshop zit niet in de prijs. De website wordt opgeleverd in het Nederlands en het Engels. De winnaar levert de Engelse tekst aan; Rinsly plaatst die. Vertaling is niet inbegrepen.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "De 12 maanden gaan in op de oplevering van de nieuwe website. Het Managed-abonnement eindigt dan van rechtswege; er is geen stilzwijgende verlenging. Uiterlijk één maand van tevoren schrijft Rinsly u aan, met de einddatum, de dan geldende lijstprijs, en hoe u kunt voortzetten of stoppen. Het loopt alleen door als u vóór de einddatum schriftelijk ja zegt. Anders eindigt het, met afgifte volgens artikel 10 van de algemene voorwaarden.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "De prijs is niet overdraagbaar en er is geen bedrag in plaats van de prijs. Een verwerkersovereenkomst hoort bij ieder pakket.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "width": "narrow",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "richText",
+      "header": {
+        "eyebrow": null,
+        "title": "De prijs",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b1123a535427b093bc4e8bc",
+      "content": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "list",
+              "listType": "number",
+              "tag": "ol",
+              "start": 1,
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "listitem",
+                  "value": 1,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Uitstraling: hoe de huidige website van de deelnemer eruitziet.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 2,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Vindbaarheid (SEO): hoe vindbaar de huidige website van de deelnemer is.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 3,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Snelheid: hoe snel de huidige website van de deelnemer is.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 4,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Kwaliteit/techniek: de kwaliteit en de techniek van de huidige website van de deelnemer.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 5,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Verhaal: hoe de huidige website het verhaal van het bedrijf vertelt.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "De jury beoordeelt de huidige, live website van de deelnemer: niet het bedrijf of de mensen erachter, en niet de websites of de dienst van Rinsly. De vijf criteria tellen even zwaar:",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Uitstraling, kwaliteit/techniek en verhaal beoordeelt de jury. Vindbaarheid (SEO) en snelheid worden gemeten met Google PageSpeed Insights, mobiele meting, op dinsdag 13 april 2027.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "“Ouderwetst” betekent hier: de site ziet er gedateerd uit. Het is geen oordeel over uw vak.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "width": "narrow",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "richText",
+      "header": {
+        "eyebrow": null,
+        "title": "De criteria",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b1123a535427b093bc4e8bd",
+      "content": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "De jury bestaat uit Yaron (Rinsly, ontwikkelkant) en Sven de Boer (Up2Brand, ontwerpkant). Up2Brand is een partner van Rinsly. Dit is geen onafhankelijke jury.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "width": "narrow",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "richText",
+      "header": {
+        "eyebrow": null,
+        "title": "De jury",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b1123a535427b093bc4e8be",
+      "content": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "list",
+              "listType": "bullet",
+              "tag": "ul",
+              "start": 1,
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "listitem",
+                  "value": 1,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Inzendingen open: dinsdag 12 januari 2027, 09:00 (Europe/Amsterdam)",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 2,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Inzendingen dicht: maandag 12 april 2027, 17:00 (Europe/Amsterdam)",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 3,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Beoordeling door de jury: 13 tot en met 23 april 2027",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 4,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Bericht aan de winnaar: in de week van 26 april 2027 (Koningsdag is dinsdag 27 april 2027)",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 5,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Bekendmaking, alleen met akkoord op de exacte tekst: uiterlijk vrijdag 7 mei 2027",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 6,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Start van de bouw: na ondertekening van de prijs-overeenkomst, beoogd mei 2027",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Inzendingen die na de sluitingstijd binnenkomen, tellen niet mee. Rinsly kan de termijn alleen verlengen of eerder beëindigen om gewichtige redenen, en maakt dat bekend op de pagina van deze prijsvraag.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "width": "narrow",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "richText",
+      "header": {
+        "eyebrow": null,
+        "title": "Data",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b1123a535427b093bc4e8bf",
+      "content": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Vul het formulier in als u bevoegd bent namens uw bedrijf. Lees de ",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                },
+                {
+                  "type": "link",
+                  "fields": {
+                    "linkType": "custom",
+                    "url": "/nl/prijsvraag/actievoorwaarden",
+                    "newTab": false
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "actievoorwaarden",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ],
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 3
+                },
+                {
+                  "type": "text",
+                  "text": " en de ",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                },
+                {
+                  "type": "link",
+                  "fields": {
+                    "linkType": "custom",
+                    "url": "/nl/prijsvraag/privacy",
+                    "newTab": false
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "privacyverklaring bij deze prijsvraag",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ],
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 3
+                },
+                {
+                  "type": "text",
+                  "text": " voordat u verzendt. Na het verzenden vragen wij u uw inzending te bevestigen via de link in de e-mail.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "width": "narrow",
+      "anchor": "meedoen",
+      "blockName": null,
+      "blockType": "richText",
+      "header": {
+        "eyebrow": null,
+        "title": "Doe mee",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b1123a535427b093bc4e8ca",
+      "anchor": "vragen",
+      "blockName": null,
+      "items": [
+        {
+          "id": "6b1123a535427b093bc4e8c0",
+          "title": "Wie mag meedoen?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Een stichting of vereniging mag alleen meedoen als zij een onderneming drijft. De campagne in en rond Woerden is geen voorwaarde voor deelname. Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die op de openingsdatum van de actie klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a535427b093bc4e8c1",
+          "title": "Is meedoen gratis?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Ja. U hoeft niets te kopen of aan te vragen.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a535427b093bc4e8c2",
+          "title": "Kan ik een ander bedrijf opgeven?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "U mag alleen zelf de link naar deze pagina doorsturen. Rinsly bewaart die tip niet en neemt geen contact op. Een bedrijf doet pas mee als het zelf inzendt.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a535427b093bc4e8c3",
+          "title": "Wat kan de winnaar winnen?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Een nieuwe website plus 12 maanden het Managed-pakket, zonder kosten voor de winnaar. Migratie van bestaande openbare content is inbegrepen, maximaal 8 uur, alleen zoals die content nu is (geen herschrijven, nieuwe teksten, nieuw ontwerp, loginsystemen of sites van derden). Meerwerk buiten het pakket, verbruik boven de limieten, en migratie boven 8 uur alleen na instemming, tegen de dan geldende normale tarieven. De website wordt opgeleverd in het Nederlands en het Engels. De winnaar levert de Engelse tekst aan; Rinsly plaatst die. Vertaling is niet inbegrepen. De actievoorwaarden beschrijven de prijs.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a535427b093bc4e8c4",
+          "title": "Moet de winnaar meewerken aan publiciteit?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Nee. Medewerking aan publiciteit is vrijwillig. De prijs hangt daar niet van af.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a535427b093bc4e8c5",
+          "title": "Wordt er een lijst van deelnemers gepubliceerd?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Nee. Alleen de winnaar, en alleen met akkoord op de exacte tekst.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a535427b093bc4e8c6",
+          "title": "Hoe wordt de winnaar gekozen?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Door de jury, op de vijf criteria hierboven, die even zwaar tellen, zonder loting. Uitstraling, kwaliteit/techniek en verhaal beoordeelt de jury. Vindbaarheid (SEO) en snelheid worden gemeten met Google PageSpeed Insights, mobiele meting, op dinsdag 13 april 2027. De beslissing van de jury is bindend. Op verzoek krijgt u een korte toelichting op de beoordeling van uw inzending. Bij een gelijke stand beslist een stemming van de jury; bij staking van stemmen geeft Yaron de doorslag.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a535427b093bc4e8c7",
+          "title": "Moet ik mijn inzending bevestigen?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Ja. Na het verzenden van het formulier sturen wij een e-mail naar het opgegeven adres. Een inzending telt pas mee na bevestiging via de link in die e-mail. Is de inzending niet binnen 7 dagen, en uiterlijk bij sluiting, bevestigd, dan is zij niet geldig en verwijderen wij de gegevens. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. De bevestigingsmail is een servicebericht, geen marketing.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a535427b093bc4e8c8",
+          "title": "Tellen late inzendingen mee?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Nee. Inzendingen die na de sluitingstijd binnenkomen, tellen niet mee. Hetzelfde geldt voor inzendingen die niet op tijd zijn bevestigd. Rinsly kan de termijn alleen verlengen of eerder beëindigen om gewichtige redenen, en maakt dat bekend op deze pagina.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a535427b093bc4e8c9",
+          "title": "Wat gebeurt er na de 12 maanden?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "De 12 maanden gaan in op de oplevering. Het abonnement eindigt dan van rechtswege; er is geen stilzwijgende verlenging. Uiterlijk één maand van tevoren schrijft Rinsly u aan, met de einddatum, de dan geldende lijstprijs, en hoe u kunt voortzetten of stoppen. Het loopt alleen door als u vóór de einddatum schriftelijk ja zegt. Anders eindigt het, met afgifte volgens artikel 10 van de algemene voorwaarden.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "blockType": "accordion",
+      "header": {
+        "eyebrow": null,
+        "title": "Veelgestelde vragen",
+        "subtitle": null,
+        "intro": null
+      }
+    },
+    {
+      "id": "6b1123a535427b093bc4e8cb",
+      "eyebrow": null,
+      "title": "Doe mee",
+      "intro": "Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Een stichting of vereniging mag alleen meedoen als zij een onderneming drijft. De campagne in en rond Woerden is geen voorwaarde voor deelname. Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die op de openingsdatum van de actie klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden. Per bedrijf is één inzending mogelijk. Deelname is gratis.",
+      "privacyNotice": "Persoonsgegevens.\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is verantwoordelijk voor de verwerking van de gegevens die u in het inzendformulier invult.\n\nWelke gegevens.. Bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en, als u die invult, een korte toelichting. Voor de beoordeling mag Rinsly interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Wij vragen geen telefoonnummer en geen aanmelding voor een nieuwsbrief.\n\nDoel.. Het uitvoeren en beoordelen van deze prijsvraag, uw e-mailadres bevestigen, het contact over uw inzending, en het contact met de winnaar over de prijs. Meedoen is geen overeenkomst voor het bouwen van een website.\n\nGrondslag.. De uitvoering van uw deelname (artikel 6 lid 1 onder b AVG). Bekendmaking van de winnaar gebeurt alleen als de winnaar vrijwillig akkoord gaat met de exacte tekst. Medewerking aan publiciteit is vrijwillig en is geen voorwaarde voor de prijs.\n\nOntvangers.. De jury ziet uw inzending om te beoordelen. De jury bestaat uit Yaron (Rinsly) en Sven de Boer (Up2Brand, een partner van Rinsly). Inzendingen worden met Sven pas gedeeld na een verwerkersovereenkomst en een NDA (Sven/Up2Brand is dan verwerker van Rinsly). Gegevens gaan verder niet naar derden, behalve naar onze verwerkers voor hosting en e-mail, onder een verwerkersovereenkomst. De bevestigingsmail wordt verzonden via Cloudflare (Cloudflare Email Sending), vanaf noreply@rinsly.com; Cloudflare is daarbij onze verwerker. Cloudflare kan daarbij gegevens buiten de EER verwerken; dat gebeurt onder de waarborgen in de verwerkersovereenkomst van Cloudflare (standaardcontractbepalingen van de EU en/of het EU-VS Data Privacy Framework).\n\nBewaartermijn.. Een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. Gegevens van de winnaar bewaren wij onder de prijs-overeenkomst.\n\nUw rechten.. U hebt recht op inzage, correctie, verwijdering, beperking en overdraagbaarheid. U kunt een klacht indienen bij de Autoriteit Persoonsgegevens. Mail daarvoor naar contact@rinsly.com.\n\nDe bevestigingsmail is een servicebericht, geen marketing. Wij gebruiken deze gegevens niet voor een nieuwsbrief of andere marketing, tenzij u daar later zelf om vraagt.",
+      "declineNote": "Wij kunnen een inzending weigeren als die niet aan de voorwaarden voldoet.",
+      "submitLabel": "Inzenden",
+      "organiser": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "contestEntry",
+      "labels": {
+        "bedrijfsnaam": "Bedrijfsnaam",
+        "kvkNummer": "KvK-nummer",
+        "website": "Website-URL",
+        "contactNaam": "Naam contactpersoon",
+        "email": "E-mailadres",
+        "motivatie": "Korte toelichting (waarom deze site)",
+        "motivatieHint": "Optioneel, maximaal ongeveer 500 tekens. U mag toelichten waarom deze huidige website in aanmerking komt, bijvoorbeeld op uitstraling, vindbaarheid (SEO), snelheid, kwaliteit/techniek of verhaal. De jury beoordeelt de live website van de deelnemer. Dit veld gaat niet over Rinsly."
+      },
+      "boxes": {
+        "bevoegd": "Ik ben bevoegd om namens dit bedrijf deze website in te zenden en aan de jury te tonen.",
+        "voorwaarden": "Ik heb de {link} gelezen en ga daarmee akkoord. Meedoen is geen overeenkomst voor het bouwen van een website.",
+        "voorwaardenLinkLabel": "actievoorwaarden",
+        "privacy": "Ik heb de {link} gelezen.",
+        "privacyLinkLabel": "privacyverklaring bij deze prijsvraag"
+      },
+      "messages": {
+        "missing": "Niet alle verplichte velden zijn (geldig) ingevuld. Controleer de gemarkeerde velden en de verklaringen, en probeer het opnieuw.",
+        "successTitle": "Controleer uw e-mail om te bevestigen",
+        "successText": "Dank u. Wij sturen een e-mail naar het opgegeven adres. Uw inzending telt pas mee als u die via de link in de e-mail bevestigt. De link is 7 dagen geldig, en uiterlijk tot de sluiting.",
+        "error": "Het verzenden is niet gelukt. Probeer het later opnieuw. Lukt het dan nog niet, dan kunt u mailen naar contact@rinsly.com.",
+        "notYetOpen": "De inschrijving is nog niet open. U kunt inzenden vanaf dinsdag 12 januari 2027, 09:00 (Europe/Amsterdam).",
+        "closed": "De inschrijving is gesloten. Nieuwe inzendingen worden niet meer in behandeling genomen.",
+        "rateLimited": "Dit is nu even niet gelukt. Probeer het later opnieuw, of mail naar contact@rinsly.com.",
+        "verifySent": {
+          "title": "Controleer uw e-mail om te bevestigen",
+          "text": "Dank u. Wij sturen een e-mail naar het opgegeven adres. Uw inzending telt pas mee als u die via de link in de e-mail bevestigt. De link is 7 dagen geldig, en uiterlijk tot de sluiting. De bevestigingsmail is een servicebericht, geen marketing.",
+          "noMail": "Geen bevestigingsmail ontvangen? Kijk ook in de map ongewenste mail. Is de mail er dan nog niet, stuur dan een bericht naar contact@rinsly.com."
+        },
+        "verified": {
+          "title": "Uw inzending is bevestigd",
+          "text": "Dank u. Uw inzending is bevestigd. Als u de prijsvraag wint, nemen wij per e-mail contact met u op."
+        },
+        "verifyExpired": {
+          "title": "Deze link is niet geldig",
+          "text": "Deze bevestigingslink is ongeldig of niet meer geldig. Is de termijn van 7 dagen verstreken, of is de inschrijving al gesloten, dan telt de inzending niet mee en verwijderen wij de gegevens."
+        },
+        "verifyConfirm": {
+          "title": "Bevestig uw inzending",
+          "text": "U bent bijna klaar. Klik op de knop hieronder om uw e-mailadres en uw inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ te bevestigen.",
+          "confirmLabel": "Inzending bevestigen"
+        }
+      },
+      "verifyEmail": {
+        "subject": "Bevestig uw inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’",
+        "body": "Goedendag,\n\nU ontvangt deze e-mail omdat er een inzending is gedaan voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ van Rinsly, met dit e-mailadres. Uw inzending telt pas mee als u die bevestigt via de knop of de link hieronder. U hebt daar 7 dagen de tijd voor, en uiterlijk tot de sluiting van de inschrijving.\n\nHebt u zich niet aangemeld? Dan kunt u dit bericht negeren. Zonder bevestiging verwijderen wij de gegevens.",
+        "outro": "Dit is een servicebericht over uw inzending, geen marketing.\n\nVragen? Mail naar contact@rinsly.com.\n\nMet vriendelijke groet,\nRinsly\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835"
+      },
+      "share": {
+        "title": "Kent u een bedrijf dat in aanmerking komt?",
+        "text": "Kent u een bedrijf waarvan de website in aanmerking komt? Stuur zelf de link naar deze pagina door. Rinsly bewaart uw tip niet en neemt zelf geen contact op.",
+        "copyLabel": "Kopieer de link",
+        "copiedLabel": "Link gekopieerd"
+      }
+    }
+  ],
+  "meta": {
+    "title": null,
+    "description": null,
+    "image": null,
+    "noindex": true
+  }
+}

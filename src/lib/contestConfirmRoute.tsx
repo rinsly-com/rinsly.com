@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import config from '@payload-config'
 
+import { resolveI18n } from '@rinsly-com/site-core/lib/locale'
 import { getPageBySlug } from '@rinsly-com/site-core/lib/pages'
 import { Section } from '@rinsly-com/site-core/ui'
 
@@ -16,6 +17,7 @@ import {
   contestEntryBlockFromPage,
   verifyPageCopyFromBlock,
 } from '@/lib/contestVerify'
+import { siteConfig } from '@/site.config'
 
 /**
  * The confirm page (/nl/prijsvraag/bevestigen, /en/contest/confirm).
@@ -58,10 +60,28 @@ export function createContestConfirmRoute(routeLocale: ContestLocale) {
     const page = await landing()
     if (!page) return {}
     const copy = verifyPageCopyFromBlock(contestEntryBlockFromPage(page))
+    // The confirm page has no CMS document of its own: its description is the landing's SEO
+    // description (C1 v3 spec M3/M4), and its Open Graph / Twitter tags mirror the title and
+    // description like site-core's buildPageMetadata does (they were the site default before).
+    // The og/twitter part is Marketeer's suggestion (C1 v3 spec 9.6), not wording Lawyer checked.
+    const description =
+      page.meta?.description?.trim() || siteConfig.seo.description[routeLocale]
+    const socialTitle = `${copy.confirm.title}${siteConfig.seo.titleSuffix}`
+    const canonical = contestConfirmPath(routeLocale)
     return {
       title: copy.confirm.title,
+      description,
       robots: { index: false, follow: false },
-      alternates: { canonical: contestConfirmPath(routeLocale) },
+      alternates: { canonical },
+      openGraph: {
+        type: 'website',
+        siteName: siteConfig.name,
+        locale: resolveI18n(siteConfig).og(routeLocale),
+        url: canonical,
+        title: socialTitle,
+        description,
+      },
+      twitter: { card: 'summary_large_image', title: socialTitle, description },
     }
   }
 

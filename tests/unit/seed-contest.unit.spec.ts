@@ -15,7 +15,12 @@ import {
   refuseAndClearDeployDispatch,
   seedLocaleWriteData,
 } from '../../scripts/seed-contestLib'
-import { pageLayout, reportLocaleStatus, seedContestPages } from '../../scripts/seed-contestPages'
+import {
+  pageLayout,
+  pageMetaDescription,
+  reportLocaleStatus,
+  seedContestPages,
+} from '../../scripts/seed-contestPages'
 
 const ROOT = join(import.meta.dirname, '../..')
 const SITE_CORE_HOOK = join(
@@ -80,7 +85,7 @@ describe('contest seed: draft-only by default, never a surprise publish', () => 
     expect(pages).not.toMatch(/updateGlobal|findGlobal/)
     expect(pages).toContain("_status: 'draft'")
     expect(pages).toContain('draft: true')
-    expect(pages).toContain("meta: { noindex: true }")
+    expect(pages).toContain('meta: { noindex: true, description: pageMetaDescription(slug')
     const writeFn = pages.slice(pages.indexOf('export async function seedContestPages'))
     const beforePublish = writeFn.slice(0, writeFn.indexOf('if (plan.publish)'))
     const publishBlock = writeFn.slice(writeFn.indexOf('if (plan.publish)'))
@@ -336,8 +341,15 @@ describe('seedContestPages against a fake Payload', () => {
     expect(updates.every((u) => (u as { id: number }).id !== 99)).toBe(true)
 
     const landing = pages.get('prijsvraag')
-    expect(landing?.locales.nl.meta).toEqual({ noindex: true })
-    expect(landing?.locales.en.meta).toEqual({ noindex: true })
+    // C1 v3: the draft is seeded with the contest SEO description too.
+    expect(landing?.locales.nl.meta).toEqual({
+      noindex: true,
+      description: pageMetaDescription('prijsvraag', 'nl'),
+    })
+    expect(landing?.locales.en.meta).toEqual({
+      noindex: true,
+      description: pageMetaDescription('prijsvraag', 'en'),
+    })
     const nlLayout = landing?.locales.nl.layout ?? []
     expect(nlLayout.some((block) => (block as { blockType?: string }).blockType === 'contestEntry')).toBe(true)
     expect(nlLayout.some((block) => (block as { blockType?: string }).blockType === 'hero')).toBe(true)
@@ -488,8 +500,10 @@ describe('seed copy is visitor-facing only, and reports print real status', () =
     expect(nlLanding).toContain('Inzendingen open: dinsdag 12 januari 2027')
     expect(nlLanding).not.toContain('- Inzendingen open:')
     const nlTerms = JSON.stringify(pageLayout('prijsvraag-actievoorwaarden', 'nl'))
-    expect(nlTerms).toContain('geen vast aantal pagina')
-    expect(nlTerms).not.toContain('- geen vast aantal')
+    // C1 v3 dropped the "geen vast aantal pagina’s" bullet; the discount conditions are a list now.
+    expect(nlTerms).toContain('"listType":"bullet"')
+    expect(nlTerms).toContain('alleen op de abonnementsprijs van')
+    expect(nlTerms).not.toContain('- **Waarop')
   })
 
   it('reportLocaleStatus prefers published over a leftover draft status', () => {
