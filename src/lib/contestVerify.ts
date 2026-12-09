@@ -208,7 +208,7 @@ export function contestMailHost(website: string): string {
  * it. DRAFT wording (Security M-5), Marketeer to review.
  */
 export const CONTEST_MAIL_ENTERED_LABEL: Record<ContestLocale, string> = {
-  nl: 'Door u ingevuld, niet gecontroleerd door Rinsly',
+  nl: 'Door jou ingevuld, niet gecontroleerd door Rinsly',
   en: 'Entered by you, not checked by Rinsly',
 }
 
@@ -233,14 +233,14 @@ export const CONTEST_MAIL_DETAIL_LABELS: Record<ContestLocale, { company: string
  * `[PLACEHOLDER]` marker. Marketeer's final copy (page-ui-copy.md); curly quotes are required.
  */
 export const CONTEST_MAIL_DEFAULT_SUBJECT: Record<ContestLocale, string> = {
-  nl: 'Bevestig uw inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’',
+  nl: 'Bevestig je inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’',
   en: 'Confirm your entry for the ‘Most old-fashioned business website’ contest',
 }
 
 /** Intro used under the same conditions as the subject. Marketeer's final copy (page-ui-copy.md). */
 export const CONTEST_MAIL_DEFAULT_INTRO: Record<ContestLocale, string> = {
   nl:
-    'Goedendag,\n\nU ontvangt deze e-mail omdat er een inzending is gedaan voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ van Rinsly, met dit e-mailadres. Uw inzending telt pas mee als u die bevestigt via de link hieronder. U hebt daar 7 dagen de tijd voor, en uiterlijk tot de sluiting van de inschrijving.\n\nHebt u zich niet aangemeld? Dan kunt u dit bericht negeren. Zonder bevestiging verwijderen wij de gegevens.',
+    'Goedendag,\n\nJe ontvangt deze e-mail omdat er een inzending is gedaan voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ van Rinsly, met dit e-mailadres. Je inzending telt pas mee als je die bevestigt via de link hieronder. Je hebt daar 7 dagen de tijd voor, en uiterlijk tot de sluiting van de inschrijving.\n\nHeb je je niet aangemeld? Dan kun je dit bericht negeren. Zonder bevestiging verwijderen wij de gegevens.',
   en:
     'Hello,\n\nYou are receiving this e-mail because an entry was made for Rinsly’s ‘Most old-fashioned business website’ contest, using this e-mail address. Your entry counts only after you confirm it via the link below. You have 7 days to do so, and at the latest until entries close.\n\nDid you not enter? Then you can ignore this message. Without confirmation we delete the data.',
 }

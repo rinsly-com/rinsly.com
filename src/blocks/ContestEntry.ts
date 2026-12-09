@@ -154,7 +154,7 @@ export const contestEntryBlock: Block = {
         }),
         {
           name: 'verifySent',
-          label: t('After submit: check your e-mail', 'Na verzenden: controleer uw e-mail'),
+          label: t('After submit: check your e-mail', 'Na verzenden: controleer je e-mail'),
           type: 'group',
           fields: [
             text('title', 'Title', 'Titel', { required: true }),

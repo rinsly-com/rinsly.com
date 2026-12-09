@@ -18,7 +18,7 @@ export const CONTEST_SEED_COPY = {
       "hero": {
         "eyebrow": "Een prijsvraag van Rinsly uit Woerden.",
         "title": "Ouderwetste bedrijfswebsite",
-        "intro": "Kent u een bedrijfswebsite die er gedateerd uitziet? Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Er zijn drie winnaars. De prijs is het eerste contractjaar van het pakket Care (jaarabonnement) gratis, ter waarde van €439,45 excl. btw (lijstprijs jaarabonnement Care op [datum publicatie]), bij een overeenkomst voor 36 maanden. Jaar 2 en 3 betaalt u de dan geldende prijs van Care. De bouw van de website is gratis, zoals voor elke klant die voor 36 maanden afneemt; die bouw hoort niet bij de prijs. U bent niet verplicht de prijs aan te nemen. Los van de prijs kan iedereen met een bevestigde inzending 30% deelnemerskorting krijgen op het abonnement van alle pakketten, voor het eerste contractjaar van het abonnement, bij een bestelling uiterlijk 31 mei 2027; dat is geen prijs. Meerwerk buiten het pakket en verbruik boven de limieten worden berekend tegen de dan geldende normale tarieven. De actievoorwaarden beschrijven de prijs en de deelnemerskorting.\n\nDit is een actie van Rinsly, om ons lokaal bekend te maken. Rinsly bouwt en host websites. Alleen bedrijven kunnen meedoen."
+        "intro": "Ken je een bedrijfswebsite die er gedateerd uitziet? Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Er zijn drie winnaars. De prijs is het eerste contractjaar van het pakket Care (jaarabonnement) gratis, ter waarde van €439,45 excl. btw (lijstprijs jaarabonnement Care op [datum publicatie]), bij een overeenkomst voor 36 maanden. Jaar 2 en 3 betaal je de dan geldende prijs van Care. De bouw van de website is gratis, zoals voor elke klant die voor 36 maanden afneemt; die bouw hoort niet bij de prijs. Je bent niet verplicht de prijs aan te nemen. Los van de prijs kan iedereen met een bevestigde inzending 30% deelnemerskorting krijgen op het abonnement van alle pakketten, voor het eerste contractjaar van het abonnement, bij een bestelling uiterlijk 31 mei 2027; dat is geen prijs. Meerwerk buiten het pakket en verbruik boven de limieten worden berekend tegen de dan geldende normale tarieven. De actievoorwaarden beschrijven de prijs en de deelnemerskorting.\n\nDit is een actie van Rinsly, om ons lokaal bekend te maken. Rinsly bouwt en host websites. Alleen bedrijven kunnen meedoen."
       },
       "heroCta": "Doe mee met het formulier hieronder. Lees eerst de [actievoorwaarden](/nl/prijsvraag/actievoorwaarden).",
       "sections": [
@@ -28,8 +28,8 @@ export const CONTEST_SEED_COPY = {
             {
               "ol": [
                 "Een bedrijf zendt zelf in, via het formulier op deze pagina. Deelname is gratis. Meedoen is geen overeenkomst voor het bouwen van een website.",
-                "Na het verzenden sturen wij een e-mail naar het opgegeven adres. Een inzending telt pas mee na bevestiging via de link in die e-mail. Is de inzending niet binnen 7 dagen, en uiterlijk bij sluiting, bevestigd, dan is zij niet geldig en verwijderen wij de gegevens. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd.",
-                "Kent u een bedrijf waarvan de website in aanmerking komt? Stuur zelf de link naar deze pagina door. Rinsly bewaart uw tip niet en neemt zelf geen contact op.",
+                "Na het verzenden sturen wij een e-mail naar het opgegeven adres. Een inzending telt pas mee na bevestiging via de link in die e-mail. Is de inzending niet binnen 7 dagen, en uiterlijk bij sluiting, bevestigd, dan is zij niet geldig en verwijderen wij de gegevens. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij je alsnog een bevestigingslink kunnen sturen of je kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd.",
+                "Ken je een bedrijf waarvan de website in aanmerking komt? Stuur zelf de link naar deze pagina door. Rinsly bewaart je tip niet en neemt zelf geen contact op.",
                 "Een jury beoordeelt de live website aan de hand van gepubliceerde criteria. Er wordt niet geloot. De drie hoogste scores winnen.",
                 "Alleen de drie winnaars worden bekendgemaakt, en alleen met akkoord op de exacte tekst. **Medewerking aan publiciteit is vrijwillig.**",
                 "Los van de prijs kan iedereen met een bevestigde inzending 30% korting krijgen op het abonnement van alle pakketten, voor het eerste contractjaar van het abonnement (geen prijs), bij een bestelling uiterlijk 31 mei 2027."
@@ -44,7 +44,7 @@ export const CONTEST_SEED_COPY = {
               "p": "Er zijn drie winnaars. Elke winnaar krijgt dezelfde prijs."
             },
             {
-              "p": "**De prijs is het eerste contractjaar van het pakket Care (jaarabonnement) gratis, ter waarde van €439,45 excl. btw (lijstprijs jaarabonnement Care op [datum publicatie]), bij een overeenkomst voor 36 maanden. Jaar 2 en 3 betaalt u de dan geldende prijs van Care. De bouw van de website is gratis, zoals voor elke klant die voor 36 maanden afneemt; die bouw hoort niet bij de prijs. U bent niet verplicht de prijs aan te nemen.**"
+              "p": "**De prijs is het eerste contractjaar van het pakket Care (jaarabonnement) gratis, ter waarde van €439,45 excl. btw (lijstprijs jaarabonnement Care op [datum publicatie]), bij een overeenkomst voor 36 maanden. Jaar 2 en 3 betaal je de dan geldende prijs van Care. De bouw van de website is gratis, zoals voor elke klant die voor 36 maanden afneemt; die bouw hoort niet bij de prijs. Je bent niet verplicht de prijs aan te nemen.**"
             },
             {
               "p": "Meerwerk buiten het pakket en verbruik boven de limieten worden berekend tegen de dan geldende normale tarieven. De [actievoorwaarden](/nl/prijsvraag/actievoorwaarden) beschrijven de prijs."
@@ -56,7 +56,7 @@ export const CONTEST_SEED_COPY = {
               "h": "Deelnemerskorting (geen prijs)"
             },
             {
-              "p": "Los van de prijs kan iedereen met een bevestigde inzending 30% deelnemerskorting op het abonnement van alle pakketten krijgen, voor het eerste contractjaar van het abonnement. Is het eerste contractjaar gratis omdat u de prijsvraag wint, dan geldt de 30% niet voor u. De korting geldt niet voor de bouw en niet voor meerwerk, en alleen bij een overeenkomst met Rinsly waarvan uw schriftelijke aanvaarding uiterlijk 31 mei 2027 bij ons binnen is. De korting is geen prijs. De [actievoorwaarden](/nl/prijsvraag/actievoorwaarden) beschrijven wie, waarop, hoe lang en hoe u de korting aanvraagt. De korting kan niet worden omgezet in geld."
+              "p": "Los van de prijs kan iedereen met een bevestigde inzending 30% deelnemerskorting op het abonnement van alle pakketten krijgen, voor het eerste contractjaar van het abonnement. Is het eerste contractjaar gratis omdat je de prijsvraag wint, dan geldt de 30% niet voor jou. De korting geldt niet voor de bouw en niet voor meerwerk, en alleen bij een overeenkomst met Rinsly waarvan je schriftelijke aanvaarding uiterlijk 31 mei 2027 bij ons binnen is. De korting is geen prijs. De [actievoorwaarden](/nl/prijsvraag/actievoorwaarden) beschrijven wie, waarop, hoe lang en hoe je de korting aanvraagt. De korting kan niet worden omgezet in geld."
             }
           ]
         },
@@ -79,7 +79,7 @@ export const CONTEST_SEED_COPY = {
               "p": "Uitstraling, kwaliteit/techniek en verhaal beoordeelt de jury. Vindbaarheid (SEO) en snelheid worden gemeten met Google PageSpeed Insights, mobiele meting, op dinsdag 13 april 2027."
             },
             {
-              "p": "“Ouderwetst” betekent hier: de site ziet er gedateerd uit. Het is geen oordeel over uw vak."
+              "p": "“Ouderwetst” betekent hier: de site ziet er gedateerd uit. Het is geen oordeel over je vak."
             }
           ]
         },
@@ -119,15 +119,15 @@ export const CONTEST_SEED_COPY = {
           },
           {
             "q": "Is meedoen gratis?",
-            "a": "Ja. U hoeft niets te kopen of aan te vragen om mee te doen. De prijs en de deelnemerskorting krijgt u alleen bij een overeenkomst met Rinsly."
+            "a": "Ja. Je hoeft niets te kopen of aan te vragen om mee te doen. De prijs en de deelnemerskorting krijg je alleen bij een overeenkomst met Rinsly."
           },
           {
             "q": "Kan ik een ander bedrijf opgeven?",
-            "a": "U mag alleen zelf de link naar deze pagina doorsturen. Rinsly bewaart die tip niet en neemt geen contact op. Een bedrijf doet pas mee als het zelf inzendt."
+            "a": "Je mag alleen zelf de link naar deze pagina doorsturen. Rinsly bewaart die tip niet en neemt geen contact op. Een bedrijf doet pas mee als het zelf inzendt."
           },
           {
             "q": "Wat kunnen de winnaars winnen?",
-            "a": "Er zijn drie winnaars. Elke winnaar krijgt dezelfde prijs. De prijs is het eerste contractjaar van het pakket Care (jaarabonnement) gratis, ter waarde van €439,45 excl. btw (lijstprijs jaarabonnement Care op [datum publicatie]), bij een overeenkomst voor 36 maanden. Jaar 2 en 3 betaalt u de dan geldende prijs van Care. De bouw van de website is gratis, zoals voor elke klant die voor 36 maanden afneemt; die bouw hoort niet bij de prijs. U bent niet verplicht de prijs aan te nemen. Meerwerk buiten het pakket en verbruik boven de limieten worden berekend tegen de dan geldende normale tarieven. De actievoorwaarden beschrijven de prijs."
+            "a": "Er zijn drie winnaars. Elke winnaar krijgt dezelfde prijs. De prijs is het eerste contractjaar van het pakket Care (jaarabonnement) gratis, ter waarde van €439,45 excl. btw (lijstprijs jaarabonnement Care op [datum publicatie]), bij een overeenkomst voor 36 maanden. Jaar 2 en 3 betaal je de dan geldende prijs van Care. De bouw van de website is gratis, zoals voor elke klant die voor 36 maanden afneemt; die bouw hoort niet bij de prijs. Je bent niet verplicht de prijs aan te nemen. Meerwerk buiten het pakket en verbruik boven de limieten worden berekend tegen de dan geldende normale tarieven. De actievoorwaarden beschrijven de prijs."
           },
           {
             "q": "Moeten de winnaars meewerken aan publiciteit?",
@@ -139,11 +139,11 @@ export const CONTEST_SEED_COPY = {
           },
           {
             "q": "Hoe worden de drie winnaars gekozen?",
-            "a": "Door de jury, op de vijf criteria hierboven, die even zwaar tellen, zonder loting. De drie inzendingen met de hoogste scores zijn de winnaars. Uitstraling, kwaliteit/techniek en verhaal beoordeelt de jury. Vindbaarheid (SEO) en snelheid worden gemeten met Google PageSpeed Insights, mobiele meting, op dinsdag 13 april 2027. De beslissing van de jury is bindend. Op verzoek krijgt u een korte toelichting op de beoordeling van uw inzending. Bij een gelijke totaalscore op de grens tussen plaats 3 en 4 beslissen de twee juryleden samen; zijn zij het niet eens, dan geeft Yaron de doorslag."
+            "a": "Door de jury, op de vijf criteria hierboven, die even zwaar tellen, zonder loting. De drie inzendingen met de hoogste scores zijn de winnaars. Uitstraling, kwaliteit/techniek en verhaal beoordeelt de jury. Vindbaarheid (SEO) en snelheid worden gemeten met Google PageSpeed Insights, mobiele meting, op dinsdag 13 april 2027. De beslissing van de jury is bindend. Op verzoek krijg je een korte toelichting op de beoordeling van je inzending. Bij een gelijke totaalscore op de grens tussen plaats 3 en 4 beslissen de twee juryleden samen; zijn zij het niet eens, dan geeft Yaron de doorslag."
           },
           {
             "q": "Moet ik mijn inzending bevestigen?",
-            "a": "Ja. Na het verzenden van het formulier sturen wij een e-mail naar het opgegeven adres. Een inzending telt pas mee na bevestiging via de link in die e-mail. Is de inzending niet binnen 7 dagen, en uiterlijk bij sluiting, bevestigd, dan is zij niet geldig en verwijderen wij de gegevens. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. De bevestigingsmail is een servicebericht, geen marketing."
+            "a": "Ja. Na het verzenden van het formulier sturen wij een e-mail naar het opgegeven adres. Een inzending telt pas mee na bevestiging via de link in die e-mail. Is de inzending niet binnen 7 dagen, en uiterlijk bij sluiting, bevestigd, dan is zij niet geldig en verwijderen wij de gegevens. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij je alsnog een bevestigingslink kunnen sturen of je kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. De bevestigingsmail is een servicebericht, geen marketing."
           },
           {
             "q": "Tellen late inzendingen mee?",
@@ -151,15 +151,15 @@ export const CONTEST_SEED_COPY = {
           },
           {
             "q": "Wat gebeurt er na het eerste contractjaar?",
-            "a": "U hebt een overeenkomst voor 36 maanden. Het eerste contractjaar van het pakket Care is gratis. Jaar 2 en 3 betaalt u de dan geldende prijs van Care (met de jaarlijkse indexatie per 1 januari uit artikel 4 van de algemene voorwaarden). Na 36 maanden loopt de overeenkomst door voor onbepaalde tijd en is zij maandelijks opzegbaar. De bouw van de website is gratis, zoals voor elke klant die voor 36 maanden afneemt; die bouw hoort niet bij de prijs."
+            "a": "Je hebt een overeenkomst voor 36 maanden. Het eerste contractjaar van het pakket Care is gratis. Jaar 2 en 3 betaal je de dan geldende prijs van Care (met de jaarlijkse indexatie per 1 januari uit artikel 4 van de algemene voorwaarden). Na 36 maanden loopt de overeenkomst door voor onbepaalde tijd en is zij maandelijks opzegbaar. De bouw van de website is gratis, zoals voor elke klant die voor 36 maanden afneemt; die bouw hoort niet bij de prijs."
           },
           {
             "q": "Krijg ik als deelnemer ook iets?",
-            "a": "Los van de prijs kan iedereen met een bevestigde inzending 30% deelnemerskorting op het abonnement van alle pakketten krijgen, voor het eerste contractjaar van het abonnement. Is het eerste contractjaar gratis omdat u de prijsvraag wint, dan geldt de 30% niet voor u. De korting geldt niet voor de bouw en niet voor meerwerk, en alleen bij een overeenkomst met Rinsly waarvan uw schriftelijke aanvaarding uiterlijk 31 mei 2027 bij ons binnen is. De korting is geen prijs. De actievoorwaarden beschrijven wie, waarop, hoe lang en hoe u de korting aanvraagt."
+            "a": "Los van de prijs kan iedereen met een bevestigde inzending 30% deelnemerskorting op het abonnement van alle pakketten krijgen, voor het eerste contractjaar van het abonnement. Is het eerste contractjaar gratis omdat je de prijsvraag wint, dan geldt de 30% niet voor jou. De korting geldt niet voor de bouw en niet voor meerwerk, en alleen bij een overeenkomst met Rinsly waarvan je schriftelijke aanvaarding uiterlijk 31 mei 2027 bij ons binnen is. De korting is geen prijs. De actievoorwaarden beschrijven wie, waarop, hoe lang en hoe je de korting aanvraagt."
           }
         ]
       },
-      "formLead": "Vul het formulier in als u bevoegd bent namens uw bedrijf. Lees de [actievoorwaarden](/nl/prijsvraag/actievoorwaarden) en de [privacyverklaring bij deze prijsvraag](/nl/prijsvraag/privacy) voordat u verzendt. Na het verzenden vragen wij u uw inzending te bevestigen via de link in de e-mail.",
+      "formLead": "Vul het formulier in als je bevoegd bent namens je bedrijf. Lees de [actievoorwaarden](/nl/prijsvraag/actievoorwaarden) en de [privacyverklaring bij deze prijsvraag](/nl/prijsvraag/privacy) voordat je verzendt. Na het verzenden vragen wij je om je inzending te bevestigen via de link in de e-mail.",
       "form": {
         "title": "Doe mee",
         "intro": "Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Een stichting of vereniging mag alleen meedoen als zij een onderneming drijft. De campagne in en rond Woerden is geen voorwaarde voor deelname. Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die op de openingsdatum van de actie klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden. Per bedrijf is één inzending mogelijk. Deelname is gratis.",
@@ -170,7 +170,7 @@ export const CONTEST_SEED_COPY = {
           "contactNaam": "Naam contactpersoon",
           "email": "E-mailadres",
           "motivatie": "Korte toelichting (waarom deze site)",
-          "motivatieHint": "Optioneel, maximaal ongeveer 500 tekens. U mag toelichten waarom deze huidige website in aanmerking komt, bijvoorbeeld op uitstraling, vindbaarheid (SEO), snelheid, kwaliteit/techniek of verhaal. De jury beoordeelt de live website van de deelnemer. Dit veld gaat niet over Rinsly."
+          "motivatieHint": "Optioneel, maximaal ongeveer 500 tekens. Je mag toelichten waarom deze huidige website in aanmerking komt, bijvoorbeeld op uitstraling, vindbaarheid (SEO), snelheid, kwaliteit/techniek of verhaal. De jury beoordeelt de live website van de deelnemer. Dit veld gaat niet over Rinsly."
         },
         "boxes": {
           "bevoegd": "Ik ben bevoegd om namens dit bedrijf deze website in te zenden en aan de jury te tonen.",
@@ -179,45 +179,45 @@ export const CONTEST_SEED_COPY = {
           "privacy": "Ik heb de {link} gelezen.",
           "privacyLinkLabel": "privacyverklaring bij deze prijsvraag"
         },
-        "privacyNotice": "Persoonsgegevens.\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is verantwoordelijk voor de verwerking van de gegevens die u in het inzendformulier invult.\n\nWelke gegevens.. Bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en, als u die invult, een korte toelichting. Voor de beoordeling mag Rinsly interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Wij vragen geen telefoonnummer en geen aanmelding voor een nieuwsbrief.\n\nDoel.. Het uitvoeren en beoordelen van deze prijsvraag, uw e-mailadres bevestigen, het contact over uw inzending, het contact met de winnaars over de prijs, en, alleen als u de deelnemerskorting aanvraagt, het controleren van uw deelname voor die korting. Wij sturen geen aparte actiemail. Meedoen is geen overeenkomst voor het bouwen van een website.\n\nGrondslag.. De uitvoering van uw deelname (artikel 6 lid 1 onder b AVG). Bekendmaking van een winnaar gebeurt alleen als die winnaar vrijwillig akkoord gaat met de exacte tekst. Medewerking aan publiciteit is vrijwillig en is geen voorwaarde voor de prijs.\n\nOntvangers.. De jury ziet uw inzending om te beoordelen. De jury bestaat uit Yaron (Rinsly) en Sven de Boer (Up2Brand, een partner van Rinsly). Inzendingen worden met Sven pas gedeeld na een verwerkersovereenkomst en een NDA (Sven/Up2Brand is dan verwerker van Rinsly). Gegevens gaan verder niet naar derden, behalve naar onze verwerkers voor hosting en e-mail, onder een verwerkersovereenkomst. De bevestigingsmail wordt verzonden via Cloudflare (Cloudflare Email Sending), vanaf noreply@rinsly.com; Cloudflare is daarbij onze verwerker. Cloudflare kan daarbij gegevens buiten de EER verwerken; dat gebeurt onder de waarborgen in de verwerkersovereenkomst van Cloudflare (standaardcontractbepalingen van de EU en/of het EU-VS Data Privacy Framework).\n\nBewaartermijn.. Een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. Gegevens van de winnaars bewaren wij onder de overeenkomst van 36 maanden.\n\nUw rechten.. U hebt recht op inzage, correctie, verwijdering, beperking en overdraagbaarheid. U kunt een klacht indienen bij de Autoriteit Persoonsgegevens. Mail daarvoor naar contact@rinsly.com.\n\nDe bevestigingsmail is een servicebericht, geen marketing. Wij gebruiken deze gegevens niet voor een nieuwsbrief of andere marketing, tenzij u daar later zelf om vraagt.",
+        "privacyNotice": "Persoonsgegevens.\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is verantwoordelijk voor de verwerking van de gegevens die je in het inzendformulier invult.\n\nWelke gegevens.. Bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en, als je die invult, een korte toelichting. Voor de beoordeling mag Rinsly interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Wij vragen geen telefoonnummer en geen aanmelding voor een nieuwsbrief.\n\nDoel.. Het uitvoeren en beoordelen van deze prijsvraag, je e-mailadres bevestigen, het contact over je inzending, het contact met de winnaars over de prijs, en, alleen als je de deelnemerskorting aanvraagt, het controleren van je deelname voor die korting. Wij sturen geen aparte actiemail. Meedoen is geen overeenkomst voor het bouwen van een website.\n\nGrondslag.. De uitvoering van je deelname (artikel 6 lid 1 onder b AVG). Bekendmaking van een winnaar gebeurt alleen als die winnaar vrijwillig akkoord gaat met de exacte tekst. Medewerking aan publiciteit is vrijwillig en is geen voorwaarde voor de prijs.\n\nOntvangers.. De jury ziet je inzending om te beoordelen. De jury bestaat uit Yaron (Rinsly) en Sven de Boer (Up2Brand, een partner van Rinsly). Inzendingen worden met Sven pas gedeeld na een verwerkersovereenkomst en een NDA (Sven/Up2Brand is dan verwerker van Rinsly). Gegevens gaan verder niet naar derden, behalve naar onze verwerkers voor hosting en e-mail, onder een verwerkersovereenkomst. De bevestigingsmail wordt verzonden via Cloudflare (Cloudflare Email Sending), vanaf noreply@rinsly.com; Cloudflare is daarbij onze verwerker. Cloudflare kan daarbij gegevens buiten de EER verwerken; dat gebeurt onder de waarborgen in de verwerkersovereenkomst van Cloudflare (standaardcontractbepalingen van de EU en/of het EU-VS Data Privacy Framework).\n\nBewaartermijn.. Een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij je alsnog een bevestigingslink kunnen sturen of je kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. Gegevens van de winnaars bewaren wij onder de overeenkomst van 36 maanden.\n\nJe rechten.. Je hebt recht op inzage, correctie, verwijdering, beperking en overdraagbaarheid. Je kunt een klacht indienen bij de Autoriteit Persoonsgegevens. Mail daarvoor naar contact@rinsly.com.\n\nDe bevestigingsmail is een servicebericht, geen marketing. Wij gebruiken deze gegevens niet voor een nieuwsbrief of andere marketing, tenzij je daar later zelf om vraagt.",
         "declineNote": "Wij kunnen een inzending weigeren als die niet aan de voorwaarden voldoet.",
         "submitLabel": "Inzenden",
         "organiser": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com",
         "messages": {
           "missing": "Niet alle verplichte velden zijn (geldig) ingevuld. Controleer de gemarkeerde velden en de verklaringen, en probeer het opnieuw.",
-          "successTitle": "Controleer uw e-mail om te bevestigen",
-          "successText": "Dank u. Wij sturen een e-mail naar het opgegeven adres. Uw inzending telt pas mee als u die via de link in de e-mail bevestigt. De link is 7 dagen geldig, en uiterlijk tot de sluiting.",
-          "error": "Het verzenden is niet gelukt. Probeer het later opnieuw. Lukt het dan nog niet, dan kunt u mailen naar contact@rinsly.com.",
-          "notYetOpen": "De inschrijving is nog niet open. U kunt inzenden vanaf dinsdag 12 januari 2027, 09:00 (Europe/Amsterdam).",
+          "successTitle": "Controleer je e-mail om te bevestigen",
+          "successText": "Dank je. Wij sturen een e-mail naar het opgegeven adres. Je inzending telt pas mee als je die via de link in de e-mail bevestigt. De link is 7 dagen geldig, en uiterlijk tot de sluiting.",
+          "error": "Het verzenden is niet gelukt. Probeer het later opnieuw. Lukt het dan nog niet, dan kun je mailen naar contact@rinsly.com.",
+          "notYetOpen": "De inschrijving is nog niet open. Je kunt inzenden vanaf dinsdag 12 januari 2027, 09:00 (Europe/Amsterdam).",
           "closed": "De inschrijving is gesloten. Nieuwe inzendingen worden niet meer in behandeling genomen.",
           "rateLimited": "Dit is nu even niet gelukt. Probeer het later opnieuw, of mail naar contact@rinsly.com.",
           "verifySent": {
-            "title": "Controleer uw e-mail om te bevestigen",
-            "text": "Dank u. Wij sturen een e-mail naar het opgegeven adres. Uw inzending telt pas mee als u die via de link in de e-mail bevestigt. De link is 7 dagen geldig, en uiterlijk tot de sluiting. De bevestigingsmail is een servicebericht, geen marketing.",
+            "title": "Controleer je e-mail om te bevestigen",
+            "text": "Dank je. Wij sturen een e-mail naar het opgegeven adres. Je inzending telt pas mee als je die via de link in de e-mail bevestigt. De link is 7 dagen geldig, en uiterlijk tot de sluiting. De bevestigingsmail is een servicebericht, geen marketing.",
             "noMail": "Geen bevestigingsmail ontvangen? Kijk ook in de map ongewenste mail. Is de mail er dan nog niet, stuur dan een bericht naar contact@rinsly.com."
           },
           "verified": {
-            "title": "Uw inzending is bevestigd",
-            "text": "Dank u. Uw inzending is bevestigd. Als u de prijsvraag wint, nemen wij per e-mail contact met u op. Alle deelnemers met een bevestigde inzending kunnen 30% korting krijgen op het abonnement van alle pakketten, voor het eerste contractjaar van het abonnement, bij een bestelling uiterlijk 31 mei 2027; zie de actievoorwaarden. Wij sturen u geen aparte actiemail."
+            "title": "Je inzending is bevestigd",
+            "text": "Dank je. Je inzending is bevestigd. Als je de prijsvraag wint, nemen wij per e-mail contact met jou op. Alle deelnemers met een bevestigde inzending kunnen 30% korting krijgen op het abonnement van alle pakketten, voor het eerste contractjaar van het abonnement, bij een bestelling uiterlijk 31 mei 2027; zie de actievoorwaarden. Wij sturen je geen aparte actiemail."
           },
           "verifyExpired": {
             "title": "Deze link is niet geldig",
             "text": "Deze bevestigingslink is ongeldig of niet meer geldig. Is de termijn van 7 dagen verstreken, of is de inschrijving al gesloten, dan telt de inzending niet mee en verwijderen wij de gegevens."
           },
           "verifyConfirm": {
-            "title": "Bevestig uw inzending",
-            "text": "U bent bijna klaar. Klik op de knop hieronder om uw e-mailadres en uw inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ te bevestigen.",
+            "title": "Bevestig je inzending",
+            "text": "Je bent bijna klaar. Klik op de knop hieronder om je e-mailadres en je inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ te bevestigen.",
             "confirmLabel": "Inzending bevestigen"
           }
         },
         "verifyEmail": {
-          "subject": "Bevestig uw inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’",
-          "body": "Goedendag,\n\nU ontvangt deze e-mail omdat er een inzending is gedaan voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ van Rinsly, met dit e-mailadres. Uw inzending telt pas mee als u die bevestigt via de knop of de link hieronder. U hebt daar 7 dagen de tijd voor, en uiterlijk tot de sluiting van de inschrijving.\n\nHebt u zich niet aangemeld? Dan kunt u dit bericht negeren. Zonder bevestiging verwijderen wij de gegevens.",
-          "outro": "Dit is een servicebericht over uw inzending, geen marketing.\n\nVragen? Mail naar contact@rinsly.com.\n\nMet vriendelijke groet,\nRinsly\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835"
+          "subject": "Bevestig je inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’",
+          "body": "Goedendag,\n\nJe ontvangt deze e-mail omdat er een inzending is gedaan voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ van Rinsly, met dit e-mailadres. Je inzending telt pas mee als je die bevestigt via de knop of de link hieronder. Je hebt daar 7 dagen de tijd voor, en uiterlijk tot de sluiting van de inschrijving.\n\nHeb je je niet aangemeld? Dan kun je dit bericht negeren. Zonder bevestiging verwijderen wij de gegevens.",
+          "outro": "Dit is een servicebericht over je inzending, geen marketing.\n\nVragen? Mail naar contact@rinsly.com.\n\nMet vriendelijke groet,\nRinsly\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835"
         },
         "share": {
-          "title": "Kent u een bedrijf dat in aanmerking komt?",
-          "text": "Kent u een bedrijf waarvan de website in aanmerking komt? Stuur zelf de link naar deze pagina door. Rinsly bewaart uw tip niet en neemt zelf geen contact op.",
+          "title": "Ken je een bedrijf dat in aanmerking komt?",
+          "text": "Ken je een bedrijf waarvan de website in aanmerking komt? Stuur zelf de link naar deze pagina door. Rinsly bewaart je tip niet en neemt zelf geen contact op.",
           "copyLabel": "Kopieer de link",
           "copiedLabel": "Link gekopieerd"
         }
@@ -451,7 +451,7 @@ export const CONTEST_SEED_COPY = {
               "h": "Naam en doel"
             },
             {
-              "p": "De prijsvraag heet **Ouderwetste bedrijfswebsite**. Het is een prijsvraag van Rinsly uit Woerden. “Ouderwetst” gaat over hoe de website eruitziet, niet over uw bedrijf of over u. Rinsly is een commerciële partij die websites bouwt en host."
+              "p": "De prijsvraag heet **Ouderwetste bedrijfswebsite**. Het is een prijsvraag van Rinsly uit Woerden. “Ouderwetst” gaat over hoe de website eruitziet, niet over je bedrijf of over jou. Rinsly is een commerciële partij die websites bouwt en host."
             },
             {
               "h": "Periode"
@@ -463,7 +463,7 @@ export const CONTEST_SEED_COPY = {
                 "Beoordeling door de jury: 13 tot en met 23 april 2027",
                 "Bericht aan de winnaars: in de week van 26 april 2027 (Koningsdag is dinsdag 27 april 2027)",
                 "Bekendmaking, alleen met akkoord op de exacte tekst: uiterlijk vrijdag 7 mei 2027",
-                "Deelnemerskorting: bestellen uiterlijk 31 mei 2027 (uw schriftelijke aanvaarding moet dan binnen zijn)"
+                "Deelnemerskorting: bestellen uiterlijk 31 mei 2027 (je schriftelijke aanvaarding moet dan binnen zijn)"
               ]
             },
             {
@@ -485,16 +485,16 @@ export const CONTEST_SEED_COPY = {
               "h": "Hoe meedoen"
             },
             {
-              "p": "U maakt zelf een inzending via het formulier op de pagina van deze prijsvraag. Een ander mag u alleen de link naar die pagina sturen. Rinsly bewaart zo’n tip niet en neemt zelf geen contact op met een bedrijf dat niet zelf heeft ingezonden. U bent pas deelnemer als u zelf inzendt."
+              "p": "Je maakt zelf een inzending via het formulier op de pagina van deze prijsvraag. Een ander mag jou alleen de link naar die pagina sturen. Rinsly bewaart zo’n tip niet en neemt zelf geen contact op met een bedrijf dat niet zelf heeft ingezonden. Je bent pas deelnemer als je zelf inzendt."
             },
             {
-              "p": "Een inzending telt pas mee na bevestiging via de link die wij naar het opgegeven e-mailadres sturen. Is de inzending niet binnen 7 dagen, en uiterlijk bij sluiting, bevestigd, dan is zij niet geldig en verwijderen wij de gegevens. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. De bevestigingsmail is een servicebericht, geen marketing."
+              "p": "Een inzending telt pas mee na bevestiging via de link die wij naar het opgegeven e-mailadres sturen. Is de inzending niet binnen 7 dagen, en uiterlijk bij sluiting, bevestigd, dan is zij niet geldig en verwijderen wij de gegevens. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij je alsnog een bevestigingslink kunnen sturen of je kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. De bevestigingsmail is een servicebericht, geen marketing."
             },
             {
               "h": "Deelname is gratis"
             },
             {
-              "p": "U hoeft niets te kopen of aan te vragen om mee te doen. Meedoen is geen overeenkomst voor het bouwen van een website of voor een abonnement. De prijs en de deelnemerskorting krijgt u alleen bij een overeenkomst met Rinsly. Rinsly kan een inzending weigeren als die niet aan deze voorwaarden voldoet."
+              "p": "Je hoeft niets te kopen of aan te vragen om mee te doen. Meedoen is geen overeenkomst voor het bouwen van een website of voor een abonnement. De prijs en de deelnemerskorting krijg je alleen bij een overeenkomst met Rinsly. Rinsly kan een inzending weigeren als die niet aan deze voorwaarden voldoet."
             },
             {
               "h": "Hoe worden de drie winnaars bepaald"
@@ -518,7 +518,7 @@ export const CONTEST_SEED_COPY = {
               "p": "Uitstraling, kwaliteit/techniek en verhaal beoordeelt de jury. Vindbaarheid (SEO) en snelheid worden gemeten met Google PageSpeed Insights, mobiele meting, op dinsdag 13 april 2027."
             },
             {
-              "p": "De criteria gaan over de huidige website van de deelnemer, niet over uw bedrijf of over u, en niet over Rinsly. De jury legt de scores en de reden voor de drie winnaars schriftelijk vast. De drie inzendingen met de hoogste scores zijn de winnaars. De jury kijkt naar de live website. Rinsly mag voor de beoordeling interne schermafbeeldingen van de ingezonden website maken. Openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Interne schermafbeeldingen blijven in het beoordelingsdossier en worden met de inzending verwijderd. Er wordt niet geloot en er is geen publieksstem. Bij een gelijke totaalscore op de grens tussen plaats 3 en 4 beslissen de twee juryleden samen; zijn zij het niet eens, dan geeft Yaron de doorslag. Dat is hier bekendgemaakt."
+              "p": "De criteria gaan over de huidige website van de deelnemer, niet over je bedrijf of over jou, en niet over Rinsly. De jury legt de scores en de reden voor de drie winnaars schriftelijk vast. De drie inzendingen met de hoogste scores zijn de winnaars. De jury kijkt naar de live website. Rinsly mag voor de beoordeling interne schermafbeeldingen van de ingezonden website maken. Openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Interne schermafbeeldingen blijven in het beoordelingsdossier en worden met de inzending verwijderd. Er wordt niet geloot en er is geen publieksstem. Bij een gelijke totaalscore op de grens tussen plaats 3 en 4 beslissen de twee juryleden samen; zijn zij het niet eens, dan geeft Yaron de doorslag. Dat is hier bekendgemaakt."
             },
             {
               "p": "De beslissing van de jury is bindend voor deze prijsvraag, zonder afbreuk te doen aan dwingende wettelijke rechten. Op verzoek krijgt een deelnemer een korte toelichting op de beoordeling van diens inzending."
@@ -527,16 +527,16 @@ export const CONTEST_SEED_COPY = {
               "p": "Wil of kan een winnaar de prijs niet aanvaarden, of wordt een winnaar gediskwalificeerd, dan gaat die prijs naar de inzending met de volgende hoogste score die nog geen winnaar is, of vervalt die prijs. Er wordt niet geloot. Zijn er minder dan drie geldige inzendingen, dan wint elke geldige inzending. Staan meerdere inzendingen gelijk voor een vervangende plaats, dan geldt dezelfde regel. Een jurylid beoordeelt geen inzending waarbij hij een belang heeft."
             },
             {
-              "h": "Wat u kunt winnen"
+              "h": "Wat je kunt winnen"
             },
             {
-              "p": "**Belangrijk:** de prijs hoort bij een overeenkomst met Rinsly voor 36 maanden. Alleen het eerste contractjaar van het pakket Care is gratis. Jaar 2 en 3 betaalt u de dan geldende prijs van Care."
+              "p": "**Belangrijk:** de prijs hoort bij een overeenkomst met Rinsly voor 36 maanden. Alleen het eerste contractjaar van het pakket Care is gratis. Jaar 2 en 3 betaal je de dan geldende prijs van Care."
             },
             {
               "p": "Er zijn drie winnaars. Elke winnaar krijgt dezelfde prijs."
             },
             {
-              "p": "De prijs is het eerste contractjaar van het pakket Care (jaarabonnement) gratis, ter waarde van €439,45 excl. btw (lijstprijs jaarabonnement Care op [datum publicatie]), bij een overeenkomst voor 36 maanden. Jaar 2 en 3 betaalt u de dan geldende prijs van Care. De bouw van de website is gratis, zoals voor elke klant die voor 36 maanden afneemt; die bouw hoort niet bij de prijs. U bent niet verplicht de prijs aan te nemen. De prijs is niet overdraagbaar en er is geen contante uitkering."
+              "p": "De prijs is het eerste contractjaar van het pakket Care (jaarabonnement) gratis, ter waarde van €439,45 excl. btw (lijstprijs jaarabonnement Care op [datum publicatie]), bij een overeenkomst voor 36 maanden. Jaar 2 en 3 betaal je de dan geldende prijs van Care. De bouw van de website is gratis, zoals voor elke klant die voor 36 maanden afneemt; die bouw hoort niet bij de prijs. Je bent niet verplicht de prijs aan te nemen. De prijs is niet overdraagbaar en er is geen contante uitkering."
             },
             {
               "p": "De winnaar sluit daarvoor de standaardovereenkomst van 36 maanden, op dezelfde voorwaarden als elke andere klant (artikel 9 lid 2 van de algemene voorwaarden). Rinsly legt de 36 maanden en het gratis eerste contractjaar vast in het voorstel. Zonder die overeenkomst is er geen prijs. Op de overeenkomst zijn de algemene voorwaarden van Rinsly van toepassing, en een verwerkersovereenkomst waar Rinsly persoonsgegevens voor de winnaar verwerkt."
@@ -554,7 +554,7 @@ export const CONTEST_SEED_COPY = {
               "h": "Na het eerste contractjaar"
             },
             {
-              "p": "Vanaf het tweede contractjaar betaalt u de dan geldende prijs van Care, volgens artikel 4 van de algemene voorwaarden (facturatie vooraf, per maand of per jaar naar uw keuze; jaarlijkse aanpassing per 1 januari aan de consumentenprijsindex van het CBS). De overeenkomst heeft een minimumlooptijd van 36 maanden. Na afloop loopt zij door voor onbepaalde tijd en is zij maandelijks opzegbaar met een opzegtermijn van één maand (artikel 9 van de algemene voorwaarden)."
+              "p": "Vanaf het tweede contractjaar betaal je de dan geldende prijs van Care, volgens artikel 4 van de algemene voorwaarden (facturatie vooraf, per maand of per jaar naar je keuze; jaarlijkse aanpassing per 1 januari aan de consumentenprijsindex van het CBS). De overeenkomst heeft een minimumlooptijd van 36 maanden. Na afloop loopt zij door voor onbepaalde tijd en is zij maandelijks opzegbaar met een opzegtermijn van één maand (artikel 9 van de algemene voorwaarden)."
             },
             {
               "p": "Zegt een winnaar tijdens de 36 maanden op, dan geldt artikel 9 lid 2: tussentijdse opzegging is mogelijk via een afkoop, of de winnaar betaalt de resterende maanden van de minimumlooptijd en behoudt de website. Het gratis eerste contractjaar telt bij die berekening niet als te betalen maanden mee. De afkoop volgt de standaardregeling voor elke klant; hoe de afkoop wordt berekend, staat in het voorstel van de winnaar."
@@ -566,16 +566,16 @@ export const CONTEST_SEED_COPY = {
               "h": "Deelnemerskorting (dit is geen prijs)"
             },
             {
-              "p": "Iedere onderneming met een bevestigde inzending kan 30% korting krijgen op het abonnement. Dit is geen prijs: het is een aanbod aan alle deelnemers. De korting wordt niet verloot en niet beoordeeld. Voor de korting is een overeenkomst met Rinsly nodig, maar geen overeenkomst voor 36 maanden; meedoen verplicht u nergens toe."
+              "p": "Iedere onderneming met een bevestigde inzending kan 30% korting krijgen op het abonnement. Dit is geen prijs: het is een aanbod aan alle deelnemers. De korting wordt niet verloot en niet beoordeeld. Voor de korting is een overeenkomst met Rinsly nodig, maar geen overeenkomst voor 36 maanden; meedoen verplicht je nergens toe."
             },
             {
               "ul": [
                 "**Wie:** een onderneming die aan “Wie mag meedoen” voldoet en van wie vóór de sluiting een inzending is bevestigd. Alleen zakelijk.",
                 "**Waarop:** alleen op de abonnementsprijs van alle pakketten, niet op de bouw en niet op meerwerk of verbruik boven de limieten.",
-                "**Berekening:** 30% van de prijs uit de prijslijst van Rinsly die op de dag van uw bestelling geldt, excl. btw.",
-                "**Hoe lang:** het eerste contractjaar van het abonnement, voor iedereen gelijk. Is het eerste contractjaar gratis omdat u de prijsvraag wint, dan geldt de 30% niet voor u.",
-                "**Bestellen vóór:** uiterlijk 31 mei 2027. Uw schriftelijke aanvaarding van ons voorstel moet dan bij Rinsly binnen zijn.",
-                "**Aanvragen:** vermeld bij uw bestelling dat u hebt meegedaan, met het KvK-nummer en het e-mailadres van uw inzending. Wij sturen u geen aparte actiemail.",
+                "**Berekening:** 30% van de prijs uit de prijslijst van Rinsly die op de dag van je bestelling geldt, excl. btw.",
+                "**Hoe lang:** het eerste contractjaar van het abonnement, voor iedereen gelijk. Is het eerste contractjaar gratis omdat je de prijsvraag wint, dan geldt de 30% niet voor jou.",
+                "**Bestellen vóór:** uiterlijk 31 mei 2027. Je schriftelijke aanvaarding van ons voorstel moet dan bij Rinsly binnen zijn.",
+                "**Aanvragen:** vermeld bij je bestelling dat je hebt meegedaan, met het KvK-nummer en het e-mailadres van je inzending. Wij sturen je geen aparte actiemail.",
                 "**Niet overdraagbaar**, geen contante waarde, en niet te combineren met andere kortingen of acties van Rinsly, tenzij in deze voorwaarden of schriftelijk door Rinsly anders is bepaald.",
                 "**Na de kortingsperiode** geldt de dan geldende prijs uit de prijslijst. Op de overeenkomst zijn de algemene voorwaarden van Rinsly van toepassing, met onder meer de jaarlijkse indexatie per 1 januari (artikel 4) en, bij een bouw zonder eenmalige bouwkosten, de minimumlooptijd van 36 maanden (artikel 9 lid 2)."
               ]
@@ -587,7 +587,7 @@ export const CONTEST_SEED_COPY = {
               "p": "Wij stellen elke winnaar per e-mail op de hoogte, op het adres van het inzendformulier. Wij vragen elke winnaar binnen 14 dagen te laten weten of de prijs wordt aanvaard."
             },
             {
-              "p": "Alleen de drie winnaars worden bekendgemaakt, met bedrijfsnaam en website. Wij sturen elke winnaar de tekst vooraf; zonder uw akkoord op die tekst publiceren wij niets. Andere deelnemers worden niet genoemd, niet getoond en niet gerangschikt. Tot de uitslag bekend is, kunt u zich zonder opgave van reden terugtrekken."
+              "p": "Alleen de drie winnaars worden bekendgemaakt, met bedrijfsnaam en website. Wij sturen elke winnaar de tekst vooraf; zonder je akkoord op die tekst publiceren wij niets. Andere deelnemers worden niet genoemd, niet getoond en niet gerangschikt. Tot de uitslag bekend is, kun je je zonder opgave van reden terugtrekken."
             },
             {
               "p": "**Medewerking aan publiciteit is vrijwillig.** De prijs hangt niet af van bekendmaking, een testimonial, een case, logo-gebruik of een review. Weigert een winnaar bekendmaking, dan blijft de prijs gewoon staan en maakt Rinsly die winnaar niet bekend."
@@ -599,13 +599,13 @@ export const CONTEST_SEED_COPY = {
               "h": "Persoonsgegevens"
             },
             {
-              "p": "Zie de [privacyverklaring bij deze prijsvraag](/nl/prijsvraag/privacy), op een eigen pagina en bij het formulier. Rinsly is verantwoordelijk voor de verwerking van de gegevens die u invult: bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en eventueel uw toelichting. Doel: het uitvoeren en beoordelen van de prijsvraag, uw e-mailadres bevestigen, en het contact met de winnaars over de prijs en, alleen als u de deelnemerskorting aanvraagt, het controleren van uw deelname voor die korting. Wij sturen geen aparte actiemail. Grondslag: de uitvoering van deze deelname (artikel 6 lid 1 onder b AVG). Bekendmaking alleen met vrijwillig akkoord op de exacte tekst. Bewaartermijn: een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. U hebt recht op inzage, correctie, verwijdering, beperking en overdraagbaarheid, en u kunt een klacht indienen bij de Autoriteit Persoonsgegevens. De jury ziet de inzending om te beoordelen. Rinsly mag daarvoor interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik niet zonder een apart schriftelijk akkoord. Gegevens gaan met Sven de Boer (Up2Brand) pas over nadat een verwerkersovereenkomst en een NDA zijn gesloten. Gegevens gaan niet naar andere derden, behalve naar onze verwerkers (hosting en e-mail) onder een verwerkersovereenkomst. De bevestigingsmail wordt verzonden via Cloudflare (Cloudflare Email Sending); Cloudflare is daarbij onze verwerker. De bevestigingsmail is een servicebericht, geen marketing. Wij gebruiken deze gegevens niet voor een nieuwsbrief."
+              "p": "Zie de [privacyverklaring bij deze prijsvraag](/nl/prijsvraag/privacy), op een eigen pagina en bij het formulier. Rinsly is verantwoordelijk voor de verwerking van de gegevens die je invult: bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en eventueel je toelichting. Doel: het uitvoeren en beoordelen van de prijsvraag, je e-mailadres bevestigen, en het contact met de winnaars over de prijs en, alleen als je de deelnemerskorting aanvraagt, het controleren van je deelname voor die korting. Wij sturen geen aparte actiemail. Grondslag: de uitvoering van deze deelname (artikel 6 lid 1 onder b AVG). Bekendmaking alleen met vrijwillig akkoord op de exacte tekst. Bewaartermijn: een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij je alsnog een bevestigingslink kunnen sturen of je kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. Je hebt recht op inzage, correctie, verwijdering, beperking en overdraagbaarheid, en je kunt een klacht indienen bij de Autoriteit Persoonsgegevens. De jury ziet de inzending om te beoordelen. Rinsly mag daarvoor interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik niet zonder een apart schriftelijk akkoord. Gegevens gaan met Sven de Boer (Up2Brand) pas over nadat een verwerkersovereenkomst en een NDA zijn gesloten. Gegevens gaan niet naar andere derden, behalve naar onze verwerkers (hosting en e-mail) onder een verwerkersovereenkomst. De bevestigingsmail wordt verzonden via Cloudflare (Cloudflare Email Sending); Cloudflare is daarbij onze verwerker. De bevestigingsmail is een servicebericht, geen marketing. Wij gebruiken deze gegevens niet voor een nieuwsbrief."
             },
             {
               "h": "Klachten"
             },
             {
-              "p": "Mail uw klacht naar contact@rinsly.com. Wij reageren binnen 14 dagen."
+              "p": "Mail je klacht naar contact@rinsly.com. Wij reageren binnen 14 dagen."
             },
             {
               "h": "Wijzigen of stoppen"
@@ -617,7 +617,7 @@ export const CONTEST_SEED_COPY = {
               "h": "Uitsluiting en diskwalificatie"
             },
             {
-              "p": "Rinsly kan een inzending uitsluiten of een winnaar diskwalificeren bij onjuiste gegevens, als u niet bevoegd was de website in te zenden, bij manipulatie, of als de inzending niet aan deze voorwaarden voldoet."
+              "p": "Rinsly kan een inzending uitsluiten of een winnaar diskwalificeren bij onjuiste gegevens, als je niet bevoegd was de website in te zenden, bij manipulatie, of als de inzending niet aan deze voorwaarden voldoet."
             },
             {
               "h": "Toepasselijk recht"
@@ -835,28 +835,28 @@ export const CONTEST_SEED_COPY = {
               "h": "Persoonsgegevens"
             },
             {
-              "p": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is verantwoordelijk voor de verwerking van de gegevens die u in het inzendformulier invult."
+              "p": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is verantwoordelijk voor de verwerking van de gegevens die je in het inzendformulier invult."
             },
             {
-              "p": "**Welke gegevens.** Bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en, als u die invult, een korte toelichting. Voor de beoordeling mag Rinsly interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Wij vragen geen telefoonnummer en geen aanmelding voor een nieuwsbrief."
+              "p": "**Welke gegevens.** Bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en, als je die invult, een korte toelichting. Voor de beoordeling mag Rinsly interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Wij vragen geen telefoonnummer en geen aanmelding voor een nieuwsbrief."
             },
             {
-              "p": "**Doel.** Het uitvoeren en beoordelen van deze prijsvraag, uw e-mailadres bevestigen, het contact over uw inzending, het contact met de winnaars over de prijs, en, alleen als u de deelnemerskorting aanvraagt, het controleren van uw deelname voor die korting. Wij sturen geen aparte actiemail. Meedoen is geen overeenkomst voor het bouwen van een website."
+              "p": "**Doel.** Het uitvoeren en beoordelen van deze prijsvraag, je e-mailadres bevestigen, het contact over je inzending, het contact met de winnaars over de prijs, en, alleen als je de deelnemerskorting aanvraagt, het controleren van je deelname voor die korting. Wij sturen geen aparte actiemail. Meedoen is geen overeenkomst voor het bouwen van een website."
             },
             {
-              "p": "**Grondslag.** De uitvoering van uw deelname (artikel 6 lid 1 onder b AVG). Bekendmaking van een winnaar gebeurt alleen als die winnaar vrijwillig akkoord gaat met de exacte tekst. Medewerking aan publiciteit is vrijwillig en is geen voorwaarde voor de prijs."
+              "p": "**Grondslag.** De uitvoering van je deelname (artikel 6 lid 1 onder b AVG). Bekendmaking van een winnaar gebeurt alleen als die winnaar vrijwillig akkoord gaat met de exacte tekst. Medewerking aan publiciteit is vrijwillig en is geen voorwaarde voor de prijs."
             },
             {
-              "p": "**Ontvangers.** De jury ziet uw inzending om te beoordelen. De jury bestaat uit Yaron (Rinsly) en Sven de Boer (Up2Brand, een partner van Rinsly). Inzendingen worden met Sven pas gedeeld na een verwerkersovereenkomst en een NDA (Sven/Up2Brand is dan verwerker van Rinsly). Gegevens gaan verder niet naar derden, behalve naar onze verwerkers voor hosting en e-mail, onder een verwerkersovereenkomst. De bevestigingsmail wordt verzonden via Cloudflare (Cloudflare Email Sending), vanaf noreply@rinsly.com; Cloudflare is daarbij onze verwerker. Cloudflare kan daarbij gegevens buiten de EER verwerken; dat gebeurt onder de waarborgen in de verwerkersovereenkomst van Cloudflare (standaardcontractbepalingen van de EU en/of het EU-VS Data Privacy Framework)."
+              "p": "**Ontvangers.** De jury ziet je inzending om te beoordelen. De jury bestaat uit Yaron (Rinsly) en Sven de Boer (Up2Brand, een partner van Rinsly). Inzendingen worden met Sven pas gedeeld na een verwerkersovereenkomst en een NDA (Sven/Up2Brand is dan verwerker van Rinsly). Gegevens gaan verder niet naar derden, behalve naar onze verwerkers voor hosting en e-mail, onder een verwerkersovereenkomst. De bevestigingsmail wordt verzonden via Cloudflare (Cloudflare Email Sending), vanaf noreply@rinsly.com; Cloudflare is daarbij onze verwerker. Cloudflare kan daarbij gegevens buiten de EER verwerken; dat gebeurt onder de waarborgen in de verwerkersovereenkomst van Cloudflare (standaardcontractbepalingen van de EU en/of het EU-VS Data Privacy Framework)."
             },
             {
-              "p": "**Bewaartermijn.** Een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. Gegevens van de winnaars bewaren wij onder de overeenkomst van 36 maanden."
+              "p": "**Bewaartermijn.** Een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij je alsnog een bevestigingslink kunnen sturen of je kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. Gegevens van de winnaars bewaren wij onder de overeenkomst van 36 maanden."
             },
             {
-              "p": "**Uw rechten.** U hebt recht op inzage, correctie, verwijdering, beperking en overdraagbaarheid. U kunt een klacht indienen bij de Autoriteit Persoonsgegevens. Mail daarvoor naar contact@rinsly.com."
+              "p": "**Je rechten.** Je hebt recht op inzage, correctie, verwijdering, beperking en overdraagbaarheid. Je kunt een klacht indienen bij de Autoriteit Persoonsgegevens. Mail daarvoor naar contact@rinsly.com."
             },
             {
-              "p": "De bevestigingsmail is een servicebericht, geen marketing. Wij gebruiken deze gegevens niet voor een nieuwsbrief of andere marketing, tenzij u daar later zelf om vraagt."
+              "p": "De bevestigingsmail is een servicebericht, geen marketing. Wij gebruiken deze gegevens niet voor een nieuwsbrief of andere marketing, tenzij je daar later zelf om vraagt."
             }
           ]
         }

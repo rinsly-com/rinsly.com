@@ -80,7 +80,7 @@ describe('M-5: the confirm mail built by the real handler', () => {
     await submit(fake, hostile)
     const mail = fake.mails[0]!
     expect(Object.keys(mail).sort()).toEqual(['subject', 'text', 'to'])
-    expect(mail.text).toContain('Door u ingevuld, niet gecontroleerd door Rinsly:')
+    expect(mail.text).toContain('Door jou ingevuld, niet gecontroleerd door Rinsly:')
     expect(mail.text).toContain('rinsly-herstel[.]example')
     expect(mail.text).not.toMatch(/rinsly-herstel\.example/)
     expect(mail.text).not.toContain('/login')

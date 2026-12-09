@@ -89,7 +89,7 @@ describe('CMS copy mapping (Marketeer keys)', () => {
     expect(nl.text).toBe(
       [
         'Hallo.',
-        'Door u ingevuld, niet gecontroleerd door Rinsly:\nBedrijfsnaam: Bakkerij\nWebsite: www[.]bakkerij[.]nl\nContactpersoon: Ada',
+        'Door jou ingevuld, niet gecontroleerd door Rinsly:\nBedrijfsnaam: Bakkerij\nWebsite: www[.]bakkerij[.]nl\nContactpersoon: Ada',
         'https://rinsly.com/nl/prijsvraag/bevestigen#token=abc',
         'Met vriendelijke groet, Rinsly',
         'Privacy: https://rinsly.com/nl/prijsvraag/privacy',
@@ -143,7 +143,7 @@ describe('confirm mail shows what is being confirmed (Security M-4)', () => {
     website: 'https://www.bakkerij-voorbeeld.nl/pad?x=1',
     name: 'Echte Eigenaar',
   }
-  const LABEL_NL = 'Door u ingevuld, niet gecontroleerd door Rinsly'
+  const LABEL_NL = 'Door jou ingevuld, niet gecontroleerd door Rinsly'
 
   it('puts the label, the details and then the link in code, whatever the CMS text says', () => {
     const mail = renderVerifyEmail({ subject: 'Bevestig', body: 'Hallo.\nU bevestigt het volgende.' }, tokens)
@@ -266,7 +266,7 @@ describe('Marketeer final confirm-mail defaults (code constants)', () => {
       en: { company: 'Business name', website: 'Website', name: 'Contact person' },
     })
     expect(CONTEST_MAIL_DEFAULT_SUBJECT.nl).toBe(
-      'Bevestig uw inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’',
+      'Bevestig je inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’',
     )
     expect(CONTEST_MAIL_DEFAULT_SUBJECT.en).toBe(
       'Confirm your entry for the ‘Most old-fashioned business website’ contest',
