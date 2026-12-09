@@ -138,8 +138,12 @@ export const VOLUME_THRESHOLDS_EUR = [1_000, 5_000, 25_000] as const
 
 /** Worked example from the summary: one number governs both invoice routes. */
 export const EXAMPLE_PARTNER_PCT = 20
-export const GROWTH_MONTHLY_EUR = 249
-export const EXAMPLE_RINSLY_KEEPS = '199,20'
+/** Pricelist v2 (Yaron, 9 Dec 2026): the worked example is Care at €39,95 a month. */
+export const EXAMPLE_PLAN_NAME = 'Care'
+export const EXAMPLE_PLAN_MONTHLY_CENTS = 3995
+/** 3995 × 80% = 3196 cents: no rounding in the 20% case. */
+export const EXAMPLE_RINSLY_KEEPS_CENTS = 3196
+const exampleEuro = (cents: number, nl: boolean) => `${Math.floor(cents / 100)}${nl ? ',' : '.'}${String(cents % 100).padStart(2, '0')}`
 
 const euroGroup = (amount: number) => amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')
 
@@ -253,8 +257,8 @@ export function partnerProgrammeCopy(locale: LadderLocale): PartnerProgrammeCopy
     : 'Partners deliver a design system; the tool is up to you. It does not change the percentage.'
 
   const example = nl
-    ? `Eén getal geldt voor beide. Een partner op ${EXAMPLE_PARTNER_PCT}% krijgt ${EXAMPLE_PARTNER_PCT}% terug of koopt met ${EXAMPLE_PARTNER_PCT}% korting. In beide gevallen houdt Rinsly €${EXAMPLE_RINSLY_KEEPS} over van een Growth-abonnement van €${GROWTH_MONTHLY_EUR}. Er is geen aparte groothandelsprijslijst.`
-    : `One number governs both. A ${EXAMPLE_PARTNER_PCT}% partner either receives ${EXAMPLE_PARTNER_PCT}% back or buys at ${EXAMPLE_PARTNER_PCT}% off. Either way Rinsly keeps €${EXAMPLE_RINSLY_KEEPS} of a €${GROWTH_MONTHLY_EUR} Growth subscription. There is no separate wholesale price list.`
+    ? `Eén getal geldt voor beide. Een partner op ${EXAMPLE_PARTNER_PCT}% krijgt ${EXAMPLE_PARTNER_PCT}% terug of koopt met ${EXAMPLE_PARTNER_PCT}% korting. In beide gevallen houdt Rinsly €${exampleEuro(EXAMPLE_RINSLY_KEEPS_CENTS, true)} over van een ${EXAMPLE_PLAN_NAME}-abonnement van €${exampleEuro(EXAMPLE_PLAN_MONTHLY_CENTS, true)}. Er is geen aparte groothandelsprijslijst.`
+    : `One number governs both. A ${EXAMPLE_PARTNER_PCT}% partner either receives ${EXAMPLE_PARTNER_PCT}% back or buys at ${EXAMPLE_PARTNER_PCT}% off. Either way Rinsly keeps €${exampleEuro(EXAMPLE_RINSLY_KEEPS_CENTS, false)} of a €${exampleEuro(EXAMPLE_PLAN_MONTHLY_CENTS, false)} ${EXAMPLE_PLAN_NAME} subscription. There is no separate wholesale price list.`
 
   return {
     hero: nl
