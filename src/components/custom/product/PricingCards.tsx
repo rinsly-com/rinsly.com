@@ -53,10 +53,13 @@ export function PricingCards({ eyebrow, title, plans, sharedLine, limitsNote, lo
                 )}
                 <h3 className="text-[17px] font-bold tracking-[-0.01em] text-ink">{plan.title}</h3>
                 {plan.tagline && <p className="mt-0.5 text-[13px] leading-snug text-muted">{plan.tagline}</p>}
-                <p className="mt-1.5 flex flex-wrap items-baseline gap-x-1">
-                  <span className="text-[24px] font-extrabold tracking-[-0.03em] text-ink tabular-nums">{plan.price}</span>
-                  {plan.period && <span className="text-[13px] font-medium text-muted">{plan.period}</span>}
-                </p>
+                {/* Op maat has no price (pricelist v2): no empty price slot, no stray period. */}
+                {plan.price ? (
+                  <p className="mt-1.5 flex flex-wrap items-baseline gap-x-1">
+                    <span className="text-[24px] font-extrabold tracking-[-0.03em] text-ink tabular-nums">{plan.price}</span>
+                    {plan.period && <span className="text-[13px] font-medium text-muted">{plan.period}</span>}
+                  </p>
+                ) : null}
                 {plan.priceNote && <p className="text-[12.5px] text-muted">{plan.priceNote}</p>}
               </button>
               {plan.features?.length ? (
