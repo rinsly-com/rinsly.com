@@ -280,6 +280,20 @@ const OUTSIDE_WORK_OLD_TEXT: Record<Locale, string> = {
   en: 'Anything beyond the included hours, and all work on Care, is additional work at €95 an hour (excl. VAT), agreed up front. Larger extensions or new functionality we quote separately, with a clear scope.',
 }
 
+/**
+ * Published-check probe for prijzen (Bugbot Medium 4860182091 on #165). The snapshot guard above
+ * turns a hand-edited outside-work answer into a conflict. For the draft being written that is
+ * right (skip the whole page). For the published check on down() it is wrong: a published page
+ * that is migrated but whose answer was edited later would read as "not migrated", and down()
+ * would revert the draft to pre-v2. The probe therefore replays up() on the published page for
+ * every prijzen edit except the outside-work answer, so migrated-ness is judged from the other
+ * guarded edits (rows, Op maat, FAQ) and a later hand edit of that one answer is kept separate
+ * from "not migrated". Nothing is written from the probe.
+ */
+function probePrijzenPublished(doc: PageDoc, l: Locale, log: EditLog): PageDoc {
+  return editPrijzen(doc, l, 'up', log, true)
+}
+
 /** Up: insert the prefix node before the bold "Care" node. Down: remove exactly that node. */
 function editOutsideWorkAnswer(
   doc: PageDoc,
@@ -365,7 +379,13 @@ function editOutsideWorkAnswer(
   log.apply(label)
 }
 
-export function editPrijzen(base: PageDoc, l: Locale, direction: Direction, log: EditLog): PageDoc {
+export function editPrijzen(
+  base: PageDoc,
+  l: Locale,
+  direction: Direction,
+  log: EditLog,
+  skipOutsideWork = false,
+): PageDoc {
   let doc = clone(base)
   const where = `prijzen.${l}`
   const plans = byId(doc.layout, plansId(l))
@@ -416,7 +436,7 @@ export function editPrijzen(base: PageDoc, l: Locale, direction: Direction, log:
   }
   // Marketeer / Lawyer FAQ answer sentences (guarded, counted per page).
   doc = applySwaps(doc, SUPPORT_ANSWER_SENTENCE[l], direction, log, `${where}.faq`)
-  editOutsideWorkAnswer(doc, l, direction, log, where)
+  if (!skipOutsideWork) editOutsideWorkAnswer(doc, l, direction, log, where)
   return doc
 }
 
@@ -436,6 +456,7 @@ export const PRICELIST_V2_PLANS: readonly PagePlan[] = [
     slug: 'prijzen',
     locale,
     edit: (doc, d, log) => editPrijzen(doc, locale, d, log),
+    publishedProbe: (doc, log) => probePrijzenPublished(doc, locale, log),
   })),
   ...LOCALES.map((locale): PagePlan => ({
     slug: 'platform',

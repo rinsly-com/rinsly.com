@@ -338,6 +338,39 @@ describe('pricelist v2 content edits on the accp snapshot', () => {
     expect(sameValue(state[0].draft.nl, before)).toBe(true)
   })
 
+  it('Bugbot Medium 4860182091: down skips when the published prijzen page is migrated with the outside-work answer hand-edited later and the draft is migrated plus a meta.title edit', async () => {
+    for (const l of LOCALES) {
+      const migrated = run('prijzen', l, doc('prijzen', l)).out
+      // Published = migrated, then the outside-work answer was edited by hand.
+      const published = structuredClone(migrated)
+      const children = outsideChildren(published, l)
+      children[children.length - 1].text = `${children[children.length - 1].text} Extra zin.`
+      // Latest draft = migrated plus a meta.title edit.
+      const draft = structuredClone(migrated)
+      const title = draft.meta.title
+      if (typeof title !== 'string') throw new Error('meta.title is not a string')
+      draft.meta.title = `${title} (redactie)`
+
+      const state = pagesForRunner()
+      const page = state[0]
+      expect(page.slug).toBe('prijzen')
+      page.published[l] = published
+      page.draft[l] = draft
+      const before = structuredClone(draft)
+      const { payload } = pagesFakePayload(state)
+      const report = await runPricelistV2Content({ payload, direction: 'down' })
+      expect(report.written.some((x) => x.startsWith(`prijzen.${l}`)), l).toBe(false)
+      expect(
+        report.skipped.some(
+          (x) => x.startsWith(`prijzen.${l}`) && x.includes('already holds the migrated text'),
+        ),
+        `${l}: ${report.skipped.join(' | ')}`,
+      ).toBe(true)
+      expect(sameValue(page.draft[l], before), l).toBe(true)
+      expect(sameValue(page.published[l], published), l).toBe(true)
+    }
+  })
+
   it('is idempotent, reversible, and conflicts on a page edited since the snapshot', () => {
     for (const slug of SLUGS)
       for (const l of LOCALES) {
