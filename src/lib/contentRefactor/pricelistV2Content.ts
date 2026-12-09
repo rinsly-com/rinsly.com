@@ -303,15 +303,22 @@ function editOutsideWorkAnswer(
   }
   const { child: care, index } = boldCare[0]
   const insert = OUTSIDE_WORK_PREFIX[l][1]
-  const previous = children[index - 1] as Obj | undefined
-  const prefixThere = previous?.type === 'text' && previous.text === insert && previous.format === 0
+  const previous = children[index - 1]
+  const previousText =
+    isRecord(previous) && previous.type === 'text' && typeof previous.text === 'string'
+      ? previous.text
+      : undefined
+  // Detect the prefix by text, not as a standalone node: the admin editor merges the inserted
+  // plain node into the plain node before it (Bugbot Medium / Security F2 on #159).
+  const prefixThere = previousText !== undefined && previousText.endsWith(insert)
   if (direction === 'up') {
     if (prefixThere) return
     // Plain (not bold) text: only the "Care" node is bold.
     children.splice(index, 0, { ...clone(care), text: insert, format: 0 })
   } else {
-    if (!prefixThere) return
-    children.splice(index - 1, 1)
+    if (!prefixThere || !isRecord(previous)) return
+    if (previousText === insert) children.splice(index - 1, 1)
+    else previous.text = previousText.slice(0, previousText.length - insert.length)
   }
   log.apply(label)
 }

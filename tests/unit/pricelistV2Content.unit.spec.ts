@@ -226,6 +226,45 @@ describe('pricelist v2 content edits on the accp snapshot', () => {
     }
   })
 
+  it('Bugbot / Security F2: a merged "One-pager en " prefix is detected by text, so up does not insert it twice and down removes it', () => {
+    const outside = (d: PageDoc, l: Locale): Any => {
+      const items = block(d, FAQ_BLOCK_FOR_TEST[l]).items as Any[]
+      return items.find((i) => i.id === FAQ_OUTSIDE_FOR_TEST[l]) ?? {}
+    }
+    const childrenOf = (item: Any): Any[] => {
+      const root = (item.body as Any).root as Any
+      const first = (root.children as Any[])[0]
+      const children = first.children as Any[]
+      return children
+    }
+    for (const l of LOCALES) {
+      const prefix = l === 'nl' ? 'One-pager en ' : 'One-pager and '
+      const original = doc('prijzen', l)
+      const up = run('prijzen', l, original).out
+      // The admin editor merges the inserted plain node into the plain node before it.
+      const merged = JSON.parse(JSON.stringify(up)) as PageDoc
+      const children = childrenOf(outside(merged, l))
+      const careIndex = children.findIndex((n) => n.text === 'Care' && n.format === 1)
+      const prefixNode = children[careIndex - 1]
+      const before = children[careIndex - 2]
+      expect(prefixNode.text).toBe(prefix)
+      expect(before.format ?? 0).toBe(0)
+      before.text = `${before.text as string}${prefix}`
+      children.splice(careIndex - 1, 1)
+
+      // up again: no second prefix.
+      const again = run('prijzen', l, merged)
+      expect(again.log.conflicts, l).toEqual([])
+      expect(plainText(outside(again.out, l).body), l).toBe(plainText(outside(up, l).body))
+      expect(plainText(outside(again.out, l).body).split(prefix).length - 1, l).toBe(1)
+
+      // down: the merged prefix is removed, so the answer is the original text again.
+      const down = run('prijzen', l, merged, 'down')
+      expect(down.log.conflicts, l).toEqual([])
+      expect(plainText(outside(down.out, l).body), l).toBe(plainText(outside(original, l).body))
+    }
+  })
+
   it('is idempotent, reversible, and conflicts on a page edited since the snapshot', () => {
     for (const slug of SLUGS)
       for (const l of LOCALES) {
