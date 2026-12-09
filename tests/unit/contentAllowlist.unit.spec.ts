@@ -63,8 +63,11 @@ function findField(
 }
 
 const ROW = '[0-9a-f]{24}'
+// Rows written by the 3 Dec redesign migration carry readable ids.
+const V5_ROW = 'v5-20261127-(?:nl|en)-[a-z0-9-]+'
+const ANY_ROW = `(?:${ROW}|${V5_ROW})`
 const PINNED_PATH_RE = new RegExp(
-  `^layout\\.${ROW}\\.(header\\.(title|eyebrow|intro)|text|eyebrow|title|cards\\.${ROW}\\.(title|description)|items\\.${ROW}\\.title|tiers\\.${ROW}\\.features\\.${ROW}\\.text|buttons\\.${ROW}\\.label)$`,
+  `^layout\\.${ANY_ROW}\\.(header\\.(title|eyebrow|intro)|text|eyebrow|title|showcase\\.badge|priceChip\\.amount|cards\\.${ROW}\\.(title|description)|items\\.${ROW}\\.title|plans\\.${V5_ROW}\\.(title|tag|tagline|price|period|priceNote)|plans\\.${V5_ROW}\\.features\\.${V5_ROW}\\.text|invoiceRows\\.${V5_ROW}\\.(label|amount)|doors\\.${V5_ROW}\\.price)$`,
 )
 const FOOTER_PATH_RE = new RegExp(`^(copyright|menuItems\\.${ROW}\\.label)$`)
 
@@ -212,32 +215,51 @@ describe('src/contentAllowlist.ts', () => {
     expect(allowed(`layout.${woerdenCtaNl}.button.label`)).toBe(false)
   })
 
-  it('rejects batch A neighbours: other tiers, features, buttons, prices, FAQ answers and index paths', () => {
-    const tierPath = pinnedPaths.find((path) => path.includes('.tiers.'))
-    const [pricingId, , tierId, , featureId] = (tierPath ?? '').split('.').slice(1)
-    expect(pricingId && tierId && featureId).toBeTruthy()
-    const buttonPath = pinnedPaths.find((path) => path.includes('.buttons.'))
-    const [heroId, , buttonId] = (buttonPath ?? '').split('.').slice(1)
-    const other = '6b087164bb5dd40a0f68b06d' // a tier row that is not pinned
+  it('rejects pricelist v2 neighbours: buttons, flags, other plans, prices, rows and index paths', () => {
+    const nl = 'v5-20261127-nl-prijzen'
+    const plans = `layout.${nl}-plans.plans`
+    expect(allowed(`${plans}.${nl}-plan-1.price`)).toBe(true)
+    expect(allowed(`${plans}.${nl}-plan-2.tag`)).toBe(true)
+    expect(allowed(`${plans}.${nl}-plan-4.title`)).toBe(true)
+    expect(allowed(`${plans}.${nl}-plan-1.features.${nl}-plan-1-f9.text`)).toBe(true)
+    expect(allowed(`layout.${nl}-showcase.invoiceRows.${nl}-row-4.amount`)).toBe(true)
     const rejected = [
-      `layout.${pricingId}.tiers.${tierId}.name`,
-      `layout.${pricingId}.tiers.${tierId}.price`,
-      `layout.${pricingId}.tiers.${tierId}.per`,
-      `layout.${pricingId}.tiers.${tierId}.priceNote`,
-      `layout.${pricingId}.tiers.${tierId}.badge`,
-      `layout.${pricingId}.tiers.${tierId}.for`,
-      `layout.${pricingId}.tiers.${tierId}.features.${other}.text`,
-      `layout.${pricingId}.tiers.${other}.features.${featureId}.text`,
-      `layout.${pricingId}.tiers.0.features.6.text`,
-      `layout.${pricingId}.tiers.*.features.*.text`,
-      `layout.${pricingId}.header.title`,
-      `layout.${pricingId}.header.eyebrow`,
-      `layout.${heroId}.buttons.${buttonId}.url`,
-      `layout.${heroId}.buttons.${buttonId}.variant`,
-      `layout.${heroId}.buttons.${other}.label`,
-      `layout.${heroId}.buttons.1.label`,
-      `layout.${heroId}.buttons.*.label`,
-      `layout.${heroId}.button.label`,
+      // Buttons, links, flags and booleans on a plan card stay closed.
+      `${plans}.${nl}-plan-1.button`,
+      `${plans}.${nl}-plan-1.button.label`,
+      `${plans}.${nl}-plan-1.button.url`,
+      `${plans}.${nl}-plan-2.featured`,
+      `${plans}.${nl}-plan-1.features.${nl}-plan-1-f1.included`,
+      `${plans}.${nl}-plan-1.features`,
+      `${plans}.${nl}-plan-1`,
+      // Only plan 2 has a tag; Op maat has no price or period in v2.
+      `${plans}.${nl}-plan-1.tag`,
+      `${plans}.${nl}-plan-3.tag`,
+      `${plans}.${nl}-plan-4.price`,
+      `${plans}.${nl}-plan-4.period`,
+      // Unknown rows, index paths and wildcards.
+      `${plans}.${nl}-plan-5.title`,
+      `${plans}.${nl}-plan-1.features.${nl}-plan-1-f10.text`,
+      `${plans}.${nl}-plan-1.features.${nl}-plan-2-f1.text`,
+      `${plans}.0.title`,
+      `${plans}.0@${nl}-plan-1.title`,
+      `${plans}.*.title`,
+      `${plans}.${nl}-plan-1.features.*.text`,
+      `layout.*.plans.*.price`,
+      `layout.${nl}-plans.header.title`,
+      `layout.${nl}-showcase.invoiceRows.${nl}-row-5.amount`,
+      `layout.${nl}-showcase.title`,
+      `layout.${nl}-hero.showcase.title`,
+      `layout.${nl}-hero.intro`,
+      `layout.${nl}-hero.buttons.0.label`,
+      // Home: only the hero price chip amount and door 2's price.
+      'layout.v5-20261127-nl-home-hero.priceChip.suffix',
+      'layout.v5-20261127-nl-home-hero.title',
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-1.price',
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-2.title',
+      'layout.v5-20261127-nl-home-doors.doors.1.price',
+      // A plan path on another locale's block id does not exist.
+      `layout.${nl}-plans.plans.v5-20261127-en-prijzen-plan-1.price`,
     ]
     for (const path of rejected) expect(allowed(path), path).toBe(false)
   })
@@ -313,13 +335,13 @@ describe('src/contentAllowlist.ts', () => {
     for (const path of pagePaths) expect(isWritableLeafPath(fields, path), path).toBe(true)
     // The pinned heading exists on the block types the pins were generated from.
     const layout = findField(fields, 'layout')
-    for (const spec of PINNED_BLOCKS) {
+    for (const spec of PINNED_BLOCKS as readonly BlockSpec[]) {
       const block = layout?.blocks?.find((candidate) => candidate.slug === spec.blockType)
       expect(block, spec.blockType).toBeTruthy()
       const alone: ConfigField[] = [{ name: 'layout', type: 'blocks', blocks: [block as never] }]
       const pick = (spec.pick ?? []).map((step) => `${step.rows}.rowX`).join('.')
       const leaf = spec.rows
-        ? `layout.row1.${spec.rows}.row2.${spec.field}`
+        ? `layout.row1.${pick ? `${pick}.` : ''}${spec.rows}.row2.${spec.field}`
         : pick
           ? `layout.row1.${pick}.${spec.field}`
           : `layout.row1.${spec.field}`
@@ -387,7 +409,30 @@ type Button = { url?: string; page?: number }
 type Card = { id?: string; title: string; description: string }
 type FaqItem = { id?: string; title: string; body: unknown }
 type Feature = { id?: string; text: string }
-type Tier = { id?: string; name: string; price: string; features: Feature[] }
+type Plan = {
+  id?: string
+  title: string
+  tag?: string
+  featured?: boolean
+  tagline?: string
+  price?: string
+  period?: string
+  priceNote?: string
+  button?: { label: string; url?: string }
+  features?: (Feature & { included?: boolean })[]
+}
+type InvoiceRow = { id?: string; label: string; amount: string }
+type Door = { id?: string; title: string; price?: string }
+/** One pinned-block spec as the generator reads it. */
+type BlockSpec = {
+  page: string
+  blockType: string
+  field: string
+  label: string
+  rows?: string
+  pick?: { rows: string; index: number }[]
+  match?: { path: string; equals: string | number }
+}
 type HeroButton = { id?: string; label: string; url?: string }
 type Block = {
   blockType: string
@@ -400,7 +445,12 @@ type Block = {
   buttons?: HeroButton[]
   cards?: Card[]
   items?: FaqItem[]
-  tiers?: Tier[]
+  intro?: string
+  showcase?: { title?: string; badge?: string }
+  priceChip?: { amount?: string; suffix?: string }
+  plans?: Plan[]
+  invoiceRows?: InvoiceRow[]
+  doors?: Door[]
   content?: unknown
 }
 type Doc = { id: number; slug: string; layout: Block[] }
@@ -491,35 +541,30 @@ const bid = (locale: Locale, tag: string, n = 0) =>
 const rowsOf = (locale: Locale, tag: string, count: number) =>
   Array.from({ length: count }, (_, n) => bid(locale, tag, n))
 
-function pricingBlock(locale: Locale): Block {
-  const feature = (tag: string, n: number): Feature => ({
-    id: bid(locale, tag, n),
-    text: `feature ${tag}${n} ${locale}`,
-  })
+/** Feature rows per v2 plan card (One-pager, Care, Growth, Op maat). */
+const PLAN_FEATURES = [3, 2, 2, 2] as const
+const featureId = (locale: Locale, plan: number, n: number) => bid(locale, '03', plan * 16 + n)
+
+/** The v5 `pricingCards` block on /prijzen: four plans, only plan 2 tagged, Op maat unpriced. */
+function pricingCardsBlock(locale: Locale): Block {
   return {
-    blockType: 'pricing',
+    blockType: 'pricingCards',
     id: bid(locale, '01'),
-    header: {
-      eyebrow: `pe ${locale}`,
-      title: `Vier pakketten ${locale}`,
-      intro: `pricing intro ${locale}`,
-    },
-    tiers: [
-      {
-        id: bid(locale, '02', 1),
-        name: `Care ${locale}`,
-        price: '29',
-        features: Array.from({ length: 9 }, (_, n) => feature('03', n)),
-      },
-      { id: bid(locale, '02', 2), name: 'Managed', price: '59', features: [feature('05', 0)] },
-      { id: bid(locale, '02', 3), name: 'Growth', price: '99', features: [feature('05', 1)] },
-      {
-        id: bid(locale, '02', 4),
-        name: 'Op maat',
-        price: '0',
-        features: Array.from({ length: 4 }, (_, n) => feature('04', n)),
-      },
-    ],
+    header: { title: `Vier pakketten ${locale}` },
+    plans: PLAN_FEATURES.map((count, plan) => ({
+      id: bid(locale, '02', plan + 1),
+      title: `plan ${plan + 1} ${locale}`,
+      ...(plan === 1 ? { tag: `Aanbevolen ${locale}`, featured: true } : {}),
+      tagline: `tagline ${plan + 1} ${locale}`,
+      ...(plan < 3 ? { price: `€${plan + 1}9,95`, period: `per maand ${locale}` } : {}),
+      priceNote: `note ${plan + 1} ${locale}`,
+      button: { label: `button ${plan + 1}`, url: '/contact' },
+      features: Array.from({ length: count }, (_, n) => ({
+        id: featureId(locale, plan, n),
+        text: `feature ${plan + 1}.${n + 1} ${locale}`,
+        included: true,
+      })),
+    })),
   }
 }
 
@@ -538,8 +583,24 @@ function batchPages(locale: Locale): Doc[] {
       id: 6,
       slug: 'prijzen',
       layout: [
-        { blockType: 'hero', id: bid(locale, '13'), header: { title: `Gratis bouw ${locale}` } },
-        pricingBlock(locale),
+        {
+          blockType: 'productHero',
+          id: bid(locale, '13'),
+          title: `Prijzen ${locale}`,
+          intro: `intro ${locale}`,
+          showcase: { title: `frame ${locale}`, badge: `One-pager €19,95 ${locale}` },
+        },
+        pricingCardsBlock(locale),
+        {
+          blockType: 'productShowcase',
+          id: bid(locale, '14'),
+          title: `showcase ${locale}`,
+          invoiceRows: rowsOf(locale, '17', 2).map((id, n) => ({
+            id,
+            label: `row ${n + 1} ${locale}`,
+            amount: `€${n + 1}9,95`,
+          })),
+        },
         {
           blockType: 'accordion',
           id: bid(locale, '08'),
@@ -584,10 +645,19 @@ function batchPages(locale: Locale): Doc[] {
       slug: 'home',
       layout: [
         {
-          blockType: 'hero',
+          blockType: 'productHero',
           id: bid(locale, '0b'),
-          header: { title: `home ${locale}` },
-          buttons: rowsOf(locale, '0c', 2).map((id, n) => ({ id, label: `button ${n} ${locale}` })),
+          title: `home ${locale}`,
+          priceChip: { amount: '€19,95', suffix: `per maand ${locale}` },
+        },
+        {
+          blockType: 'doorCards',
+          id: bid(locale, '15'),
+          doors: rowsOf(locale, '16', 3).map((id, n) => ({
+            id,
+            title: `door ${n + 1} ${locale}`,
+            price: `vanaf €${n + 1}9,95`,
+          })),
         },
         {
           blockType: 'cta',
@@ -731,8 +801,6 @@ function expectedFixturePaths(): string[] {
     `layout.${IDS.website.en}.header.title`,
     `layout.${IDS.contact.nl}.header.title`,
     `layout.${IDS.contact.en}.header.title`,
-    `layout.${IDS.checkCta.nl}.text`,
-    `layout.${IDS.checkCta.en}.text`,
     `layout.${IDS.woerdenHero.nl}.header.eyebrow`,
     `layout.${IDS.woerdenHero.en}.header.eyebrow`,
     `layout.${IDS.woerdenHero.nl}.header.title`,
@@ -789,38 +857,57 @@ function expectedFixturePaths(): string[] {
 function expectedBatchAPaths(): string[] {
   const both = (build: (locale: Locale) => string): string[] => [build('nl'), build('en')]
   return [
-    // P2-02 /prijzen Care feature 7 (tiers[0].features[6]), Op maat feature 3, P2-17 Care feature 9
-    ...both(
-      (l) => `layout.${bid(l, '01')}.tiers.${bid(l, '02', 1)}.features.${bid(l, '03', 6)}.text`,
-    ),
-    ...both(
-      (l) => `layout.${bid(l, '01')}.tiers.${bid(l, '02', 4)}.features.${bid(l, '04', 2)}.text`,
-    ),
-    ...both(
-      (l) => `layout.${bid(l, '01')}.tiers.${bid(l, '02', 1)}.features.${bid(l, '03', 8)}.text`,
-    ),
-    // P2-02 /prijzen FAQ question 6, CTA title, CTA text; P2-07 pricing intro
-    ...both((l) => `layout.${bid(l, '08')}.items.${bid(l, '06', 5)}.title`),
+    // P2-02 /prijzen FAQ question 6 (now at position 1), CTA title, CTA text
+    ...both((l) => `layout.${bid(l, '08')}.items.${bid(l, '06', 1)}.title`),
     ...both((l) => `layout.${bid(l, '07')}.title`),
     ...both((l) => `layout.${bid(l, '07')}.text`),
-    ...both((l) => `layout.${bid(l, '01')}.header.intro`),
     // P2-02 /website CTA text, P2-04 /website hero intro
     ...both((l) => `layout.${bid(l, '08', 9)}.text`),
     ...both((l) => `layout.${l === 'nl' ? IDS.website.nl : IDS.website.en}.header.intro`),
-    // P2-03 partner hero intro, P2-16 calculator title
-    ...both((l) => `layout.${bid(l, '09')}.header.intro`),
+    // P2-16 calculator title
     ...both((l) => `layout.${bid(l, '0a')}.title`),
-    // P2-06 home hero button 2; P2-14 / P2-15 home platform CTA (button.page 5)
-    ...both((l) => `layout.${bid(l, '0b')}.buttons.${bid(l, '0c', 1)}.label`),
-    ...both((l) => `layout.${bid(l, '0d', 1)}.title`),
-    ...both((l) => `layout.${bid(l, '0d', 1)}.text`),
     // P2-10 /over data title and intro
     ...both((l) => `layout.${bid(l, '0e')}.header.title`),
     ...both((l) => `layout.${bid(l, '0e')}.header.intro`),
     // P2-11 platform FAQ question 5, P2-14 diagram title
     ...both((l) => `layout.${bid(l, '0f')}.items.${bid(l, '10', 4)}.title`),
     ...both((l) => `layout.${bid(l, '11')}.title`),
+    ...expectedPricelistV2Paths(),
   ]
+}
+
+/** Pricelist v2 (B1): spec order, nl then en per spec. */
+function expectedPricelistV2Paths(): string[] {
+  const both = (build: (locale: Locale) => string): string[] => [build('nl'), build('en')]
+  const plan = (l: Locale, index: number) =>
+    `layout.${bid(l, '01')}.plans.${bid(l, '02', index + 1)}`
+  const paths = [
+    ...both((l) => `layout.${bid(l, '13')}.title`),
+    ...both((l) => `layout.${bid(l, '13')}.showcase.badge`),
+  ]
+  for (const index of [0, 1, 2, 3]) paths.push(...both((l) => `${plan(l, index)}.title`))
+  paths.push(...both((l) => `${plan(l, 1)}.tag`))
+  for (const index of [0, 1, 2, 3]) paths.push(...both((l) => `${plan(l, index)}.tagline`))
+  for (const index of [0, 1, 2]) paths.push(...both((l) => `${plan(l, index)}.price`))
+  for (const index of [0, 1, 2]) paths.push(...both((l) => `${plan(l, index)}.period`))
+  for (const index of [0, 1, 2, 3]) paths.push(...both((l) => `${plan(l, index)}.priceNote`))
+  for (const index of [0, 1, 2, 3]) {
+    for (const l of ['nl', 'en'] as const) {
+      for (let n = 0; n < PLAN_FEATURES[index]; n++) {
+        paths.push(`${plan(l, index)}.features.${featureId(l, index, n)}.text`)
+      }
+    }
+  }
+  for (const field of ['label', 'amount']) {
+    for (const l of ['nl', 'en'] as const) {
+      for (const id of rowsOf(l, '17', 2)) {
+        paths.push(`layout.${bid(l, '14')}.invoiceRows.${id}.${field}`)
+      }
+    }
+  }
+  paths.push(...both((l) => `layout.${bid(l, '0b')}.priceChip.amount`))
+  paths.push(...both((l) => `layout.${bid(l, '15')}.doors.${bid(l, '16', 1)}.price`))
+  return paths
 }
 
 const expectedFooterPaths = (): string[] => [
@@ -919,18 +1006,15 @@ describe('scripts/content-allowlist-ids.mjs', () => {
     // Reordering the live rows after generation does not change what a committed path means:
     // the pin names the row id, which stays attached to the same text.
     const res = fixture()
-    const pricing = blockOf(res, 'nl', 'prijzen', 'pricing')
-    const care = pricing.tiers?.[0]
-    const seventh = care?.features[6]
-    expect(seventh?.id).toBe(bid('nl', '03', 6))
-    expect(before).toContain(
-      `layout.${bid('nl', '01')}.tiers.${bid('nl', '02', 1)}.features.${bid('nl', '03', 6)}.text`,
-    )
+    const cards = blockOf(res, 'nl', 'prijzen', 'pricingCards')
+    const care = cards.plans?.[1]
+    expect(care?.id).toBe(bid('nl', '02', 2))
+    expect(before).toContain(`layout.${bid('nl', '01')}.plans.${bid('nl', '02', 2)}.tag`)
     // A pick that points past the end or at a row without an id stops the generator.
-    if (care) care.features = care.features.slice(0, 6)
+    cards.plans = cards.plans?.slice(0, 3)
     expect(() => {
       collectPins(res)
-    }).toThrow(/has no features\[6\]; refusing to pin it/)
+    }).toThrow(/has no plans\[3\]; refusing to pin it/)
 
     const noRowId = fixture()
     const accordion = blockOf(noRowId, 'en', 'platform', 'accordion')
@@ -941,42 +1025,86 @@ describe('scripts/content-allowlist-ids.mjs', () => {
 
     const emptyText = fixture()
     const faq = blockOf(emptyText, 'nl', 'prijzen', 'accordion')
-    if (faq.items?.[5]) faq.items[5].title = ' '
+    if (faq.items?.[1]) faq.items[1].title = ' '
     expect(() => {
       collectPins(emptyText)
     }).toThrow(/empty or not text/)
 
-    const tooFewTiers = fixture()
-    const tiers = blockOf(tooFewTiers, 'nl', 'prijzen', 'pricing')
-    tiers.tiers = tiers.tiers?.slice(0, 3)
+    // Op maat (plan 4) has no price in v2; a missing priced-plan price stops the generator.
+    const noPrice = fixture()
+    const plan = blockOf(noPrice, 'en', 'prijzen', 'pricingCards').plans?.[2]
+    if (plan) delete plan.price
     expect(() => {
-      collectPins(tooFewTiers)
-    }).toThrow(/has no tiers\[3\]/)
+      collectPins(noPrice)
+    }).toThrow(/empty or not text/)
+
+    // A tag on another plan is not pinned; only plan 2's tag is.
+    const tagged = fixture()
+    const first = blockOf(tagged, 'nl', 'prijzen', 'pricingCards').plans?.[0]
+    if (first) first.tag = 'Nieuw'
+    expect(pinsOf(tagged).some((pin) => pin.path.endsWith(`${bid('nl', '02', 1)}.tag`))).toBe(false)
   })
 
-  it('picks the home platform CTA by its numeric button page and stops when that match is ambiguous or missing', () => {
-    const spec = PINNED_BLOCKS.find((entry) => entry.page === 'home' && entry.blockType === 'cta')
-    expect(spec?.match).toEqual({ path: 'button.page', equals: 5 })
-    const two = fixture()
-    const home = pageOf(two, 'nl', 'home')
-    home.layout.push({
-      blockType: 'cta',
-      id: bid('nl', '0d', 7),
-      title: 'again',
-      text: 'again',
-      button: { page: 5 },
-    })
-    expect(() => {
-      collectPins(two)
-    }).toThrow(/matching button.page=5, found 2/)
+  it('pick then rows: pins every feature of one plan by row id, sorted, and stops on a bad row', () => {
+    const pins = pinsOf(fixture()).map((pin) => pin.path)
+    const planPath = `layout.${bid('nl', '01')}.plans.${bid('nl', '02', 1)}.features.`
+    expect(pins.filter((path) => path.startsWith(planPath))).toEqual(
+      [0, 1, 2].map((n) => `${planPath}${featureId('nl', 0, n)}.text`),
+    )
+    // Reversed rows give the same pins (sorted by id).
+    const reversed = fixture()
+    blockOf(reversed, 'nl', 'prijzen', 'pricingCards').plans?.[0]?.features?.reverse()
+    expect(pinsOf(reversed).map((pin) => pin.path)).toEqual(pins)
 
-    const none = fixture()
-    for (const block of pageOf(none, 'en', 'home').layout) {
-      if (block.button?.page === 5) block.button.page = 6
-    }
+    const noFeatures = fixture()
+    const plan = blockOf(noFeatures, 'nl', 'prijzen', 'pricingCards').plans?.[3]
+    if (plan) plan.features = []
     expect(() => {
-      collectPins(none)
-    }).toThrow(/matching button.page=5, found 0/)
+      collectPins(noFeatures)
+    }).toThrow(/expected features under prijzen pricingCards plans\.[0-9a-f]{24}, found 0/)
+
+    const badFeature = fixture()
+    const feature = blockOf(badFeature, 'en', 'prijzen', 'pricingCards').plans?.[1]?.features?.[0]
+    if (feature) feature.id = 'not an id'
+    expect(() => {
+      collectPins(badFeature)
+    }).toThrow(/no usable row id/)
+
+    const emptyFeature = fixture()
+    const empty = blockOf(emptyFeature, 'en', 'prijzen', 'pricingCards').plans?.[2]?.features?.[1]
+    if (empty) empty.text = ''
+    expect(() => {
+      collectPins(emptyFeature)
+    }).toThrow(/empty or not text/)
+  })
+
+  it('accepts the readable v5 migration row ids and nothing looser', () => {
+    const ok = [
+      'v5-20261127-nl-prijzen-plan-1',
+      'v5-20261127-en-prijzen-plan-1-f9',
+      'v12-20270101-en-home-door-2',
+    ]
+    const bad = [
+      'v5-20261127-de-prijzen-plan-1',
+      'V5-20261127-nl-prijzen-plan-1',
+      'v5-2026112-nl-prijzen',
+      'v5-20261127-nl',
+      'v5-20261127-nl-',
+      'v5-20261127-nl-prijzen_plan',
+      'v5-20261127-nl-prijzen.plan',
+      `v5-20261127-nl-${'a'.repeat(60)}`,
+      'refactor-20261127-nl-prijzen-faq-dpa',
+      'plans',
+    ]
+    for (const id of [...ok, ...bad]) {
+      const res = fixture()
+      blockOf(res, 'nl', 'website', 'hero').id = id
+      const run = () => {
+        collectPins(res)
+      }
+      if (ok.includes(id)) expect(run, id).not.toThrow()
+      else expect(run, id).toThrow(/no usable row id/)
+    }
   })
 
   it('is deterministic: same output however the API orders pages and blocks, and on repeat runs', () => {
@@ -1023,14 +1151,16 @@ describe('scripts/content-allowlist-ids.mjs', () => {
     expect(okGlobal('kvk')).toBe(false)
     expect(okGlobal('menuItems.0.label')).toBe(false)
     expect(okGlobal(`menuItems.${bid('nl', '12', 2)}.label`)).toBe(false)
-    expect(ok(`layout.${bid('nl', '01')}.tiers.${bid('nl', '02', 1)}.name`)).toBe(false)
+    expect(ok(`layout.${bid('nl', '01')}.plans.${bid('nl', '02', 1)}.button.label`)).toBe(false)
+    expect(ok(`layout.${bid('nl', '01')}.plans.${bid('nl', '02', 4)}.price`)).toBe(false)
     expect(
       ok(
-        `layout.${bid('nl', '01')}.tiers.${bid('nl', '02', 1)}.features.${bid('nl', '03', 5)}.text`,
+        `layout.${bid('nl', '01')}.plans.${bid('nl', '02', 2)}.features.${featureId('nl', 0, 0)}.text`,
       ),
     ).toBe(false)
-    expect(ok(`layout.${bid('nl', '08')}.items.${bid('nl', '06', 5)}.body`)).toBe(false)
-    expect(ok(`layout.${bid('nl', '0b')}.buttons.${bid('nl', '0c', 0)}.label`)).toBe(false)
+    expect(ok(`layout.${bid('nl', '08')}.items.${bid('nl', '06', 1)}.body`)).toBe(false)
+    expect(ok(`layout.${bid('nl', '15')}.doors.${bid('nl', '16', 0)}.price`)).toBe(false)
+    expect(ok(`layout.${bid('nl', '0b')}.priceChip.suffix`)).toBe(false)
     expect(ok('layout.b2.header.title')).toBe(false)
     expect(ok(`layout.${IDS.website.nl}.header.eyebrow`)).toBe(false)
     expect(ok(`layout.${IDS.otherCta.nl}.text`)).toBe(false)
@@ -1045,39 +1175,48 @@ describe('scripts/content-allowlist-ids.mjs', () => {
     expect(ok(`layout.${IDS.privacy.en}.content`)).toBe(false)
   })
 
-  it('picks the partner check-CTA by button URL and stops when that match is ambiguous or missing', () => {
-    const check = PINNED_BLOCKS.find((spec) => spec.page === 'partnerprogramma')
-    expect(check?.match).toEqual({ path: 'button.url', equals: '/check' })
-    expect(pinsOf(fixture()).some((pin) => pin.path === `layout.${IDS.checkCta.nl}.text`)).toBe(
-      true,
-    )
-    expect(pinsOf(fixture()).some((pin) => pin.path === `layout.${IDS.otherCta.nl}.text`)).toBe(
-      false,
-    )
+  it('a `match` spec picks one block by a field value and stops when that match is ambiguous or missing', () => {
+    // No live spec uses `match` since the 3 Dec redesign (the partner check-CTA and home
+    // platform CTA blocks are gone); the generator keeps it, so test it on a custom spec.
+    const spec = {
+      page: 'partnerprogramma',
+      blockType: 'cta',
+      match: { path: 'button.url', equals: '/check' },
+      field: 'text',
+      label: 'test check CTA',
+    }
+    expect(PINNED_BLOCKS.some((entry) => 'match' in entry)).toBe(false)
+    const res = fixture()
+    expect((findBlock(res.nl.docs, spec, 'nl') as Block).id).toBe(IDS.checkCta.nl)
+    expect(pinsForBlock(findBlock(res.en.docs, spec, 'en'), spec, 'en') as Pin[]).toEqual([
+      { path: `layout.${IDS.checkCta.en}.text`, comment: 'en test check CTA' },
+    ])
+    const byPage = { ...spec, page: 'home', match: { path: 'button.page', equals: 5 } }
+    expect((findBlock(res.nl.docs, byPage, 'nl') as Block).id).toBe(bid('nl', '0d', 1))
 
-    const twoChecks = fixture()
-    pageOf(twoChecks, 'nl', 'partnerprogramma').layout.push({
+    pageOf(res, 'nl', 'partnerprogramma').layout.push({
       blockType: 'cta',
       id: 'cccccccccccccccccccc00ff',
       text: 'also check',
       button: { url: '/check' },
     })
     expect(() => {
-      collectPins(twoChecks)
+      findBlock(res.nl.docs, spec, 'nl')
     }).toThrow(
       /expected one "cta" block on "partnerprogramma" matching button.url="\/check", found 2/,
     )
-
-    const none = fixture()
-    const block = pageOf(none, 'en', 'partnerprogramma').layout.find(
+    const block = pageOf(res, 'en', 'partnerprogramma').layout.find(
       (candidate) => candidate.id === IDS.checkCta.en,
     )
     if (block?.button) block.button.url = '/elsewhere'
     expect(() => {
-      collectPins(none)
+      findBlock(res.en.docs, spec, 'en')
     }).toThrow(
       /expected one "cta" block on "partnerprogramma" matching button.url="\/check", found 0/,
     )
+    expect(() => {
+      findBlock(res.nl.docs, { ...spec, match: { path: '', equals: '/check' } }, 'nl')
+    }).toThrow(/unusable match/)
   })
 
   it('stops instead of guessing when a page or block is missing or ambiguous', () => {

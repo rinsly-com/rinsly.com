@@ -45,7 +45,18 @@ export const PAGE_SCALARS = ['meta.title', 'meta.description']
 export const LEGAL_SLUGS = ['privacy', 'voorwaarden', 'domeinnaamregistratie']
 
 /** Array fields that a spec may expand into per-row pins, or descend into with `pick`. */
-const ROW_FIELDS = new Set(['cards', 'items', 'tiers', 'features', 'buttons', 'menuItems'])
+const ROW_FIELDS = new Set([
+  'cards',
+  'items',
+  'tiers',
+  'features',
+  'buttons',
+  'menuItems',
+  // 3 Dec redesign (v5 product blocks): pricingCards, productShowcase, doorCards.
+  'plans',
+  'invoiceRows',
+  'doors',
+])
 
 /** Leaf names that are rich text in the pages schema. Never pin them. */
 const RICH_TEXT_LEAVES = new Set(['content', 'body'])
@@ -65,6 +76,39 @@ const RICH_TEXT_LEAVES = new Set(['content', 'body'])
  * `match` disambiguates when a page has more than one block of that type
  * (`{ path, equals }`, compared with `===`: a string or a number).
  */
+/**
+ * Pricelist v2 plan-card pins on /prijzen (`pricingCards`, four `plans`).
+ * Each plan's title, tagline and price note; the price and period of the
+ * three priced plans (Op maat has none in v2); the tag of plan 2 (the only
+ * card with one); every feature text of every plan. A plan field that is
+ * empty in the published page is not pinned (the generator refuses empty
+ * text), so these stay per plan position.
+ */
+function PRICING_CARD_SPECS() {
+  /**
+   * @param {number} index
+   * @param {string} field
+   * @param {string} what
+   */
+  const plan = (index, field, what) => ({
+    page: 'prijzen',
+    blockType: 'pricingCards',
+    pick: [{ rows: 'plans', index }],
+    field,
+    label: `v2 /prijzen plan ${index + 1} ${what}`,
+  })
+  const specs = []
+  for (const index of [0, 1, 2, 3]) specs.push(plan(index, 'title', 'title'))
+  specs.push(plan(1, 'tag', 'tag'))
+  for (const index of [0, 1, 2, 3]) specs.push(plan(index, 'tagline', 'tagline'))
+  for (const index of [0, 1, 2]) specs.push(plan(index, 'price', 'price'))
+  for (const index of [0, 1, 2]) specs.push(plan(index, 'period', 'period'))
+  for (const index of [0, 1, 2, 3]) specs.push(plan(index, 'priceNote', 'price note'))
+  for (const index of [0, 1, 2, 3])
+    specs.push({ ...plan(index, 'text', 'feature'), rows: 'features' })
+  return specs
+}
+
 export const PINNED_BLOCKS = [
   { page: 'website', blockType: 'hero', field: 'header.title', label: '/website H1' },
   {
@@ -72,15 +116,6 @@ export const PINNED_BLOCKS = [
     blockType: 'contact',
     field: 'header.title',
     label: '/contact form section heading',
-  },
-  // #107: partner check-CTA body text. Two CTA blocks live on this page; the
-  // button URL is not itself allowlisted, so it is a stable discriminator.
-  {
-    page: 'partnerprogramma',
-    blockType: 'cta',
-    field: 'text',
-    match: { path: 'button.url', equals: '/check' },
-    label: '/partnerprogramma check-CTA text',
   },
   // #107: Woerden hero, services, regio header, FAQ and page-CTA plain-text
   // fields. Rich-text leaves (regio body, FAQ answers) stay out; they wait
@@ -185,92 +220,32 @@ export const PINNED_BLOCKS = [
     label: '/woerden page CTA text',
   },
   // Batch A (copy plan section 1, scalar text). Plan ids in the labels.
-  // P2-02 slot 1, P2-02 slot 7, P2-17: /prijzen pricing tier feature text.
-  {
-    page: 'prijzen',
-    blockType: 'pricing',
-    pick: [
-      { rows: 'tiers', index: 0 },
-      { rows: 'features', index: 6 },
-    ],
-    field: 'text',
-    label: 'P2-02 /prijzen Care feature 7',
-  },
-  {
-    page: 'prijzen',
-    blockType: 'pricing',
-    pick: [
-      { rows: 'tiers', index: 3 },
-      { rows: 'features', index: 2 },
-    ],
-    field: 'text',
-    label: 'P2-02 /prijzen Op maat feature 3',
-  },
-  {
-    page: 'prijzen',
-    blockType: 'pricing',
-    pick: [
-      { rows: 'tiers', index: 0 },
-      { rows: 'features', index: 8 },
-    ],
-    field: 'text',
-    label: 'P2-17 /prijzen Care feature 9',
-  },
+  // The Batch A /prijzen tier pins (P2-02 Care feature 7, Op maat feature 3,
+  // P2-17 Care feature 9) and P2-07 pricing intro were dropped on 9 Dec 2026:
+  // the 3 Dec redesign replaced the `pricing` block with `pricingCards`
+  // (pricelist v2 pins below).
   // P2-02 slot 2: /prijzen FAQ question 6. P2-02 slot 4: /prijzen closing CTA.
   {
     page: 'prijzen',
     blockType: 'accordion',
-    pick: [{ rows: 'items', index: 5 }],
+    // Position 1 since the 3 Dec redesign (the support question; was 5).
+    pick: [{ rows: 'items', index: 1 }],
     field: 'title',
     label: 'P2-02 /prijzen FAQ question 6',
   },
   { page: 'prijzen', blockType: 'cta', field: 'title', label: 'P2-02 /prijzen CTA title' },
   { page: 'prijzen', blockType: 'cta', field: 'text', label: 'P2-02 /prijzen CTA text' },
-  // P2-07: /prijzen pricing intro.
-  {
-    page: 'prijzen',
-    blockType: 'pricing',
-    field: 'header.intro',
-    label: 'P2-07 /prijzen pricing intro',
-  },
   // P2-02 slot 5: /website closing CTA text. P2-04: /website hero intro.
   { page: 'website', blockType: 'cta', field: 'text', label: 'P2-02 /website CTA text' },
   { page: 'website', blockType: 'hero', field: 'header.intro', label: 'P2-04 /website hero intro' },
-  // P2-03: /partnerprogramma hero intro. P2-16: revenue calculator title.
-  {
-    page: 'partnerprogramma',
-    blockType: 'hero',
-    field: 'header.intro',
-    label: 'P2-03 /partnerprogramma hero intro',
-  },
+  // P2-16: revenue calculator title. P2-03 (partner hero intro), P2-06 (home
+  // hero button 2) and P2-14/P2-15 (home platform CTA) were dropped on 9 Dec
+  // 2026: those blocks no longer exist after the 3 Dec redesign.
   {
     page: 'partnerprogramma',
     blockType: 'revenueCalculator',
     field: 'title',
     label: 'P2-16 /partnerprogramma calculator title',
-  },
-  // P2-06: home hero second button. P2-14 and P2-15: home "Een fix" CTA (the
-  // one whose button points at the platform page, id 5; fails closed if retargeted).
-  {
-    page: 'home',
-    blockType: 'hero',
-    pick: [{ rows: 'buttons', index: 1 }],
-    field: 'label',
-    label: 'P2-06 / hero button 2',
-  },
-  {
-    page: 'home',
-    blockType: 'cta',
-    match: { path: 'button.page', equals: 5 },
-    field: 'title',
-    label: 'P2-14 / platform CTA title',
-  },
-  {
-    page: 'home',
-    blockType: 'cta',
-    match: { path: 'button.page', equals: 5 },
-    field: 'text',
-    label: 'P2-15 / platform CTA text',
   },
   // P2-10: /over data block heading and intro.
   { page: 'over', blockType: 'contact', field: 'header.title', label: 'P2-10 /over data title' },
@@ -283,7 +258,49 @@ export const PINNED_BLOCKS = [
     field: 'title',
     label: 'P2-11 /platform FAQ question 5',
   },
-  { page: 'platform', blockType: 'diagram', field: 'title', label: 'P2-14 /platform diagram title' },
+  {
+    page: 'platform',
+    blockType: 'diagram',
+    field: 'title',
+    label: 'P2-14 /platform diagram title',
+  },
+  // Pricelist v2 (Yaron, 9 Dec 2026; change plan B1): /prijzen hero, plan cards,
+  // invoice rows, and the two home €49 fields. Plain text and textarea leaves only.
+  { page: 'prijzen', blockType: 'productHero', field: 'title', label: 'v2 /prijzen hero title' },
+  {
+    page: 'prijzen',
+    blockType: 'productHero',
+    field: 'showcase.badge',
+    label: 'v2 /prijzen hero badge',
+  },
+  ...PRICING_CARD_SPECS(),
+  {
+    page: 'prijzen',
+    blockType: 'productShowcase',
+    rows: 'invoiceRows',
+    field: 'label',
+    label: 'v2 /prijzen invoice row label',
+  },
+  {
+    page: 'prijzen',
+    blockType: 'productShowcase',
+    rows: 'invoiceRows',
+    field: 'amount',
+    label: 'v2 /prijzen invoice row amount',
+  },
+  {
+    page: 'home',
+    blockType: 'productHero',
+    field: 'priceChip.amount',
+    label: 'v2 / hero price chip',
+  },
+  {
+    page: 'home',
+    blockType: 'doorCards',
+    pick: [{ rows: 'doors', index: 1 }],
+    field: 'price',
+    label: 'v2 / door 2 price',
+  },
 ]
 
 /**
@@ -301,8 +318,12 @@ export const PINNED_GLOBALS = [
   { global: 'footer', field: 'copyright', label: 'P2-22 footer copyright' },
 ]
 
-// Payload row ids on D1 are 24-char lowercase hex (ObjectId-style). Anything else is refused.
-const ID_RE = /^[0-9a-f]{24}$/
+// Payload row ids on D1 are 24-char lowercase hex (ObjectId-style). Rows written by the
+// 3 Dec redesign migration carry readable ids of one fixed shape
+// (`v5-20261127-nl-prijzen-plan-1`: version, date, locale, lowercase words). Both fit
+// site-core's row-id alphabet (src/content/path.ts) and can never read as an index or a
+// field name. Anything else is refused.
+const ID_RE = /^(?:[0-9a-f]{24}|(?=.{1,64}$)v\d+-\d{8}-(?:nl|en)(?:-[a-z0-9]+)+)$/
 const FETCH_TIMEOUT_MS = 15_000
 const DEFAULT_URL = 'https://accp.rinsly.com'
 const OUTPUT = resolve(dirname(fileURLToPath(import.meta.url)), '../src/contentAllowlist.ts')
@@ -330,13 +351,12 @@ function assertSpec(spec) {
     throw new Error(`refusing to pin a field on legal page "${spec.page}"`)
   }
   if (RICH_TEXT_LEAVES.has(leafName(spec.field))) {
-    throw new Error(`refusing to pin rich-text field "${spec.field}" on "${spec.page ?? spec.global}"`)
+    throw new Error(
+      `refusing to pin rich-text field "${spec.field}" on "${spec.page ?? spec.global}"`,
+    )
   }
   if (spec.rows && !ROW_FIELDS.has(spec.rows)) {
     throw new Error(`unsupported rows field "${spec.rows}" on "${spec.page ?? spec.global}"`)
-  }
-  if (spec.rows && spec.pick) {
-    throw new Error(`"rows" and "pick" are exclusive on "${spec.page ?? spec.global}"`)
   }
   for (const step of spec.pick ?? []) {
     if (!ROW_FIELDS.has(step.rows) || !Number.isInteger(step.index) || step.index < 0) {
@@ -419,6 +439,30 @@ function walkPick(root, spec, locale, where) {
 export function pinsForBlock(block, spec, locale) {
   assertSpec(spec)
   const where = `${spec.page} ${spec.blockType}`
+  if (spec.pick && spec.rows) {
+    // `pick` down to one row, then pin `field` on every row of its `rows` array
+    // (pricelist v2: every feature text of one plan card).
+    const { segments, node } = walkPick(block, spec, locale, where)
+    const rows = Array.isArray(node[spec.rows]) ? node[spec.rows].slice() : []
+    if (rows.length === 0) {
+      throw new Error(
+        `${locale}: expected ${spec.rows} under ${where} ${segments.join('.')}, found 0`,
+      )
+    }
+    rows.sort((a, b) => String(a?.id ?? '').localeCompare(String(b?.id ?? '')))
+    return rows.map((row, index) => {
+      assertId(row.id, locale, `${where} ${segments.join('.')} ${spec.rows} row`)
+      assertText(
+        readField(row, spec.field),
+        locale,
+        `${where} ${segments.join('.')}.${spec.rows}.${spec.field}`,
+      )
+      return {
+        path: `layout.${block.id}.${segments.join('.')}.${spec.rows}.${row.id}.${spec.field}`,
+        comment: `${locale} ${spec.label} ${index + 1}`,
+      }
+    })
+  }
   if (spec.pick) {
     const { segments, node } = walkPick(block, spec, locale, where)
     assertText(readField(node, spec.field), locale, `${where} ${segments.join('.')}.${spec.field}`)
@@ -521,7 +565,11 @@ export function collectGlobalPins(responses) {
   for (const pin of pins) {
     const seen = byPath.get(pin.path)
     if (!seen) {
-      byPath.set(pin.path, { ...pin, locales: [pin.comment.split(' ')[0]], rest: pin.comment.split(' ').slice(1).join(' ') })
+      byPath.set(pin.path, {
+        ...pin,
+        locales: [pin.comment.split(' ')[0]],
+        rest: pin.comment.split(' ').slice(1).join(' '),
+      })
     } else {
       seen.locales.push(pin.comment.split(' ')[0])
     }
