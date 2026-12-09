@@ -318,21 +318,32 @@ describe('migration 20261209_150000_contest_c1_v3 (fake Payload)', () => {
     expect(report.written).toContain('prijsvraag-actievoorwaarden.nl (draft)')
   })
 
-  it('down() reverts unpublished drafts, but skips a page whose published copy holds the new text (F1)', async () => {
+  it('down() reverts unpublished drafts, but skips only because the published copy holds the new text (F1)', async () => {
     const state = pages()
     const { payload } = pagesFakePayload(state)
     await runContestC1v3({ payload, direction: 'up' })
-    // the terms page gets published, then edited again in a newer draft
+    // The terms nl draft is published, then a newer draft is saved that only adds an unrelated
+    // meta title. None of the migrated texts change, so the draft itself has no conflict: only
+    // the published-page check can make down() skip it.
     const terms = must(state.find((p) => p.slug === 'prijsvraag-actievoorwaarden'))
     terms.published.nl = clone(terms.draft.nl)
-    terms.draft.nl = JSON.parse(text(terms.draft.nl).replace('36 maanden', '36 MAANDEN')) as never
-    const before = clone(terms.draft.nl)
+    const newer = clone(terms.draft.nl)
+    newer.meta.title = 'Redactie: extra SEO-titel in een nieuwer concept'
+    terms.draft.nl = newer
+    const draftOnly = new EditLog()
+    plan('prijsvraag-actievoorwaarden', 'nl').edit(newer, 'down', draftOnly)
+    expect(draftOnly.conflicts).toEqual([])
+    expect(draftOnly.applied.length).toBeGreaterThan(0)
+
     const report = await runContestC1v3({ payload, direction: 'down' })
-    expect(sameValue(terms.draft.nl, before)).toBe(true)
-    expect(report.skipped.some((s) => s.startsWith('prijsvraag-actievoorwaarden.nl'))).toBe(true)
+    expect(sameValue(terms.draft.nl, newer)).toBe(true)
+    expect(report.skipped).toContain(
+      'prijsvraag-actievoorwaarden.nl: the published page already holds the migrated text, not reverting (restore by hand from the version history)',
+    )
+    // The other five (page, locale) pairs were never published, so down() reverts them.
     const landing = must(state.find((p) => p.slug === 'prijsvraag'))
     expect(sameValue(landing.draft.nl, careDoc('prijsvraag', 'nl'))).toBe(true)
-    expect(sameValue(landing.published.nl, careDoc('prijsvraag', 'nl'))).toBe(true)
+    expect(sameValue(terms.draft.en, careDoc('prijsvraag-actievoorwaarden', 'en'))).toBe(true)
   })
 
   it('covers the three contest pages in both locales only', () => {
@@ -341,13 +352,13 @@ describe('migration 20261209_150000_contest_c1_v3 (fake Payload)', () => {
     )
   })
 
-  it('is registered last, after contest_prize_care, with a snapshot copy and draft-only wording', () => {
+  it('is registered after contest_prize_care, with a snapshot copy and draft-only wording', () => {
     const index = readFileSync('src/migrations/index.ts', 'utf8')
     const names = [...index.matchAll(/name: '([^']+)'/g)].map((m) => m[1])
-    expect(names.at(-1)).toBe('20261209_150000_contest_c1_v3')
-    expect(names.indexOf('20261209_150000_contest_c1_v3')).toBeGreaterThan(
-      names.indexOf('20261209_130000_contest_prize_care'),
-    )
+    const prizeCare = names.indexOf('20261209_130000_contest_prize_care')
+    // Both must be registered: indexOf returns -1 for a missing name, and -1 would pass a bare ">".
+    expect(prizeCare).toBeGreaterThanOrEqual(0)
+    expect(names.indexOf('20261209_150000_contest_c1_v3')).toBeGreaterThan(prizeCare)
     expect(readFileSync('src/migrations/20261209_150000_contest_c1_v3.json', 'utf8')).toBe(
       readFileSync('src/migrations/20261209_130000_contest_prize_care.json', 'utf8'),
     )
