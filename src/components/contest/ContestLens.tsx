@@ -29,6 +29,55 @@ export function switchLabel(lang: string): string {
   return lang.toLowerCase().startsWith('en') ? 'Tap or double-click to switch' : 'Tik of dubbelklik om te wisselen'
 }
 
+export type Box = { left: number; top: number; right: number; bottom: number }
+
+/** Gap (px) kept between the resting ring or its label and the header or the CTA. */
+const REST_GAP = 12
+/** How far (px) the curved label and the ring stroke reach outside the blob radius. */
+const LABEL_REACH = 40
+/** Resting blob on wide screens: share of the radius that stays on screen, at the bottom right. */
+const REST_VISIBLE = 0.6
+
+const gapToBox = (x: number, y: number, box: Box) => {
+  const dx = Math.max(box.left - x, 0, x - box.right)
+  const dy = Math.max(box.top - y, 0, y - box.bottom)
+  return Math.hypot(dx, dy)
+}
+
+/**
+ * Desktop rest position of the lens (viewport coordinates), before the pointer
+ * moves. Parking it on the middle of the "Doe mee" CTA put the ring and its
+ * label across the top menu and the CTA. The lens now rests in the bottom-right
+ * corner, with part of the blob (and the label on its top arc) on screen, clear
+ * of the header and the CTA. Returns null when even that is not clear; the
+ * caller then parks on the CTA as before. Phones keep parking on the CTA (the
+ * blob is hidden there at rest).
+ */
+export function desktopRestPosition(input: {
+  width: number
+  height: number
+  radius: number
+  headerBottom: number
+  cta: Box | null
+  switchBox: Box | null
+}): { x: number; y: number } | null {
+  const { width, height, radius, headerBottom, cta, switchBox } = input
+  const reach = radius + LABEL_REACH
+  const clear = (x: number, y: number) => {
+    if (gapToBox(x, y, { left: 0, top: -1e5, right: width, bottom: headerBottom }) < reach + REST_GAP) return false
+    if (cta && gapToBox(x, y, cta) < reach + REST_GAP) return false
+    if (switchBox && gapToBox(x, y, switchBox) < radius + REST_GAP) return false
+    return true
+  }
+  const corner = { x: width - radius * REST_VISIBLE, y: height + radius * (1 - REST_VISIBLE) }
+  // Push further down if the ring or label would still touch the CTA.
+  if (cta && gapToBox(corner.x, corner.y, cta) < reach + REST_GAP) {
+    corner.y = cta.bottom + REST_GAP + reach
+  }
+  return clear(corner.x, corner.y) ? corner : null
+
+}
+
 export function ContestLens() {
   useLayoutEffect(() => {
     const main = document.querySelector('body > main')
@@ -145,12 +194,32 @@ export function ContestLens() {
     let presence = small() ? 0 : 1
     const presenceTarget = () => (!small() || fingerDown || play !== 'idle' ? 1 : 0)
 
+    const toBox = (el: Element | null): Box | null => {
+      if (!(el instanceof HTMLElement)) return null
+      const b = el.getBoundingClientRect()
+      return { left: b.left, top: b.top, right: b.right, bottom: b.bottom }
+    }
+
     const parkOnCta = () => {
       const cta = main.querySelector('.contest-cta')
       if (!(cta instanceof HTMLElement)) return
       const box = cta.getBoundingClientRect()
       vx = box.left + box.width / 2
       vy = box.top + box.height / 2
+      // Desktop: rest clear of the header and the CTA (Yaron's accp review).
+      if (small()) return
+      const rest = desktopRestPosition({
+        width: window.innerWidth,
+        height: window.innerHeight,
+        radius: baseRadius(),
+        headerBottom: header instanceof HTMLElement ? header.getBoundingClientRect().bottom : 0,
+        cta: toBox(cta),
+        switchBox: toBox(switcher),
+      })
+      if (rest) {
+        vx = rest.x
+        vy = rest.y
+      }
     }
 
     const baseRadius = () =>
