@@ -175,6 +175,14 @@ function pageTitle(slug: string, locale: Locale): string {
   return CONTEST_SEED_COPY.privacy[locale].pageTitle
 }
 
+/** SEO description per page (C1 v3 spec §3); the migration sets the same texts on live drafts. */
+export function pageMetaDescription(slug: string, locale: Locale): string {
+  const map = CONTEST_SEED_COPY.metaDescriptions
+  if (slug === CONTEST_PAGES.landing.cmsSlug) return map.prijsvraag[locale]
+  if (slug === CONTEST_PAGES.terms.cmsSlug) return map['prijsvraag-actievoorwaarden'][locale]
+  return map['prijsvraag-privacy'][locale]
+}
+
 export function pageLayout(slug: string, locale: Locale): Record<string, unknown>[] {
   if (slug === CONTEST_PAGES.landing.cmsSlug) return landingLayout(locale)
   if (slug === CONTEST_PAGES.terms.cmsSlug) return legalLayout('terms', locale)
@@ -258,7 +266,7 @@ export async function seedContestPages(
           data: {
             slug,
             title: pageTitle(slug, 'nl'),
-            meta: { noindex: true },
+            meta: { noindex: true, description: pageMetaDescription(slug, 'nl') },
             _status: 'draft',
           },
         }),
@@ -302,7 +310,7 @@ export async function seedContestPages(
         const data = seedLocaleWriteData(drafts[locale] ?? published[locale], {
           title: pageTitle(slug, locale),
           layout: pageLayout(slug, locale),
-          meta: { noindex: true },
+          meta: { noindex: true, description: pageMetaDescription(slug, locale) },
           _status: 'draft',
         })
         await payload.update({
