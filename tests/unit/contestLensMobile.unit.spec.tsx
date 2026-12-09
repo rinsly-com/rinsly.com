@@ -64,4 +64,15 @@ describe('contest lens on phones', () => {
   it('an empty hole never becomes an invalid path() clip that would show the whole copy', () => {
     expect(lensSource).toContain("d ? `path('${d}')` : 'polygon(0 0, 0 0, 0 0)'")
   })
+  it('the docked caption is pinned to the dated copy colour, also in dark mode (Bugbot 4857345136)', () => {
+    expect(css).toMatch(
+      /body:has\(\.contest-dated\):not\(\.contest-inverted\) > main \.contest-lens-switch-label,\s*body\.contest-inverted \.contest-lens-clip > main \.contest-lens-switch-label \{\s*color: #001a66;/,
+    )
+  })
+
+  it('a swap grows the cover from the radius on screen, not from base (Bugbot 4857345160)', () => {
+    expect(lensSource).toContain('const start = base * presence')
+    expect(lensSource).toContain('return start + (cover - start) * eased')
+    expect(lensSource).not.toContain('return base + (cover - base) * eased')
+  })
 })

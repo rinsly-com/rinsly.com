@@ -164,7 +164,10 @@ export function ContestLens() {
       const eased = smoother(playT)
       if (play === 'reveal') return Math.max(18, base * eased)
       const cover = Math.max(window.innerWidth, window.innerHeight) / 0.82
-      return base + (cover - base) * eased
+      // Phones hide the blob at rest (presence 0). Start the cover from what is
+      // on screen, so a swap grows out of nothing instead of popping in at base.
+      const start = base * presence
+      return start + (cover - start) * eased
     }
 
     const smoother = (u: number) => {
