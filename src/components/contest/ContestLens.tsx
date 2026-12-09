@@ -98,6 +98,65 @@ export function desktopRestPosition(input: {
   return { x: width - radius * REST_VISIBLE, y: height + radius * (1 - REST_VISIBLE) }
 }
 
+/**
+ * Keeps the desktop rest decision (corner or hidden) current until the first
+ * pointer move. Scroll, window resize, web fonts and content reflows (a
+ * ResizeObserver on the page) all ask for a new decision, and those requests
+ * are coalesced into one `decide` per animation frame. `stop` cancels a
+ * pending frame and removes every listener and observer; it is called once
+ * the pointer moves and on unmount. The ResizeObserver's first callback (on
+ * observe) is skipped, because the initial decision already ran synchronously.
+ */
+export function watchRestDecisions(input: {
+  target: Element
+  isWaiting: () => boolean
+  decide: () => void
+  win: Window
+  fontsReady?: Promise<unknown>
+}): { schedule: () => void; stop: () => void } {
+  const { target, isWaiting, decide, win } = input
+  let frame = 0
+  let stopped = false
+  const schedule = () => {
+    if (stopped || frame !== 0 || !isWaiting()) return
+    frame = win.requestAnimationFrame(() => {
+      frame = 0
+      if (stopped || !isWaiting()) return
+      decide()
+    })
+  }
+  const onScroll = () => {
+    schedule()
+  }
+  const onWindowResize = () => {
+    schedule()
+  }
+  win.addEventListener('scroll', onScroll, { passive: true })
+  win.addEventListener('resize', onWindowResize)
+  let firstResize = true
+  const contentResized = new ResizeObserver(() => {
+    if (firstResize) {
+      firstResize = false
+      return
+    }
+    schedule()
+  })
+  contentResized.observe(target)
+  void input.fontsReady?.then(() => {
+    schedule()
+  })
+  const stop = () => {
+    if (stopped) return
+    stopped = true
+    if (frame !== 0) win.cancelAnimationFrame(frame)
+    frame = 0
+    win.removeEventListener('scroll', onScroll)
+    win.removeEventListener('resize', onWindowResize)
+    contentResized.disconnect()
+  }
+  return { schedule, stop }
+}
+
 export function ContestLens() {
   useLayoutEffect(() => {
     const main = document.querySelector('body > main')
@@ -669,9 +728,25 @@ export function ContestLens() {
     sync()
     if (motionOk) requestPaint()
 
+    // Re-decides the desktop rest (corner or hidden) at most once per frame,
+    // on scroll, resize, font load and content reflow, until the pointer moves.
+    const restWatch = watchRestDecisions({
+      target: main,
+      isWaiting: () => waiting && alive && !small(),
+      decide: () => {
+        parkOnCta()
+        ox = vx
+        oy = vy
+        if (!motionOk) place()
+      },
+      win: window,
+      fontsReady: document.fonts?.ready,
+    })
+
     const follow = (x: number, y: number) => {
       vx = x
       vy = y
+      if (waiting) restWatch.stop()
       waiting = false
       if (!motionOk) {
         ox = vx
@@ -734,11 +809,19 @@ export function ContestLens() {
       dock()
       onScroll()
     }
+    // Before the first pointer move, scroll and resize ask for a new rest
+    // decision through restWatch (one per frame). Reduced motion has no paint
+    // loop, so the lens is redrawn here.
     const onScroll = () => {
       if (waiting) {
-        parkOnCta()
-        ox = vx
-        oy = vy
+        if (small()) {
+          // Phones (unchanged): park on the CTA straight away.
+          parkOnCta()
+          ox = vx
+          oy = vy
+        } else {
+          restWatch.schedule()
+        }
       }
       if (!motionOk) place()
     }
@@ -846,14 +929,11 @@ export function ContestLens() {
     document.addEventListener('focusin', onFocus)
     document.addEventListener('selectionchange', mirrorSelection)
     switcher.addEventListener('click', onSwitch)
-    void document.fonts?.ready.then(() => {
-      scheduleSync()
-      // Web fonts can reflow the text the resting lens must stay clear of.
-      if (waiting) onScroll()
-    })
+    void document.fonts?.ready.then(() => scheduleSync())
 
     return () => {
       alive = false
+      restWatch.stop()
       observer.disconnect()
       resized.disconnect()
       cancelAnimationFrame(syncFrame)
