@@ -35,6 +35,18 @@ const run = (slug: Slug, l: Locale, d: PageDoc, direction: 'up' | 'down' = 'up')
   return { out: plan(slug, l).edit(d, direction, log), log }
 }
 type Any = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
+const FAQ_BLOCK_FOR_TEST: Record<Locale, string> = {
+  nl: '6b087164bb5dd40a0f68b089',
+  en: '6b087167bb5dd40a0f68b0b4',
+}
+const FAQ_SUPPORT_FOR_TEST: Record<Locale, string> = {
+  nl: '6b087164bb5dd40a0f68b088',
+  en: '6b087167bb5dd40a0f68b0b3',
+}
+const FAQ_OUTSIDE_FOR_TEST: Record<Locale, string> = {
+  nl: '6b087164bb5dd40a0f68b087',
+  en: '6b087167bb5dd40a0f68b0b2',
+}
 const block = (d: PageDoc, id: string) => (d.layout as Any[]).find((b) => b.id === id) as Any
 const card = (d: PageDoc, l: Locale, n: number) =>
   (block(d, `v5-20261127-${l}-prijzen-plans`).plans as Any[]).find(
@@ -164,6 +176,53 @@ describe('pricelist v2 content edits on the accp snapshot', () => {
       expect(
         countText(prijzen, 'tot nieuwe verlenging') + countText(prijzen, 'until renewal'),
       ).toBe(0)
+    }
+  })
+
+  it('Marketeer 13:26 / Lawyer 13:27: two /prijzen FAQ answer sentences, nothing else in them', () => {
+    const faqItem = (d: PageDoc, l: Locale, id: string): Any => {
+      const items = block(d, FAQ_BLOCK_FOR_TEST[l]).items as Any[]
+      return items.find((i) => i.id === id) ?? {}
+    }
+    const paragraph = (item: Any): Any => {
+      const root = (item.body as Any).root as Any
+      return (root.children as Any[])[0]
+    }
+    const expected: Record<Locale, { support: string; outside: string }> = {
+      nl: {
+        support:
+          'Bij One-pager en Care beantwoorden we gewone vragen via een ticket. Voor storingen is geen vaste reactietijd afgesproken. Een SLA met vastgelegde reactietijden is alleen mogelijk bij Op maat, en alleen als die is overeengekomen.',
+        outside:
+          'Alles buiten de inbegrepen uren, en al het werk op One-pager en Care, is meerwerk tegen €95 per uur (excl. btw), vooraf afgestemd. Grote uitbreidingen of nieuwe functionaliteit offreren we apart, met een heldere scope.',
+      },
+      en: {
+        support:
+          'On One-pager and Care we answer ordinary questions through a support ticket. No fixed response time has been agreed for outages. An SLA with specified response times is only possible on Custom, and only if agreed.',
+        outside:
+          'Anything beyond the included hours, and all work on One-pager and Care, is additional work at €95 an hour (excl. VAT), agreed up front. Larger extensions or new functionality we quote separately, with a clear scope.',
+      },
+    }
+    for (const l of LOCALES) {
+      const out = run('prijzen', l, doc('prijzen', l)).out
+      const support = faqItem(out, l, FAQ_SUPPORT_FOR_TEST[l])
+      const outside = faqItem(out, l, FAQ_OUTSIDE_FOR_TEST[l])
+      expect(plainText(support.body)).toBe(expected[l].support)
+      expect(plainText(outside.body)).toBe(expected[l].outside)
+      // Formatting: the bold "Care" and "meerwerk" / "additional work" nodes are unchanged,
+      // and the inserted "One-pager en " / "One-pager and " is plain.
+      const children = paragraph(outside).children as Any[]
+      const nodes = children.map((n: Any) => [n.text as string, n.format as number])
+      expect(nodes.slice(0, 4)).toEqual([
+        [
+          l === 'nl'
+            ? 'Alles buiten de inbegrepen uren, en al het werk op '
+            : 'Anything beyond the included hours, and all work on ',
+          0,
+        ],
+        [l === 'nl' ? 'One-pager en ' : 'One-pager and ', 0],
+        ['Care', 1],
+        [', is ', 0],
+      ])
     }
   })
 

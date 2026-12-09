@@ -26,7 +26,7 @@
  */
 import type { Payload, PayloadRequest } from 'payload'
 
-import { byId, EditLog, insertAfter, type Obj, removeById, setField } from './edit'
+import { byId, EditLog, insertAfter, type Json, type Obj, removeById, setField } from './edit'
 import type { Locale, PageDoc } from './pages'
 import {
   type Direction,
@@ -224,13 +224,100 @@ const WEBSITE_STAGING: Record<
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T
 const pair = <T>(direction: Direction, [a, b]: [T, T]): [T, T] =>
   direction === 'up' ? [a, b] : [b, a]
+const isRecord = (value: unknown): value is Obj =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+
 const sub = (obj: Obj | undefined, key: string): Obj | undefined => {
   const value = obj?.[key]
   return value && typeof value === 'object' && !Array.isArray(value) ? value : undefined
 }
 
+/**
+ * Marketeer 9 Dec 2026 13:26 (yes to both), Lawyer GO 9 Dec 13:27. Two /prijzen FAQ answers:
+ * - support answer: its first sentence becomes the new one (plain text node, guarded swap);
+ * - outside-work answer: "al het werk op Care, is meerwerk" / "all work on Care, is additional
+ *   work" names One-pager too. "Care" is a bold text node of its own, so a text swap cannot
+ *   span it; instead "One-pager en " / "One-pager and " is inserted right before that bold
+ *   node, with the same format. The comma, the bold and everything else stay as they are.
+ */
+export const SUPPORT_ANSWER_SENTENCE: Record<Locale, readonly Swap[]> = {
+  nl: [
+    {
+      from: 'Bij Care beantwoorden we gewone vragen per e-mail.',
+      to: 'Bij One-pager en Care beantwoorden we gewone vragen via een ticket.',
+      count: 1,
+    },
+  ],
+  en: [
+    {
+      from: 'On Care we answer ordinary questions by email.',
+      to: 'On One-pager and Care we answer ordinary questions through a support ticket.',
+      count: 1,
+    },
+  ],
+}
+
+const FAQ_OUTSIDE_WORK: Record<Locale, string> = {
+  nl: '6b087164bb5dd40a0f68b087',
+  en: '6b087167bb5dd40a0f68b0b2',
+}
+
+/** Inserted before the bold "Care" node: old = nothing, new = the One-pager prefix. */
+const OUTSIDE_WORK_PREFIX: Record<Locale, readonly [string, string]> = {
+  nl: ['', 'One-pager en '],
+  en: ['', 'One-pager and '],
+}
+
+/** Up: insert the prefix node before the bold "Care" node. Down: remove exactly that node. */
+function editOutsideWorkAnswer(
+  doc: PageDoc,
+  l: Locale,
+  direction: Direction,
+  log: EditLog,
+  where: string,
+): void {
+  const item = byId(byId(doc.layout, FAQ_BLOCK[l])?.items, FAQ_OUTSIDE_WORK[l])
+  const paragraphs = sub(sub(item, 'body'), 'root')?.children
+  const label = `${where}.faq.${FAQ_OUTSIDE_WORK[l]}.body`
+  if (!item || !Array.isArray(paragraphs) || paragraphs.length !== 1) {
+    log.conflict(label, 'expected one paragraph in the outside-work answer')
+    return
+  }
+  const children = (paragraphs[0] as Obj).children
+  if (!Array.isArray(children)) {
+    log.conflict(label, 'paragraph has no children')
+    return
+  }
+  const boldCare = children
+    .map((child: Json, index) => ({ child, index }))
+    .filter(
+      (entry): entry is { child: Obj; index: number } =>
+        isRecord(entry.child) &&
+        entry.child.type === 'text' &&
+        entry.child.text === 'Care' &&
+        entry.child.format === 1,
+    )
+  if (boldCare.length !== 1) {
+    log.conflict(label, `expected one bold "Care" node, found ${boldCare.length}`)
+    return
+  }
+  const { child: care, index } = boldCare[0]
+  const insert = OUTSIDE_WORK_PREFIX[l][1]
+  const previous = children[index - 1] as Obj | undefined
+  const prefixThere = previous?.type === 'text' && previous.text === insert && previous.format === 0
+  if (direction === 'up') {
+    if (prefixThere) return
+    // Plain (not bold) text: only the "Care" node is bold.
+    children.splice(index, 0, { ...clone(care), text: insert, format: 0 })
+  } else {
+    if (!prefixThere) return
+    children.splice(index - 1, 1)
+  }
+  log.apply(label)
+}
+
 export function editPrijzen(base: PageDoc, l: Locale, direction: Direction, log: EditLog): PageDoc {
-  const doc = clone(base)
+  let doc = clone(base)
   const where = `prijzen.${l}`
   const plans = byId(doc.layout, plansId(l))
   if (!plans) {
@@ -278,6 +365,9 @@ export function editPrijzen(base: PageDoc, l: Locale, direction: Direction, log:
     ])
     setField(log, `${where}.faq.${FAQ_CHANGES[l]}.body`, paragraphs[0] as Obj, 'children', from, to)
   }
+  // Marketeer / Lawyer FAQ answer sentences (guarded, counted per page).
+  doc = applySwaps(doc, SUPPORT_ANSWER_SENTENCE[l], direction, log, `${where}.faq`)
+  editOutsideWorkAnswer(doc, l, direction, log, where)
   return doc
 }
 
