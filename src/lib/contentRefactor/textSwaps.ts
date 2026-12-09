@@ -115,6 +115,12 @@ export type PagePlan = {
   locale: Locale
   /** Pure edit of the page document; must log every change and every conflict. */
   edit: (doc: PageDoc, direction: Direction, log: EditLog) => PageDoc
+  /**
+   * Optional, used only by the published check on down(). Default: the published page holds the
+   * migrated text when running `edit(published, 'up')` changes nothing and finds no conflict. A plan
+   * whose swaps can be hand-edited one by one can judge differently (see contestC1v3Je.ts).
+   */
+  publishedHoldsMigrated?: (published: PageDoc) => boolean
 }
 
 export type GuardedReport = { written: string[]; unchanged: string[]; skipped: string[] }
@@ -180,11 +186,16 @@ export async function runGuardedPageEdits({
       // text written back (Security F1 / Bugbot on #158). The published page holds the migrated
       // text when running the edit forward on it changes nothing and finds no conflict.
       const published = await read(false)
-      const publishedLog = new EditLog()
-      const publishedUp = plan.edit(published, 'up', publishedLog)
-      const publishedHoldsMigrated =
-        publishedLog.conflicts.length === 0 &&
-        (publishedLog.applied.length === 0 || sameValue(published, publishedUp))
+      let publishedHoldsMigrated: boolean
+      if (plan.publishedHoldsMigrated) {
+        publishedHoldsMigrated = plan.publishedHoldsMigrated(published)
+      } else {
+        const publishedLog = new EditLog()
+        const publishedUp = plan.edit(published, 'up', publishedLog)
+        publishedHoldsMigrated =
+          publishedLog.conflicts.length === 0 &&
+          (publishedLog.applied.length === 0 || sameValue(published, publishedUp))
+      }
       if (publishedHoldsMigrated) {
         report.skipped.push(
           `${where}: the published page already holds the migrated text, not reverting (restore by hand from the version history)`,

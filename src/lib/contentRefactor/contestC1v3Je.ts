@@ -8,7 +8,25 @@
 import type { Payload, PayloadRequest } from 'payload'
 
 import { CONTEST_C1V3_JE_SWAPS, type JeSlug } from './contestC1v3JeEdits'
-import { type Direction, type PagePlan, applySwaps, runGuardedPageEdits } from './textSwaps'
+import { type Direction, type PagePlan, type Swap, applySwaps, countText, runGuardedPageEdits } from './textSwaps'
+import type { PageDoc } from './pages'
+
+/**
+ * Published check for down() (Code Review thread 4860680849 / Security Low). The default check
+ * replays up() and reads any conflict as "not migrated". Here a published je page with one swapped
+ * sentence edited by hand would then let down() write the u text back into a newer draft.
+ *
+ * So judge per swap, from what is still on the published page:
+ * - the u text (`from`) is still there: this swap is not migrated;
+ * - otherwise the je text (`to`) is there, or neither text is there (the sentence was edited by
+ *   hand): this swap does not show the old text.
+ * The published page holds the migrated text when no swap still has its u text. A page without
+ * swaps (EN) uses the default check.
+ */
+export function jePublishedHoldsMigrated(published: PageDoc, swaps: readonly Swap[]): boolean {
+  if (swaps.length === 0) return false
+  return swaps.every((swap) => countText(published, swap.from) === 0)
+}
 
 export const CONTEST_C1V3_JE_PLANS: readonly PagePlan[] = (
   ['prijsvraag', 'prijsvraag-actievoorwaarden', 'prijsvraag-privacy'] as const satisfies readonly JeSlug[]
@@ -20,6 +38,12 @@ export const CONTEST_C1V3_JE_PLANS: readonly PagePlan[] = (
         locale,
         edit: (doc, direction, log) =>
           applySwaps(doc, CONTEST_C1V3_JE_SWAPS[slug][locale], direction, log, `${slug}.${locale}`),
+        ...(CONTEST_C1V3_JE_SWAPS[slug][locale].length > 0
+          ? {
+              publishedHoldsMigrated: (published: PageDoc) =>
+                jePublishedHoldsMigrated(published, CONTEST_C1V3_JE_SWAPS[slug][locale]),
+            }
+          : {}),
       }) satisfies PagePlan,
   ),
 )

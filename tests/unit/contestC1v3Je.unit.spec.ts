@@ -232,6 +232,51 @@ describe('migration 20261209_173000_contest_c1v3_je (fake Payload)', () => {
     expect(sameValue(landing.draft.nl, c1v3Doc('prijsvraag', 'nl'))).toBe(true)
   })
 
+  it('Code Review 4860680849: down skips all three NL pages when the published page is je with one word hand-edited inside a swapped sentence and a newer draft exists', async () => {
+    const state = pages()
+    const { payload } = pagesFakePayload(state)
+    await runContestC1v3Je({ payload, direction: 'up' })
+    const before = new Map<string, unknown>()
+    for (const p of state) {
+      const slug = p.slug as JeSlug
+      const je = run(slug, 'nl', c1v3Doc(slug, 'nl')).out
+      // Published = je, then one word inside a swapped sentence changed by hand.
+      const swaps = CONTEST_C1V3_JE_SWAPS[slug].nl
+      const sentence = must(swaps.find((x) => x.to.split(' ').length >= 6)).to
+      p.published.nl = handEdit(clone(je), sentence)
+      // Newer draft = je plus an unrelated meta.title edit.
+      const draft = clone(je)
+      draft.meta.title = 'Redactie: extra SEO-titel in een nieuwer concept'
+      p.draft.nl = draft
+      before.set(slug, clone(draft))
+    }
+    const report = await runContestC1v3Je({ payload, direction: 'down' })
+    for (const p of state) {
+      const slug = p.slug as JeSlug
+      expect(report.written.some((x) => x.startsWith(`${slug}.nl`)), slug).toBe(false)
+      expect(
+        report.skipped.some(
+          (x) => x.startsWith(`${slug}.nl`) && x.includes('already holds the migrated text'),
+        ),
+        `${slug}: ${report.skipped.join(' | ')}`,
+      ).toBe(true)
+      expect(sameValue(p.draft.nl, before.get(slug)), slug).toBe(true)
+    }
+  })
+
+  it('down() still reverts the NL drafts when the published pages are pre-je (u)', async () => {
+    const state = pages()
+    const { payload } = pagesFakePayload(state)
+    await runContestC1v3Je({ payload, direction: 'up' })
+    for (const p of state) expect(sameValue(p.published.nl, c1v3Doc(p.slug as JeSlug, 'nl'))).toBe(true)
+    const report = await runContestC1v3Je({ payload, direction: 'down' })
+    for (const p of state) {
+      const slug = p.slug as JeSlug
+      expect(report.written, slug).toContain(`${slug}.nl (draft)`)
+      expect(sameValue(p.draft.nl, c1v3Doc(slug, 'nl')), slug).toBe(true)
+    }
+  })
+
   it('is registered after contest_c1_v3, with a snapshot copy', () => {
     const index = readFileSync('src/migrations/index.ts', 'utf8')
     const names = [...index.matchAll(/name: '([^']+)'/g)].map((m) => m[1])

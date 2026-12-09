@@ -219,7 +219,7 @@ export const contestEntryBlock: Block = {
       admin: {
         description: t(
           'Plain text only. The confirm link, the fixed line “Entered by you, not checked by Rinsly”, the entry details and the privacy link are added by the code, in that order: your intro, the line and details, the confirm link, your outro, the privacy link. Placeholders such as {link} or {company} do nothing and are removed, and web addresses and e-mail addresses (except contact@rinsly.com) are removed from the texts. Sender is noreply@rinsly.com via the existing EMAIL (Cloudflare Email Sending) binding.',
-          'Alleen platte tekst. De bevestigingslink, de vaste regel “Door u ingevuld, niet gecontroleerd door Rinsly”, de gegevens van de inzending en de privacylink worden door de code toegevoegd, in deze volgorde: uw intro, de regel en de gegevens, de bevestigingslink, uw afsluiting, de privacylink. Plaatshouders zoals {link} of {company} doen niets en worden verwijderd, en webadressen en e-mailadressen (behalve contact@rinsly.com) worden uit de teksten gehaald. Afzender is noreply@rinsly.com via de bestaande EMAIL-binding (Cloudflare Email Sending).',
+          'Alleen platte tekst. De bevestigingslink, de vaste regel “Door jou ingevuld, niet gecontroleerd door Rinsly”, de gegevens van de inzending en de privacylink worden door de code toegevoegd, in deze volgorde: jouw intro, de regel en de gegevens, de bevestigingslink, jouw afsluiting, de privacylink. Plaatshouders zoals {link} of {company} doen niets en worden verwijderd, en webadressen en e-mailadressen (behalve contact@rinsly.com) worden uit de teksten gehaald. Afzender is noreply@rinsly.com via de bestaande EMAIL-binding (Cloudflare Email Sending).',
         ),
       },
       fields: [
