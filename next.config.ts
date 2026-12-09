@@ -66,10 +66,14 @@ const nextConfig: NextConfig = {
     // site-core's editor overlay is a client chunk that imports block configs,
     // and those import Payload's dependency checker (`fs`, `module`, `url`).
     // native-url, Turbopack's browser `url`, has no `fileURLToPath`, so the
-    // checker throws while the module loads. The overlay is a dynamic import.
-    // Public HTML does not load it; Turbopack still compiles the chunk once
-    // aiEditor is on. Browser-only, so the server still resolves the real
-    // modules.
+    // checker throws while the module loads. Since site-core 0.41.3 the page
+    // loads the overlay through EditorOverlayLoader (next/dynamic, ssr: false).
+    // Turbopack still emits that async chunk while the loader import is in the
+    // graph, so a flag-off page can still reference it. The static build sets
+    // NEXT_PUBLIC_RINSLY_EDITOR_CHUNK=false (build:static, deploy-prod.yml),
+    // which drops the loader import and the chunk. On accp the chunk is
+    // compiled once aiEditor is on. Browser-only, so the server still resolves
+    // the real modules.
     // https://nextjs.org/docs/app/guides/upgrading/version-16#resolve-alias-fallback
     resolveAlias: {
       fs: { browser: './src/lib/turbopack-node-stub.ts' },
