@@ -63,6 +63,7 @@ export function createContestConfirmRoute(routeLocale: ContestLocale) {
     // The confirm page has no CMS document of its own: its description is the landing's SEO
     // description (C1 v3 spec M3/M4), and its Open Graph / Twitter tags mirror the title and
     // description like site-core's buildPageMetadata does (they were the site default before).
+    // The og/twitter part is Marketeer's suggestion (C1 v3 spec 9.6), not wording Lawyer checked.
     const description =
       page.meta?.description?.trim() || siteConfig.seo.description[routeLocale]
     const socialTitle = `${copy.confirm.title}${siteConfig.seo.titleSuffix}`
