@@ -268,6 +268,18 @@ const OUTSIDE_WORK_PREFIX: Record<Locale, readonly [string, string]> = {
   en: ['', 'One-pager and '],
 }
 
+/**
+ * Snapshot of the outside-work answer (plain text, before the One-pager prefix). The edit only
+ * inserts or strips the prefix when the answer, with the prefix taken out, still equals this
+ * text. Otherwise the answer was edited by hand and the whole page is skipped (Bugbot Medium
+ * 4859795850: without this guard up() inserted the prefix into a hand-edited answer and down()
+ * left the page half-reverted).
+ */
+const OUTSIDE_WORK_OLD_TEXT: Record<Locale, string> = {
+  nl: 'Alles buiten de inbegrepen uren, en al het werk op Care, is meerwerk tegen €95 per uur (excl. btw), vooraf afgestemd. Grote uitbreidingen of nieuwe functionaliteit offreren we apart, met een heldere scope.',
+  en: 'Anything beyond the included hours, and all work on Care, is additional work at €95 an hour (excl. VAT), agreed up front. Larger extensions or new functionality we quote separately, with a clear scope.',
+}
+
 /** Up: insert the prefix node before the bold "Care" node. Down: remove exactly that node. */
 function editOutsideWorkAnswer(
   doc: PageDoc,
@@ -311,6 +323,36 @@ function editOutsideWorkAnswer(
   // Detect the prefix by text, not as a standalone node: the admin editor merges the inserted
   // plain node into the plain node before it (Bugbot Medium / Security F2 on #159).
   const prefixThere = previousText !== undefined && previousText.endsWith(insert)
+
+  // Snapshot guard: the answer's text, with the prefix (if there) taken out, must equal the text
+  // the migration expects. Up expects the old text (or the migrated text on a re-run, which is
+  // the old text plus the prefix); down expects the migrated text (or the old text on a re-run).
+  // Taking the prefix out makes both the same comparison. Anything else is a hand edit: conflict,
+  // so the whole page is skipped and never left half-migrated or half-reverted.
+  const before = children.slice(0, index)
+  const beforeText = before
+    .map((child: Json) => (isRecord(child) && typeof child.text === 'string' ? child.text : ''))
+    .join('')
+  const strippedBefore = prefixThere
+    ? beforeText.slice(0, beforeText.length - insert.length)
+    : beforeText
+  const strippedText =
+    strippedBefore +
+    children
+      .slice(index)
+      .map((child: Json) => (isRecord(child) && typeof child.text === 'string' ? child.text : ''))
+      .join('')
+  const textOnly = (nodes: Json[]) =>
+    nodes.every(
+      (child: Json) => isRecord(child) && child.type === 'text' && typeof child.text === 'string',
+    )
+  if (!textOnly(children) || strippedText !== OUTSIDE_WORK_OLD_TEXT[l]) {
+    log.conflict(
+      label,
+      `the outside-work answer no longer matches the snapshot (text differs outside the One-pager prefix), skipping the page`,
+    )
+    return
+  }
   if (direction === 'up') {
     if (prefixThere) return
     // Plain (not bold) text: only the "Care" node is bold.

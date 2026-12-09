@@ -54,6 +54,21 @@ const card = (d: PageDoc, l: Locale, n: number) =>
   ) as Any
 const texts = (c: Any) => (c.features as Any[]).map((f) => f.text as string)
 
+const pagesForRunner = (): FakePage[] =>
+  SLUGS.map((slug) => ({
+    id: raw(slug, 'nl').id,
+    slug,
+    published: { nl: doc(slug, 'nl'), en: doc(slug, 'en') },
+    draft: { nl: doc(slug, 'nl'), en: doc(slug, 'en') },
+  }))
+const outsideChildren = (d: PageDoc, l: Locale): Any[] => {
+  const items = block(d, FAQ_BLOCK_FOR_TEST[l]).items as Any[]
+  const item = items.find((i) => i.id === FAQ_OUTSIDE_FOR_TEST[l])
+  if (!item) throw new Error(`outside-work FAQ item missing (${l})`)
+  const root = (item.body as Any).root as Any
+  return (root.children as Any[])[0].children as Any[]
+}
+
 describe('pricelist v2 content edits on the accp snapshot', () => {
   it('apply cleanly to every page and locale, and only touch copy (no conflicts)', () => {
     for (const slug of SLUGS)
@@ -265,6 +280,64 @@ describe('pricelist v2 content edits on the accp snapshot', () => {
     }
   })
 
+  it('Bugbot Medium 4859795850: a hand-edited outside-work answer is a conflict, so up skips the whole prijzen page and writes nothing', async () => {
+    for (const l of LOCALES) {
+      const edited = doc('prijzen', l)
+      const children = outsideChildren(edited, l)
+      const last = children[children.length - 1]
+      last.text =
+        l === 'nl'
+          ? ' (excl. btw), vooraf afgestemd. Grote uitbreidingen offreren we apart.'
+          : ' (excl. VAT), agreed up front. Larger extensions we quote separately.'
+      const { log } = run('prijzen', l, edited)
+      expect(log.conflicts.length, l).toBeGreaterThan(0)
+      expect(log.conflicts.join(' '), l).toContain('outside-work answer no longer matches the snapshot')
+    }
+    // Through the runner: the prijzen drafts (nl and en) are skipped and nothing is written for them.
+    const state = pagesForRunner()
+    const children = outsideChildren(state[0].draft.nl as unknown as PageDoc, 'nl')
+    children[children.length - 1].text = ' (excl. btw), vooraf afgestemd. Anders.'
+    const before = structuredClone(state[0].draft.nl)
+    const { payload } = pagesFakePayload(state)
+    const report = await runPricelistV2Content({ payload, direction: 'up' })
+    expect(report.skipped.some((x) => x.startsWith('prijzen.nl'))).toBe(true)
+    expect(report.written.some((x) => x.startsWith('prijzen.nl'))).toBe(false)
+    expect(sameValue(state[0].draft.nl, before)).toBe(true)
+  })
+
+  it('Bugbot Medium 4859795850: on down, a migrated prijzen draft whose outside-work answer was hand-edited is skipped whole (not half-reverted)', async () => {
+    for (const l of LOCALES) {
+      const migrated = run('prijzen', l, doc('prijzen', l)).out
+      // The editor removed the prefix and appended a sentence.
+      const edited = JSON.parse(JSON.stringify(migrated)) as PageDoc
+      const children = outsideChildren(edited, l)
+      const prefix = l === 'nl' ? 'One-pager en ' : 'One-pager and '
+      const careIndex = children.findIndex((n) => n.text === 'Care' && n.format === 1)
+      expect((children[careIndex - 1].text as string) === prefix, l).toBe(true)
+      children.splice(careIndex - 1, 1)
+      children[children.length - 1].text = `${children[children.length - 1].text as string} Extra zin.`
+      const down = run('prijzen', l, edited, 'down')
+      expect(down.log.conflicts.length, l).toBeGreaterThan(0)
+      expect(down.log.conflicts.join(' '), l).toContain('outside-work answer no longer matches the snapshot')
+    }
+    // Runner: nothing is written for the hand-edited prijzen nl draft.
+    const state = pagesForRunner()
+    const migrated = run('prijzen', 'nl', doc('prijzen', 'nl')).out
+    const edited = structuredClone(migrated)
+    const children = outsideChildren(edited, 'nl')
+    const careIndex = children.findIndex((n) => n.text === 'Care' && n.format === 1)
+    children.splice(careIndex - 1, 1)
+    children[children.length - 1].text = `${children[children.length - 1].text as string} Extra zin.`
+    state[0].draft.nl = edited
+    state[0].published.nl = doc('prijzen', 'nl')
+    const before = structuredClone(state[0].draft.nl)
+    const { payload } = pagesFakePayload(state)
+    const report = await runPricelistV2Content({ payload, direction: 'down' })
+    expect(report.skipped.some((x) => x.startsWith('prijzen.nl'))).toBe(true)
+    expect(report.written.some((x) => x.startsWith('prijzen.nl'))).toBe(false)
+    expect(sameValue(state[0].draft.nl, before)).toBe(true)
+  })
+
   it('is idempotent, reversible, and conflicts on a page edited since the snapshot', () => {
     for (const slug of SLUGS)
       for (const l of LOCALES) {
@@ -283,16 +356,9 @@ describe('pricelist v2 content edits on the accp snapshot', () => {
 })
 
 describe('migration 20261209_140000_pricelist_v2_content (fake Payload)', () => {
-  const pages = (): FakePage[] =>
-    SLUGS.map((slug) => ({
-      id: raw(slug, 'nl').id,
-      slug,
-      published: { nl: doc(slug, 'nl'), en: doc(slug, 'en') },
-      draft: { nl: doc(slug, 'nl'), en: doc(slug, 'en') },
-    }))
 
   it('writes six drafts, never publishes, and a second run writes nothing', async () => {
-    const state = pages()
+    const state = pagesForRunner()
     const { payload, update } = pagesFakePayload(state)
     const report = await runPricelistV2Content({ payload, direction: 'up' })
     expect(report.written).toHaveLength(6)
