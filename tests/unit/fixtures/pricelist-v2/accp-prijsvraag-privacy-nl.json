@@ -1,0 +1,270 @@
+{
+  "capturedFrom": "GET https://accp.rinsly.com/api/pages?depth=0&draft=false&locale=nl (public, published), 9 Dec 2026 about 15:20 Europe/Amsterdam",
+  "id": 14,
+  "slug": "prijsvraag-privacy",
+  "updatedAt": "2026-12-03T18:12:14.656Z",
+  "layout": [
+    {
+      "id": "6b1123b835427b093bc4e8e1",
+      "content": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "heading",
+              "tag": "h3",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Persoonsgegevens",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is verantwoordelijk voor de verwerking van de gegevens die u in het inzendformulier invult.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Welke gegevens.",
+                  "format": 1,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                },
+                {
+                  "type": "text",
+                  "text": " Bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en, als u die invult, een korte toelichting. Voor de beoordeling mag Rinsly interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Wij vragen geen telefoonnummer en geen aanmelding voor een nieuwsbrief.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Doel.",
+                  "format": 1,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                },
+                {
+                  "type": "text",
+                  "text": " Het uitvoeren en beoordelen van deze prijsvraag, uw e-mailadres bevestigen, het contact over uw inzending, en het contact met de winnaar over de prijs. Meedoen is geen overeenkomst voor het bouwen van een website.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Grondslag.",
+                  "format": 1,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                },
+                {
+                  "type": "text",
+                  "text": " De uitvoering van uw deelname (artikel 6 lid 1 onder b AVG). Bekendmaking van de winnaar gebeurt alleen als de winnaar vrijwillig akkoord gaat met de exacte tekst. Medewerking aan publiciteit is vrijwillig en is geen voorwaarde voor de prijs.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Ontvangers.",
+                  "format": 1,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                },
+                {
+                  "type": "text",
+                  "text": " De jury ziet uw inzending om te beoordelen. De jury bestaat uit Yaron (Rinsly) en Sven de Boer (Up2Brand, een partner van Rinsly). Inzendingen worden met Sven pas gedeeld na een verwerkersovereenkomst en een NDA (Sven/Up2Brand is dan verwerker van Rinsly). Gegevens gaan verder niet naar derden, behalve naar onze verwerkers voor hosting en e-mail, onder een verwerkersovereenkomst. De bevestigingsmail wordt verzonden via Cloudflare (Cloudflare Email Sending), vanaf noreply@rinsly.com; Cloudflare is daarbij onze verwerker. Cloudflare kan daarbij gegevens buiten de EER verwerken; dat gebeurt onder de waarborgen in de verwerkersovereenkomst van Cloudflare (standaardcontractbepalingen van de EU en/of het EU-VS Data Privacy Framework).",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Bewaartermijn.",
+                  "format": 1,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                },
+                {
+                  "type": "text",
+                  "text": " Een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. Gegevens van de winnaar bewaren wij onder de prijs-overeenkomst.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Uw rechten.",
+                  "format": 1,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                },
+                {
+                  "type": "text",
+                  "text": " U hebt recht op inzage, correctie, verwijdering, beperking en overdraagbaarheid. U kunt een klacht indienen bij de Autoriteit Persoonsgegevens. Mail daarvoor naar contact@rinsly.com.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "De bevestigingsmail is een servicebericht, geen marketing. Wij gebruiken deze gegevens niet voor een nieuwsbrief of andere marketing, tenzij u daar later zelf om vraagt.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "width": "narrow",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "richText",
+      "header": {
+        "eyebrow": null,
+        "title": "Privacyverklaring bij de prijsvraag ‘Ouderwetste bedrijfswebsite’",
+        "intro": null
+      }
+    }
+  ],
+  "meta": {
+    "title": null,
+    "description": null,
+    "image": null,
+    "noindex": true
+  }
+}

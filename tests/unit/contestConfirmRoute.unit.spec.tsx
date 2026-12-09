@@ -89,3 +89,40 @@ describe('confirm routes 404 like contestRoute.available() (Code Review)', () =>
     expect(route.Page.length).toBeLessThanOrEqual(1)
   })
 })
+
+describe('confirm page metadata (C1 v3 spec M3/M4, og tags)', () => {
+  const landing = (description: string | null) => ({
+    ...nlDoc,
+    meta: { description },
+  })
+
+  it('uses the landing SEO description and mirrors title and description in og and twitter', async () => {
+    for (const locale of ['nl', 'en'] as const) {
+      const description = `Contest description ${locale}`
+      docs({ nl: landing(description), en: { ...landing(description), layout: enOwn.layout } })
+      const meta = await createContestConfirmRoute(locale).generateMetadata(params(locale))
+      expect(meta.description).toBe(description)
+      expect(meta.openGraph).toMatchObject({
+        type: 'website',
+        siteName: 'Rinsly',
+        locale: locale === 'nl' ? 'nl_NL' : 'en_GB',
+        description,
+      })
+      const socialTitle = `${meta.title as string} · Rinsly`
+      expect((meta.openGraph as { title?: string }).title).toBe(socialTitle)
+      expect(meta.twitter).toMatchObject({ card: 'summary_large_image', title: socialTitle, description })
+      expect((meta.openGraph as { url?: string }).url).toBe(
+        (meta.alternates as { canonical: string }).canonical,
+      )
+      expect(meta.robots).toEqual({ index: false, follow: false })
+    }
+  })
+
+  it('falls back to the site description when the landing has none, never to an empty string', async () => {
+    docs({ nl: landing(null) })
+    const meta = await createContestConfirmRoute('nl').generateMetadata(params('nl'))
+    expect(typeof meta.description).toBe('string')
+    expect((meta.description ?? '').length).toBeGreaterThan(20)
+    expect((meta.openGraph as { description?: string }).description).toBe(meta.description)
+  })
+})

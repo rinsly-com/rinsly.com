@@ -105,11 +105,12 @@ describe('contest prize swaps', () => {
 })
 
 describe('seed copy (scripts/seed-contest-copy.ts)', () => {
-  it('has the same prize as the migrated pages: every new text present, no old text, no Managed', () => {
+  // The seed carries the end state (this migration, then contest_c1_v3, which rewrites the
+  // prize text again; contestC1v3.unit.spec.ts checks that half), so only the old texts must be gone.
+  it('has none of the old Managed texts and no Managed', () => {
     for (const slug of SLUGS)
       for (const l of LOCALES)
         for (const s of CONTEST_PRIZE_SWAPS[slug][l]) {
-          expect(seedText.includes(JSON.stringify(s.to).slice(1, -1)), s.to.slice(0, 60)).toBe(true)
           expect(seedText.includes(JSON.stringify(s.from).slice(1, -1)), s.from.slice(0, 60)).toBe(
             false,
           )

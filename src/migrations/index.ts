@@ -22,6 +22,7 @@ import * as migration_20261202_150447_contest_woerden from './20261202_150447_co
 import * as migration_20261207_180000_editor_users_site_claims from './20261207_180000_editor_users_site_claims';
 import * as migration_20261207_190000_editor_drafts from './20261207_190000_editor_drafts';
 import * as migration_20261209_130000_contest_prize_care from './20261209_130000_contest_prize_care';
+import * as migration_20261209_150000_contest_c1_v3 from './20261209_150000_contest_c1_v3';
 
 export const migrations = [
   {
@@ -143,5 +144,10 @@ export const migrations = [
     up: migration_20261209_130000_contest_prize_care.up,
     down: migration_20261209_130000_contest_prize_care.down,
     name: '20261209_130000_contest_prize_care',
+  },
+  {
+    up: migration_20261209_150000_contest_c1_v3.up,
+    down: migration_20261209_150000_contest_c1_v3.down,
+    name: '20261209_150000_contest_c1_v3',
   },
 ];
