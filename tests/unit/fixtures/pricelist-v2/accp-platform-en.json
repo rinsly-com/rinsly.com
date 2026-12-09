@@ -1,0 +1,372 @@
+{
+  "capturedFrom": "GET https://accp.rinsly.com/api/pages?depth=0&draft=false&locale=en (public, published), 9 Dec 2026 12:19 Europe/Amsterdam",
+  "id": 5,
+  "slug": "platform",
+  "updatedAt": "2026-11-27T11:59:06.650Z",
+  "layout": [
+    {
+      "id": "6b08715bbb5dd40a0f68b049",
+      "variant": "default",
+      "anchor": null,
+      "blockName": null,
+      "buttons": [],
+      "blockType": "hero",
+      "header": {
+        "eyebrow": "The platform",
+        "title": "One engine, every site, one monthly fee",
+        "intro": "Every site we build is an application on the same versioned engine. That is not a technical preference but the reason we can maintain many sites at once without maintenance running away from us."
+      }
+    },
+    {
+      "id": "6b08715bbb5dd40a0f68b056",
+      "anchor": "stack",
+      "blockName": null,
+      "cards": [
+        {
+          "id": "6b08715bbb5dd40a0f68b04d",
+          "icon": "IconBrush",
+          "title": "From design system to production",
+          "description": "We build from the design system. Type scale, spacing, responsive behaviour and motion live in the engine, so the design survives the build.",
+          "features": [
+            {
+              "id": "6b08715bbb5dd40a0f68b04a",
+              "text": "Next.js with Rinsly CMS"
+            },
+            {
+              "id": "6b08715bbb5dd40a0f68b04b",
+              "text": "Multilingual and accessible"
+            },
+            {
+              "id": "6b08715bbb5dd40a0f68b04c",
+              "text": "Checked before it goes live"
+            }
+          ]
+        },
+        {
+          "id": "6b08715bbb5dd40a0f68b051",
+          "icon": "IconPackages",
+          "title": "One versioned engine",
+          "description": "Every site shares one engine and keeps its own design. A vulnerability is fixed once.",
+          "features": [
+            {
+              "id": "6b08715bbb5dd40a0f68b04e",
+              "text": "Fixed in one release, rolled out to every site"
+            },
+            {
+              "id": "6b08715bbb5dd40a0f68b04f",
+              "text": "No plugin sprawl, no WordPress"
+            },
+            {
+              "id": "6b08715bbb5dd40a0f68b050",
+              "text": "Every site keeps its own design"
+            }
+          ]
+        },
+        {
+          "id": "6b08715bbb5dd40a0f68b055",
+          "icon": "IconServer2",
+          "title": "One platform, at the edge",
+          "description": "One environment per site, with the database and the media on the same platform. No server of your own to lie awake about.",
+          "features": [
+            {
+              "id": "6b08715bbb5dd40a0f68b052",
+              "text": "SSL, at the edge"
+            },
+            {
+              "id": "6b08715bbb5dd40a0f68b053",
+              "text": "Daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup)"
+            },
+            {
+              "id": "6b08715bbb5dd40a0f68b054",
+              "text": "Stated storage and traffic limits"
+            }
+          ]
+        }
+      ],
+      "blockType": "services",
+      "header": {
+        "eyebrow": "The stack",
+        "title": "What it runs on",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b08715bbb5dd40a0f68b057",
+      "kind": "oneEngineFleet",
+      "eyebrow": "Every site",
+      "title": "One release for all sites on the engine",
+      "caption": "Every site shares one engine and keeps its own design. A security fix is made once and rolled out to every site.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "diagram"
+    },
+    {
+      "id": "6b08715bbb5dd40a0f68b05e",
+      "anchor": "techniek",
+      "blockName": null,
+      "items": [
+        {
+          "id": "6b08715bbb5dd40a0f68b058",
+          "title": "How do I manage my site?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Every site has a full CMS (Rinsly CMS): you manage words, pages and media yourself. Each site also gets a staging environment on a separate subdomain, so you can review changes before they go live. The live site runs at the edge; publishing is a deliberate step, not an automatic sync.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b08715bbb5dd40a0f68b059",
+          "title": "Why not WordPress?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Because every site here runs on the same versioned engine. A vulnerability is fixed once and rolled out to every site. Ten separate WordPress installs, each with its own plugins, cannot be maintained that way, which is why maintenance on them is either expensive or simply not happening.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b08715bbb5dd40a0f68b05a",
+          "title": "What about daily backups and outages?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Daily backups come with every plan, from Care up, with no distinction: continuous point-in-time database restore (Cloudflare D1 Time Travel) and a nightly media backup. Media files (images, uploads) are backed up nightly to separate storage; deleted and overwritten files remain recoverable. We run on a global edge network and work hard for good availability. External uptime monitoring checks your site around the clock and alerts us when it goes down. That is not a promised response or fix time. A guaranteed uninterrupted availability does not exist regardless, and anyone promising it should not be trusted. If you do want hard response times on paper, that is an SLA on the Custom plan.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b08715bbb5dd40a0f68b05b",
+          "title": "Who owns the website?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "The end client’s: the business whose website it is. The website and all its data are and remain their property, and that is in the agreement between Rinsly and that client.",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "If a design studio designed or invoiced the site, that changes nothing: it does not make the studio the owner of the site or of their client’s data. On termination we help the client transfer the site, data and domain.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b08715bbb5dd40a0f68b05c",
+          "title": "How are absences announced?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Yaron’s absences are announced in advance, like a holiday, a few days ahead. Where needed, a suitable replacement is appointed.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b08715bbb5dd40a0f68b05d",
+          "title": "Do you work with other technology?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Not really, and that is deliberate. The reason we can run many sites at once is precisely that they share one engine. A site on its own stack would give that away, and then we would be an ordinary builder invoicing by the hour.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "blockType": "accordion",
+      "header": {
+        "eyebrow": "Good to know",
+        "title": "The technical part, plainly",
+        "subtitle": null,
+        "intro": null
+      }
+    },
+    {
+      "id": "6b08715bbb5dd40a0f68b05f",
+      "eyebrow": "Measure",
+      "title": "Five grades in half a minute",
+      "text": "Try our measurement on any URL. Free, without an account.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "cta",
+      "button": {
+        "label": "Free website check",
+        "variant": "primary",
+        "type": "external",
+        "page": null,
+        "url": "/check",
+        "anchor": null,
+        "newTab": false
+      }
+    }
+  ],
+  "meta": {
+    "title": "Platform: one engine behind our sites · Rinsly",
+    "description": "One versioned engine, Rinsly CMS and Next.js at the edge. A security fix is made once and rolled out to all sites on the engine.",
+    "image": null,
+    "noindex": false
+  }
+}

@@ -1,0 +1,257 @@
+{
+  "capturedFrom": "GET https://accp.rinsly.com/api/pages?depth=0&draft=false&locale=en (public, published), 9 Dec 2026 12:19 Europe/Amsterdam",
+  "id": 7,
+  "slug": "website",
+  "updatedAt": "2026-11-27T12:03:18.480Z",
+  "layout": [
+    {
+      "id": "6b087175bb5dd40a0f68b0c8",
+      "variant": "offset",
+      "anchor": null,
+      "blockName": null,
+      "buttons": [
+        {
+          "id": "6b087175bb5dd40a0f68b0c7",
+          "label": "Request a quote",
+          "variant": "primary",
+          "type": "internal",
+          "page": 9,
+          "url": null,
+          "anchor": null,
+          "newTab": false
+        }
+      ],
+      "blockType": "hero",
+      "header": {
+        "eyebrow": "Directly from Rinsly",
+        "title": "A website for your business, built and maintained by Rinsly",
+        "intro": "Rinsly builds and hosts websites for business clients. Directly with us you get the same engine and the same limits as clients of a design studio, at the prices on the pricing page. For business clients only."
+      }
+    },
+    {
+      "id": "6b087175bb5dd40a0f68b0d2",
+      "anchor": "wat",
+      "blockName": null,
+      "cards": [
+        {
+          "id": "6b087175bb5dd40a0f68b0cb",
+          "icon": "IconCode",
+          "title": "Built, not clicked together",
+          "description": "Your site becomes a real application on our platform: not a theme with twenty plugins tripping over each other.",
+          "features": [
+            {
+              "id": "6b087175bb5dd40a0f68b0c9",
+              "text": "A real CMS you manage yourself"
+            },
+            {
+              "id": "6b087175bb5dd40a0f68b0ca",
+              "text": "Fast, on a phone too"
+            }
+          ]
+        },
+        {
+          "id": "6b087175bb5dd40a0f68b0ce",
+          "icon": "IconServer2",
+          "title": "Hosting and maintenance included",
+          "description": "One monthly fee for hosting, SSL, daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup) and updates. No separate bills for a plugin update.",
+          "features": [
+            {
+              "id": "6b087175bb5dd40a0f68b0cc",
+              "text": "Stated limits, known up front"
+            },
+            {
+              "id": "6b087175bb5dd40a0f68b0cd",
+              "text": "Staging before every go-live"
+            }
+          ]
+        },
+        {
+          "id": "6b087175bb5dd40a0f68b0d1",
+          "icon": "IconUsers",
+          "title": "No designer yet?",
+          "description": "We don’t design ourselves. If you have no designer, we’ll introduce you to one of our partners, and you choose.",
+          "features": [
+            {
+              "id": "6b087175bb5dd40a0f68b0cf",
+              "text": "Introduced with no obligation"
+            },
+            {
+              "id": "6b087175bb5dd40a0f68b0d0",
+              "text": "Or supply your own design"
+            }
+          ]
+        }
+      ],
+      "blockType": "services",
+      "header": {
+        "eyebrow": "What you get",
+        "title": "A site that keeps working",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b087175bb5dd40a0f68b0d3",
+      "content": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "list",
+              "listType": "number",
+              "tag": "ol",
+              "start": 1,
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "listitem",
+                  "value": 1,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "You tell us what you need. We tell you what it costs: from €2,500 (excl. VAT) for the build with monthly-cancellable hosting, or a free build if you commit to three years.",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 2,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "A design appears: from your own designer, from one of our partners, or based on what you supply.",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 3,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "We build it and take it live, domain and email routing included.",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 4,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "After that we run it. You manage the words and pictures yourself in the CMS; you never have to touch the technical part.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "width": "wide",
+      "anchor": "hoe",
+      "blockName": null,
+      "blockType": "richText",
+      "header": {
+        "eyebrow": "How it goes",
+        "title": "From first conversation to live",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b087175bb5dd40a0f68b0d6",
+      "alignment": "left",
+      "anchor": null,
+      "blockName": null,
+      "buttons": [
+        {
+          "id": "6b087175bb5dd40a0f68b0d4",
+          "label": "See the pricing",
+          "variant": "primary",
+          "type": "internal",
+          "page": 6,
+          "url": null,
+          "anchor": null,
+          "newTab": false
+        },
+        {
+          "id": "6b087175bb5dd40a0f68b0d5",
+          "label": "Free website check",
+          "variant": "secondary",
+          "type": "external",
+          "page": null,
+          "url": "/check",
+          "anchor": null,
+          "newTab": false
+        }
+      ],
+      "blockType": "buttonRow"
+    },
+    {
+      "id": "6b087175bb5dd40a0f68b0d7",
+      "eyebrow": "Get started",
+      "title": "Ready to go live?",
+      "text": "Tell us about your project and we will tell you honestly whether and how it fits.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "cta",
+      "button": {
+        "label": "Get in touch",
+        "variant": "primary",
+        "type": "internal",
+        "page": 9,
+        "url": null,
+        "anchor": null,
+        "newTab": false
+      }
+    }
+  ],
+  "meta": {
+    "title": "Get a business website built and maintained · Rinsly",
+    "description": "A business website we build, host and maintain. A real application, not a theme, with fixed limits per plan and hosting and updates in one monthly fee.",
+    "image": null,
+    "noindex": false
+  }
+}

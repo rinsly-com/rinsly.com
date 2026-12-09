@@ -7,3 +7,5 @@ no credentials), saved on 9 Dec 2026 around 12:19 Europe/Amsterdam, reduced to `
 
 - `prijsvraag`, `prijsvraag-actievoorwaarden`: tests/unit/contestPrizeCare.unit.spec.ts
   (migration 20261209_130000_contest_prize_care).
+- `prijzen`, `platform`, `website`: tests/unit/pricelistV2Content.unit.spec.ts
+  (migration 20261209_140000_pricelist_v2_content).

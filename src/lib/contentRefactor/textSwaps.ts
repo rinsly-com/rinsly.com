@@ -115,6 +115,13 @@ export type PagePlan = {
   locale: Locale
   /** Pure edit of the page document; must log every change and every conflict. */
   edit: (doc: PageDoc, direction: Direction, log: EditLog) => PageDoc
+  /**
+   * Optional replay of the up() edit used only by the published check on down(). Use it when one
+   * guarded edit should not decide migrated-ness on its own (a later hand edit of that one text
+   * must not read as "not migrated"). Prijzen leaves the outside-work answer out of the replay.
+   * Defaults to `edit(doc, 'up', log)`.
+   */
+  publishedProbe?: (doc: PageDoc, log: EditLog) => PageDoc
 }
 
 export type GuardedReport = { written: string[]; unchanged: string[]; skipped: string[] }
@@ -181,7 +188,9 @@ export async function runGuardedPageEdits({
       // text when running the edit forward on it changes nothing and finds no conflict.
       const published = await read(false)
       const publishedLog = new EditLog()
-      const publishedUp = plan.edit(published, 'up', publishedLog)
+      const publishedUp = plan.publishedProbe
+        ? plan.publishedProbe(published, publishedLog)
+        : plan.edit(published, 'up', publishedLog)
       const publishedHoldsMigrated =
         publishedLog.conflicts.length === 0 &&
         (publishedLog.applied.length === 0 || sameValue(published, publishedUp))

@@ -1,0 +1,257 @@
+{
+  "capturedFrom": "GET https://accp.rinsly.com/api/pages?depth=0&draft=false&locale=nl (public, published), 9 Dec 2026 12:19 Europe/Amsterdam",
+  "id": 7,
+  "slug": "website",
+  "updatedAt": "2026-11-27T12:03:18.480Z",
+  "layout": [
+    {
+      "id": "6b087172bb5dd40a0f68b0b7",
+      "variant": "offset",
+      "anchor": null,
+      "blockName": null,
+      "buttons": [
+        {
+          "id": "6b087172bb5dd40a0f68b0b6",
+          "label": "Vraag een offerte aan",
+          "variant": "primary",
+          "type": "internal",
+          "page": 9,
+          "url": null,
+          "anchor": null,
+          "newTab": false
+        }
+      ],
+      "blockType": "hero",
+      "header": {
+        "eyebrow": "Direct bij Rinsly",
+        "title": "Een website voor uw bedrijf, gebouwd en onderhouden door Rinsly",
+        "intro": "Rinsly bouwt en host websites voor zakelijke opdrachtgevers. Rechtstreeks bij ons krijgt u dezelfde engine en dezelfde limieten als klanten van een ontwerpstudio, tegen de prijzen op de prijzenpagina. Alleen voor zakelijke opdrachtgevers."
+      }
+    },
+    {
+      "id": "6b087172bb5dd40a0f68b0c1",
+      "anchor": "wat",
+      "blockName": null,
+      "cards": [
+        {
+          "id": "6b087172bb5dd40a0f68b0ba",
+          "icon": "IconCode",
+          "title": "Gebouwd, niet in elkaar geklikt",
+          "description": "Uw site wordt een echte applicatie op ons platform: geen thema met twintig plug-ins die elkaar in de weg zitten.",
+          "features": [
+            {
+              "id": "6b087172bb5dd40a0f68b0b8",
+              "text": "Volwaardig CMS, zelf te beheren"
+            },
+            {
+              "id": "6b087172bb5dd40a0f68b0b9",
+              "text": "Snel, ook op een telefoon"
+            }
+          ]
+        },
+        {
+          "id": "6b087172bb5dd40a0f68b0bd",
+          "icon": "IconServer2",
+          "title": "Hosting en onderhoud inbegrepen",
+          "description": "Eén maandbedrag voor hosting, SSL, dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up) en updates. Geen losse rekeningen voor een plugin-update.",
+          "features": [
+            {
+              "id": "6b087172bb5dd40a0f68b0bb",
+              "text": "Vaste limieten, vooraf bekend"
+            },
+            {
+              "id": "6b087172bb5dd40a0f68b0bc",
+              "text": "Staging vóór elke livegang"
+            }
+          ]
+        },
+        {
+          "id": "6b087172bb5dd40a0f68b0c0",
+          "icon": "IconUsers",
+          "title": "Nog geen ontwerper?",
+          "description": "Wij ontwerpen zelf niet. Heeft u geen ontwerper, dan brengen we u in contact met een van onze partners: daar kiest u zelf uit.",
+          "features": [
+            {
+              "id": "6b087172bb5dd40a0f68b0be",
+              "text": "Vrijblijvend doorverwezen"
+            },
+            {
+              "id": "6b087172bb5dd40a0f68b0bf",
+              "text": "Of lever uw eigen ontwerp aan"
+            }
+          ]
+        }
+      ],
+      "blockType": "services",
+      "header": {
+        "eyebrow": "Wat u krijgt",
+        "title": "Een site die blijft werken",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b087172bb5dd40a0f68b0c2",
+      "content": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "list",
+              "listType": "number",
+              "tag": "ol",
+              "start": 1,
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "listitem",
+                  "value": 1,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "U vertelt wat u nodig heeft. Wij zeggen wat het kost: vanaf €2.500 (excl. btw) voor de bouw, met maandelijks opzegbaar hosting, of gratis bouw als u zich drie jaar vastlegt.",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 2,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Er komt een ontwerp: van uw eigen ontwerper, van een partner van ons, of op basis van wat u aanlevert.",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 3,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Wij bouwen het en zetten het live, inclusief domein en e-mailrouting.",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 4,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "detail": 0,
+                      "format": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "text": "Daarna draaien wij het. U beheert de teksten en foto’s zelf in het CMS; het technische deel hoeft u nooit aan te raken.",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "width": "wide",
+      "anchor": "hoe",
+      "blockName": null,
+      "blockType": "richText",
+      "header": {
+        "eyebrow": "Hoe het gaat",
+        "title": "Van eerste gesprek tot live",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b087172bb5dd40a0f68b0c5",
+      "alignment": "left",
+      "anchor": null,
+      "blockName": null,
+      "buttons": [
+        {
+          "id": "6b087172bb5dd40a0f68b0c3",
+          "label": "Bekijk de prijzen",
+          "variant": "primary",
+          "type": "internal",
+          "page": 6,
+          "url": null,
+          "anchor": null,
+          "newTab": false
+        },
+        {
+          "id": "6b087172bb5dd40a0f68b0c4",
+          "label": "Gratis websitecheck",
+          "variant": "secondary",
+          "type": "external",
+          "page": null,
+          "url": "/check",
+          "anchor": null,
+          "newTab": false
+        }
+      ],
+      "blockType": "buttonRow"
+    },
+    {
+      "id": "6b087172bb5dd40a0f68b0c6",
+      "eyebrow": "Aan de slag",
+      "title": "Klaar om online te gaan?",
+      "text": "Vertel ons over uw project, dan laten we u eerlijk weten of en hoe het past.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "cta",
+      "button": {
+        "label": "Neem contact op",
+        "variant": "primary",
+        "type": "internal",
+        "page": 9,
+        "url": null,
+        "anchor": null,
+        "newTab": false
+      }
+    }
+  ],
+  "meta": {
+    "title": "Website laten maken en onderhouden · Rinsly",
+    "description": "Een bedrijfswebsite die wij bouwen, hosten en onderhouden. Een echte applicatie, geen thema, met vaste limieten per pakket en hosting en updates in één maandbedrag.",
+    "image": null,
+    "noindex": false
+  }
+}
