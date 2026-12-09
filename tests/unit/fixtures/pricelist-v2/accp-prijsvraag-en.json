@@ -1,0 +1,1241 @@
+{
+  "capturedFrom": "GET https://accp.rinsly.com/api/pages?depth=0&draft=false&locale=en (public, published), 9 Dec 2026 12:19 Europe/Amsterdam",
+  "id": 12,
+  "slug": "prijsvraag",
+  "updatedAt": "2026-12-03T18:12:37.533Z",
+  "layout": [
+    {
+      "id": "6b1123a835427b093bc4e8cc",
+      "variant": "default",
+      "anchor": null,
+      "blockName": null,
+      "buttons": [],
+      "blockType": "hero",
+      "header": {
+        "eyebrow": "A contest by Rinsly from Woerden.",
+        "title": "Most old-fashioned business website",
+        "intro": "Know a business website that looks dated? Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. The winner receives a new website plus 12 months of the Managed plan, at no cost to the winner. Additional work outside the plan, and usage above the limits, is charged at the then-current normal rates. The contest terms describe the prize.\n\nThis is an action by Rinsly, to make ourselves known locally. Rinsly builds and hosts websites. Only businesses may enter."
+      }
+    },
+    {
+      "id": "6b1123a835427b093bc4e8cd",
+      "content": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "list",
+              "listType": "number",
+              "tag": "ol",
+              "start": 1,
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "listitem",
+                  "value": 1,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "A business enters itself, through the form on this page. Entry is free. Entering is not a contract to build a website.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 2,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "After you send the form, we e-mail the address you gave. An entry counts only after you confirm it via the link in that e-mail. If the entry is not confirmed within 7 days, and at the latest by the close, it is not valid and we delete the data. If the confirmation e-mail could not be sent because of send limits, the entry stays unconfirmed until the close, Monday 12 April 2027, 17:00 (Europe/Amsterdam), so that we can still send you a confirmation link, or you can confirm by e-mailing contact@rinsly.com from the address you gave. After that we delete the data if the entry is still unconfirmed.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 3,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Know a business whose website may qualify? Send the link to this page yourself. Rinsly does not store your tip and will not make contact.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 4,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "A jury scores the live website against published criteria. There is no draw.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 5,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Only the winner is announced, and only with approval of the exact wording. ",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    },
+                    {
+                      "type": "text",
+                      "text": "Cooperation with publicity is voluntary.",
+                      "format": 1,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "width": "narrow",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "richText",
+      "header": {
+        "eyebrow": null,
+        "title": "How it works",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b1123a835427b093bc4e8ce",
+      "content": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "A new website plus 12 months of the Managed plan, at no cost to the winner. Additional work outside the plan, and usage above the limits, is charged at the then-current normal rates. The ",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                },
+                {
+                  "type": "link",
+                  "fields": {
+                    "linkType": "custom",
+                    "url": "/en/contest/terms",
+                    "newTab": false
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "contest terms",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ],
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 3
+                },
+                {
+                  "type": "text",
+                  "text": " describe the prize.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "The new website includes migration of existing public content from the old site, for a maximum of 8 hours, and only as that content stands. No rewriting, no new copy, no new design, no login systems and no third-party sites. Work beyond those 8 hours only with your consent, at the then-current normal rates. The winner (or their designer) supplies copy, design and photography; Rinsly builds. A webshop is not included in the prize. The website is delivered in Dutch and in English. The winner supplies the English text; Rinsly places it. Translation is not included.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "The 12 months start on handover (oplevering) of the new website. The Managed subscription then ends by operation of law; there is no tacit renewal. At least one month before, Rinsly will write to you with the end date, the then-current list price, and how to continue or stop. It continues only if you give a written yes before the end date. Otherwise it ends, with handover under article 10 of the general terms.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "The prize is not transferable and there is no cash alternative. A data-processing agreement comes with every plan.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "width": "narrow",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "richText",
+      "header": {
+        "eyebrow": null,
+        "title": "The prize",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b1123a835427b093bc4e8cf",
+      "content": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "list",
+              "listType": "number",
+              "tag": "ol",
+              "start": 1,
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "listitem",
+                  "value": 1,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Look (uitstraling): how the entrant’s current website looks.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 2,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Discoverability (SEO): how findable the entrant’s current website is.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 3,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Speed (snelheid): how fast the entrant’s current website is.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 4,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Quality/technique (kwaliteit/techniek): the quality and the technique of the entrant’s current website.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 5,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Story (verhaal): how the current website tells the business’s story.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "The jury assesses the entrant’s current, live website: not the business or the people behind it, and not Rinsly’s websites or service. The five criteria carry equal weight:",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Look, quality/technique and story are assessed by the jury. Discoverability (SEO) and speed are measured with Google PageSpeed Insights, mobile measurement, on Tuesday 13 April 2027.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "“Ouderwetst” here means the site looks dated. It is not a judgment of your trade.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "width": "narrow",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "richText",
+      "header": {
+        "eyebrow": null,
+        "title": "The criteria",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b1123a835427b093bc4e8d0",
+      "content": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "The jury is Yaron (Rinsly, development) and Sven de Boer (Up2Brand, design). Up2Brand is a Rinsly partner. This is not an independent jury.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "width": "narrow",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "richText",
+      "header": {
+        "eyebrow": null,
+        "title": "The jury",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b1123a835427b093bc4e8d1",
+      "content": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "list",
+              "listType": "bullet",
+              "tag": "ul",
+              "start": 1,
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "listitem",
+                  "value": 1,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Entries open: Tuesday 12 January 2027, 09:00 (Europe/Amsterdam)",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 2,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Entries close: Monday 12 April 2027, 17:00 (Europe/Amsterdam)",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 3,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Judging: 13 to 23 April 2027",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 4,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Winner informed: week of 26 April 2027 (King’s Day is Tuesday 27 April 2027)",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 5,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Public announcement, only with approval of the exact wording: by Friday 7 May 2027",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                },
+                {
+                  "type": "listitem",
+                  "value": 6,
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Build start: after the prize agreement is signed, planned for May 2027 (beoogd mei 2027)",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Late entries are not counted. Rinsly may extend or end the entry period early only for serious reasons (gewichtige redenen), and will announce that on the action page.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "width": "narrow",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "richText",
+      "header": {
+        "eyebrow": null,
+        "title": "Dates",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b1123a835427b093bc4e8d2",
+      "content": {
+        "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+            {
+              "type": "paragraph",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "textFormat": 0,
+              "textStyle": "",
+              "children": [
+                {
+                  "type": "text",
+                  "text": "Fill in the form if you are authorised to act for your business. Please read the ",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                },
+                {
+                  "type": "link",
+                  "fields": {
+                    "linkType": "custom",
+                    "url": "/en/contest/terms",
+                    "newTab": false
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "contest terms",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ],
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 3
+                },
+                {
+                  "type": "text",
+                  "text": " and the ",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                },
+                {
+                  "type": "link",
+                  "fields": {
+                    "linkType": "custom",
+                    "url": "/en/contest/privacy",
+                    "newTab": false
+                  },
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "privacy notice for this contest",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ],
+                  "direction": "ltr",
+                  "format": "",
+                  "indent": 0,
+                  "version": 3
+                },
+                {
+                  "type": "text",
+                  "text": " before you send. After you send, we will ask you to confirm your entry via the link in the e-mail.",
+                  "format": 0,
+                  "detail": 0,
+                  "mode": "normal",
+                  "style": "",
+                  "version": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "width": "narrow",
+      "anchor": "meedoen",
+      "blockName": null,
+      "blockType": "richText",
+      "header": {
+        "eyebrow": null,
+        "title": "Enter",
+        "intro": null
+      }
+    },
+    {
+      "id": "6b1123a835427b093bc4e8dd",
+      "anchor": "vragen",
+      "blockName": null,
+      "items": [
+        {
+          "id": "6b1123a835427b093bc4e8d3",
+          "title": "Who may enter?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. A foundation or association may enter only if it runs a business. The campaign in and around Woerden is not a condition of entry. The following may not enter: consumers, hobby sites, web agencies and freelance site builders; Rinsly, the jury members and their direct blood or in-law relatives; Up2Brand and Buro J.A.Z.Z., and their employees and owners; businesses that, on the opening date of the action, are clients of Rinsly or Up2Brand; and profiles on third-party platforms.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a835427b093bc4e8d4",
+          "title": "Is entry free?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Yes. You do not need to buy anything or request a quote.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a835427b093bc4e8d5",
+          "title": "Can I nominate another business?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "You may only send them the link to this page yourself. Rinsly does not store that tip and will not make contact. A business takes part only when it enters itself.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a835427b093bc4e8d6",
+          "title": "What does the winner receive?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "A new website plus 12 months of the Managed plan, at no cost to the winner. Migration of existing public content is included, for a maximum of 8 hours, only as that content stands (no rewriting, new copy, new design, login systems or third-party sites). Additional work outside the plan, usage above the limits, and migration beyond 8 hours, only with your consent, at the then-current normal rates. The website is delivered in Dutch and in English. The winner supplies the English text; Rinsly places it. Translation is not included. The contest terms describe the prize.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a835427b093bc4e8d7",
+          "title": "Does the winner have to take part in publicity?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "No. Cooperation with publicity is voluntary. The prize does not depend on it.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a835427b093bc4e8d8",
+          "title": "Will you publish a list of entrants?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "No. Only the winner, and only with approval of the exact wording.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a835427b093bc4e8d9",
+          "title": "How is the winner chosen?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "By the jury, on the five criteria above, which carry equal weight, with no draw. Look, quality/technique and story are assessed by the jury. Discoverability (SEO) and speed are measured with Google PageSpeed Insights, mobile measurement, on Tuesday 13 April 2027. The jury’s decision is final. On request, you will receive a short explanation of the assessment of your entry. A tie is broken by a jury vote; if the vote is tied, Yaron has the casting vote.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a835427b093bc4e8da",
+          "title": "Do I have to confirm my entry?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "Yes. After you send the form, we e-mail the address you gave. An entry counts only after you confirm it via the link in that e-mail. If the entry is not confirmed within 7 days, and at the latest by the close, it is not valid and we delete the data. If the confirmation e-mail could not be sent because of send limits, the entry stays unconfirmed until the close, Monday 12 April 2027, 17:00 (Europe/Amsterdam), so that we can still send you a confirmation link, or you can confirm by e-mailing contact@rinsly.com from the address you gave. After that we delete the data if the entry is still unconfirmed. The confirmation e-mail is a service message, not marketing.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a835427b093bc4e8db",
+          "title": "Do late entries count?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "No. Late entries are not counted. The same applies to entries that are not confirmed in time. Rinsly may extend or end the entry period early only for serious reasons (gewichtige redenen), and will announce that on this page.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "6b1123a835427b093bc4e8dc",
+          "title": "What happens after the 12 months?",
+          "body": {
+            "root": {
+              "type": "root",
+              "format": "",
+              "indent": 0,
+              "version": 1,
+              "direction": "ltr",
+              "children": [
+                {
+                  "type": "paragraph",
+                  "format": "",
+                  "indent": 0,
+                  "version": 1,
+                  "direction": "ltr",
+                  "textFormat": 0,
+                  "textStyle": "",
+                  "children": [
+                    {
+                      "type": "text",
+                      "text": "The 12 months start on handover (oplevering). The subscription then ends by operation of law; there is no tacit renewal. At least one month before, Rinsly will write to you with the end date, the then-current list price, and how to continue or stop. It continues only if you give a written yes before the end date. Otherwise it ends, with handover under article 10 of the general terms.",
+                      "format": 0,
+                      "detail": 0,
+                      "mode": "normal",
+                      "style": "",
+                      "version": 1
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      ],
+      "blockType": "accordion",
+      "header": {
+        "eyebrow": null,
+        "title": "FAQ",
+        "subtitle": null,
+        "intro": null
+      }
+    },
+    {
+      "id": "6b1123a835427b093bc4e8de",
+      "eyebrow": null,
+      "title": "Enter",
+      "intro": "Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. A foundation or association may enter only if it runs a business. The campaign in and around Woerden is not a condition of entry. The following may not enter: consumers, hobby sites, web agencies and freelance site builders; Rinsly, the jury members and their direct blood or in-law relatives; Up2Brand and Buro J.A.Z.Z., and their employees and owners; businesses that, on the opening date of the action, are clients of Rinsly or Up2Brand; and profiles on third-party platforms. One entry per business. Entry is free.",
+      "privacyNotice": "Personal data.\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is the controller for the data you enter on the entry form.\n\nWhat we collect.. Business name, Chamber of Commerce (KvK) number, website address, contact person’s name, e-mail address, and, if you add one, a short note. For judging, Rinsly may make internal screenshots of the entered website; there is no public use without a separate written OK. We do not ask for a phone number and we do not offer a newsletter sign-up on this form.\n\nPurpose.. Running and judging this contest, confirming your e-mail address, contacting you about your entry, and contacting the winner about the prize. Entering is not a contract to build a website.\n\nLegal basis.. Performance of your entry (Article 6(1)(b) GDPR). The winner is named only if they voluntarily approve the exact wording. Cooperation with publicity is voluntary and is not a condition of the prize.\n\nRecipients.. The jury sees your entry in order to judge it. The jury is Yaron (Rinsly) and Sven de Boer (Up2Brand, a Rinsly partner). Entries are shared with Sven only after a data-processing agreement and an NDA (Sven/Up2Brand would then be Rinsly’s processor). We do not give the data to other third parties, except to our processors for hosting and e-mail, under a data-processing agreement. The confirmation e-mail is sent through Cloudflare (Cloudflare Email Sending), from noreply@rinsly.com; Cloudflare is our processor for this. Cloudflare may process data outside the EEA; this happens under the safeguards in Cloudflare’s data processing addendum (EU standard contractual clauses and/or the EU-US Data Privacy Framework).\n\nRetention.. An unconfirmed entry is deleted, as a rule, after 7 days, or earlier if the entry window has already closed. If the confirmation e-mail could not be sent because of send limits, the entry stays unconfirmed until the close, Monday 12 April 2027, 17:00 (Europe/Amsterdam), so that we can still send you a confirmation link, or you can confirm by e-mailing contact@rinsly.com from the address you gave. After that we delete the data if the entry is still unconfirmed. Entries that do not win are deleted 3 months after the result is announced. The winner’s data is kept under the prize agreement.\n\nYour rights.. You have the right of access, rectification, erasure, restriction and portability. You may complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens). Write to contact@rinsly.com.\n\nThe confirmation e-mail is a service message, not marketing. We do not use this data for a newsletter or other marketing, unless you later ask us to.",
+      "declineNote": "We may decline an entry that does not meet the terms.",
+      "submitLabel": "Submit",
+      "organiser": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "contestEntry",
+      "labels": {
+        "bedrijfsnaam": "Business name",
+        "kvkNummer": "Chamber of Commerce (KvK) number / Dutch Commercial Register (Handelsregister)",
+        "website": "Website URL",
+        "contactNaam": "Contact name",
+        "email": "E-mail address",
+        "motivatie": "Short note (why this site)",
+        "motivatieHint": "Optional, maximum about 500 characters. You may explain why this current website may qualify, for example on look, discoverability (SEO), speed, quality/technique or story. The jury assesses the entrant’s live website. This field is not about Rinsly."
+      },
+      "boxes": {
+        "bevoegd": "I am authorised to enter this website on behalf of this business and to show it to the jury.",
+        "voorwaarden": "I have read the {link} and I agree to them. Entering is not a contract to build a website.",
+        "voorwaardenLinkLabel": "contest terms",
+        "privacy": "I have read the {link}.",
+        "privacyLinkLabel": "privacy notice for this contest"
+      },
+      "messages": {
+        "missing": "Not all required fields have been completed (or are valid). Please check the marked fields and the declarations, and try again.",
+        "successTitle": "Check your e-mail to confirm",
+        "successText": "Thank you. We are sending an e-mail to the address you gave. Your entry counts only after you confirm it via the link in the e-mail. The link is valid for 7 days, and at the latest until the close.",
+        "error": "Sending was not successful. Please try again later. If it still does not work, you can write to contact@rinsly.com.",
+        "notYetOpen": "Entries are not yet open. You may enter from Tuesday 12 January 2027, 09:00 (Europe/Amsterdam).",
+        "closed": "Entries are closed. New entries are no longer accepted.",
+        "rateLimited": "This could not be completed just now. Please try again later, or mail contact@rinsly.com.",
+        "verifySent": {
+          "title": "Check your e-mail to confirm",
+          "text": "Thank you. We are sending an e-mail to the address you gave. Your entry counts only after you confirm it via the link in the e-mail. The link is valid for 7 days, and at the latest until the close. The confirmation e-mail is a service message, not marketing.",
+          "noMail": "No confirmation e-mail received? Please also check your spam folder. If it is still not there, mail contact@rinsly.com."
+        },
+        "verified": {
+          "title": "Your entry has been confirmed",
+          "text": "Thank you. Your entry has been confirmed. If you win the contest, we will contact you by e-mail."
+        },
+        "verifyExpired": {
+          "title": "This link is not valid",
+          "text": "This confirmation link is invalid or no longer valid. If the 7-day period has passed, or if entries have already closed, the entry does not count and we delete the data."
+        },
+        "verifyConfirm": {
+          "title": "Confirm your entry",
+          "text": "You are almost done. Click the button below to confirm your e-mail address and your entry for the ‘Most old-fashioned business website’ contest.",
+          "confirmLabel": "Confirm entry"
+        }
+      },
+      "verifyEmail": {
+        "subject": "Confirm your entry for the ‘Most old-fashioned business website’ contest",
+        "body": "Hello,\n\nYou are receiving this e-mail because an entry was made for Rinsly’s ‘Most old-fashioned business website’ contest, using this e-mail address. Your entry counts only after you confirm it via the button or the link below. You have 7 days to do so, and at the latest until entries close.\n\nDid you not enter? Then you can ignore this message. Without confirmation we delete the data.",
+        "outro": "This is a service message about your entry, not marketing.\n\nQuestions? Mail contact@rinsly.com.\n\nKind regards,\nRinsly\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835"
+      },
+      "share": {
+        "title": "Know a business that may qualify?",
+        "text": "Know a business whose website may qualify? Send the link to this page yourself. Rinsly does not store your tip and will not make contact.",
+        "copyLabel": "Copy the link",
+        "copiedLabel": "Link copied"
+      }
+    }
+  ],
+  "meta": {
+    "title": null,
+    "description": null,
+    "image": null,
+    "noindex": true
+  }
+}

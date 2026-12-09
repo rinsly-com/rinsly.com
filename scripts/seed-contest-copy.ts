@@ -18,7 +18,7 @@ export const CONTEST_SEED_COPY = {
       "hero": {
         "eyebrow": "Een prijsvraag van Rinsly uit Woerden.",
         "title": "Ouderwetste bedrijfswebsite",
-        "intro": "Kent u een bedrijfswebsite die er gedateerd uitziet? Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. De winnaar krijgt een nieuwe website plus 12 maanden het Managed-pakket, zonder kosten voor de winnaar. Meerwerk buiten het pakket en verbruik boven de limieten tegen de dan geldende normale tarieven. De actievoorwaarden beschrijven de prijs.\n\nDit is een actie van Rinsly, om ons lokaal bekend te maken. Rinsly bouwt en host websites. Alleen bedrijven kunnen meedoen."
+        "intro": "Kent u een bedrijfswebsite die er gedateerd uitziet? Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. De winnaar krijgt een nieuwe website plus 12 maanden het Care-pakket, zonder kosten voor de winnaar. Meerwerk buiten het pakket en verbruik boven de limieten tegen de dan geldende normale tarieven. De actievoorwaarden beschrijven de prijs.\n\nDit is een actie van Rinsly, om ons lokaal bekend te maken. Rinsly bouwt en host websites. Alleen bedrijven kunnen meedoen."
       },
       "heroCta": "Doe mee met het formulier hieronder. Lees eerst de [actievoorwaarden](/nl/prijsvraag/actievoorwaarden).",
       "sections": [
@@ -40,13 +40,13 @@ export const CONTEST_SEED_COPY = {
           "title": "De prijs",
           "prose": [
             {
-              "p": "Een nieuwe website plus 12 maanden het Managed-pakket, zonder kosten voor de winnaar. Meerwerk buiten het pakket en verbruik boven de limieten tegen de dan geldende normale tarieven. De [actievoorwaarden](/nl/prijsvraag/actievoorwaarden) beschrijven de prijs."
+              "p": "Een nieuwe website plus 12 maanden het Care-pakket, zonder kosten voor de winnaar. Meerwerk buiten het pakket en verbruik boven de limieten tegen de dan geldende normale tarieven. De [actievoorwaarden](/nl/prijsvraag/actievoorwaarden) beschrijven de prijs."
             },
             {
               "p": "Bij de nieuwe website hoort migratie van bestaande openbare content van de oude site, maximaal 8 uur, en alleen zoals die content nu is. Geen herschrijven, geen nieuwe teksten, geen nieuw ontwerp, geen loginsystemen en geen sites van derden. Werk boven die 8 uur alleen na uw instemming, tegen de dan geldende normale tarieven. Teksten, ontwerp en fotografie levert de winnaar (of diens ontwerper) aan; Rinsly bouwt. Een webshop zit niet in de prijs. De website wordt opgeleverd in het Nederlands en het Engels. De winnaar levert de Engelse tekst aan; Rinsly plaatst die. Vertaling is niet inbegrepen."
             },
             {
-              "p": "De 12 maanden gaan in op de oplevering van de nieuwe website. Het Managed-abonnement eindigt dan van rechtswege; er is geen stilzwijgende verlenging. Uiterlijk één maand van tevoren schrijft Rinsly u aan, met de einddatum, de dan geldende lijstprijs, en hoe u kunt voortzetten of stoppen. Het loopt alleen door als u vóór de einddatum schriftelijk ja zegt. Anders eindigt het, met afgifte volgens artikel 10 van de algemene voorwaarden."
+              "p": "De 12 maanden gaan in op de oplevering van de nieuwe website. Het Care-abonnement eindigt dan van rechtswege; er is geen stilzwijgende verlenging. Uiterlijk één maand van tevoren schrijft Rinsly u aan, met de einddatum, de dan geldende lijstprijs van het pakket Care, en hoe u kunt voortzetten of stoppen. Het loopt alleen door als u vóór de einddatum schriftelijk ja zegt. Anders eindigt het, met afgifte volgens artikel 10 van de algemene voorwaarden."
             },
             {
               "p": "De prijs is niet overdraagbaar en er is geen bedrag in plaats van de prijs. Een verwerkersovereenkomst hoort bij ieder pakket."
@@ -120,7 +120,7 @@ export const CONTEST_SEED_COPY = {
           },
           {
             "q": "Wat kan de winnaar winnen?",
-            "a": "Een nieuwe website plus 12 maanden het Managed-pakket, zonder kosten voor de winnaar. Migratie van bestaande openbare content is inbegrepen, maximaal 8 uur, alleen zoals die content nu is (geen herschrijven, nieuwe teksten, nieuw ontwerp, loginsystemen of sites van derden). Meerwerk buiten het pakket, verbruik boven de limieten, en migratie boven 8 uur alleen na instemming, tegen de dan geldende normale tarieven. De website wordt opgeleverd in het Nederlands en het Engels. De winnaar levert de Engelse tekst aan; Rinsly plaatst die. Vertaling is niet inbegrepen. De actievoorwaarden beschrijven de prijs."
+            "a": "Een nieuwe website plus 12 maanden het Care-pakket, zonder kosten voor de winnaar. Migratie van bestaande openbare content is inbegrepen, maximaal 8 uur, alleen zoals die content nu is (geen herschrijven, nieuwe teksten, nieuw ontwerp, loginsystemen of sites van derden). Meerwerk buiten het pakket, verbruik boven de limieten, en migratie boven 8 uur alleen na instemming, tegen de dan geldende normale tarieven. De website wordt opgeleverd in het Nederlands en het Engels. De winnaar levert de Engelse tekst aan; Rinsly plaatst die. Vertaling is niet inbegrepen. De actievoorwaarden beschrijven de prijs."
           },
           {
             "q": "Moet de winnaar meewerken aan publiciteit?",
@@ -144,7 +144,7 @@ export const CONTEST_SEED_COPY = {
           },
           {
             "q": "Wat gebeurt er na de 12 maanden?",
-            "a": "De 12 maanden gaan in op de oplevering. Het abonnement eindigt dan van rechtswege; er is geen stilzwijgende verlenging. Uiterlijk één maand van tevoren schrijft Rinsly u aan, met de einddatum, de dan geldende lijstprijs, en hoe u kunt voortzetten of stoppen. Het loopt alleen door als u vóór de einddatum schriftelijk ja zegt. Anders eindigt het, met afgifte volgens artikel 10 van de algemene voorwaarden."
+            "a": "De 12 maanden gaan in op de oplevering. Het abonnement eindigt dan van rechtswege; er is geen stilzwijgende verlenging. Uiterlijk één maand van tevoren schrijft Rinsly u aan, met de einddatum, de dan geldende lijstprijs van het pakket Care, en hoe u kunt voortzetten of stoppen. Het loopt alleen door als u vóór de einddatum schriftelijk ja zegt. Anders eindigt het, met afgifte volgens artikel 10 van de algemene voorwaarden."
           }
         ]
       },
@@ -217,7 +217,7 @@ export const CONTEST_SEED_COPY = {
       "hero": {
         "eyebrow": "A contest by Rinsly from Woerden.",
         "title": "Most old-fashioned business website",
-        "intro": "Know a business website that looks dated? Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. The winner receives a new website plus 12 months of the Managed plan, at no cost to the winner. Additional work outside the plan, and usage above the limits, is charged at the then-current normal rates. The contest terms describe the prize.\n\nThis is an action by Rinsly, to make ourselves known locally. Rinsly builds and hosts websites. Only businesses may enter."
+        "intro": "Know a business website that looks dated? Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. The winner receives a new website plus 12 months of the Care plan, at no cost to the winner. Additional work outside the plan, and usage above the limits, is charged at the then-current normal rates. The contest terms describe the prize.\n\nThis is an action by Rinsly, to make ourselves known locally. Rinsly builds and hosts websites. Only businesses may enter."
       },
       "heroCta": "Enter with the form below. Please read the [contest terms](/en/contest/terms) first.",
       "sections": [
@@ -239,13 +239,13 @@ export const CONTEST_SEED_COPY = {
           "title": "The prize",
           "prose": [
             {
-              "p": "A new website plus 12 months of the Managed plan, at no cost to the winner. Additional work outside the plan, and usage above the limits, is charged at the then-current normal rates. The [contest terms](/en/contest/terms) describe the prize."
+              "p": "A new website plus 12 months of the Care plan, at no cost to the winner. Additional work outside the plan, and usage above the limits, is charged at the then-current normal rates. The [contest terms](/en/contest/terms) describe the prize."
             },
             {
               "p": "The new website includes migration of existing public content from the old site, for a maximum of 8 hours, and only as that content stands. No rewriting, no new copy, no new design, no login systems and no third-party sites. Work beyond those 8 hours only with your consent, at the then-current normal rates. The winner (or their designer) supplies copy, design and photography; Rinsly builds. A webshop is not included in the prize. The website is delivered in Dutch and in English. The winner supplies the English text; Rinsly places it. Translation is not included."
             },
             {
-              "p": "The 12 months start on handover (oplevering) of the new website. The Managed subscription then ends by operation of law; there is no tacit renewal. At least one month before, Rinsly will write to you with the end date, the then-current list price, and how to continue or stop. It continues only if you give a written yes before the end date. Otherwise it ends, with handover under article 10 of the general terms."
+              "p": "The 12 months start on handover (oplevering) of the new website. The Care subscription then ends by operation of law; there is no tacit renewal. At least one month before, Rinsly will write to you with the end date, the then-current list price of the Care plan, and how to continue or stop. It continues only if you give a written yes before the end date. Otherwise it ends, with handover under article 10 of the general terms."
             },
             {
               "p": "The prize is not transferable and there is no cash alternative. A data-processing agreement comes with every plan."
@@ -319,7 +319,7 @@ export const CONTEST_SEED_COPY = {
           },
           {
             "q": "What does the winner receive?",
-            "a": "A new website plus 12 months of the Managed plan, at no cost to the winner. Migration of existing public content is included, for a maximum of 8 hours, only as that content stands (no rewriting, new copy, new design, login systems or third-party sites). Additional work outside the plan, usage above the limits, and migration beyond 8 hours, only with your consent, at the then-current normal rates. The website is delivered in Dutch and in English. The winner supplies the English text; Rinsly places it. Translation is not included. The contest terms describe the prize."
+            "a": "A new website plus 12 months of the Care plan, at no cost to the winner. Migration of existing public content is included, for a maximum of 8 hours, only as that content stands (no rewriting, new copy, new design, login systems or third-party sites). Additional work outside the plan, usage above the limits, and migration beyond 8 hours, only with your consent, at the then-current normal rates. The website is delivered in Dutch and in English. The winner supplies the English text; Rinsly places it. Translation is not included. The contest terms describe the prize."
           },
           {
             "q": "Does the winner have to take part in publicity?",
@@ -343,7 +343,7 @@ export const CONTEST_SEED_COPY = {
           },
           {
             "q": "What happens after the 12 months?",
-            "a": "The 12 months start on handover (oplevering). The subscription then ends by operation of law; there is no tacit renewal. At least one month before, Rinsly will write to you with the end date, the then-current list price, and how to continue or stop. It continues only if you give a written yes before the end date. Otherwise it ends, with handover under article 10 of the general terms."
+            "a": "The 12 months start on handover (oplevering). The subscription then ends by operation of law; there is no tacit renewal. At least one month before, Rinsly will write to you with the end date, the then-current list price of the Care plan, and how to continue or stop. It continues only if you give a written yes before the end date. Otherwise it ends, with handover under article 10 of the general terms."
           }
         ]
       },
@@ -508,10 +508,10 @@ export const CONTEST_SEED_COPY = {
               "h": "Wat u kunt winnen"
             },
             {
-              "p": "De prijs is een nieuwe website plus 12 maanden het pakket Managed van Rinsly, zonder kosten voor de winnaar voor die bouw, voor de migratie binnen het uurplafond van 8 uur, en voor dat abonnement. De prijs is niet overdraagbaar en er is geen contante uitkering."
+              "p": "De prijs is een nieuwe website plus 12 maanden het pakket Care van Rinsly, zonder kosten voor de winnaar voor die bouw, voor de migratie binnen het uurplafond van 8 uur, en voor dat abonnement. De prijs is niet overdraagbaar en er is geen contante uitkering."
             },
             {
-              "p": "Het abonnement Managed omvat, volgens het dan geldende pakket, in ieder geval: hosting, CMS- en beveiligingsupdates, 1 uur wijzigingen per maand, en de pakketlimieten (in het huidige rekenvoorbeeld: 25 GB media, 1 GB database en 5 miljoen requests). Niet-gebruikte inbegrepen uren vervallen aan het einde van de maand. Meerwerk buiten het pakket en verbruik boven de limieten worden gerekend tegen de dan geldende normale tarieven. De actievoorwaarden beschrijven de prijs."
+              "p": "Het abonnement Care omvat, volgens het dan geldende pakket Care, in ieder geval: hosting, monitoring, updates, doorlopend puntherstel van de database (Cloudflare D1 Time Travel), een nachtelijke mediaback-up en ticketondersteuning, met de pakketlimieten van Care (in het huidige rekenvoorbeeld: 5 GB media, 250 MB database en 1 miljoen requests per maand). Wijzigingen door Rinsly zijn niet inbegrepen; die worden als meerwerk gerekend tegen de dan geldende normale tarieven. Verbruik boven de limieten wordt eveneens gerekend tegen de dan geldende normale tarieven."
             },
             {
               "p": "Wat de nieuwe website wel en niet omvat:"
@@ -526,13 +526,13 @@ export const CONTEST_SEED_COPY = {
               ]
             },
             {
-              "p": "De winnaar sluit voor de uitvoering een schriftelijke prijs-overeenkomst met Rinsly. Daarop zijn de algemene voorwaarden van Rinsly van toepassing, en een verwerkersovereenkomst waar Rinsly persoonsgegevens voor de winnaar verwerkt. Voor de bouw, de migratie binnen het uurplafond van 8 uur, en de 12 maanden Managed geldt de prijs als volledige betaling in de zin van artikel 10 van die voorwaarden."
+              "p": "De winnaar sluit voor de uitvoering een schriftelijke prijs-overeenkomst met Rinsly. Daarop zijn de algemene voorwaarden van Rinsly van toepassing, en een verwerkersovereenkomst waar Rinsly persoonsgegevens voor de winnaar verwerkt. Voor de bouw, de migratie binnen het uurplafond van 8 uur, en de 12 maanden Care geldt de prijs als volledige betaling in de zin van artikel 10 van die voorwaarden."
             },
             {
               "h": "Na de 12 maanden"
             },
             {
-              "p": "De 12 maanden gaan in op de oplevering van de nieuwe website. Het Managed-abonnement dat bij de prijs hoort, eindigt van rechtswege na 12 maanden, gerekend vanaf die oplevering. Er is geen stilzwijgende verlenging. Uiterlijk één maand voor die einddatum schrijft Rinsly u aan, met de einddatum, de dan geldende lijstprijs, en hoe u kunt voortzetten of stoppen. Het abonnement loopt alleen door als u vóór de einddatum schriftelijk instemt met voortzetting tegen die lijstprijs en onder de dan geldende algemene voorwaarden. Doet u dat niet, dan eindigt het abonnement op de einddatum en geldt artikel 10 van de algemene voorwaarden (afgifte van data, website en broncode; de omgeving blijft nog dertig dagen beschikbaar)."
+              "p": "De 12 maanden gaan in op de oplevering van de nieuwe website. Het Care-abonnement dat bij de prijs hoort, eindigt van rechtswege na 12 maanden, gerekend vanaf die oplevering. Er is geen stilzwijgende verlenging. Uiterlijk één maand voor die einddatum schrijft Rinsly u aan, met de einddatum, de dan geldende lijstprijs van het pakket Care, en hoe u kunt voortzetten of stoppen. Het abonnement loopt alleen door als u vóór de einddatum schriftelijk instemt met voortzetting tegen die lijstprijs en onder de dan geldende algemene voorwaarden. Doet u dat niet, dan eindigt het abonnement op de einddatum en geldt artikel 10 van de algemene voorwaarden (afgifte van data, website en broncode; de omgeving blijft nog dertig dagen beschikbaar)."
             },
             {
               "p": "Stopt de winnaar tijdens de 12 maanden, of beëindigt Rinsly de overeenkomst wegens een wezenlijke, niet-herstelde tekortkoming, dan vervalt het ongebruikte deel van de prijs. Daarvoor wordt geen bedrag uitbetaald. Afgifte van de website geschiedt volgens artikel 10 van de algemene voorwaarden, nadat eventuele openstaande facturen voor meerwerk of verbruik boven de limieten zijn voldaan."
@@ -681,10 +681,10 @@ export const CONTEST_SEED_COPY = {
               "h": "What you can win"
             },
             {
-              "p": "The prize is a new website plus 12 months of Rinsly’s Managed plan, at no cost to the winner for that build, for migration within the cap of 8 hours, and for that subscription. The prize is not transferable and there is no cash alternative."
+              "p": "The prize is a new website plus 12 months of Rinsly’s Care plan, at no cost to the winner for that build, for migration within the cap of 8 hours, and for that subscription. The prize is not transferable and there is no cash alternative."
             },
             {
-              "p": "The Managed plan includes, according to the then-current package, at least: hosting, CMS and security updates, 1 hour of changes per month, and the package limits (in the current worked example: 25 GB of media, 1 GB database and 5 million requests). Unused included hours expire at the end of the month. Additional work outside the plan, and usage above the limits, is charged at the then-current normal rates. The contest terms describe the prize."
+              "p": "The Care plan includes, according to the then-current Care package, at least: hosting, monitoring, updates, continuous point-in-time database restore (Cloudflare D1 Time Travel), a nightly media backup and ticket support, with the Care package limits (in the current worked example: 5 GB of media, 250 MB database and 1 million requests a month). Changes by Rinsly are not included; they are charged as additional work at the then-current normal rates. Usage above the limits is also charged at the then-current normal rates."
             },
             {
               "p": "What the new website does and does not include:"
@@ -699,13 +699,13 @@ export const CONTEST_SEED_COPY = {
               ]
             },
             {
-              "p": "For the work, the winner enters into a written prize agreement with Rinsly. Rinsly’s general terms apply to it, and a data-processing agreement where Rinsly processes personal data for the winner. For the build, migration within the 8-hour cap, and the 12 months of Managed, the prize counts as full payment within the meaning of article 10 of those terms."
+              "p": "For the work, the winner enters into a written prize agreement with Rinsly. Rinsly’s general terms apply to it, and a data-processing agreement where Rinsly processes personal data for the winner. For the build, migration within the 8-hour cap, and the 12 months of Care, the prize counts as full payment within the meaning of article 10 of those terms."
             },
             {
               "h": "After the 12 months"
             },
             {
-              "p": "The 12 months start on handover (oplevering) of the new website. The Managed subscription that comes with the prize then ends by operation of law after 12 months, counted from that handover. There is no tacit renewal. At least one month before that end date, Rinsly will write to you with the end date, the then-current list price, and how you can continue or stop. The subscription continues only if, before the end date, you give written consent to continue at that list price and under the then-current general terms. If you do not, the subscription ends on the end date and article 10 of the general terms applies (handover of data, website and source code; the environment remains available for a further thirty days)."
+              "p": "The 12 months start on handover (oplevering) of the new website. The Care subscription that comes with the prize then ends by operation of law after 12 months, counted from that handover. There is no tacit renewal. At least one month before that end date, Rinsly will write to you with the end date, the then-current list price of the Care plan, and how you can continue or stop. The subscription continues only if, before the end date, you give written consent to continue at that list price and under the then-current general terms. If you do not, the subscription ends on the end date and article 10 of the general terms applies (handover of data, website and source code; the environment remains available for a further thirty days)."
             },
             {
               "p": "If the winner stops during the 12 months, or Rinsly ends the agreement because of a material, unremedied breach, the unused part of the prize lapses. No amount is paid out for that. Handover of the website takes place under article 10 of the general terms, after any outstanding invoices for additional work or usage above the limits have been paid."
