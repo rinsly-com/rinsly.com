@@ -1,6 +1,6 @@
 import config from '@payload-config'
 import Link from 'next/link'
-import { getPayload } from 'payload'
+import { getFooter } from '@rinsly-com/site-core/lib/globals'
 
 import type { Footer } from '@/payload-types'
 import { siteConfig } from '@/site.config'
@@ -25,12 +25,14 @@ function FooterLink({ item, quiet = false }: { item: Item; quiet?: boolean }) {
  * in CSS so this is the footer people see, including the address the engine skips.
  */
 export async function RinslyFooter({ locale }: { locale: string }) {
-  const payload = await getPayload({ config })
-  const footer = (await payload.findGlobal({
-    slug: 'footer',
-    locale: locale === 'en' ? 'en' : 'nl',
-    depth: 0,
-  })) as Footer
+  // getFooter reads the content snapshot while the static export builds
+  // (CONTENT_SNAPSHOT is set) and the Local API on accp. Never call
+  // getPayload here: the static build runs against a local D1 with no tables
+  // (deploy-prod.yml has no migrate step), so a Local API read fails the
+  // prerender (run 48422371165, 9 Dec 2026).
+  const doc = await getFooter(config, locale === 'en' ? 'en' : 'nl')
+  if (doc === null) throw new Error(`RinslyFooter: footer global missing for locale ${locale}`)
+  const footer: Footer = doc
   const menu = footer.menuItems ?? []
   const info = footer.infoLinks ?? []
 
