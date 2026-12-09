@@ -16,7 +16,7 @@
  *  - Drafts only. Nothing is published (PUBLISH_PAGES stays false).
  *  - Only the slugs in the plan are read or written.
  *  - Every write is computed before the first write.
- *  - Down does not revert a page whose migrated draft was published since.
+ *  - Down does not revert a page whose published version already holds the migrated text.
  */
 import type { Payload, PayloadRequest } from 'payload'
 
@@ -174,11 +174,23 @@ export async function runGuardedPageEdits({
       report.unchanged.push(where)
       continue
     }
-    if (direction === 'down' && sameValue(await read(false), current)) {
-      report.skipped.push(
-        `${where}: the migrated draft was published, not reverting (restore by hand from the version history)`,
-      )
-      continue
+    if (direction === 'down') {
+      // Skip down whenever the published page already holds the migrated text, not only when
+      // published == latest draft: a draft edited after publishing would otherwise get the old
+      // text written back (Security F1 / Bugbot on #158). The published page holds the migrated
+      // text when running the edit forward on it changes nothing and finds no conflict.
+      const published = await read(false)
+      const publishedLog = new EditLog()
+      const publishedUp = plan.edit(published, 'up', publishedLog)
+      const publishedHoldsMigrated =
+        publishedLog.conflicts.length === 0 &&
+        (publishedLog.applied.length === 0 || sameValue(published, publishedUp))
+      if (publishedHoldsMigrated) {
+        report.skipped.push(
+          `${where}: the published page already holds the migrated text, not reverting (restore by hand from the version history)`,
+        )
+        continue
+      }
     }
     const data = { ...fromSlugRefs(target, idBySlug), _status: 'draft' }
     writes.push({
