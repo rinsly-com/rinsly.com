@@ -21,15 +21,17 @@ vi.mock('../../src/lib/bindings', () => ({
 type CreateArg = { collection: string; data: Record<string, unknown> }
 function request(body: unknown) {
   const create = vi.fn((_input: CreateArg) => Promise.resolve({ id: 1 }))
+  const sendEmail = vi.fn((_mail: { text: string }) => Promise.resolve(undefined))
   const req = {
     json: () => Promise.resolve(body),
+    headers: new Headers({ 'cf-ray': '8f1c2d3e4a5b6c7d-AMS' }),
     payload: {
       create,
-      sendEmail: vi.fn(() => Promise.resolve(undefined)),
+      sendEmail,
       logger: { error: vi.fn() },
     },
   } as unknown as PayloadRequest
-  return { req, create }
+  return { req, create, sendEmail }
 }
 const quote = { bedrijf: 'Studio', naam: 'Ada', email: 'ada@example.nl', b2bConfirmed: true }
 
@@ -50,21 +52,45 @@ describe('/api/offerte subscription values', () => {
     }
   })
 
-  it('hotfix: accepts legacy Managed (beheerd) from the 3 Dec prod form, stores Care, logs only the plan values', async () => {
+  it('hotfix: accepts legacy Managed (beheerd) from the 3 Dec prod form, stores beheerd, mails beheerd, logs the acceptance', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
     try {
-      const { req, create } = request({ ...quote, subscription: 'beheerd' })
+      const { req, create, sendEmail } = request({ ...quote, subscription: 'beheerd' })
       const res = await offerteHandler(req)
       expect(res.status).toBe(200)
       expect(create).toHaveBeenCalledTimes(1)
-      expect(create.mock.calls[0][0].data.subscription).toBe('care')
+      expect(create.mock.calls[0][0].data.subscription).toBe('beheerd')
+      await vi.waitFor(() => {
+        expect(sendEmail).toHaveBeenCalledTimes(1)
+      })
+      expect(sendEmail.mock.calls[0][0].text).toContain('Abonnement: beheerd')
       expect(warn).toHaveBeenCalledTimes(1)
       const line = String(warn.mock.calls[0][0])
-      expect(line).toContain('"beheerd"')
-      expect(line).toContain('"care"')
+      expect(line).toBe(
+        '[offerte] legacy subscription "beheerd" accepted and stored as sent (cf-ray 8f1c2d3e4a5b6c7d-AMS)',
+      )
       for (const personal of [quote.bedrijf, quote.naam, quote.email]) {
         expect(line).not.toContain(personal)
       }
+    } finally {
+      warn.mockRestore()
+    }
+  })
+
+  it('Security I1: a legacy beheerd request that fails validation (422) logs no warn', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined)
+    try {
+      for (const bad of [
+        { ...quote, subscription: 'beheerd', email: 'not-an-email' },
+        { ...quote, subscription: 'beheerd', bedrijf: '' },
+        { ...quote, subscription: 'beheerd', b2bConfirmed: false },
+      ]) {
+        const { req, create } = request(bad)
+        const res = await offerteHandler(req)
+        expect(res.status).toBe(422)
+        expect(create).not.toHaveBeenCalled()
+      }
+      expect(warn).not.toHaveBeenCalled()
     } finally {
       warn.mockRestore()
     }
