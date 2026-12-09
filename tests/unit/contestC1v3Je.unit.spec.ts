@@ -88,7 +88,7 @@ describe('contest C1 v3 je-redo edits on the c1_v3 pages', () => {
     }
   })
 
-  it('EN: only the landing and the terms change, by the one prize-sentence swap; privacy EN is untouched', () => {
+  it('EN: only the landing and the terms change (prize sentence; terms also the buy-out sentence); privacy EN is untouched', () => {
     for (const slug of SLUGS) {
       const start = c1v3Doc(slug, 'en')
       const { out, log } = run(slug, 'en', start)
@@ -97,8 +97,9 @@ describe('contest C1 v3 je-redo edits on the c1_v3 pages', () => {
         expect(log.applied).toEqual([])
         expect(sameValue(out, start)).toBe(true)
       } else {
-        expect(log.applied.length, slug).toBe(1)
-        expect(CONTEST_C1V3_JE_SWAPS[slug].en.length, slug).toBe(1)
+        const swaps = slug === 'prijsvraag' ? 1 : 2
+        expect(log.applied.length, slug).toBe(swaps)
+        expect(CONTEST_C1V3_JE_SWAPS[slug].en.length, slug).toBe(swaps)
       }
     }
   })
@@ -225,6 +226,45 @@ describe('prize sentence without the euro value (Yaron 9 Dec 2026 21:58, Lawyer 
         expect(down.log.conflicts, `${slug}.${l}`).toEqual([])
         expect(sameValue(down.out, start), `${slug}.${l} down`).toBe(true)
       }
+  })
+})
+
+describe('buy-out sentence in the terms (Marketeer builder block B9/B10, Lawyer buy-out wording)', () => {
+  // Full old and new paragraphs, copied character for character from
+  // C1-v3-prize-final-builder.md section 3. To change them later, edit these four constants and the
+  // matching swap in contestC1v3JeEdits.ts (last swap of prijsvraag-actievoorwaarden nl/en).
+  const B9_OLD = "Zegt een winnaar tijdens de 36 maanden op, dan geldt artikel 9 lid 2: tussentijdse opzegging is mogelijk via een afkoop, of de winnaar betaalt de resterende maanden van de minimumlooptijd en behoudt de website. Het gratis eerste contractjaar telt bij die berekening niet als te betalen maanden mee. De afkoop volgt de standaardregeling voor elke klant; hoe de afkoop wordt berekend, staat in het voorstel van de winnaar."
+  const B9_NEW = "Zegt een winnaar tijdens de 36 maanden op, dan geldt artikel 9 lid 2: tussentijdse opzegging is mogelijk via een afkoop, of de winnaar betaalt de resterende maanden van de minimumlooptijd en behoudt de website. Het gratis eerste contractjaar telt bij die berekening niet als te betalen maanden mee. De afkoop volgt de standaardregeling voor elke klant met gratis bouw: de winnaar betaalt de abonnementsvergoeding voor elke resterende maand van de minimumlooptijd na het gratis eerste contractjaar (maand 13 tot en met 36). De berekening staat in het voorstel van de winnaar."
+  const B10_OLD = "If a winner cancels during the 36 months, article 9 paragraph 2 applies: early cancellation is possible through a buy-out, or the winner pays the remaining months of the minimum term and keeps the website. For that calculation, the free first contract year does not count as months to be paid. The buy-out follows the standard arrangement for every client; how the buy-out is calculated is set out in the winner’s proposal."
+  const B10_NEW = "If a winner cancels during the 36 months, article 9 paragraph 2 applies: early cancellation is possible through a buy-out, or the winner pays the remaining months of the minimum term and keeps the website. For that calculation, the free first contract year does not count as months to be paid. The buy-out follows the standard arrangement for every client with a free build: the winner pays the subscription fee for each remaining month of the minimum term after the free first contract year (months 13 to 36). The calculation is set out in the winner’s proposal."
+  const cases = [
+    ['nl', B9_OLD, B9_NEW],
+    ['en', B10_OLD, B10_NEW],
+  ] as const
+
+  it('the je swaps hold exactly the B9/B10 old and new text, as the last swap of the terms', () => {
+    for (const [l, old, neu] of cases) {
+      const swaps = CONTEST_C1V3_JE_SWAPS['prijsvraag-actievoorwaarden'][l]
+      const last = swaps[swaps.length - 1]
+      expect(last.from, l).toBe(old)
+      expect(last.to, l).toBe(neu)
+      expect(last.count, l).toBe(1)
+    }
+  })
+
+  it('the je end state of the terms and the seed have the new buy-out sentence and not the old one', () => {
+    for (const [l, old, neu] of cases) {
+      const start = c1v3Doc('prijsvraag-actievoorwaarden', l)
+      expect(strings(start).join('\n').includes(old), l).toBe(true)
+      const { out, log } = run('prijsvraag-actievoorwaarden', l, start)
+      expect(log.conflicts, l).toEqual([])
+      const text = strings(out).join('\n')
+      expect(text.includes(neu), l).toBe(true)
+      expect(text.includes(old), l).toBe(false)
+      const seed = strings(CONTEST_SEED_COPY.terms[l]).join('\n')
+      expect(seed.includes(neu), l).toBe(true)
+      expect(seed.includes(old), l).toBe(false)
+    }
   })
 })
 

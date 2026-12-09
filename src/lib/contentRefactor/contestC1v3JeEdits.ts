@@ -11,8 +11,9 @@
  *
  * Prize sentence (Yaron 9 Dec 2026 21:58: "drop the euro value from the pages"): the last swap of
  * the landing and of the terms, in NL and in EN, replaces the euro prize value and the
- * publication-date placeholder with Lawyer's final text
- * (/workspace/legal/contest-woerden/v3-2026-12-09/prize-text-final-2026-12-09.md, sections 1 and 6).
+ * publication-date placeholder with the final text in Marketeer's builder block
+ * (/home/box/Rinsly/marketing/contest-woerden/C1-v3-prize-final-builder.md, B1-B8; Lawyer GO 22:11).
+ * The last swap of the terms, in NL and in EN, also replaces the buy-out sentence (B9, B10).
  * The landing uses the standard variant, the terms the AV variant ("(zie Deelnemerskorting)" /
  * "(see Participant discount)"). EN now changes too (only this prize swap). The find text is the
  * text as it stands in the c1_v3 output, with the placeholder instead of the date in Lawyer's file.
@@ -411,12 +412,22 @@ export const CONTEST_C1V3_JE_SWAPS: Record<JeSlug, Record<'nl' | 'en', readonly 
         "from": ", ter waarde van €439,45 excl. btw (lijstprijs jaarabonnement Care op [datum publicatie]), bij een overeenkomst voor 36 maanden. Jaar 2 en 3",
         "to": ", bij een overeenkomst voor 36 maanden. Een deelnemer die niet wint en uiterlijk 31 mei 2027 bestelt, betaalt voor dat jaar met de deelnemerskorting 70% van de lijstprijs van het jaarabonnement Care (zie Deelnemerskorting); de winnaar betaalt voor dat jaar niets. Jaar 2 en 3",
         "count": 1
+      },
+      {
+        "from": "Zegt een winnaar tijdens de 36 maanden op, dan geldt artikel 9 lid 2: tussentijdse opzegging is mogelijk via een afkoop, of de winnaar betaalt de resterende maanden van de minimumlooptijd en behoudt de website. Het gratis eerste contractjaar telt bij die berekening niet als te betalen maanden mee. De afkoop volgt de standaardregeling voor elke klant; hoe de afkoop wordt berekend, staat in het voorstel van de winnaar.",
+        "to": "Zegt een winnaar tijdens de 36 maanden op, dan geldt artikel 9 lid 2: tussentijdse opzegging is mogelijk via een afkoop, of de winnaar betaalt de resterende maanden van de minimumlooptijd en behoudt de website. Het gratis eerste contractjaar telt bij die berekening niet als te betalen maanden mee. De afkoop volgt de standaardregeling voor elke klant met gratis bouw: de winnaar betaalt de abonnementsvergoeding voor elke resterende maand van de minimumlooptijd na het gratis eerste contractjaar (maand 13 tot en met 36). De berekening staat in het voorstel van de winnaar.",
+        "count": 1
       }
     ],
     "en": [
       {
         "from": ", worth €439.45 excl. VAT (list price of the yearly Care subscription on [publication date]), under an agreement for 36 months. In years 2 and 3",
         "to": ", under an agreement for 36 months. A participant who does not win and orders by 31 May 2027 pays, for that year, 70% of the list price of the yearly Care subscription (see Participant discount) with the participant discount; the winner pays nothing for that year. In years 2 and 3",
+        "count": 1
+      },
+      {
+        "from": "If a winner cancels during the 36 months, article 9 paragraph 2 applies: early cancellation is possible through a buy-out, or the winner pays the remaining months of the minimum term and keeps the website. For that calculation, the free first contract year does not count as months to be paid. The buy-out follows the standard arrangement for every client; how the buy-out is calculated is set out in the winner’s proposal.",
+        "to": "If a winner cancels during the 36 months, article 9 paragraph 2 applies: early cancellation is possible through a buy-out, or the winner pays the remaining months of the minimum term and keeps the website. For that calculation, the free first contract year does not count as months to be paid. The buy-out follows the standard arrangement for every client with a free build: the winner pays the subscription fee for each remaining month of the minimum term after the free first contract year (months 13 to 36). The calculation is set out in the winner’s proposal.",
         "count": 1
       }
     ]
