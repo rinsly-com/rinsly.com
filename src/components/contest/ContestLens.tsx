@@ -29,6 +29,134 @@ export function switchLabel(lang: string): string {
   return lang.toLowerCase().startsWith('en') ? 'Tap or double-click to switch' : 'Tik of dubbelklik om te wisselen'
 }
 
+export type Box = { left: number; top: number; right: number; bottom: number }
+
+/** Gap (px) kept between the resting ring or its label and the header, the CTA or page text. */
+const REST_GAP = 12
+/** Resting blob on wide screens: share of the radius that stays on screen, at the bottom right. */
+const REST_VISIBLE = 0.45
+/**
+ * The resting label rides the top edge of the ring and reaches this far (px)
+ * above it (measured 26px on /nl/prijsvraag and /en/contest at every desktop size).
+ */
+const REST_LABEL_ABOVE = 26
+
+/** Gap between two boxes (0 when they touch or overlap). */
+const boxGap = (a: Box, b: Box) => {
+  const dx = Math.max(b.left - a.right, 0, a.left - b.right)
+  const dy = Math.max(b.top - a.bottom, 0, a.top - b.bottom)
+  return Math.hypot(dx, dy)
+}
+
+/**
+ * Area the resting desktop lens can paint (viewport px): the blob in the
+ * bottom-right corner, flattened against the right and bottom edges, plus the
+ * label on its top edge.
+ */
+export function desktopRestFootprint(width: number, height: number, radius: number): Box {
+  return {
+    left: width - radius * (1 + REST_VISIBLE),
+    top: height - radius * REST_VISIBLE - REST_LABEL_ABOVE,
+    right: width,
+    bottom: height,
+  }
+}
+
+/**
+ * Desktop rest of the lens before the pointer moves. It rests in the
+ * bottom-right corner only when that spot is on screen and at least REST_GAP
+ * away from the header, the "Doe mee" CTA, the lens switch and every text line
+ * or painted block on the page (the eligibility paragraph, the jump links, the
+ * "Hoe het werkt" heading bar and steps). Otherwise it returns null and the
+ * caller hides the blob and its label at rest; they show once the pointer
+ * moves. Phones (< 640px) do not use this (they hide the blob at rest).
+ */
+export function desktopRestPosition(input: {
+  width: number
+  height: number
+  radius: number
+  headerBottom: number
+  cta: Box | null
+  switchBox: Box | null
+  obstacles: Box[]
+}): { x: number; y: number } | null {
+  const { width, height, radius, headerBottom, cta, switchBox, obstacles } = input
+  const foot = desktopRestFootprint(width, height, radius)
+  // Nothing of the ring or label on screen.
+  if (foot.top >= height || foot.left >= width) return null
+  const boxes: Box[] = [
+    { left: 0, top: -1e5, right: width, bottom: headerBottom },
+    ...(cta ? [cta] : []),
+    ...(switchBox ? [switchBox] : []),
+    ...obstacles,
+  ]
+  for (const box of boxes) {
+    // Only what is on screen can be covered.
+    if (box.bottom <= 0 || box.top >= height || box.right <= 0 || box.left >= width) continue
+    if (boxGap(foot, box) < REST_GAP) return null
+  }
+  return { x: width - radius * REST_VISIBLE, y: height + radius * (1 - REST_VISIBLE) }
+}
+
+/**
+ * Keeps the desktop rest decision (corner or hidden) current until the first
+ * pointer move. Scroll, window resize, web fonts and content reflows (a
+ * ResizeObserver on the page) all ask for a new decision, and those requests
+ * are coalesced into one `decide` per animation frame. `stop` cancels a
+ * pending frame and removes every listener and observer; it is called once
+ * the pointer moves and on unmount. The ResizeObserver's first callback (on
+ * observe) is skipped, because the initial decision already ran synchronously.
+ */
+export function watchRestDecisions(input: {
+  target: Element
+  isWaiting: () => boolean
+  decide: () => void
+  win: Window
+  fontsReady?: Promise<unknown>
+}): { schedule: () => void; stop: () => void } {
+  const { target, isWaiting, decide, win } = input
+  let frame = 0
+  let stopped = false
+  const schedule = () => {
+    if (stopped || frame !== 0 || !isWaiting()) return
+    frame = win.requestAnimationFrame(() => {
+      frame = 0
+      if (stopped || !isWaiting()) return
+      decide()
+    })
+  }
+  const onScroll = () => {
+    schedule()
+  }
+  const onWindowResize = () => {
+    schedule()
+  }
+  win.addEventListener('scroll', onScroll, { passive: true })
+  win.addEventListener('resize', onWindowResize)
+  let firstResize = true
+  const contentResized = new ResizeObserver(() => {
+    if (firstResize) {
+      firstResize = false
+      return
+    }
+    schedule()
+  })
+  contentResized.observe(target)
+  void input.fontsReady?.then(() => {
+    schedule()
+  })
+  const stop = () => {
+    if (stopped) return
+    stopped = true
+    if (frame !== 0) win.cancelAnimationFrame(frame)
+    frame = 0
+    win.removeEventListener('scroll', onScroll)
+    win.removeEventListener('resize', onWindowResize)
+    contentResized.disconnect()
+  }
+  return { schedule, stop }
+}
+
 export function ContestLens() {
   useLayoutEffect(() => {
     const main = document.querySelector('body > main')
@@ -141,9 +269,73 @@ export function ContestLens() {
     let queued = false
     let alive = true
     let fingerDown = false
-    // 0..1: how much of the blob shows at rest. Always 1 on wide screens.
+    // 0..1: how much of the blob shows at rest. Phones hide it at rest; on
+    // desktop it is hidden at rest only when the corner spot is not clear.
     let presence = small() ? 0 : 1
-    const presenceTarget = () => (!small() || fingerDown || play !== 'idle' ? 1 : 0)
+    // Desktop: the bottom-right corner is not clear (or not on screen) at rest.
+    let restHidden = false
+    const presenceTarget = () => {
+      if (fingerDown || play !== 'idle') return 1
+      if (small()) return 0
+      return waiting && restHidden ? 0 : 1
+    }
+
+    const toBox = (el: Element | null): Box | null => {
+      if (!el) return null
+      const b = el.getBoundingClientRect()
+      return { left: b.left, top: b.top, right: b.right, bottom: b.bottom }
+    }
+
+    // Text lines (per line, via Range) and painted blocks (heading bars,
+    // mockups, figures) in the page, in viewport px. The lens' own copies of
+    // the page are skipped. Containers without their own paint are skipped,
+    // so a full-width section does not count as an obstacle.
+    const pageObstacles = (): Box[] => {
+      const out: Box[] = []
+      const push = (r: DOMRect) => {
+        if (r.width < 1 || r.height < 1) return
+        if (r.bottom <= 0 || r.top >= window.innerHeight || r.right <= 0 || r.left >= window.innerWidth) return
+        out.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom })
+      }
+      const skip = (el: Element) => Boolean(el.closest('.contest-lens-reveal, .contest-lens-ring, .contest-lens-switch'))
+      const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT)
+      let node: Node | null
+      while ((node = walker.nextNode())) {
+        if (!node.textContent?.trim()) continue
+        const parent = node.parentElement
+        if (!parent || skip(parent)) continue
+        const range = document.createRange()
+        range.selectNodeContents(node)
+        for (const r of range.getClientRects()) push(r)
+      }
+      for (const el of main.querySelectorAll('*')) {
+        if (skip(el)) continue
+        const cs = getComputedStyle(el)
+        const tag = el.tagName.toLowerCase()
+        const r = el.getBoundingClientRect()
+        const filled =
+          (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') ||
+          cs.backgroundImage !== 'none' ||
+          ['img', 'svg', 'picture', 'video', 'canvas'].includes(tag)
+        if (filled) {
+          push(r)
+          continue
+        }
+        // Borders only: a section with a hairline on top is a divider line,
+        // not a painted block, so only the border strips count.
+        const side = (name: 'Top' | 'Right' | 'Bottom' | 'Left') =>
+          cs[`border${name}Style`] !== 'none' ? parseFloat(cs[`border${name}Width`]) || 0 : 0
+        const bt = side('Top')
+        const br = side('Right')
+        const bb = side('Bottom')
+        const bl = side('Left')
+        if (bt > 0) push(new DOMRect(r.left, r.top, r.width, bt))
+        if (bb > 0) push(new DOMRect(r.left, r.bottom - bb, r.width, bb))
+        if (bl > 0) push(new DOMRect(r.left, r.top, bl, r.height))
+        if (br > 0) push(new DOMRect(r.right - br, r.top, br, r.height))
+      }
+      return out
+    }
 
     const parkOnCta = () => {
       const cta = main.querySelector('.contest-cta')
@@ -151,6 +343,21 @@ export function ContestLens() {
       const box = cta.getBoundingClientRect()
       vx = box.left + box.width / 2
       vy = box.top + box.height / 2
+      // Desktop: rest in the bottom-right corner when clear, else hidden at rest.
+      if (small()) return
+      const radius = baseRadius()
+      const rest = desktopRestPosition({
+        width: window.innerWidth,
+        height: window.innerHeight,
+        radius,
+        headerBottom: header instanceof HTMLElement ? header.getBoundingClientRect().bottom : 0,
+        cta: toBox(cta),
+        switchBox: toBox(switcher),
+        obstacles: pageObstacles(),
+      })
+      restHidden = rest === null
+      vx = window.innerWidth - radius * REST_VISIBLE
+      vy = window.innerHeight + radius * (1 - REST_VISIBLE)
     }
 
     const baseRadius = () =>
@@ -512,6 +719,8 @@ export function ContestLens() {
     }
 
     parkOnCta()
+    // Decide before the first paint, so a hidden resting lens never flashes.
+    presence = presenceTarget()
     ox = vx
     oy = vy
     prevCursorX = vx
@@ -519,9 +728,25 @@ export function ContestLens() {
     sync()
     if (motionOk) requestPaint()
 
+    // Re-decides the desktop rest (corner or hidden) at most once per frame,
+    // on scroll, resize, font load and content reflow, until the pointer moves.
+    const restWatch = watchRestDecisions({
+      target: main,
+      isWaiting: () => waiting && alive && !small(),
+      decide: () => {
+        parkOnCta()
+        ox = vx
+        oy = vy
+        if (!motionOk) place()
+      },
+      win: window,
+      fontsReady: document.fonts.ready,
+    })
+
     const follow = (x: number, y: number) => {
       vx = x
       vy = y
+      if (waiting) restWatch.stop()
       waiting = false
       if (!motionOk) {
         ox = vx
@@ -584,11 +809,19 @@ export function ContestLens() {
       dock()
       onScroll()
     }
+    // Before the first pointer move, scroll and resize ask for a new rest
+    // decision through restWatch (one per frame). Reduced motion has no paint
+    // loop, so the lens is redrawn here.
     const onScroll = () => {
       if (waiting) {
-        parkOnCta()
-        ox = vx
-        oy = vy
+        if (small()) {
+          // Phones (unchanged): park on the CTA straight away.
+          parkOnCta()
+          ox = vx
+          oy = vy
+        } else {
+          restWatch.schedule()
+        }
       }
       if (!motionOk) place()
     }
@@ -700,6 +933,7 @@ export function ContestLens() {
 
     return () => {
       alive = false
+      restWatch.stop()
       observer.disconnect()
       resized.disconnect()
       cancelAnimationFrame(syncFrame)
