@@ -15,8 +15,11 @@ type Step = {
 const FRAMES = { wireframe: StepWireframe, live: StepLive, cms: StepCms } as const
 
 /**
- * The three steps are a control. The selected step shows its finished frame;
- * the ones after it stay on the wireframe until you choose them.
+ * The three steps are a control: the selected step gets the accent number and
+ * frame border and the dark title. Every step always shows its own frame.
+ * BD-31: the steps after the selected one used to show a hatched wireframe
+ * until chosen, which read as empty placeholders, above all on phones, where
+ * the steps stack and nobody taps through them.
  */
 export function StepRail({ steps }: { steps: Step[] }) {
   const [active, setActive] = useState(0)
@@ -52,19 +55,13 @@ export function StepRail({ steps }: { steps: Step[] }) {
               >
                 {i + 1}
               </span>
-              <span className="relative mt-5 block h-[120px] overflow-hidden rounded-xl border border-hair bg-paper">
+              <span
+                className={[
+                  'relative mt-5 block h-[120px] overflow-hidden rounded-xl border bg-paper transition-colors motion-reduce:transition-none',
+                  selected ? 'border-accent/50' : 'border-hair',
+                ].join(' ')}
+              >
                 <Frame />
-                {step.frameKind !== 'wireframe' && (
-                  <span
-                    aria-hidden
-                    className={[
-                      'absolute inset-0 bg-paper transition-opacity duration-300 motion-reduce:transition-none',
-                      selected ? 'pointer-events-none opacity-0' : 'opacity-100',
-                    ].join(' ')}
-                  >
-                    <StepWireframe />
-                  </span>
-                )}
               </span>
               <span className="mt-4 block">
                 {step.label && (
