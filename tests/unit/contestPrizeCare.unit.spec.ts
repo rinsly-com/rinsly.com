@@ -157,9 +157,42 @@ describe('migration 20261209_130000_contest_prize_care (fake Payload)', () => {
     const down = await runContestPrizeCare({ payload, direction: 'down' })
     expect(down.written).toHaveLength(3)
     expect(down.skipped).toEqual([
-      expect.stringContaining('prijsvraag.nl: the migrated draft was published'),
+      expect.stringContaining('prijsvraag.nl: the published page already holds the migrated text'),
     ])
     expect(sameValue(state[1].draft.en, doc('prijsvraag-actievoorwaarden', 'en'))).toBe(true)
+  })
+
+  it('Code Review 4856887175 / Bugbot / Security F1: publish Care, edit the nl drafts, down skips and leaves the newer drafts untouched', async () => {
+    const state = pages()
+    const { payload } = pagesFakePayload(state)
+    // 1. up, then publish the migrated drafts. Published is Care.
+    await runContestPrizeCare({ payload, direction: 'up' })
+    for (const page of state)
+      page.published = JSON.parse(JSON.stringify(page.draft)) as typeof page.published
+    // 2. Save a newer nl draft with a small meta edit on both contest pages.
+    const newerDrafts: Record<string, PageDoc> = {}
+    for (const page of state) {
+      const newer = JSON.parse(JSON.stringify(page.draft.nl)) as PageDoc
+      ;newer.meta.description = 'Nieuwe concepttekst'
+      page.draft.nl = newer
+      newerDrafts[page.slug] = JSON.parse(JSON.stringify(newer)) as PageDoc
+    }
+    // 3. down must skip all four (page, locale) pairs and write nothing.
+    const down = await runContestPrizeCare({ payload, direction: 'down' })
+    expect(down.written).toEqual([])
+    expect(down.skipped.map((line) => line.split(':')[0]).sort()).toEqual([
+      'prijsvraag-actievoorwaarden.en',
+      'prijsvraag-actievoorwaarden.nl',
+      'prijsvraag.en',
+      'prijsvraag.nl',
+    ])
+    for (const line of down.skipped)
+      expect(line).toContain('the published page already holds the migrated text')
+    for (const page of state) {
+      expect(sameValue(page.draft.nl, newerDrafts[page.slug]), `${page.slug}.nl draft`).toBe(true)
+      expect(countText(page.draft.nl as PageDoc, 'Managed')).toBe(0)
+      expect(countText(page.published.nl as PageDoc, 'Managed')).toBe(0)
+    }
   })
 
   it('covers exactly the two contest pages in both locales (never privacy or other pages)', () => {
