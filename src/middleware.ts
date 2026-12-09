@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { createEditorProxy } from '@rinsly-com/site-core/app'
 import { siteConfig } from '@/site.config'
 
+import { contestLocaleSwapRedirect } from '@/lib/contestSlugs'
 import { unsubscribeBareRedirect } from '@/lib/unsubscribeBareRedirect'
 import { unsubscribeDocumentStatusRewrite } from '@/lib/unsubscribeDocumentStatus'
 import { applyUnsubscribeHeaders } from '@/lib/unsubscribeHeaders'
@@ -24,6 +25,14 @@ function withPreviewAnimHeader(req: NextRequest): NextRequest {
 }
 
 export async function middleware(req: NextRequest) {
+  // BD-31 C4: the header language switch on a contest page (see contestSlugs).
+  const contestSwap = contestLocaleSwapRedirect(req.nextUrl.pathname)
+  if (contestSwap) {
+    const url = req.nextUrl.clone()
+    url.pathname = contestSwap
+    return NextResponse.redirect(url, 308)
+  }
+
   const bare = unsubscribeBareRedirect(req.nextUrl.pathname)
   if (bare) {
     const url = req.nextUrl.clone()
