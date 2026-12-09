@@ -586,6 +586,7 @@ function batchPages(locale: Locale): Doc[] {
         {
           blockType: 'productHero',
           id: bid(locale, '13'),
+          eyebrow: `Prijzen eyebrow ${locale}`,
           title: `Prijzen ${locale}`,
           intro: `intro ${locale}`,
           showcase: { title: `frame ${locale}`, badge: `One-pager €19,95 ${locale}` },
@@ -636,7 +637,11 @@ function batchPages(locale: Locale): Doc[] {
         {
           blockType: 'contact',
           id: bid(locale, '0e'),
-          header: { title: `Rinsly ${locale}`, intro: `over intro ${locale}` },
+          header: {
+            eyebrow: `Gegevens ${locale}`,
+            title: `Rinsly ${locale}`,
+            intro: `over intro ${locale}`,
+          },
         },
       ],
     },
