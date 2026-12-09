@@ -29,16 +29,18 @@ describe('BD-31 mobile hero mockup and step frames', () => {
     )
     const mobile = html.match(/<figure data-testid="hero-mobile-mockup" class="([^"]+)">([\s\S]*?)<\/figure>/)
     expect(mobile).not.toBeNull()
-    expect(mobile![1]).toContain('lg:hidden')
-    expect(mobile![1]).not.toMatch(/(^|\s)hidden(\s|$)/)
+    const figureClass = mobile?.[1] ?? ''
+    const figureBody = mobile?.[2] ?? ''
+    expect(figureClass).toContain('lg:hidden')
+    expect(figureClass).not.toMatch(/(^|\s)hidden(\s|$)/)
     // Simple: the frame and the caption, no phone, no chip, no assembly motion.
-    expect(mobile![2]).toContain('example.nl')
-    expect(mobile![2]).toContain('Voorbeeldindeling')
-    expect(mobile![2]).not.toContain('Opslaan')
-    expect(mobile![2]).not.toContain('Bouw · Hosting · Onderhoud')
-    expect(mobile![2]).not.toContain('data-assemble')
+    expect(figureBody).toContain('example.nl')
+    expect(figureBody).toContain('Voorbeeldindeling')
+    expect(figureBody).not.toContain('Opslaan')
+    expect(figureBody).not.toContain('Bouw · Hosting · Onderhoud')
+    expect(figureBody).not.toContain('data-assemble')
     // Fixed height in normal flow, so it cannot shift the layout.
-    expect(mobile![2]).toContain('h-[268px]')
+    expect(figureBody).toContain('h-[268px]')
     expect(html).toContain('class="relative hidden lg:block"')
   })
 
