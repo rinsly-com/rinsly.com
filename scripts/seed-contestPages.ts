@@ -266,7 +266,7 @@ export async function seedContestPages(
           data: {
             slug,
             title: pageTitle(slug, 'nl'),
-            meta: { noindex: true },
+            meta: { noindex: true, description: pageMetaDescription(slug, 'nl') },
             _status: 'draft',
           },
         }),
