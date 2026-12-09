@@ -39,48 +39,63 @@ text.
 canonicalizes it. A path with an array index (`layout.3.tiers.0...`) is therefore denied.
 `rinsly content get <slug> --path <index path>` returns the row-id path to use.
 
-| Path | Meaning | Scope |
-| --- | --- | --- |
-| `meta.title` | SEO title | **Every page, both locales.** A top-level path cannot be scoped to one page. |
-| `meta.description` | SEO description | Same. |
-| `layout.<blockId>.header.title` (website hero) | `/website` H1 | That one block, per locale |
-| `layout.<blockId>.header.title` (contact block) | Heading above the contact form | That one block, per locale |
-| `layout.<blockId>.text` (partner check-CTA) | `/partnerprogramma` check-button body text | That one CTA (the block whose button URL is `/check`), per locale. The closing CTA on the same page is not pinned. |
-| `layout.<blockId>.header.eyebrow` / `.title` / `.intro` (Woerden hero) | `/website-laten-maken-woerden` hero plain text | That one hero, per locale |
-| `layout.<blockId>.header.eyebrow` / `.title` / `.intro` (Woerden services) | Woerden “how we work” heading and intro | That one services block, per locale |
-| `layout.<blockId>.cards.<cardId>.title` / `.description` (Woerden services) | Woerden service card title and text | Each of the three cards, per locale, pinned by row id |
-| `layout.<blockId>.header.eyebrow` / `.title` (Woerden FAQ) | Woerden FAQ section eyebrow and title | That one accordion, per locale |
-| `layout.<blockId>.items.<itemId>.title` (Woerden FAQ) | Woerden FAQ question | Each of the two questions, per locale, pinned by row id. Answers (`body`) are rich text and are not pinned. |
-| `layout.<blockId>.header.eyebrow` / `.title` (Woerden regio) | Woerden regio section eyebrow and title | That one richText block, per locale. The body (`content`) is rich text and is not pinned. |
-| `layout.<blockId>.eyebrow` / `.title` / `.text` (Woerden page CTA) | Woerden closing CTA plain text | That one CTA, per locale |
+| Path                                                                        | Meaning                                        | Scope                                                                                                       |
+| --------------------------------------------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `meta.title`                                                                | SEO title                                      | **Every page, both locales.** A top-level path cannot be scoped to one page.                                |
+| `meta.description`                                                          | SEO description                                | Same.                                                                                                       |
+| `layout.<blockId>.header.title` (website hero)                              | `/website` H1                                  | That one block, per locale                                                                                  |
+| `layout.<blockId>.header.title` (contact block)                             | Heading above the contact form                 | That one block, per locale                                                                                  |
+| `layout.<blockId>.header.eyebrow` / `.title` / `.intro` (Woerden hero)      | `/website-laten-maken-woerden` hero plain text | That one hero, per locale                                                                                   |
+| `layout.<blockId>.header.eyebrow` / `.title` / `.intro` (Woerden services)  | Woerden “how we work” heading and intro        | That one services block, per locale                                                                         |
+| `layout.<blockId>.cards.<cardId>.title` / `.description` (Woerden services) | Woerden service card title and text            | Each of the three cards, per locale, pinned by row id                                                       |
+| `layout.<blockId>.header.eyebrow` / `.title` (Woerden FAQ)                  | Woerden FAQ section eyebrow and title          | That one accordion, per locale                                                                              |
+| `layout.<blockId>.items.<itemId>.title` (Woerden FAQ)                       | Woerden FAQ question                           | Each of the two questions, per locale, pinned by row id. Answers (`body`) are rich text and are not pinned. |
+| `layout.<blockId>.header.eyebrow` / `.title` (Woerden regio)                | Woerden regio section eyebrow and title        | That one richText block, per locale. The body (`content`) is rich text and is not pinned.                   |
+| `layout.<blockId>.eyebrow` / `.title` / `.text` (Woerden page CTA)          | Woerden closing CTA plain text                 | That one CTA, per locale                                                                                    |
 
 Batch A (copy plan section 1, scalar text; plan ids in brackets). Every path is pinned to one row by
 row id; the generator picks tiers, features, FAQ items and buttons by their position in the
 published document at generation time only.
 
-| Path | Meaning | Scope |
-| --- | --- | --- |
-| `layout.<pricingId>.tiers.<tierId>.features.<featureId>.text` | `/prijzen` feature lines [P2-02, P2-17] | Care feature 7 and 9, Op maat feature 3, per locale. No other tier or feature, no price, name or badge. |
-| `layout.<pricingId>.header.intro` | `/prijzen` pricing intro [P2-07] | That one block, per locale |
-| `layout.<accordionId>.items.<itemId>.title` | `/prijzen` FAQ question 6 [P2-02]; `/platform` FAQ question 5 [P2-11] | One row each, per locale. Answers (`body`) are rich text and stay refused. |
-| `layout.<ctaId>.title` / `.text` | `/prijzen` closing CTA [P2-02] | That one CTA, per locale |
-| `layout.<ctaId>.text` | `/website` CTA [P2-02] | That one CTA, per locale |
-| `layout.<heroId>.header.intro` | `/website` [P2-04] and `/partnerprogramma` [P2-03] hero intro | Those two heroes, per locale. The `/website` hero H1 was already pinned. |
-| `layout.<calcId>.title` | `/partnerprogramma` calculator title [P2-16] | That one block, per locale |
-| `layout.<heroId>.buttons.<buttonId>.label` | `/` hero button 2 [P2-06] | That one button, per locale. URL and variant stay refused. |
-| `layout.<ctaId>.title` / `.text` | `/` platform CTA [P2-14, P2-15] (the CTA whose button targets page 5) | That one CTA, per locale |
-| `layout.<contactId>.header.title` / `.intro` | `/over` data block [P2-10] | That one block, per locale |
-| `layout.<diagramId>.title` | `/platform` diagram title [P2-14] | That one block, per locale |
+| Path                                         | Meaning                                                                                                          | Scope                                                                      |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| `layout.<accordionId>.items.<itemId>.title`  | `/prijzen` support FAQ question [P2-02, position 2 since the 3 Dec redesign]; `/platform` FAQ question 5 [P2-11] | One row each, per locale. Answers (`body`) are rich text and stay refused. |
+| `layout.<ctaId>.title` / `.text`             | `/prijzen` closing CTA [P2-02]                                                                                   | That one CTA, per locale                                                   |
+| `layout.<ctaId>.text`                        | `/website` CTA [P2-02]                                                                                           | That one CTA, per locale                                                   |
+| `layout.<heroId>.header.intro`               | `/website` hero intro [P2-04]                                                                                    | That one hero, per locale. The `/website` hero H1 was already pinned.      |
+| `layout.<calcId>.title`                      | `/partnerprogramma` calculator title [P2-16]                                                                     | That one block, per locale                                                 |
+| `layout.<contactId>.header.title` / `.intro` | `/over` data block [P2-10]                                                                                       | That one block, per locale                                                 |
+| `layout.<diagramId>.title`                   | `/platform` diagram title [P2-14]                                                                                | That one block, per locale                                                 |
+
+Dropped on 9 Dec 2026 (pricelist v2, B1) because the 3 Dec redesign removed those blocks: the
+partner check-CTA text, the `/prijzen` `pricing` tier feature lines [P2-02, P2-17] and pricing
+intro [P2-07], the `/partnerprogramma` hero intro [P2-03], the `/` hero button 2 [P2-06] and the
+`/` platform CTA [P2-14, P2-15].
+
+Pricelist v2 (Yaron, 9 Dec 2026; plain text and textarea leaves only). Rows written by the 3 Dec
+redesign migration have readable ids (`v5-20261127-nl-prijzen-plan-1`); the generator accepts that
+one shape next to 24-char hex.
+
+| Path                                                                | Meaning                                           | Scope                                                                                                       |
+| ------------------------------------------------------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `layout.<heroId>.title` / `.showcase.badge`                         | `/prijzen` hero title and badge                   | That one `productHero`, per locale                                                                          |
+| `layout.<cardsId>.plans.<planId>.title` / `.tagline` / `.priceNote` | `/prijzen` plan card name, tagline and price note | All four plans, per locale                                                                                  |
+| `layout.<cardsId>.plans.<planId>.price` / `.period`                 | `/prijzen` plan price and period                  | Plans 1 to 3 (One-pager, Care, Growth), per locale. Op maat has no price slot.                              |
+| `layout.<cardsId>.plans.<planId>.tag`                               | `/prijzen` "Aanbevolen" tag                       | Plan 2 (Care) only, per locale. `featured`, buttons and `included` stay refused.                            |
+| `layout.<cardsId>.plans.<planId>.features.<featureId>.text`         | `/prijzen` plan feature lines                     | Every feature row of every plan, per locale, pinned by row id. Adding or removing a row needs a regenerate. |
+| `layout.<showcaseId>.invoiceRows.<rowId>.label` / `.amount`         | `/prijzen` invoice example rows                   | Every row, per locale                                                                                       |
+| `layout.<heroId>.priceChip.amount`                                  | `/` hero price chip (€49)                         | That one `productHero`, per locale                                                                          |
+| `layout.<doorsId>.doors.<doorId>.price`                             | `/` door card 2 price (vanaf €49)                 | That one door, per locale                                                                                   |
 
 Footer global (`kind: global`, slug `footer`). The endpoint and site-core already support
 globals: the allowlist has a `globals` map, and the footer is an unversioned global that is
 written in place with a pending audit row before the write (no draft or version step). Only these
 are pinned:
 
-| Path | Meaning | Scope |
-| --- | --- | --- |
+| Path                      | Meaning                          | Scope                                                    |
+| ------------------------- | -------------------------------- | -------------------------------------------------------- |
 | `menuItems.<rowId>.label` | Footer menu item 4 label [P2-06] | That one row, per locale (a different row id per locale) |
-| `copyright` | Footer copyright line [P2-22] | The same path in both locales |
+| `copyright`               | Footer copyright line [P2-22]    | The same path in both locales                            |
 
 Footer identity (`kvk`, `btw`, `email`, `tagline`, `logo`, `infoLinks`) and every menu `url` stay
 refused [P2-23]. The header global is not allowlisted.
@@ -208,8 +223,9 @@ stops instead of guessing.
   field path). When the page has more than one block of that type, add a `match` (`path` +
   `equals`, string or number) so the script can pick exactly one. To pin a field on every row of a
   `cards` or `items` array, set `rows` to that field name and put the leaf on `field`. To pin one
-  nested row, set `pick` (`[{ rows: 'tiers', index: 0 }, { rows: 'features', index: 6 }]`); the
-  pin is the row ids, so a later reorder cannot retarget it. For the footer add a `PINNED_GLOBALS`
+  nested row, set `pick` (`[{ rows: 'plans', index: 1 }]`); the pin is the row ids, so a later
+  reorder cannot retarget it. `pick` plus `rows` pins `field` on every row of that array under the
+  picked row (every feature of one plan). For the footer add a `PINNED_GLOBALS`
   entry (only the `footer` global is supported; offline `--nl/--en` files are
   `{ docs, globals: { footer } }`). Never add a
   `privacy` or `voorwaarden` slug, and never pin a rich-text leaf (`content`, `body`). Run
