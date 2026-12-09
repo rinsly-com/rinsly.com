@@ -36,7 +36,7 @@ const REST_GAP = 12
 /** How far (px) the curved label and the ring stroke reach outside the blob radius. */
 const LABEL_REACH = 40
 /** Resting blob on wide screens: share of the radius that stays on screen, at the bottom right. */
-const REST_VISIBLE = 0.6
+const REST_VISIBLE = 0.45
 
 const gapToBox = (x: number, y: number, box: Box) => {
   const dx = Math.max(box.left - x, 0, x - box.right)
