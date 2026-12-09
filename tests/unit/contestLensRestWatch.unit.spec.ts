@@ -39,7 +39,7 @@ const fakeWindow = () => {
     listeners,
     addEventListener: (type: string, cb: EventListener) => {
       if (!listeners.has(type)) listeners.set(type, new Set())
-      listeners.get(type)!.add(cb)
+      listeners.get(type)?.add(cb)
     },
     removeEventListener: (type: string, cb: EventListener) => {
       listeners.get(type)?.delete(cb)

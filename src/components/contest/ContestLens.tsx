@@ -740,7 +740,7 @@ export function ContestLens() {
         if (!motionOk) place()
       },
       win: window,
-      fontsReady: document.fonts?.ready,
+      fontsReady: document.fonts.ready,
     })
 
     const follow = (x: number, y: number) => {
