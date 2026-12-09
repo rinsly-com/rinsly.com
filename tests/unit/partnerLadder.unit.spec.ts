@@ -7,8 +7,9 @@ import {
   partnerRateV33,
   DUTY_PCT,
   EXAMPLE_PARTNER_PCT,
-  EXAMPLE_RINSLY_KEEPS,
-  GROWTH_MONTHLY_EUR,
+  EXAMPLE_PLAN_MONTHLY_CENTS,
+  EXAMPLE_PLAN_NAME,
+  EXAMPLE_RINSLY_KEEPS_CENTS,
   PARTNER_BASE_PCT,
   PARTNER_MAX_PCT,
   VOLUME_STEP_PCT,
@@ -49,12 +50,14 @@ describe('partner ladder numbers', () => {
     expect(partnerRatePct(all, 25_001)).toBe(35)
   })
 
-  it('keeps the worked 20% example at €199,20 of a €249 Growth subscription', () => {
+  it('keeps the worked 20% example at €31,96 of a €39,95 Care subscription (pricelist v2)', () => {
     expect(EXAMPLE_PARTNER_PCT).toBe(20)
-    expect(GROWTH_MONTHLY_EUR).toBe(249)
-    expect(EXAMPLE_RINSLY_KEEPS).toBe('199,20')
-    // 249 * 80 cents, so the published €199,20 is the 20% case with no rounding.
-    expect(GROWTH_MONTHLY_EUR * (100 - EXAMPLE_PARTNER_PCT)).toBe(19920)
+    expect(EXAMPLE_PLAN_NAME).toBe('Care')
+    expect(EXAMPLE_PLAN_MONTHLY_CENTS).toBe(3995)
+    // 3995 cents * 80%, so the published €31,96 is the 20% case with no rounding.
+    expect((EXAMPLE_PLAN_MONTHLY_CENTS * (100 - EXAMPLE_PARTNER_PCT)) / 100).toBe(EXAMPLE_RINSLY_KEEPS_CENTS)
+    expect(JSON.stringify(partnerProgrammeCopy('nl'))).toContain('houdt Rinsly €31,96 over van een Care-abonnement van €39,95')
+    expect(JSON.stringify(partnerProgrammeCopy('en'))).toContain('Rinsly keeps €31.96 of a €39.95 Care subscription')
   })
 })
 
@@ -79,7 +82,7 @@ describe('partner programme copy', () => {
       expect(blob).toContain('€1.000')
       expect(blob).toContain('€5.000')
       expect(blob).toContain('€25.000')
-      expect(blob).toContain('€199,20')
+      expect(blob).toContain(locale === 'nl' ? '€31,96' : '€31.96')
       expect(blob).not.toContain('€5.000 +10%')
       expect(blob).not.toContain('€25.000 +15%')
       expect(blob).not.toContain('+15%, niet +5%')

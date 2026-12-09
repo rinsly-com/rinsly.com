@@ -65,8 +65,9 @@ describe('Care daily backups', () => {
     expect(seed).not.toContain('Weekly backups')
   })
 
-  it('uses the same phrase on the €49 scorecard line', () => {
-    expect(checkConfig).toContain('vanaf €49 per maand')
+  it('uses the same phrase on the scorecard price line (pricelist v2 from-price)', () => {
+    expect(checkConfig).toContain('One-pager (website van één pagina) vanaf €19,95 per maand, excl. btw')
+    expect(checkConfig).not.toContain('vanaf €49 per maand')
     expect(checkConfig).toContain('dagelijkse back-ups')
     expect(checkConfig).toContain(PITR_NL)
     expect(checkConfig).toContain(MEDIA_NL)

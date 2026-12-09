@@ -20,18 +20,23 @@ import { LADDER_V33, partnerRateV33, type RungsV33 } from '@/lib/partnerLadder'
 
 type Rung = keyof RungsV33
 
-/** Plan prices ex VAT per month. Care/Managed/Growth/Op maat (Op maat shown as "vanaf", PA-14). */
-const PLANS = [
-  { key: 'care', label: { nl: 'Care', en: 'Care' }, monthly: 49, from: false },
-  { key: 'managed', label: { nl: 'Managed', en: 'Managed' }, monthly: 99, from: false },
-  { key: 'growth', label: { nl: 'Growth', en: 'Growth' }, monthly: 249, from: false },
-  { key: 'opmaat', label: { nl: 'Op maat', en: 'Custom' }, monthly: 499, from: true },
+/**
+ * Plan prices ex VAT per month, in cents (pricelist v2, Yaron 9 Dec 2026):
+ * One-pager €19,95 · Care €39,95 · Growth €99,95. Op maat has no price, so it
+ * cannot be worked out here: it is a link to the contact page instead.
+ */
+export const CALCULATOR_PLANS = [
+  { key: 'onepager', label: { nl: 'One-pager', en: 'One-pager' }, monthlyCents: 1995 },
+  { key: 'care', label: { nl: 'Care', en: 'Care' }, monthlyCents: 3995 },
+  { key: 'growth', label: { nl: 'Growth', en: 'Growth' }, monthlyCents: 9995 },
 ] as const
+const PLANS = CALCULATOR_PLANS
+/** Op maat: contact only, no number to calculate with. */
+const CUSTOM = { label: { nl: 'Op maat', en: 'Custom' }, cta: { nl: 'Neem contact op', en: 'Get in contact' } } as const
 
 const COPY = {
   nl: {
     plan: 'Pakket',
-    from: 'vanaf',
     clients: 'Klanten die je bij ons onderbrengt',
     duties: 'Wat je op je neemt',
     firstLine: 'Eerste lijn',
@@ -47,7 +52,6 @@ const COPY = {
   },
   en: {
     plan: 'Plan',
-    from: 'from',
     clients: 'Clients you bring to us',
     duties: 'What you take on',
     firstLine: 'First line',
@@ -62,13 +66,6 @@ const COPY = {
     volumeRule: 'Volume counts from five paying attributed end clients.',
   },
 } as const
-
-const euro = (amount: number, locale: Locale) =>
-  new Intl.NumberFormat(locale === 'nl' ? 'nl-NL' : 'en-IE', {
-    style: 'currency',
-    currency: 'EUR',
-    maximumFractionDigits: 0,
-  }).format(amount)
 
 const euroCents = (amount: number, locale: Locale) =>
   new Intl.NumberFormat(locale === 'nl' ? 'nl-NL' : 'en-IE', {
@@ -89,12 +86,12 @@ type Props = {
 export function RevenueCalculator({ eyebrow, title, intro, footnote, locale }: Props) {
   const lang = locale === 'en' ? 'en' : 'nl'
   const c = COPY[lang]
-  const [planKey, setPlanKey] = useState<string>('managed')
+  const [planKey, setPlanKey] = useState<string>('care')
   const [clients, setClients] = useState(3)
   const [rungs, setRungs] = useState<RungsV33>({ firstLine: true, sales: false })
 
   const plan = PLANS.find((p) => p.key === planKey) ?? PLANS[1]
-  const portfolio = plan.monthly * clients
+  const portfolio = (plan.monthlyCents * clients) / 100
   const rate = partnerRateV33(rungs, clients)
   const ratePct = rate.total
   const perMonth = (portfolio * ratePct) / 100
@@ -136,12 +133,18 @@ export function RevenueCalculator({ eyebrow, title, intro, footnote, locale }: P
                     {p.label[lang]}
                     {/* Full white on the accent pill (4.9:1); weight, not opacity, sets the price apart (axe). */}
                     <span className={selected ? 'ml-2 font-normal' : 'ml-2 text-muted'}>
-                      {p.from ? `${c.from} ` : ''}
-                      {euro(p.monthly, locale)}
+                      {euroCents(p.monthlyCents / 100, locale)}
                     </span>
                   </button>
                 )
               })}
+              <a
+                href={`/${lang}/contact`}
+                className="rounded-pill border border-hair px-4 py-2 text-sm font-semibold text-ink transition-colors hover:border-accent/50"
+              >
+                {CUSTOM.label[lang]}
+                <span className="ml-2 text-muted">{CUSTOM.cta[lang]}</span>
+              </a>
             </div>
           </div>
 
@@ -235,7 +238,7 @@ export function RevenueCalculator({ eyebrow, title, intro, footnote, locale }: P
             <div className="flex items-baseline justify-between gap-3">
               <dt className="text-muted">{c.portfolio}</dt>
               <dd className="font-semibold tabular-nums text-ink">
-                {euro(portfolio, locale)} <span className="text-muted">/ {c.perMonth}</span>
+                {euroCents(portfolio, locale)} <span className="text-muted">/ {c.perMonth}</span>
               </dd>
             </div>
             <div className="flex items-baseline justify-between gap-3">
