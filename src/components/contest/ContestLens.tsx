@@ -31,27 +31,45 @@ export function switchLabel(lang: string): string {
 
 export type Box = { left: number; top: number; right: number; bottom: number }
 
-/** Gap (px) kept between the resting ring or its label and the header or the CTA. */
+/** Gap (px) kept between the resting ring or its label and the header, the CTA or page text. */
 const REST_GAP = 12
-/** How far (px) the curved label and the ring stroke reach outside the blob radius. */
-const LABEL_REACH = 40
 /** Resting blob on wide screens: share of the radius that stays on screen, at the bottom right. */
 const REST_VISIBLE = 0.45
+/**
+ * The resting label rides the top edge of the ring and reaches this far (px)
+ * above it (measured 26px on /nl/prijsvraag and /en/contest at every desktop size).
+ */
+const REST_LABEL_ABOVE = 26
 
-const gapToBox = (x: number, y: number, box: Box) => {
-  const dx = Math.max(box.left - x, 0, x - box.right)
-  const dy = Math.max(box.top - y, 0, y - box.bottom)
+/** Gap between two boxes (0 when they touch or overlap). */
+const boxGap = (a: Box, b: Box) => {
+  const dx = Math.max(b.left - a.right, 0, a.left - b.right)
+  const dy = Math.max(b.top - a.bottom, 0, a.top - b.bottom)
   return Math.hypot(dx, dy)
 }
 
 /**
- * Desktop rest position of the lens (viewport coordinates), before the pointer
- * moves. Parking it on the middle of the "Doe mee" CTA put the ring and its
- * label across the top menu and the CTA. The lens now rests in the bottom-right
- * corner, with part of the blob (and the label on its top arc) on screen, clear
- * of the header and the CTA. Returns null when even that is not clear; the
- * caller then parks on the CTA as before. Phones keep parking on the CTA (the
- * blob is hidden there at rest).
+ * Area the resting desktop lens can paint (viewport px): the blob in the
+ * bottom-right corner, flattened against the right and bottom edges, plus the
+ * label on its top edge.
+ */
+export function desktopRestFootprint(width: number, height: number, radius: number): Box {
+  return {
+    left: width - radius * (1 + REST_VISIBLE),
+    top: height - radius * REST_VISIBLE - REST_LABEL_ABOVE,
+    right: width,
+    bottom: height,
+  }
+}
+
+/**
+ * Desktop rest of the lens before the pointer moves. It rests in the
+ * bottom-right corner only when that spot is on screen and at least REST_GAP
+ * away from the header, the "Doe mee" CTA, the lens switch and every text line
+ * or painted block on the page (the eligibility paragraph, the jump links, the
+ * "Hoe het werkt" heading bar and steps). Otherwise it returns null and the
+ * caller hides the blob and its label at rest; they show once the pointer
+ * moves. Phones (< 640px) do not use this (they hide the blob at rest).
  */
 export function desktopRestPosition(input: {
   width: number
@@ -60,22 +78,24 @@ export function desktopRestPosition(input: {
   headerBottom: number
   cta: Box | null
   switchBox: Box | null
+  obstacles: Box[]
 }): { x: number; y: number } | null {
-  const { width, height, radius, headerBottom, cta, switchBox } = input
-  const reach = radius + LABEL_REACH
-  const clear = (x: number, y: number) => {
-    if (gapToBox(x, y, { left: 0, top: -1e5, right: width, bottom: headerBottom }) < reach + REST_GAP) return false
-    if (cta && gapToBox(x, y, cta) < reach + REST_GAP) return false
-    if (switchBox && gapToBox(x, y, switchBox) < radius + REST_GAP) return false
-    return true
+  const { width, height, radius, headerBottom, cta, switchBox, obstacles } = input
+  const foot = desktopRestFootprint(width, height, radius)
+  // Nothing of the ring or label on screen.
+  if (foot.top >= height || foot.left >= width) return null
+  const boxes: Box[] = [
+    { left: 0, top: -1e5, right: width, bottom: headerBottom },
+    ...(cta ? [cta] : []),
+    ...(switchBox ? [switchBox] : []),
+    ...obstacles,
+  ]
+  for (const box of boxes) {
+    // Only what is on screen can be covered.
+    if (box.bottom <= 0 || box.top >= height || box.right <= 0 || box.left >= width) continue
+    if (boxGap(foot, box) < REST_GAP) return null
   }
-  const corner = { x: width - radius * REST_VISIBLE, y: height + radius * (1 - REST_VISIBLE) }
-  // Push further down if the ring or label would still touch the CTA.
-  if (cta && gapToBox(corner.x, corner.y, cta) < reach + REST_GAP) {
-    corner.y = cta.bottom + REST_GAP + reach
-  }
-  return clear(corner.x, corner.y) ? corner : null
-
+  return { x: width - radius * REST_VISIBLE, y: height + radius * (1 - REST_VISIBLE) }
 }
 
 export function ContestLens() {
@@ -190,14 +210,72 @@ export function ContestLens() {
     let queued = false
     let alive = true
     let fingerDown = false
-    // 0..1: how much of the blob shows at rest. Always 1 on wide screens.
+    // 0..1: how much of the blob shows at rest. Phones hide it at rest; on
+    // desktop it is hidden at rest only when the corner spot is not clear.
     let presence = small() ? 0 : 1
-    const presenceTarget = () => (!small() || fingerDown || play !== 'idle' ? 1 : 0)
+    // Desktop: the bottom-right corner is not clear (or not on screen) at rest.
+    let restHidden = false
+    const presenceTarget = () => {
+      if (fingerDown || play !== 'idle') return 1
+      if (small()) return 0
+      return waiting && restHidden ? 0 : 1
+    }
 
     const toBox = (el: Element | null): Box | null => {
-      if (!(el instanceof HTMLElement)) return null
+      if (!el) return null
       const b = el.getBoundingClientRect()
       return { left: b.left, top: b.top, right: b.right, bottom: b.bottom }
+    }
+
+    // Text lines (per line, via Range) and painted blocks (heading bars,
+    // mockups, figures) in the page, in viewport px. The lens' own copies of
+    // the page are skipped. Containers without their own paint are skipped,
+    // so a full-width section does not count as an obstacle.
+    const pageObstacles = (): Box[] => {
+      const out: Box[] = []
+      const push = (r: DOMRect) => {
+        if (r.width < 1 || r.height < 1) return
+        if (r.bottom <= 0 || r.top >= window.innerHeight || r.right <= 0 || r.left >= window.innerWidth) return
+        out.push({ left: r.left, top: r.top, right: r.right, bottom: r.bottom })
+      }
+      const skip = (el: Element) => Boolean(el.closest('.contest-lens-reveal, .contest-lens-ring, .contest-lens-switch'))
+      const walker = document.createTreeWalker(main, NodeFilter.SHOW_TEXT)
+      let node: Node | null
+      while ((node = walker.nextNode())) {
+        if (!node.textContent?.trim()) continue
+        const parent = node.parentElement
+        if (!parent || skip(parent)) continue
+        const range = document.createRange()
+        range.selectNodeContents(node)
+        for (const r of range.getClientRects()) push(r)
+      }
+      for (const el of main.querySelectorAll('*')) {
+        if (skip(el)) continue
+        const cs = getComputedStyle(el)
+        const tag = el.tagName.toLowerCase()
+        const r = el.getBoundingClientRect()
+        const filled =
+          (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' && cs.backgroundColor !== 'transparent') ||
+          cs.backgroundImage !== 'none' ||
+          ['img', 'svg', 'picture', 'video', 'canvas'].includes(tag)
+        if (filled) {
+          push(r)
+          continue
+        }
+        // Borders only: a section with a hairline on top is a divider line,
+        // not a painted block, so only the border strips count.
+        const side = (name: 'Top' | 'Right' | 'Bottom' | 'Left') =>
+          cs[`border${name}Style`] !== 'none' ? parseFloat(cs[`border${name}Width`]) || 0 : 0
+        const bt = side('Top')
+        const br = side('Right')
+        const bb = side('Bottom')
+        const bl = side('Left')
+        if (bt > 0) push(new DOMRect(r.left, r.top, r.width, bt))
+        if (bb > 0) push(new DOMRect(r.left, r.bottom - bb, r.width, bb))
+        if (bl > 0) push(new DOMRect(r.left, r.top, bl, r.height))
+        if (br > 0) push(new DOMRect(r.right - br, r.top, br, r.height))
+      }
+      return out
     }
 
     const parkOnCta = () => {
@@ -206,20 +284,21 @@ export function ContestLens() {
       const box = cta.getBoundingClientRect()
       vx = box.left + box.width / 2
       vy = box.top + box.height / 2
-      // Desktop: rest clear of the header and the CTA (Yaron's accp review).
+      // Desktop: rest in the bottom-right corner when clear, else hidden at rest.
       if (small()) return
+      const radius = baseRadius()
       const rest = desktopRestPosition({
         width: window.innerWidth,
         height: window.innerHeight,
-        radius: baseRadius(),
+        radius,
         headerBottom: header instanceof HTMLElement ? header.getBoundingClientRect().bottom : 0,
         cta: toBox(cta),
         switchBox: toBox(switcher),
+        obstacles: pageObstacles(),
       })
-      if (rest) {
-        vx = rest.x
-        vy = rest.y
-      }
+      restHidden = rest === null
+      vx = window.innerWidth - radius * REST_VISIBLE
+      vy = window.innerHeight + radius * (1 - REST_VISIBLE)
     }
 
     const baseRadius = () =>
@@ -581,6 +660,8 @@ export function ContestLens() {
     }
 
     parkOnCta()
+    // Decide before the first paint, so a hidden resting lens never flashes.
+    presence = presenceTarget()
     ox = vx
     oy = vy
     prevCursorX = vx
@@ -765,7 +846,11 @@ export function ContestLens() {
     document.addEventListener('focusin', onFocus)
     document.addEventListener('selectionchange', mirrorSelection)
     switcher.addEventListener('click', onSwitch)
-    void document.fonts?.ready.then(() => scheduleSync())
+    void document.fonts?.ready.then(() => {
+      scheduleSync()
+      // Web fonts can reflow the text the resting lens must stay clear of.
+      if (waiting) onScroll()
+    })
 
     return () => {
       alive = false
