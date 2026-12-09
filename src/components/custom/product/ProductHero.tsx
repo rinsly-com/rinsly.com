@@ -35,9 +35,10 @@ const CHIP_POSITION: Record<NonNullable<Showcase['kind']>, string> = {
  * (data-hero-title stays opaque, so the LCP heading paints from the server
  * HTML). The frames carry `data-assemble`; RinslyMotion moves them in after
  * first paint. The frame column has a fixed height in normal flow, so the
- * assembly cannot move anything (no CLS). Phones (< lg) do not get the frame
- * at all: the H1, chip, button and the next section (plans, ladder, doors)
- * are what fits the first screen there.
+ * assembly cannot move anything (no CLS). Phones (< lg) get a simpler frame
+ * under the button (BD-31, Marketeer's accp review of 9 Dec 2026): the same
+ * example site without the phone, the chip or the assembly motion, in a
+ * fixed-height box, so the H1, chip and button still open the first screen.
  */
 export function ProductHero({ eyebrow, title, sub, priceChip, buttons, variant, showcase, locale }: Props) {
   const split = variant !== 'compact'
@@ -181,6 +182,16 @@ export function ProductHero({ eyebrow, title, sub, priceChip, buttons, variant, 
               </div>
             )}
           </div>
+          {split && (
+            <figure data-testid="hero-mobile-mockup" className="relative lg:hidden">
+              <BrowserFrame url={showcase?.url} className="h-[268px]">
+                <div className="h-[228px]">
+                  {showcase?.kind === 'business' || !showcase?.kind ? <MiniBusinessSite withPhone={false} /> : scene}
+                </div>
+              </BrowserFrame>
+              {showcase?.caption && <figcaption className="mt-2 text-xs text-muted">{showcase.caption}</figcaption>}
+            </figure>
+          )}
           {split && (
             <figure className="relative hidden lg:block">
               <div className="relative h-[280px]">

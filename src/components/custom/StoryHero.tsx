@@ -102,6 +102,14 @@ function WebsiteHero({ block, locale }: { block: HeroBlock; locale: Locale }) {
             </BrowserFrame>
           </figure>
           <Copy header={block.header} buttons={block.buttons} locale={locale} />
+          {/* Phones (< lg): a simpler frame under the copy, fixed height, no dashed back card (BD-31). */}
+          <figure data-testid="hero-mobile-mockup" className="relative lg:hidden">
+            <BrowserFrame url="example.nl" className="h-[268px]">
+              <div className="h-[228px]">
+                <MiniBusinessSite withPhone={false} />
+              </div>
+            </BrowserFrame>
+          </figure>
         </div>
       </Section>
     </div>
