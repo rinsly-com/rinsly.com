@@ -16,6 +16,9 @@ import type { PageDoc } from './pages'
  * replays up() and reads any conflict as "not migrated". Here a published je page with one swapped
  * sentence edited by hand would then let down() write the u text back into a newer draft.
  *
+ * The hook is set on every je plan that has swaps: the three NL pages (je-redo, plus the prize
+ * and buy-out swaps) and the EN landing and terms (prize swap; terms also the buy-out swap).
+ *
  * So judge per swap, from what is still on the published page:
  * - the u text (`from`) is still there: this swap is not migrated;
  * - otherwise the je text (`to`) is there, or neither text is there (the sentence was edited by
@@ -23,7 +26,7 @@ import type { PageDoc } from './pages'
  * The published page holds the migrated text when no swap still has its u text AND at least one
  * swap's je text is still there. A page with neither (every swapped sentence removed by hand, or an
  * empty page) counts as not migrated, so down() reverts (Security Low on a50bb1f). A page without
- * swaps (EN) uses the default check.
+ * swaps (only EN privacy) uses the default check.
  */
 export function jePublishedHoldsMigrated(published: PageDoc, swaps: readonly Swap[]): boolean {
   if (swaps.length === 0) return false

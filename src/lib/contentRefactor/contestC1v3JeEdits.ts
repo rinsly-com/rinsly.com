@@ -15,7 +15,8 @@
  * (/home/box/Rinsly/marketing/contest-woerden/C1-v3-prize-final-builder.md, B1-B8; Lawyer GO 22:11).
  * The last swap of the terms, in NL and in EN, also replaces the buy-out sentence (B9, B10).
  * The landing uses the standard variant, the terms the AV variant ("(zie Deelnemerskorting)" /
- * "(see Participant discount)"). EN now changes too (only this prize swap). The find text is the
+ * "(see Participant discount)"). EN changes too: the landing EN has the prize swap, the terms EN
+ * the prize swap and the buy-out swap. EN privacy has no swaps. The find text is the
  * text as it stands in the c1_v3 output, with the placeholder instead of the date in Lawyer's file.
  * The prize swap ends with "Jaar 2 en 3" / "In years 2 and 3", which the je swaps that follow it in
  * the same sentence leave as they are, so the order of the swaps does not matter.

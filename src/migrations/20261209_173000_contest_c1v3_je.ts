@@ -8,7 +8,8 @@ import { runContestC1v3Je } from '../lib/contentRefactor/contestC1v3Je'
  * C1-v3-je-redo.md and Lawyer's GO of 17:33. Runs after 20261209_150000_contest_c1_v3 and starts
  * from the text that migration writes. Writes new drafts of prijsvraag,
  * prijsvraag-actievoorwaarden and prijsvraag-privacy (NL je-redo, plus the prize-sentence change
- * in NL and EN, Yaron 9 Dec 2026 21:58) with the guarded
+ * in NL and EN, plus the buy-out-sentence change in the NL and EN terms, Yaron 9 Dec 2026 21:58)
+ * with the guarded
  * swaps in src/lib/contentRefactor/contestC1v3Je.ts. A page that was edited since is skipped and
  * logged, never overwritten. Never publishes. down() skips a page whose published version
  * already holds the migrated text.

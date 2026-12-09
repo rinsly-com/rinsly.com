@@ -441,7 +441,7 @@ describe('migration 20261209_173000_contest_c1v3_je (fake Payload)', () => {
     }
   })
 
-  it('EN prize swap: down() reverts the EN landing and terms drafts when published is the c1_v3 (euro) text, and skips them when published holds the new prize sentence', async () => {
+  it('EN prize and buy-out swaps: down() reverts the EN landing and terms drafts when published is the c1_v3 (euro) text, and skips them when published holds the new prize sentence', async () => {
     const enPages: JeSlug[] = ['prijsvraag', 'prijsvraag-actievoorwaarden']
     // published = c1_v3 (euro value) -> down reverts the EN drafts
     {
