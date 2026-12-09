@@ -88,7 +88,7 @@ describe('contest C1 v3 je-redo edits on the c1_v3 pages', () => {
     }
   })
 
-  it('EN: only the landing and the terms change (prize sentence; terms also the buy-out sentence); privacy EN is untouched', () => {
+  it('EN: only the landing and the terms change (prize sentence; terms also the buy-out paragraph and the signing segment); privacy EN is untouched', () => {
     for (const slug of SLUGS) {
       const start = c1v3Doc(slug, 'en')
       const { out, log } = run(slug, 'en', start)
@@ -97,7 +97,7 @@ describe('contest C1 v3 je-redo edits on the c1_v3 pages', () => {
         expect(log.applied).toEqual([])
         expect(sameValue(out, start)).toBe(true)
       } else {
-        const swaps = slug === 'prijsvraag' ? 1 : 2
+        const swaps = slug === 'prijsvraag' ? 1 : 3
         expect(log.applied.length, slug).toBe(swaps)
         expect(CONTEST_C1V3_JE_SWAPS[slug].en.length, slug).toBe(swaps)
       }
@@ -229,21 +229,45 @@ describe('prize sentence without the euro value (Yaron 9 Dec 2026 21:58, Lawyer 
   })
 })
 
-describe('buy-out sentence in the terms (Marketeer builder block B9/B10, Lawyer buy-out wording)', () => {
-  // Full old and new paragraphs, copied character for character from
-  // C1-v3-prize-final-builder.md section 3. To change them later, edit these four constants and the
-  // matching swap in contestC1v3JeEdits.ts (last swap of prijsvraag-actievoorwaarden nl/en).
-  const B9_OLD = "Zegt een winnaar tijdens de 36 maanden op, dan geldt artikel 9 lid 2: tussentijdse opzegging is mogelijk via een afkoop, of de winnaar betaalt de resterende maanden van de minimumlooptijd en behoudt de website. Het gratis eerste contractjaar telt bij die berekening niet als te betalen maanden mee. De afkoop volgt de standaardregeling voor elke klant; hoe de afkoop wordt berekend, staat in het voorstel van de winnaar."
-  const B9_NEW = "Zegt een winnaar tijdens de 36 maanden op, dan geldt artikel 9 lid 2: tussentijdse opzegging is mogelijk via een afkoop, of de winnaar betaalt de resterende maanden van de minimumlooptijd en behoudt de website. Het gratis eerste contractjaar telt bij die berekening niet als te betalen maanden mee. De afkoop volgt de standaardregeling voor elke klant met gratis bouw: de winnaar betaalt de abonnementsvergoeding voor elke resterende maand van de minimumlooptijd na het gratis eerste contractjaar (maand 13 tot en met 36). De berekening staat in het voorstel van de winnaar."
-  const B10_OLD = "If a winner cancels during the 36 months, article 9 paragraph 2 applies: early cancellation is possible through a buy-out, or the winner pays the remaining months of the minimum term and keeps the website. For that calculation, the free first contract year does not count as months to be paid. The buy-out follows the standard arrangement for every client; how the buy-out is calculated is set out in the winner’s proposal."
-  const B10_NEW = "If a winner cancels during the 36 months, article 9 paragraph 2 applies: early cancellation is possible through a buy-out, or the winner pays the remaining months of the minimum term and keeps the website. For that calculation, the free first contract year does not count as months to be paid. The buy-out follows the standard arrangement for every client with a free build: the winner pays the subscription fee for each remaining month of the minimum term after the free first contract year (months 13 to 36). The calculation is set out in the winner’s proposal."
-  const cases = [
-    ['nl', B9_OLD, B9_NEW],
-    ['en', B10_OLD, B10_NEW],
+describe('buy-out paragraph and signing segment in the terms (Lawyer follow-up B11-B14, /workspace/legal/contest-woerden/v3-2026-12-09/builder-followup-strings-2026-12-09.md)', () => {
+  // Copied character for character from builder-followup-strings-2026-12-09.md (B11-B14).
+  // OLD = the text in the c1_v3 output, which is the `from` of the je swap; NEW = the end state.
+  // The buy-out swap keeps the c1_v3 `from` and its `to` is now B13/B14 (it replaces B9/B10), so
+  // down() still restores c1_v3 in one step. The signing swap is new and is the last swap of the
+  // terms lists. To change a string later (for example the "31 mei 2027" deadline elsewhere), edit
+  // the constant here, the matching swap in contestC1v3JeEdits.ts and the seed line.
+  const BUYOUT_NL_OLD = "Zegt een winnaar tijdens de 36 maanden op, dan geldt artikel 9 lid 2: tussentijdse opzegging is mogelijk via een afkoop, of de winnaar betaalt de resterende maanden van de minimumlooptijd en behoudt de website. Het gratis eerste contractjaar telt bij die berekening niet als te betalen maanden mee. De afkoop volgt de standaardregeling voor elke klant; hoe de afkoop wordt berekend, staat in het voorstel van de winnaar."
+  const BUYOUT_NL_NEW = "Zegt een winnaar tijdens de 36 maanden op, dan betaalt de winnaar de afkoop die in het voorstel van de winnaar staat. Die afkoop is voor elke winnaar gelijk en volgt de regeling voor elke klant met gratis bouw: de winnaar betaalt de abonnementsvergoeding van Care voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden), voor de maanden 13 tot en met 36. Het gratis eerste contractjaar telt niet als te betalen maanden mee. De winnaar behoudt de website."
+  const BUYOUT_EN_OLD = "If a winner cancels during the 36 months, article 9 paragraph 2 applies: early cancellation is possible through a buy-out, or the winner pays the remaining months of the minimum term and keeps the website. For that calculation, the free first contract year does not count as months to be paid. The buy-out follows the standard arrangement for every client; how the buy-out is calculated is set out in the winner’s proposal."
+  const BUYOUT_EN_NEW = "If a winner cancels during the 36 months, the winner pays the buy-out set out in the winner’s proposal. That buy-out is the same for every winner and follows the arrangement for every client with a free build: the winner pays the Care subscription fee for each remaining month of the minimum term (article 9 paragraph 2 of the general terms), for months 13 to 36. The free first contract year does not count as months to be paid. The winner keeps the website."
+  // B9/B10 (the earlier buy-out text, superseded by B13/B14): must not be left anywhere.
+  const B9 = "Zegt een winnaar tijdens de 36 maanden op, dan geldt artikel 9 lid 2: tussentijdse opzegging is mogelijk via een afkoop, of de winnaar betaalt de resterende maanden van de minimumlooptijd en behoudt de website. Het gratis eerste contractjaar telt bij die berekening niet als te betalen maanden mee. De afkoop volgt de standaardregeling voor elke klant met gratis bouw: de winnaar betaalt de abonnementsvergoeding voor elke resterende maand van de minimumlooptijd na het gratis eerste contractjaar (maand 13 tot en met 36). De berekening staat in het voorstel van de winnaar."
+  const B10 = "If a winner cancels during the 36 months, article 9 paragraph 2 applies: early cancellation is possible through a buy-out, or the winner pays the remaining months of the minimum term and keeps the website. For that calculation, the free first contract year does not count as months to be paid. The buy-out follows the standard arrangement for every client with a free build: the winner pays the subscription fee for each remaining month of the minimum term after the free first contract year (months 13 to 36). The calculation is set out in the winner’s proposal."
+  const SIGN_NL_OLD = "Rinsly legt de 36 maanden en het gratis eerste contractjaar vast in het voorstel. Zonder die overeenkomst is er geen prijs."
+  const SIGN_NL_NEW = "Rinsly legt de 36 maanden, het gratis eerste contractjaar en de afkoop bij tussentijdse beëindiging vast in het voorstel. De overeenkomst is gesloten zodra de schriftelijke aanvaarding van het voorstel bij Rinsly binnen is. De winnaar sluit de overeenkomst uiterlijk drie maanden nadat wij de winnaar over de uitslag hebben geïnformeerd; daarna vervalt de prijs. Zonder die overeenkomst is er geen prijs."
+  const SIGN_EN_OLD = "Rinsly records the 36 months and the free first contract year in the proposal. Without that agreement there is no prize."
+  const SIGN_EN_NEW = "Rinsly records the 36 months, the free first contract year and the buy-out on early termination in the proposal. The agreement is concluded once Rinsly has received the written acceptance of the proposal. The winner concludes the agreement no later than three months after we inform the winner of the result; after that the prize lapses. Without that agreement there is no prize."
+  const buyout = [
+    ['nl', BUYOUT_NL_OLD, BUYOUT_NL_NEW, B9],
+    ['en', BUYOUT_EN_OLD, BUYOUT_EN_NEW, B10],
+  ] as const
+  const signing = [
+    ['nl', SIGN_NL_OLD, SIGN_NL_NEW],
+    ['en', SIGN_EN_OLD, SIGN_EN_NEW],
   ] as const
 
-  it('the je swaps hold exactly the B9/B10 old and new text, as the last swap of the terms', () => {
-    for (const [l, old, neu] of cases) {
+  it('the je swaps hold exactly the c1_v3 buy-out old text and the B13/B14 new text', () => {
+    for (const [l, old, neu] of buyout) {
+      const swaps = CONTEST_C1V3_JE_SWAPS['prijsvraag-actievoorwaarden'][l]
+      const found = swaps.filter((x) => x.from === old)
+      expect(found.length, l).toBe(1)
+      expect(found[0].to, l).toBe(neu)
+      expect(found[0].count, l).toBe(1)
+    }
+  })
+
+  it('the je swaps hold exactly the B11/B12 signing segment, as the last swap of the terms', () => {
+    for (const [l, old, neu] of signing) {
       const swaps = CONTEST_C1V3_JE_SWAPS['prijsvraag-actievoorwaarden'][l]
       const last = swaps[swaps.length - 1]
       expect(last.from, l).toBe(old)
@@ -252,8 +276,22 @@ describe('buy-out sentence in the terms (Marketeer builder block B9/B10, Lawyer 
     }
   })
 
-  it('the je end state of the terms and the seed have the new buy-out sentence and not the old one', () => {
-    for (const [l, old, neu] of cases) {
+  it('the je end state of the terms and the seed have B11-B14 exactly, and not the old text or B9/B10', () => {
+    for (const [l, old, neu, superseded] of buyout) {
+      const start = c1v3Doc('prijsvraag-actievoorwaarden', l)
+      expect(strings(start).join('\n').includes(old), l).toBe(true)
+      const { out, log } = run('prijsvraag-actievoorwaarden', l, start)
+      expect(log.conflicts, l).toEqual([])
+      const text = strings(out).join('\n')
+      expect(text.includes(neu), l).toBe(true)
+      expect(text.includes(old), l).toBe(false)
+      expect(text.includes(superseded), l).toBe(false)
+      const seed = strings(CONTEST_SEED_COPY.terms[l]).join('\n')
+      expect(seed.includes(neu), l).toBe(true)
+      expect(seed.includes(old), l).toBe(false)
+      expect(seed.includes(superseded), l).toBe(false)
+    }
+    for (const [l, old, neu] of signing) {
       const start = c1v3Doc('prijsvraag-actievoorwaarden', l)
       expect(strings(start).join('\n').includes(old), l).toBe(true)
       const { out, log } = run('prijsvraag-actievoorwaarden', l, start)
@@ -264,6 +302,16 @@ describe('buy-out sentence in the terms (Marketeer builder block B9/B10, Lawyer 
       const seed = strings(CONTEST_SEED_COPY.terms[l]).join('\n')
       expect(seed.includes(neu), l).toBe(true)
       expect(seed.includes(old), l).toBe(false)
+    }
+  })
+
+  it('down() restores the c1_v3 terms exactly, including the old buy-out and signing text, in NL and EN', () => {
+    for (const l of LOCALES) {
+      const start = c1v3Doc('prijsvraag-actievoorwaarden', l)
+      const up = run('prijsvraag-actievoorwaarden', l, start).out
+      const down = run('prijsvraag-actievoorwaarden', l, up, 'down')
+      expect(down.log.conflicts, l).toEqual([])
+      expect(sameValue(down.out, start), l).toBe(true)
     }
   })
 })

@@ -17,7 +17,8 @@ import type { PageDoc } from './pages'
  * sentence edited by hand would then let down() write the u text back into a newer draft.
  *
  * The hook is set on every je plan that has swaps: the three NL pages (je-redo, plus the prize
- * and buy-out swaps) and the EN landing and terms (prize swap; terms also the buy-out swap).
+ * and buy-out swaps) and the EN landing and terms (prize swap; terms also the buy-out and signing
+ * swaps).
  *
  * So judge per swap, from what is still on the published page:
  * - the u text (`from`) is still there: this swap is not migrated;

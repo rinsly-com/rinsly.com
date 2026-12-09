@@ -13,7 +13,10 @@
  * the landing and of the terms, in NL and in EN, replaces the euro prize value and the
  * publication-date placeholder with the final text in Marketeer's builder block
  * (/home/box/Rinsly/marketing/contest-woerden/C1-v3-prize-final-builder.md, B1-B8; Lawyer GO 22:11).
- * The last swap of the terms, in NL and in EN, also replaces the buy-out sentence (B9, B10).
+ * The terms, in NL and in EN, also replace the buy-out paragraph (Lawyer follow-up B13/B14, which
+ * supersedes B9/B10: the swap keeps the c1_v3 `from` and its `to` is the B13/B14 text).
+ * The last swap of the terms, in NL and in EN, replaces the signing segment in the prize section
+ * (Lawyer follow-up B11/B12).
  * The landing uses the standard variant, the terms the AV variant ("(zie Deelnemerskorting)" /
  * "(see Participant discount)"). EN changes too: the landing EN has the prize swap, the terms EN
  * the prize swap and the buy-out swap. EN privacy has no swaps. The find text is the
@@ -416,7 +419,12 @@ export const CONTEST_C1V3_JE_SWAPS: Record<JeSlug, Record<'nl' | 'en', readonly 
       },
       {
         "from": "Zegt een winnaar tijdens de 36 maanden op, dan geldt artikel 9 lid 2: tussentijdse opzegging is mogelijk via een afkoop, of de winnaar betaalt de resterende maanden van de minimumlooptijd en behoudt de website. Het gratis eerste contractjaar telt bij die berekening niet als te betalen maanden mee. De afkoop volgt de standaardregeling voor elke klant; hoe de afkoop wordt berekend, staat in het voorstel van de winnaar.",
-        "to": "Zegt een winnaar tijdens de 36 maanden op, dan geldt artikel 9 lid 2: tussentijdse opzegging is mogelijk via een afkoop, of de winnaar betaalt de resterende maanden van de minimumlooptijd en behoudt de website. Het gratis eerste contractjaar telt bij die berekening niet als te betalen maanden mee. De afkoop volgt de standaardregeling voor elke klant met gratis bouw: de winnaar betaalt de abonnementsvergoeding voor elke resterende maand van de minimumlooptijd na het gratis eerste contractjaar (maand 13 tot en met 36). De berekening staat in het voorstel van de winnaar.",
+        "to": "Zegt een winnaar tijdens de 36 maanden op, dan betaalt de winnaar de afkoop die in het voorstel van de winnaar staat. Die afkoop is voor elke winnaar gelijk en volgt de regeling voor elke klant met gratis bouw: de winnaar betaalt de abonnementsvergoeding van Care voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden), voor de maanden 13 tot en met 36. Het gratis eerste contractjaar telt niet als te betalen maanden mee. De winnaar behoudt de website.",
+        "count": 1
+      },
+      {
+        "from": "Rinsly legt de 36 maanden en het gratis eerste contractjaar vast in het voorstel. Zonder die overeenkomst is er geen prijs.",
+        "to": "Rinsly legt de 36 maanden, het gratis eerste contractjaar en de afkoop bij tussentijdse beëindiging vast in het voorstel. De overeenkomst is gesloten zodra de schriftelijke aanvaarding van het voorstel bij Rinsly binnen is. De winnaar sluit de overeenkomst uiterlijk drie maanden nadat wij de winnaar over de uitslag hebben geïnformeerd; daarna vervalt de prijs. Zonder die overeenkomst is er geen prijs.",
         "count": 1
       }
     ],
@@ -428,7 +436,12 @@ export const CONTEST_C1V3_JE_SWAPS: Record<JeSlug, Record<'nl' | 'en', readonly 
       },
       {
         "from": "If a winner cancels during the 36 months, article 9 paragraph 2 applies: early cancellation is possible through a buy-out, or the winner pays the remaining months of the minimum term and keeps the website. For that calculation, the free first contract year does not count as months to be paid. The buy-out follows the standard arrangement for every client; how the buy-out is calculated is set out in the winner’s proposal.",
-        "to": "If a winner cancels during the 36 months, article 9 paragraph 2 applies: early cancellation is possible through a buy-out, or the winner pays the remaining months of the minimum term and keeps the website. For that calculation, the free first contract year does not count as months to be paid. The buy-out follows the standard arrangement for every client with a free build: the winner pays the subscription fee for each remaining month of the minimum term after the free first contract year (months 13 to 36). The calculation is set out in the winner’s proposal.",
+        "to": "If a winner cancels during the 36 months, the winner pays the buy-out set out in the winner’s proposal. That buy-out is the same for every winner and follows the arrangement for every client with a free build: the winner pays the Care subscription fee for each remaining month of the minimum term (article 9 paragraph 2 of the general terms), for months 13 to 36. The free first contract year does not count as months to be paid. The winner keeps the website.",
+        "count": 1
+      },
+      {
+        "from": "Rinsly records the 36 months and the free first contract year in the proposal. Without that agreement there is no prize.",
+        "to": "Rinsly records the 36 months, the free first contract year and the buy-out on early termination in the proposal. The agreement is concluded once Rinsly has received the written acceptance of the proposal. The winner concludes the agreement no later than three months after we inform the winner of the result; after that the prize lapses. Without that agreement there is no prize.",
         "count": 1
       }
     ]
