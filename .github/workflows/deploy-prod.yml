@@ -79,6 +79,10 @@ jobs:
           PAYLOAD_API_URL: https://accp.rinsly.com
           DISPATCH_NAMESPACE: rinsly-fleet
           NEXT_PUBLIC_TURNSTILE_SITEKEY: ${{ secrets.NEXT_PUBLIC_TURNSTILE_SITEKEY }}
+          # The public static site never mounts the editor (aiEditor is false and there is
+          # no runtime). false drops the overlay loader from the graph (site-core 0.41.3),
+          # so the ~526 KB editor chunk is not emitted. build:static sets it too.
+          NEXT_PUBLIC_RINSLY_EDITOR_CHUNK: 'false'
           # Unset / empty keeps /cases out of the static export (default off).
           # Re-enable with the repo Actions variable of the same name, together
           # with the accp Worker var — see docs/cases-page.md.

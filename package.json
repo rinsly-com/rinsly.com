@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "pnpm run generate:types:cloudflare && cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
-    "build:static": "pnpm run generate:types:cloudflare && node scripts/build-static.mjs",
+    "build:static": "pnpm run generate:types:cloudflare && cross-env NEXT_PUBLIC_RINSLY_EDITOR_CHUNK=false node scripts/build-static.mjs",
     "deploy": "pnpm run deploy:database && pnpm run deploy:app",
     "deploy:app": "opennextjs-cloudflare build ${CLOUDFLARE_ENV:+--env=$CLOUDFLARE_ENV} && opennextjs-cloudflare deploy ${CLOUDFLARE_ENV:+--env=$CLOUDFLARE_ENV}",
     "deploy:static": "pnpm run build:static && node scripts/deploy-static.mjs",
@@ -47,7 +47,7 @@
     "@payloadcms/storage-r2": "3.90.2",
     "@payloadcms/translations": "3.90.2",
     "@payloadcms/ui": "3.90.2",
-    "@rinsly-com/site-core": "0.41.1",
+    "@rinsly-com/site-core": "0.41.3",
     "@rinsly-com/ui": "0.3.3",
     "@tabler/icons-react": "^3.55.0",
     "cross-env": "^7.0.3",
