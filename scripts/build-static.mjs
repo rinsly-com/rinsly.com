@@ -12,6 +12,7 @@ import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync 
 import path from 'node:path'
 import { z } from 'zod'
 
+import { assertNoEditorStaticOutput } from './editorStaticGuard.mjs'
 import { staticContentSecurityPolicy } from './staticCsp.mjs'
 import {
   assertNoContestStaticOutput,
@@ -278,5 +279,6 @@ writeFileSync(
 )
 
 assertNoContestStaticOutput(path.join(root, 'out'))
+assertNoEditorStaticOutput(path.join(root, 'out'))
 
 console.log('\n✔ Static site built to ./out')
