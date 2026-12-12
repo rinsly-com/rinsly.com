@@ -126,7 +126,7 @@ describe('migration 20261212_190000_pricelist_v2_redraft (fake Payload)', () => 
     await expect(down({} as never)).resolves.toBeUndefined()
   })
 
-  it('is registered last, after the 9 Dec migrations, with the current schema snapshot', () => {
+  it('is registered directly after the 9 Dec c1v3_je migration, with the current schema snapshot', () => {
     const index = readFileSync('src/migrations/index.ts', 'utf8')
     const names = [...index.matchAll(/name: '([^']+)'/g)].map((m) => m[1])
     expect(names.indexOf('20261212_190000_pricelist_v2_redraft')).toBe(
