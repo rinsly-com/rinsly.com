@@ -40,6 +40,10 @@ describe('slugsForSitemap', () => {
         'voorwaarden',
         'cases',
         'website-laten-maken-woerden',
+        'website-voor-cultuur',
+        'website-voor-praktijken',
+        'website-voor-kantoren',
+        'voor-ontwerpstudios',
         'prijsvraag',
         'prijsvraag-actievoorwaarden',
         'prijsvraag-privacy',
@@ -149,7 +153,16 @@ describe('contestSitemapPaths', () => {
   })
 
   it('keeps CMS contest slugs in the permanent exclude set, not the placeholder set', () => {
-    expect(PLACEHOLDER_NOINDEX_SLUGS).toEqual(new Set(['cases', 'website-laten-maken-woerden']))
+    expect(PLACEHOLDER_NOINDEX_SLUGS).toEqual(
+      new Set([
+        'cases',
+        'website-laten-maken-woerden',
+        'website-voor-cultuur',
+        'website-voor-praktijken',
+        'website-voor-kantoren',
+        'voor-ontwerpstudios',
+      ]),
+    )
     for (const slug of CONTEST_WOERDEN_SLUGS) {
       expect(SITEMAP_EXCLUDED_SLUGS.has(slug)).toBe(true)
       expect(PLACEHOLDER_NOINDEX_SLUGS.has(slug)).toBe(false)
