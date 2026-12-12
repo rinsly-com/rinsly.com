@@ -12,9 +12,20 @@ export function localDevSkipsTotp(nodeEnv: string | undefined = process.env.NODE
   return nodeEnv !== 'production'
 }
 
+/**
+ * Set only by `pnpm generate:importmap` (scripts/generate-importmap-accp.mjs).
+ * Outside production TOTP is off, so a plain `payload generate:importmap`
+ * writes an importMap without the TOTP admin components and the accp login
+ * renders blank. The flag can only turn the TOTP admin UI on, never off, and
+ * must never be set on a deployed Worker.
+ */
+export const IMPORTMAP_TOTP_ENV = 'RINSLY_IMPORTMAP_TOTP'
+
 export function totpOptionForEnv(
   nodeEnv: string | undefined = process.env.NODE_ENV,
+  importMapTotp: string | undefined = process.env[IMPORTMAP_TOTP_ENV],
 ): false | { require: 'admin' } {
+  if (importMapTotp === 'admin') return { require: 'admin' }
   return localDevSkipsTotp(nodeEnv) ? false : { require: 'admin' }
 }
 
