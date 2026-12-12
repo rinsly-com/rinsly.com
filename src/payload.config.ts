@@ -33,6 +33,7 @@ import { applyContestPreviewUrls } from './lib/contestPreview'
 import { withMarketingOptoutsSchema } from './lib/marketingOptoutsSchema'
 import { readServerEnv } from './lib/env'
 import { skipTotpInLocalDev, totpOptionForEnv } from './lib/localDevTotp'
+import { disableImportMapAutoGenerate } from './lib/importMapAutoGenerate'
 import { stripLocalOrigins } from './lib/productionCors'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -146,6 +147,7 @@ export default buildSiteConfig({
   totp: totpOptionForEnv(),
 })
   .then((config) => skipTotpInLocalDev(config))
+  .then(disableImportMapAutoGenerate)
   .then(applyCasesPageReadAccess)
   .then(applyContestPreviewUrls)
   .then(withMarketingOptoutsSchema)
