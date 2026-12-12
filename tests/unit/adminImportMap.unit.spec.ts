@@ -61,4 +61,44 @@ describe('admin importMap covers the production (accp) admin components', () => 
     const missing = referenced.filter((componentPath) => !keys.has(componentPath))
     expect(missing, 'missing from src/app/(payload)/admin/importMap.js; run pnpm generate:importmap').toEqual([])
   })
+
+  it('binds every importMap key to the exact named export from the module the key names', () => {
+    const source = readFileSync(importMapPath, 'utf8')
+    expect(importMapKeys(source).size).toBeGreaterThan(0)
+    expect(importMapBindingMismatches(source)).toEqual([])
+  })
 })
+
+/**
+ * For every importMap entry: the key's `#Export` must be the named export that
+ * the bound identifier imports, from the module the key's path names.
+ */
+function importMapBindingMismatches(source: string): string[] {
+  const imports = new Map<string, { name: string; from: string }>()
+  for (const m of source.matchAll(/^import\s+\{([^}]+)\}\s+from\s+'([^']+)'/gm)) {
+    const specifiers = m[1].split(/\s+as\s+/).map((part) => part.trim())
+    const name = specifiers[0] ?? ''
+    const local = specifiers.length > 1 ? specifiers[1] : name
+    imports.set(local, { name, from: m[2] })
+  }
+  const problems: string[] = []
+  for (const m of source.matchAll(/^\s*"([^"]+)"\s*:\s*([A-Za-z0-9_$]+)\s*,?\s*$/gm)) {
+    const key = m[1]
+    const bound = m[2]
+    const hash = key.lastIndexOf('#')
+    const modulePath = key.slice(0, hash)
+    const exportName = key.slice(hash + 1)
+    const imp = imports.get(bound)
+    if (!imp) {
+      problems.push(`${key}: ${bound} is not imported`)
+      continue
+    }
+    if (imp.name !== exportName) problems.push(`${key}: bound to export ${imp.name}`)
+    const from = imp.from.replace(/\.(js|jsx|ts|tsx)$/, '')
+    const moduleOk = modulePath.startsWith('/')
+      ? from.startsWith('.') && from.endsWith(modulePath)
+      : from === modulePath
+    if (!moduleOk) problems.push(`${key}: imported from ${imp.from}`)
+  }
+  return problems
+}

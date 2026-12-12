@@ -14,9 +14,10 @@ export function localDevSkipsTotp(nodeEnv: string | undefined = process.env.NODE
 
 /**
  * Set only by `pnpm generate:importmap` (scripts/generate-importmap-accp.mjs).
- * Outside production TOTP is off, so a plain `payload generate:importmap`
- * writes an importMap without the TOTP admin components and the accp login
- * renders blank. The flag can only turn the TOTP admin UI on, never off, and
+ * Outside production TOTP is off, so generating the importMap without this
+ * flag writes one without the TOTP admin components and the accp login
+ * renders blank. Dev servers no longer regenerate the file on their own
+ * (`admin.importMap.autoGenerate: false`, see lib/importMapAutoGenerate.ts). The flag can only turn the TOTP admin UI on, never off, and
  * must never be set on a deployed Worker.
  */
 export const IMPORTMAP_TOTP_ENV = 'RINSLY_IMPORTMAP_TOTP'
