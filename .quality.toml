@@ -1,0 +1,43 @@
+# .quality.toml  (rinsly-com/rinsly.com)
+version = 1
+name    = "rinsly.com"
+profile = "next-opennext-payload"      # picks entrypoint conventions (section 4.3)
+branches = ["develop", "main"]         # push to these builds a tree; others ignored
+tsconfig = ["tsconfig.json"]           # more for monorepos: Core lists each package
+clustering = "ai"                      # "ai" | "seed-only" (no model call for this repo, section 5.3)
+
+[scan]
+include = ["src/**", "tests/**", "scripts/**", ".github/workflows/**",
+           "*.config.*", "wrangler*.jsonc", "package.json"]
+exclude = ["src/payload-types.ts",              # generated (62 KB), noise
+           "src/migrations/*.json", "public/**", "**/*.snap"]   # .gitignore is ALWAYS honoured too
+max_file_kb = 400                      # source files above this are listed but not parsed
+# Manifests are always read regardless of include/max_file_kb: package.json, pnpm-workspace.yaml,
+# pnpm-lock.yaml / package-lock.json (exact versions), tsconfig*.json,
+# src/app/(payload)/admin/importMap.js (resolves Payload component paths).
+
+[[link]]                               # cross-repo resolution, one block per package (milestone 7)
+package = "@rinsly-com/site-core"
+repo    = "rinsly-com/Core"
+path    = "packages/site-core"
+tag     = "@rinsly-com/site-core@{version}"   # version = exact resolved version from the lockfile
+
+[[link]]
+package = "@rinsly-com/ui"
+repo    = "rinsly-com/Core"
+path    = "packages/ui"
+tag     = "@rinsly-com/ui@{version}"
+
+[parts]                                # hints for the clustering step, never required
+areas = [
+  { name = "rendering",  match = ["src/app/(frontend)/**", "src/components/**", "src/blocks/**", "src/blockRenderers.tsx"] },
+  { name = "cms",        match = ["src/collections/**", "src/payload.config.ts", "src/app/(payload)/**"] },
+  { name = "migrations", match = ["src/migrations/**"], tag = "migration" },
+  { name = "deploy",     match = [".github/workflows/**", "wrangler*.jsonc", "open-next.config.ts"], tag = "deploy" },
+  { name = "email",      match = ["src/email/**"] },
+  { name = "endpoints",  match = ["src/endpoints/**"] },
+]
+
+[review]                               # used by later modules, stored but unused in parts-tree
+owner       = "builder"
+max_context_tokens = 6000
