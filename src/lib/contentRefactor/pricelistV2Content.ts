@@ -39,7 +39,7 @@ import {
 const plansId = (l: Locale) => `v5-20261127-${l}-prijzen-plans`
 const planId = (l: Locale, n: number) => `v5-20261127-${l}-prijzen-plan-${n}`
 const featureId = (l: Locale, n: number, f: number) => `${planId(l, n)}-f${f}`
-const FAQ_BLOCK: Record<Locale, string> = {
+export const FAQ_BLOCK: Record<Locale, string> = {
   nl: '6b087164bb5dd40a0f68b089',
   en: '6b087167bb5dd40a0f68b0b4',
 }
@@ -47,7 +47,7 @@ const FAQ_SUPPORT: Record<Locale, string> = {
   nl: '6b087164bb5dd40a0f68b088',
   en: '6b087167bb5dd40a0f68b0b3',
 }
-const FAQ_CHANGES: Record<Locale, string> = {
+export const FAQ_CHANGES: Record<Locale, string> = {
   nl: '6b087164bb5dd40a0f68b086',
   en: '6b087167bb5dd40a0f68b0b1',
 }
