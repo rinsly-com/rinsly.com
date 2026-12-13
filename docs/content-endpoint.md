@@ -95,6 +95,25 @@ Eyebrows (BD-31, Marketeer's accp review of 9 Dec 2026; an eyebrow must not repe
 | `layout.<heroId>.eyebrow`           | `/prijzen` hero eyebrow    | That one `productHero`, per locale |
 | `layout.<contactId>.header.eyebrow` | `/over` data block eyebrow | That one block, per locale         |
 
+Niche landing pages (Yaron's OK, 12 Dec 2026; migration `20261213_001000_niche_landing_pages`).
+The migration creates `/website-voor-cultuur`, `/website-voor-praktijken`, `/website-voor-kantoren`
+and `/voor-ontwerpstudios` (NL and EN, proposed slugs) as **drafts** with `meta.noindex`, with the
+full copy from Marketeer's `copy-niche-*.md` (FAQ answers are rich text, so the endpoint could not
+write them). The published pages API cannot show a draft, so the migration writes fixed row ids
+(`v1-20261212-<locale>-<page>-<part>`, page = `cultuur` / `praktijken` / `kantoren` /
+`ontwerpstudios`) and the generator pins them from `NICHE_PAGES` without reading the API. The
+endpoint refuses writes to a page whose current state is a draft (`conflict`), so these pins work
+once Yaron has published a page. 24 paths per page and locale, 192 in all:
+
+| Path                                                            | Meaning                 | Scope                                   |
+| --------------------------------------------------------------- | ----------------------- | --------------------------------------- |
+| `layout.<heroId>.header.eyebrow` / `.title` / `.intro`          | Hero eyebrow, H1, intro | That one hero, per page and locale      |
+| `layout.<heroId>.buttons.<btnId>.label`                         | Hero button labels (2)  | Labels only; link targets stay refused  |
+| `layout.<servicesId>.cards.<cardId>.title` / `.description`     | Benefit cards (5)       | Each card, per page and locale          |
+| `layout.<noteId>.text`                                          | Footnote ¹              | That one note, per page and locale      |
+| `layout.<faqId>.items.<itemId>.title`                           | FAQ questions (4)       | Answers (`body`) are rich text: refused |
+| `layout.<ctaId>.eyebrow` / `.title` / `.text` / `.button.label` | Closing CTA             | That one CTA, per page and locale       |
+
 Footer global (`kind: global`, slug `footer`). The endpoint and site-core already support
 globals: the allowlist has a `globals` map, and the footer is an unversioned global that is
 written in place with a pending audit row before the write (no draft or version step). Only these

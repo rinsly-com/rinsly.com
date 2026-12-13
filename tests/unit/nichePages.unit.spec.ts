@@ -1,0 +1,369 @@
+// @vitest-environment node
+/* eslint-disable @typescript-eslint/no-non-null-assertion, @typescript-eslint/no-unsafe-member-access, @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return, @typescript-eslint/no-base-to-string, @typescript-eslint/no-unnecessary-condition -- test file */
+// The four niche landing pages: migration 20261213_001000_niche_landing_pages creates them as
+// drafts with fixed row ids, and scripts/content-allowlist-ids.mjs pins their plain-text leaves
+// from the same id scheme (the published pages API cannot show a draft).
+import { readFileSync } from 'node:fs'
+import type { Payload } from 'payload'
+import { describe, expect, it, vi } from 'vitest'
+
+import { contentAllowlist } from '@/contentAllowlist'
+import { type Json, plainText } from '../../src/lib/contentRefactor/edit'
+import {
+  NICHE_LOCALES,
+  NICHE_PAGES,
+  buildNichePage,
+  nicheId,
+  nicheLinkSlugs,
+  runNichePages,
+} from '../../src/lib/contentRefactor/nichePages'
+import type { Locale } from '../../src/lib/contentRefactor/pages'
+import { PLACEHOLDER_NOINDEX_SLUGS, slugsForSitemapFromPages } from '../../src/lib/sitemapSlugs'
+import { down } from '../../src/migrations/20261213_001000_niche_landing_pages'
+import {
+  NICHE_PAGES as GEN_PAGES,
+  NICHE_SHAPE,
+  collectNichePins,
+  nicheRowId,
+} from '../../scripts/content-allowlist-ids.mjs'
+
+type Any = Record<string, any>
+const ID_RE = /^(?=.{1,64}$)v\d+-\d{8}-(?:nl|en)(?:-[a-z0-9]+)+$/
+
+/** Every string leaf of a value with its dotted path, row ids instead of indexes. */
+function leaves(value: unknown, path: string[] = [], out = new Map<string, string>()) {
+  if (Array.isArray(value)) {
+    for (const item of value) leaves(item, [...path, String((item as Any).id)], out)
+  } else if (value && typeof value === 'object') {
+    for (const [key, item] of Object.entries(value)) {
+      if (key === 'id') continue
+      leaves(item, [...path, key], out)
+    }
+  } else if (typeof value === 'string') {
+    out.set(path.join('.'), value)
+  }
+  return out
+}
+
+/** Plain-text leaves a marketer edits: no structure keys, no links, no rich text. */
+const STRUCTURE = new Set(['blockType', 'variant', 'type', 'url', 'page', 'anchor'])
+function textLeaves(layout: Json[]) {
+  const out = new Map<string, string>()
+  for (const [path, value] of leaves(layout, ['layout'])) {
+    const parts = path.split('.')
+    if (STRUCTURE.has(parts[parts.length - 1] ?? '')) continue
+    if (parts.includes('body')) continue
+    out.set(path, value)
+  }
+  return out
+}
+
+describe('niche pages: what the migration builds', () => {
+  it('four pages, NL and EN, hero → services (5) → note → accordion (4) → cta, noindex', () => {
+    expect(NICHE_PAGES.map((p) => p.slug)).toEqual([
+      'website-voor-cultuur',
+      'website-voor-praktijken',
+      'website-voor-kantoren',
+      'voor-ontwerpstudios',
+    ])
+    for (const def of NICHE_PAGES) {
+      for (const l of NICHE_LOCALES) {
+        const page = buildNichePage(def, l)
+        const layout = page.layout as Any[]
+        expect(layout.map((b) => b.blockType)).toEqual([
+          'hero',
+          'services',
+          'note',
+          'accordion',
+          'cta',
+        ])
+        expect(layout[0].buttons).toHaveLength(2)
+        expect(layout[1].cards).toHaveLength(5)
+        expect(layout[3].items).toHaveLength(4)
+        expect(page.meta.noindex).toBe(true)
+        expect(String(page.meta.title).length).toBeLessThanOrEqual(60)
+        expect(String(page.meta.description).length).toBeLessThanOrEqual(155)
+        expect(layout[0].buttons[0]).toMatchObject({
+          type: 'internal',
+          page: '@contact',
+          variant: 'primary',
+        })
+        expect(layout[4].button).toMatchObject({ type: 'internal', page: '@contact' })
+      }
+    }
+  })
+
+  it('secondary hero buttons: /prijzen (cultuur, praktijken), /check (kantoren), /partnerprogramma (studios)', () => {
+    const second = (key: string) =>
+      (
+        buildNichePage(
+          NICHE_PAGES.find((p) => p.key === key)!,
+          'nl',
+        ).layout[0] as Any
+      ).buttons[1]
+    expect(second('cultuur')).toMatchObject({ type: 'internal', page: '@prijzen' })
+    expect(second('praktijken')).toMatchObject({ type: 'internal', page: '@prijzen' })
+    expect(second('kantoren')).toMatchObject({ type: 'external', url: '/check', newTab: false })
+    expect(second('ontwerpstudios')).toMatchObject({ type: 'internal', page: '@partnerprogramma' })
+    expect(nicheLinkSlugs()).toEqual(['contact', 'partnerprogramma', 'prijzen'])
+  })
+
+  it('every block and row id is fixed, readable, unique, and in its own locale', () => {
+    const seen = new Set<string>()
+    for (const def of NICHE_PAGES) {
+      for (const l of NICHE_LOCALES) {
+        const ids = [
+          ...JSON.stringify(buildNichePage(def, l).layout).matchAll(/"id":"([^"]+)"/g),
+        ].map((m) => m[1])
+        expect(ids).toHaveLength(5 + 2 + 5 + 4)
+        for (const id of ids) {
+          expect(id).toMatch(ID_RE)
+          expect(id.startsWith(`v1-20261212-${l}-${def.key}-`)).toBe(true)
+          expect(seen.has(id), id).toBe(false)
+          seen.add(id)
+        }
+      }
+    }
+  })
+
+  it('FAQ answers are one rich-text paragraph each, word for word from the copy', () => {
+    for (const def of NICHE_PAGES) {
+      for (const l of NICHE_LOCALES) {
+        const items = (buildNichePage(def, l).layout[3] as Any).items as Any[]
+        items.forEach((item, i) => {
+          expect(item.body.root.children).toHaveLength(1)
+          expect(plainText(item.body)).toBe(def.copy[l].faq[i].a)
+        })
+      }
+    }
+  })
+
+  it('footnote ¹ is the monthly rule (AV art. 9 lid 2), never the old exit formula', () => {
+    for (const def of NICHE_PAGES) {
+      const nl = def.copy.nl.note
+      const en = def.copy.en.note
+      expect(nl.startsWith('¹ ')).toBe(true)
+      expect(nl).toContain(
+        'voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden)',
+      )
+      expect(en).toContain(
+        'for each remaining month of the minimum term (article 9(2) of the general terms)',
+      )
+      for (const text of [JSON.stringify(def.copy.nl), JSON.stringify(def.copy.en)]) {
+        expect(text).not.toMatch(/uitstapbedrag|exit amount|÷ 36/)
+      }
+    }
+    // Lawyer-approved je form on the three client pages; studios in the klant/client form.
+    for (const def of NICHE_PAGES.slice(0, 3)) {
+      expect(def.copy.nl.note).toBe(
+        '¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je de abonnementsvergoeding van je pakket voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.',
+      )
+    }
+    expect(NICHE_PAGES[3]?.copy.nl.note.startsWith('¹ Stopt de klant binnen de 36 maanden')).toBe(
+      true,
+    )
+  })
+
+  it('NL client copy uses je, never u/uw', () => {
+    for (const def of NICHE_PAGES) {
+      for (const value of leaves(def.copy.nl).values())
+        expect(value, def.key).not.toMatch(/\b[Uu]w?\b/)
+    }
+  })
+
+  it('seeds all 16 eyebrow fields empty (hero and CTA, 4 pages, NL and EN)', () => {
+    let count = 0
+    for (const def of NICHE_PAGES) {
+      for (const l of NICHE_LOCALES) {
+        const layout = buildNichePage(def, l).layout as Any[]
+        expect(layout[0].header.eyebrow).toBe('')
+        expect(layout[4].eyebrow).toBe('')
+        count += 2
+        // The copy itself keeps its eyebrow text; it is just not seeded.
+        expect(def.copy[l].eyebrow.trim()).not.toBe('')
+      }
+    }
+    expect(count).toBe(16)
+    const pinned = (collectNichePins() as { path: string }[]).map((p) => p.path)
+    expect(pinned.filter((p) => p.endsWith('.eyebrow'))).toHaveLength(16)
+  })
+
+  it('keeps each page out of the sitemap even if its noindex flag is ever lost', () => {
+    for (const def of NICHE_PAGES) expect(PLACEHOLDER_NOINDEX_SLUGS.has(def.slug)).toBe(true)
+    const slugs = slugsForSitemapFromPages(
+      NICHE_PAGES.map((p) => ({ slug: p.slug, meta: { noindex: false } })),
+    )
+    expect(slugs).toEqual(['home'])
+  })
+})
+
+describe('niche pages: allowlist pins (scripts/content-allowlist-ids.mjs)', () => {
+  it('the generator and the migration use the same pages and id scheme', () => {
+    expect(GEN_PAGES).toEqual(NICHE_PAGES.map((p) => ({ key: p.key, slug: p.slug })))
+    expect(NICHE_SHAPE).toEqual({ buttons: 2, cards: 5, faq: 4 })
+    for (const l of NICHE_LOCALES)
+      expect(nicheRowId(l, 'kantoren', 'faq-3')).toBe(nicheId(l, 'kantoren', 'faq-3'))
+  })
+
+  it('pins exactly the plain-text leaves of every page and locale (24 each, 192 in all), no rich text', () => {
+    const pins = (collectNichePins() as { path: string; comment: string }[]).map((p) => p.path)
+    expect(pins).toHaveLength(192)
+    expect(new Set(pins).size).toBe(192)
+    const expected: string[] = []
+    for (const def of NICHE_PAGES) {
+      for (const l of NICHE_LOCALES) {
+        const text = textLeaves(buildNichePage(def, l).layout)
+        // Eyebrows are seeded empty (Yaron, 13 Dec 2026); every other leaf holds copy.
+        for (const [path, value] of text)
+          if (!path.endsWith('.eyebrow')) expect(value.trim(), path).not.toBe('')
+        expect(text.size).toBe(24)
+        expected.push(...text.keys())
+      }
+    }
+    expect([...pins].sort()).toEqual([...expected].sort())
+    expect(pins.some((p) => /\.(body|content)$/.test(p) || p.includes('.body.'))).toBe(false)
+  })
+
+  it('every pin is in the committed allowlist, in its own locale', () => {
+    const allow = contentAllowlist.collections.pages as readonly string[]
+    const text = readFileSync('src/contentAllowlist.ts', 'utf8')
+    for (const pin of collectNichePins() as { path: string; comment: string }[]) {
+      expect(allow).toContain(pin.path)
+      const l = pin.comment.split(' ')[0] as Locale
+      expect(pin.path.split('.')[1]?.startsWith(`v1-20261212-${l}-`)).toBe(true)
+      expect(text).toContain(`'${pin.path}', // ${pin.comment}`)
+    }
+  })
+})
+
+type Doc = Any
+type FakePage = {
+  id: number
+  slug: string
+  status: 'draft' | 'published'
+  draft: Record<string, Doc>
+  published: Record<string, Doc>
+}
+
+function fake(pages: FakePage[]) {
+  let next = 100
+  const create = vi.fn(({ locale, data, draft }: { locale: string; data: Doc; draft: boolean }) => {
+    const id = next++
+    pages.push({
+      id,
+      slug: data.slug,
+      status: data._status,
+      draft: { [locale]: structuredClone(data) },
+      published: {},
+    })
+    expect(draft).toBe(true)
+    return Promise.resolve({ id })
+  })
+  const update = vi.fn(
+    ({ id, locale, data, draft }: { id: number; locale: string; data: Doc; draft: boolean }) => {
+      expect(draft).toBe(true)
+      const page = pages.find((p) => p.id === id)!
+      page.draft[locale] = structuredClone(data)
+      return Promise.resolve({ id })
+    },
+  )
+  const payload = {
+    collections: { pages: { config: { flattenedFields: [{ name: 'slug' }, { name: 'layout' }] } } },
+    find: vi.fn(() => Promise.resolve({ docs: pages.map((p) => ({ id: p.id, slug: p.slug })) })),
+    findByID: vi.fn(({ id, locale, draft }: { id: number; locale: string; draft: boolean }) => {
+      const page = pages.find((p) => p.id === id)!
+      const doc = (draft ? page.draft[locale] : undefined) ?? page.published[locale] ?? {}
+      return Promise.resolve({ ...structuredClone(doc), _status: page.status })
+    }),
+    create,
+    update,
+    logger: { info: vi.fn(), warn: vi.fn() },
+  } as unknown as Payload
+  return { payload, create, update }
+}
+
+const linkTargets = (): FakePage[] =>
+  ['contact', 'prijzen', 'partnerprogramma'].map((slug, i) => ({
+    id: i + 1,
+    slug,
+    status: 'published',
+    draft: {},
+    published: { nl: { layout: [] }, en: { layout: [] } },
+  }))
+
+describe('migration 20261213_001000_niche_landing_pages (fake Payload)', () => {
+  it('creates the four pages as nl+en drafts with noindex and real page ids, publishing nothing', async () => {
+    const pages = linkTargets()
+    const { payload, create, update } = fake(pages)
+    const report = await runNichePages({ payload })
+    expect(report.created).toHaveLength(4)
+    expect(report.skipped).toEqual([])
+    expect(create).toHaveBeenCalledTimes(4)
+    expect(update).toHaveBeenCalledTimes(4)
+    for (const call of [...create.mock.calls, ...update.mock.calls]) {
+      const arg = call[0] as { draft: boolean; data: Doc }
+      expect(arg.draft).toBe(true)
+      expect(arg.data._status).toBe('draft')
+      expect(arg.data.meta.noindex).toBe(true)
+      expect(JSON.stringify(arg.data)).not.toContain('"@')
+    }
+    const studios = pages.find((p) => p.slug === 'voor-ontwerpstudios')!
+    expect(studios.draft.nl.layout[0].buttons.map((b: Doc) => b.page)).toEqual([1, 3])
+    expect(studios.draft.en.layout[4].button.page).toBe(1)
+    expect(studios.draft.en.title).toBe('For design studios')
+  })
+
+  it('a second run writes nothing and reports the pages unchanged', async () => {
+    const pages = linkTargets()
+    const { payload } = fake(pages)
+    await runNichePages({ payload })
+    const again = fake(pages)
+    const report = await runNichePages({ payload: again.payload })
+    expect(report.unchanged).toHaveLength(4)
+    expect(again.create).not.toHaveBeenCalled()
+    expect(again.update).not.toHaveBeenCalled()
+  })
+
+  it('never touches an existing page with the slug (edited or published)', async () => {
+    const pages = linkTargets()
+    pages.push({
+      id: 50,
+      slug: 'website-voor-kantoren',
+      status: 'published',
+      draft: {},
+      published: { nl: { layout: [] }, en: { layout: [] } },
+    })
+    const { payload, create, update } = fake(pages)
+    const report = await runNichePages({ payload })
+    expect(report.created).toHaveLength(3)
+    expect(report.skipped).toEqual([
+      'website-voor-kantoren: page already exists (published), not overwriting',
+    ])
+    expect(update.mock.calls.some((c) => (c[0] as { id: number }).id === 50)).toBe(false)
+    expect(
+      create.mock.calls.some((c) => (c[0] as { data: Doc }).data.slug === 'website-voor-kantoren'),
+    ).toBe(false)
+  })
+
+  it('creates nothing on a fresh database without the link targets', async () => {
+    const { payload, create, update } = fake([])
+    const report = await runNichePages({ payload })
+    expect(report.created).toEqual([])
+    expect(report.skipped).toHaveLength(4)
+    expect(create).not.toHaveBeenCalled()
+    expect(update).not.toHaveBeenCalled()
+  })
+
+  it('down() does nothing', async () => {
+    await expect(down({} as never)).resolves.toBeUndefined()
+  })
+
+  it('is registered last in index.ts, with the unchanged schema snapshot', () => {
+    const index = readFileSync('src/migrations/index.ts', 'utf8')
+    const names = [...index.matchAll(/name: '([^']+)'/g)].map((m) => m[1])
+    expect(names[names.length - 1]).toBe('20261213_001000_niche_landing_pages')
+    expect(readFileSync('src/migrations/20261213_001000_niche_landing_pages.json', 'utf8')).toBe(
+      readFileSync('src/migrations/20261212_190000_pricelist_v2_redraft.json', 'utf8'),
+    )
+  })
+})
