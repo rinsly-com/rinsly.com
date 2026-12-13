@@ -502,7 +502,7 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     // Still 'submitting': the final button shows '…' and stays disabled.
     const submit = document.querySelector('.contest-wizard-form button[type=submit]')
     expect(submit?.textContent).toBe('…')
-    expect(submit.hasAttribute('disabled')).toBe(true)
+    expect(submit?.hasAttribute('disabled')).toBe(true)
     fireEvent.submit(screen.getByTestId('contest-form'))
     await Promise.resolve()
     expect(fetchMock).toHaveBeenCalledTimes(1)
