@@ -1,3 +1,5 @@
+import { stripEditorialMarkers } from './contestForm'
+
 /**
  * Contest entry form v1213 (form spec 13 Dec 2026; Yaron 13 Dec 00:08 and 00:34; Lawyer GO 13 Dec):
  * the copy of the contestEntry block's new and changed fields, NL and EN, taken verbatim from
@@ -36,6 +38,37 @@ export type ContestFormV1213Copy = {
     publicityRequired: string
   }
   share: { title: string; text: string; buttonLabel: string; shareText: string; copyLabel: string; copiedLabel: string }
+}
+
+type CopyPath = readonly [string] | readonly [string, string]
+
+/** Payload column for a block field: labels.emailPlaceholder → labels_email_placeholder. */
+function columnFor(path: CopyPath): string {
+  return path
+    .map((name) => name.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`))
+    .join('_')
+}
+
+function copyAt(locale: ContestFormLocale, path: CopyPath): string | undefined {
+  const root = CONTEST_FORM_V1213_COPY[locale] as Record<string, unknown>
+  const value = path.length === 1 ? root[path[0]] : (root[path[0]] as Record<string, unknown> | undefined)?.[path[1]]
+  return typeof value === 'string' ? value : undefined
+}
+
+/**
+ * Visitor copy for one CMS field. A published row can still hold the raw
+ * column name (`labels_email_placeholder`) when the v1213 copy has not been
+ * published into that field. That is not a placeholder. Use the approved text.
+ * A real sentence is kept. A cleared field with no approved text stays empty.
+ */
+export function contestCmsText(
+  locale: ContestFormLocale,
+  path: CopyPath,
+  cmsValue: string | null | undefined,
+): string {
+  const text = stripEditorialMarkers(cmsValue)
+  if (text && text !== columnFor(path)) return text
+  return copyAt(locale, path) ?? ''
 }
 
 export const CONTEST_FORM_V1213_COPY: Record<ContestFormLocale, ContestFormV1213Copy> = {

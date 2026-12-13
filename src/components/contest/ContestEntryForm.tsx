@@ -8,6 +8,7 @@ import { Turnstile, type TurnstileHandle } from '@rinsly-com/site-core/ui'
 import { Checkbox } from '@rinsly-com/ui/checkbox'
 
 import type { ContestEntryBlock } from '@/payload-types'
+import { contestCmsText } from '@/lib/contestFormCopy'
 import {
   CONTEST_ENTRY_PATH,
   CONTEST_RATE_LIMITED_MESSAGE,
@@ -163,6 +164,10 @@ function stepOf(fields: ContestEntryField[]): ContestWizardStep | null {
 export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { locale: Locale }) {
   const formLocale: Lang = locale === 'en' ? 'en' : 'nl'
   const copy = WIZARD[formLocale]
+  // A new CMS column can still hold its own name until the v1213 copy is
+  // published. That string is not visitor copy.
+  const cms = (path: readonly [string] | readonly [string, string], value: string | null | undefined) =>
+    contestCmsText(formLocale, path, value)
   // A #inzending link opens the dialog on arrival. Nothing renders before
   // hydration (mounted is false on the server and during hydration), so the
   // lazy client-only initial value cannot cause a hydration mismatch.
@@ -270,8 +275,40 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
 
   useEffect(() => {
     if (!open || status === 'success' || gate) return
-    fieldRef.current?.focus()
+    // preventScroll: iOS otherwise scrolls the page under the fixed dialog to
+    // bring the field into the layout viewport, which is the zoom jump.
+    const field = fieldRef.current
+    field?.focus({ preventScroll: true })
+    keepInDialog(dialogRef.current, field)
   }, [open, step, status, gate])
+
+  // The keyboard shrinks the visual viewport and leaves a position:fixed
+  // overlay on the layout viewport, so the field sits under the keyboard.
+  // Pin the overlay to the visible area and keep the focused control inside
+  // the dialog's own scroller.
+  useLayoutEffect(() => {
+    if (!open || !mounted) return
+    const root = rootRef.current
+    const viewport = window.visualViewport
+    if (!root || !viewport) return
+    const pin = () => {
+      root.style.top = `${viewport.offsetTop}px`
+      root.style.height = `${viewport.height}px`
+      root.style.bottom = 'auto'
+      const active = document.activeElement
+      keepInDialog(dialogRef.current, active instanceof HTMLElement ? active : null)
+    }
+    pin()
+    viewport.addEventListener('resize', pin)
+    viewport.addEventListener('scroll', pin)
+    return () => {
+      viewport.removeEventListener('resize', pin)
+      viewport.removeEventListener('scroll', pin)
+      root.style.top = ''
+      root.style.height = ''
+      root.style.bottom = ''
+    }
+  }, [open, mounted])
 
   function close() {
     setOpen(false)
@@ -295,7 +332,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
   const errorText = (key: ContestEntryField): string => {
     const code = fieldError(key)
     if (!code) return ''
-    return clean(block.errors[code]) || clean(block.messages.missing)
+    return cms(['errors', code], block.errors[code]) || clean(block.messages.missing)
   }
 
   const setText = (key: TextKey) => (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -369,7 +406,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
 
   async function share() {
     const url = plainPageUrl()
-    const text = clean(block.share?.shareText)
+    const text = cms(['share', 'shareText'], block.share?.shareText)
     try {
       if (typeof navigator.share === 'function') {
         await navigator.share({ url, ...(text ? { text } : {}) })
@@ -392,7 +429,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
   if (!open || !mounted) return null
 
   const termsHref = contestTermsHref(formLocale)
-  const termsLabel = clean(block.boxes.termsLinkLabel)
+  const termsLabel = cms(['boxes', 'termsLinkLabel'], block.boxes.termsLinkLabel)
   const notice: Partial<Record<ContestFormStatus, string>> = {
     error: clean(block.messages.error),
     rateLimited: clean(block.messages.rateLimited) || CONTEST_RATE_LIMITED_MESSAGE[formLocale],
@@ -409,22 +446,22 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
       onClick={() => void share()}
     >
       {copied
-        ? clean(block.share?.copiedLabel) || copy.copied
-        : clean(block.share?.buttonLabel) || copy.share}
+        ? cms(['share', 'copiedLabel'], block.share?.copiedLabel) || copy.copied
+        : cms(['share', 'buttonLabel'], block.share?.buttonLabel) || copy.share}
     </button>
   )
 
   const textField = (key: TextKey) => {
     const spec = TEXT_FIELDS[key]
     const error = errorText(key)
-    const placeholder = clean(block.labels[`${key}Placeholder`])
-    const helper = key === 'kvkNummer' ? clean(block.labels.kvkNummerHelper) : ''
+    const placeholder = cms(['labels', `${key}Placeholder`], block.labels[`${key}Placeholder`])
+    const helper = key === 'kvkNummer' ? cms(['labels', 'kvkNummerHelper'], block.labels.kvkNummerHelper) : ''
     const describedBy = [helper ? `contest-${key}-help` : '', error ? `contest-${key}-error` : '']
       .filter(Boolean)
       .join(' ')
     return (
       <label className="contest-wizard-field">
-        {clean(block.labels[key])}
+        {cms(['labels', key], block.labels[key])}
         <input
           ref={fieldRef}
           id={`contest-${key}`}
@@ -466,7 +503,11 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
         error={error}
         onCheckedChange={setBox(key)}
       >
-        <LinkedText text={block.boxes[cmsKey]} href={termsHref} label={clean(block.boxes[`${cmsKey}LinkLabel`])} />
+        <LinkedText
+          text={cms(['boxes', cmsKey], block.boxes[cmsKey])}
+          href={termsHref}
+          label={cms(['boxes', `${cmsKey}LinkLabel`], block.boxes[`${cmsKey}LinkLabel`])}
+        />
       </Box>
     )
   }
@@ -605,7 +646,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
                     (TURNSTILE_REQUIRED && !turnstileToken)
                   }
                 >
-                  {status === 'submitting' ? '…' : clean(block.submitLabel)}
+                  {status === 'submitting' ? '…' : cms(['submitLabel'], block.submitLabel)}
                 </button>
               )}
             </div>
@@ -613,9 +654,9 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
               <>
                 <p className="contest-wizard-privacy" data-testid="contest-privacy-line">
                   <LinkedText
-                    text={block.privacyLine}
+                    text={cms(['privacyLine'], block.privacyLine)}
                     href={contestPrivacyHref(formLocale)}
-                    label={clean(block.privacyLineLinkLabel)}
+                    label={cms(['privacyLineLinkLabel'], block.privacyLineLinkLabel)}
                   />
                 </p>
                 {clean(block.declineNote) ? (
@@ -636,6 +677,19 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]):not([tabindex="-1"]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
 
+/** Slide a focused control inside the dialog scroller, without scrolling the page under it. */
+function keepInDialog(dialog: HTMLElement | null, active: HTMLElement | null) {
+  if (!dialog || !active || !dialog.contains(active)) return
+  const fieldBox = active.getBoundingClientRect()
+  const dialogBox = dialog.getBoundingClientRect()
+  const margin = 12
+  if (fieldBox.bottom > dialogBox.bottom - margin) {
+    dialog.scrollTop += fieldBox.bottom - (dialogBox.bottom - margin)
+  } else if (fieldBox.top < dialogBox.top + margin) {
+    dialog.scrollTop -= dialogBox.top + margin - fieldBox.top
+  }
+}
+
 /** Keep Tab inside the dialog: from the last focusable go to the first, and back. */
 function trapTab(event: KeyboardEvent, dialog: HTMLElement | null) {
   if (!dialog) return
@@ -648,10 +702,10 @@ function trapTab(event: KeyboardEvent, dialog: HTMLElement | null) {
   const active = document.activeElement
   if (event.shiftKey && (active === first || !dialog.contains(active))) {
     event.preventDefault()
-    last.focus()
+    last.focus({ preventScroll: true })
   } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
     event.preventDefault()
-    first.focus()
+    first.focus({ preventScroll: true })
   }
 }
 

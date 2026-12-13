@@ -462,6 +462,13 @@ html {
  * the real page is current Rinsly, and these rules paint the copy instead.
  * Colour, shadow and radius only, or the two skins stop lining up.
  */
+/* A double tap switches the skin. manipulation keeps iOS from using that tap
+   to zoom, and still allows pan and pinch. It is not inherited, so it has to
+   sit on the element that is actually touched. */
+body:has(.contest-dated),
+body:has(.contest-dated) * {
+  touch-action: manipulation;
+}
 body:has(.contest-dated):not(.contest-inverted) > header,
 body.contest-inverted .contest-lens-header header {
   background: #000080;
@@ -774,6 +781,14 @@ body.contest-inverted .contest-lens-clip > main .contest-lens-switch-label {
   .contest-lens-ring text {
     display: none;
   }
+  .contest-wizard {
+    width: 100%;
+    max-height: 100%;
+    padding: 16px 14px 18px;
+  }
+  .contest-wizard h2 {
+    font-size: 22px;
+  }
 }
 body.contest-inverted .contest-lens-switch-old {
   left: 22px;
@@ -790,13 +805,18 @@ body.contest-inverted .contest-lens-switch-new {
   z-index: 80;
   display: grid;
   place-items: center;
-  padding: 16px;
+  padding:
+    max(16px, env(safe-area-inset-top))
+    max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
   background: rgba(0, 8, 40, 0.55);
+  touch-action: manipulation;
 }
 .contest-wizard {
   position: relative;
   width: min(560px, 100%);
-  max-height: min(92vh, 760px);
+  max-height: min(92dvh, 760px);
   overflow: auto;
   border: 3px solid #000080;
   background-color: #ffffff;
@@ -865,7 +885,10 @@ body.contest-inverted .contest-lens-switch-new {
   background: #ffffff;
   color: #001a66;
   padding: 10px 12px;
+  /* iOS zooms the page when a focused field computes under 16px. */
   font-size: 16px;
+  line-height: 1.25;
+  min-height: 44px;
   font-weight: 600;
 }
 .contest-wizard-field input::placeholder {
