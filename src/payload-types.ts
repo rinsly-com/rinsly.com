@@ -973,28 +973,28 @@ export interface ContestEntryBlock {
   title: string;
   intro?: string | null;
   labels: {
-    bedrijfsnaam: string;
-    kvkNummer: string;
-    website: string;
-    contactNaam: string;
     email: string;
-    motivatie: string;
-    motivatieHint?: string | null;
+    emailPlaceholder?: string | null;
+    kvkNummer: string;
+    kvkNummerPlaceholder?: string | null;
+    kvkNummerHelper?: string | null;
+    website: string;
+    websitePlaceholder?: string | null;
   };
   /**
-   * Write {link} in a box text where its link goes. Without {link} the link follows the text. The link targets are fixed in code (src/lib/contestSlugs.ts): the actievoorwaarden page and the privacy page.
+   * Write {link} in a box text where its link goes. Without {link} the link follows the text. Both links go to the actievoorwaarden page; the target is fixed in code (src/lib/contestSlugs.ts). Box 2 is an acknowledgement and a condition of entry, never “toestemming” (Lawyer F1).
    */
   boxes: {
-    bevoegd: string;
-    voorwaarden: string;
-    voorwaardenLinkLabel: string;
-    privacy: string;
-    privacyLinkLabel: string;
+    terms: string;
+    termsLinkLabel: string;
+    publicity: string;
+    publicityLinkLabel: string;
   };
   /**
-   * Plan §12.2: the short notice must be visible before Send. Link to the full notice through box 3.
+   * Write {link} where the link to the privacy page for this contest goes (target fixed in code). Without {link} the link follows the text.
    */
-  privacyNotice: string;
+  privacyLine: string;
+  privacyLineLinkLabel: string;
   declineNote?: string | null;
   submitLabel: string;
   messages: {
@@ -1031,6 +1031,19 @@ export interface ContestEntryBlock {
     };
   };
   /**
+   * Shown under the field that is wrong; messages.missing stays the general line. The e-mail-domain check never shows a message (spec §4).
+   */
+  errors: {
+    emailRequired: string;
+    emailInvalid: string;
+    kvkRequired: string;
+    kvkFormat: string;
+    websiteRequired: string;
+    websiteInvalid: string;
+    termsRequired: string;
+    publicityRequired: string;
+  };
+  /**
    * Plain text only. The confirm link, the fixed line “Entered by you, not checked by Rinsly”, the entry details and the privacy link are added by the code, in that order: your intro, the line and details, the confirm link, your outro, the privacy link. Placeholders such as {link} or {company} do nothing and are removed, and web addresses and e-mail addresses (except contact@rinsly.com) are removed from the texts. Sender is noreply@rinsly.com via the existing EMAIL (Cloudflare Email Sending) binding.
    */
   verifyEmail: {
@@ -1039,11 +1052,13 @@ export interface ContestEntryBlock {
     outro?: string | null;
   };
   /**
-   * D1 = Option A: a visitor can only copy the page link and send it himself. Rinsly stores nothing about the recommended business and contacts nobody.
+   * Owners only (Yaron 13 Dec): the “Tip a business” button only shares this page’s plain link (Web Share, or copy where that is missing), with the share text. No form, no input, no tracking or UTM parameters; Rinsly stores nothing and contacts nobody (spec §7).
    */
   share?: {
     title?: string | null;
     text?: string | null;
+    buttonLabel?: string | null;
+    shareText?: string | null;
     copyLabel?: string | null;
     copiedLabel?: string | null;
   };
@@ -1187,38 +1202,34 @@ export interface PartnerAanvragen {
 export interface ActieInzendingen {
   id: number;
   actie: string;
-  /**
-   * The public wizard does not ask for this. It can stay empty.
-   */
-  bedrijfsnaam?: string | null;
   kvkNummer: string;
   website: string;
-  /**
-   * The public wizard does not ask for this. It can stay empty.
-   */
-  contactNaam?: string | null;
   email: string;
-  motivatie?: string | null;
   locale?: ('nl' | 'en') | null;
-  bevoegdAt: string;
-  voorwaardenAt: string;
-  privacyAt: string;
+  termsAccepted?: boolean | null;
+  termsAcceptedAt?: string | null;
   termsVersion: string;
+  publicityAcknowledged?: boolean | null;
+  publicityAcknowledgedAt?: string | null;
+  /**
+   * An acknowledgement and a condition of entry, not consent (Lawyer F1). A winner who objects to the announcement does so by e-mail to contact@rinsly.com; there is no withdrawal field.
+   */
+  publicityTextVersion?: string | null;
   winner?: boolean | null;
   /**
    * Set by the server when the entry is stored: the e-mail’s domain is not the website’s domain (www. ignored), or it is a free-mail address such as gmail.com. A hint for the jury, never shown to the entrant.
    */
   emailDomainMismatch?: boolean | null;
   /**
-   * Set by the server when the claim was stored but no confirmation mail went out: a send cap was reached (per IP + address, or per address) or the mail provider failed, or the same address submitted again over a cap after a mail had gone out (then the new data replaced the old and the earlier link was switched off). A flagged claim has no usable link. The entrant saw the normal success view with the “no mail? contact contact@rinsly.com” line. The claim is not lost, and it is not purged after 7 days: it is kept until the contest closes, after which the normal purge rules apply. A mailCapped claim may be confirmed by hand only when a mail to contact@rinsly.com arrives from the exact entered address (check the website and contact name with them too). The other allowed path is the entrant using a re-sent link, which is not a manual confirmation. Never confirm by hand otherwise. Alternatively, ask the entrant to resubmit after 24 hours, when the send caps have reset.
+   * Set by the server when the claim was stored but no confirmation mail went out: a send cap was reached (per IP + address, or per address) or the mail provider failed, or the same address submitted again over a cap after a mail had gone out (then the new data replaced the old and the earlier link was switched off). A flagged claim has no usable link. The entrant saw the normal success view with the “no mail? contact contact@rinsly.com” line. The claim is not lost, and it is not purged after 7 days: it is kept until the contest closes, after which the normal purge rules apply. A mailCapped claim may be confirmed by hand only when a mail to contact@rinsly.com arrives from the exact entered address (check the website and KvK number with them too). The other allowed path is the entrant using a re-sent link, which is not a manual confirmation. Never confirm by hand otherwise. Alternatively, ask the entrant to resubmit after 24 hours, when the send caps have reset.
    */
   mailCapped?: boolean | null;
   /**
-   * Set by the server when the same e-mail address submitted this KvK again while the claim was still unconfirmed: the data (website, contact name, …) may have been replaced by whoever submitted last. Check the website and contact name against the KvK register.
+   * Set by the server when the same e-mail address submitted this KvK again while the claim was still unconfirmed: the website may have been replaced by whoever submitted last. Check the website against the KvK register.
    */
   replacedBeforeConfirm?: boolean | null;
   /**
-   * Admins only. Manually confirm a send-limit-held (mailCapped) claim only when a mail to contact@rinsly.com has arrived from the exact entered address. Tick this and save after that check. First also check the website and the contact name with the entrant: the data may have been replaced by someone else after a mail went out (see “Refreshed before confirmation”), and confirming by hand makes that data count. The other allowed path is the entrant using a re-sent link, which is not a manual confirmation. Never confirm by hand otherwise. This control only operates on claims with “No confirmation mail sent” or whose link has expired; it sets “Verified at”, records who did it, and sends the same contact@ notices as a link confirm (including the notice for a second claim on the same KvK). It does not tick itself again.
+   * Admins only. Manually confirm a send-limit-held (mailCapped) claim only when a mail to contact@rinsly.com has arrived from the exact entered address. Tick this and save after that check. First also check the website and the KvK number with the entrant: the data may have been replaced by someone else after a mail went out (see “Refreshed before confirmation”), and confirming by hand makes that data count. The other allowed path is the entrant using a re-sent link, which is not a manual confirmation. Never confirm by hand otherwise. This control only operates on claims with “No confirmation mail sent” or whose link has expired; it sets “Verified at”, records who did it, and sends the same contact@ notices as a link confirm (including the notice for a second claim on the same KvK). It does not tick itself again.
    */
   manualVerify?: boolean | null;
   manualVerifiedAt?: string | null;
@@ -2010,24 +2021,24 @@ export interface ContestEntryBlockSelect<T extends boolean = true> {
   labels?:
     | T
     | {
-        bedrijfsnaam?: T;
-        kvkNummer?: T;
-        website?: T;
-        contactNaam?: T;
         email?: T;
-        motivatie?: T;
-        motivatieHint?: T;
+        emailPlaceholder?: T;
+        kvkNummer?: T;
+        kvkNummerPlaceholder?: T;
+        kvkNummerHelper?: T;
+        website?: T;
+        websitePlaceholder?: T;
       };
   boxes?:
     | T
     | {
-        bevoegd?: T;
-        voorwaarden?: T;
-        voorwaardenLinkLabel?: T;
-        privacy?: T;
-        privacyLinkLabel?: T;
+        terms?: T;
+        termsLinkLabel?: T;
+        publicity?: T;
+        publicityLinkLabel?: T;
       };
-  privacyNotice?: T;
+  privacyLine?: T;
+  privacyLineLinkLabel?: T;
   declineNote?: T;
   submitLabel?: T;
   messages?:
@@ -2067,6 +2078,18 @@ export interface ContestEntryBlockSelect<T extends boolean = true> {
               confirmLabel?: T;
             };
       };
+  errors?:
+    | T
+    | {
+        emailRequired?: T;
+        emailInvalid?: T;
+        kvkRequired?: T;
+        kvkFormat?: T;
+        websiteRequired?: T;
+        websiteInvalid?: T;
+        termsRequired?: T;
+        publicityRequired?: T;
+      };
   verifyEmail?:
     | T
     | {
@@ -2079,6 +2102,8 @@ export interface ContestEntryBlockSelect<T extends boolean = true> {
     | {
         title?: T;
         text?: T;
+        buttonLabel?: T;
+        shareText?: T;
         copyLabel?: T;
         copiedLabel?: T;
       };
@@ -2177,17 +2202,16 @@ export interface PartnerAanvragenSelect<T extends boolean = true> {
  */
 export interface ActieInzendingenSelect<T extends boolean = true> {
   actie?: T;
-  bedrijfsnaam?: T;
   kvkNummer?: T;
   website?: T;
-  contactNaam?: T;
   email?: T;
-  motivatie?: T;
   locale?: T;
-  bevoegdAt?: T;
-  voorwaardenAt?: T;
-  privacyAt?: T;
+  termsAccepted?: T;
+  termsAcceptedAt?: T;
   termsVersion?: T;
+  publicityAcknowledged?: T;
+  publicityAcknowledgedAt?: T;
+  publicityTextVersion?: T;
   winner?: T;
   emailDomainMismatch?: T;
   mailCapped?: T;

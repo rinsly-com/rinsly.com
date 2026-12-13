@@ -27,9 +27,8 @@ const keep = 'contact@rinsly.com'
 const mailParts = {
   link: `https://rinsly.com/nl/prijsvraag/bevestigen#token=${'a'.repeat(64)}`,
   privacyLink: 'https://rinsly.com/nl/prijsvraag/privacy',
-  company: 'B',
+  kvk: 'B',
   website: 'https://w.nl/',
-  name: 'N',
 }
 
 describe('Info-1: the contact@ boundaries are Unicode-aware', () => {
@@ -119,16 +118,11 @@ describe('Info-3: the confirm mail copy comes from the published landing page on
     runtimeEnv.CONTEST_IP_HMAC_SECRET = undefined
   })
   const entry = {
-    bedrijfsnaam: 'Bakkerij Voorbeeld',
     kvkNummer: '12345678',
     website: 'https://www.bakkerij-voorbeeld.nl',
-    contactNaam: 'Echte Eigenaar',
     email: 'eigenaar@bakkerij-voorbeeld.nl',
-    motivatie: '',
-    bevoegd: true,
-    voorwaarden: true,
-    privacy: true,
-    getoond: true,
+    terms: true,
+    publicityAcknowledged: true,
     locale: 'nl',
   }
   const page = (status: string | undefined, subject: string): Row => ({

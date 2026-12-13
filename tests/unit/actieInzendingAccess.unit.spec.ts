@@ -55,7 +55,7 @@ describe('ActieInzendingen access and consent locks (Security L4)', () => {
     if (typeof hook !== 'function') throw new Error('missing beforeChange hook')
     const originalDoc = {
       actie: 'ouderwetste-website-woerden',
-      bevoegdAt: '2027-02-01T10:00:00.000Z',
+      termsAcceptedAt: '2027-02-01T10:00:00.000Z',
       voorwaardenAt: '2027-02-01T10:00:00.000Z',
       privacyAt: '2027-02-01T10:00:00.000Z',
       termsVersion: 'concept-pending',
@@ -65,7 +65,7 @@ describe('ActieInzendingen access and consent locks (Security L4)', () => {
       verifiedAt: '2027-02-01T10:00:00.000Z',
     }
     const data = {
-      bevoegdAt: '1999-01-01T00:00:00.000Z',
+      termsAcceptedAt: '1999-01-01T00:00:00.000Z',
       ipHash: null,
       winner: true,
       locale: 'en',
@@ -74,8 +74,8 @@ describe('ActieInzendingen access and consent locks (Security L4)', () => {
       operation: 'update',
       data,
       originalDoc,
-    } as never) as typeof data & { bevoegdAt: string; locale: string }
-    expect(out.bevoegdAt).toBe(originalDoc.bevoegdAt)
+    } as never) as typeof data & { termsAcceptedAt: string; locale: string }
+    expect(out.termsAcceptedAt).toBe(originalDoc.termsAcceptedAt)
     expect(out.locale).toBe('nl')
     expect(out.ipHash).toBeNull()
     expect(out.winner).toBe(true)

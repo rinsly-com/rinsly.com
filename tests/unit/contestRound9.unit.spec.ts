@@ -31,16 +31,11 @@ vi.mock('../../src/lib/bindings', () => ({
 }))
 
 const entry = {
-  bedrijfsnaam: 'Bakkerij Voorbeeld',
   kvkNummer: '12345678',
   website: 'https://www.bakkerij-voorbeeld.nl',
-  contactNaam: 'Echte Eigenaar',
   email: 'eigenaar@bakkerij-voorbeeld.nl',
-  motivatie: '',
-  bevoegd: true,
-  voorwaarden: true,
-  privacy: true,
-  getoond: true,
+  terms: true,
+  publicityAcknowledged: true,
   locale: 'nl',
 }
 let ip = 0
@@ -70,9 +65,8 @@ const landing = (
 const tokens = {
   link: `https://rinsly.com/nl/prijsvraag/bevestigen#token=${'a'.repeat(64)}`,
   privacyLink: 'https://rinsly.com/nl/prijsvraag/privacy',
-  company: 'B',
+  kvk: 'B',
   website: 'https://w.nl/',
-  name: 'N',
 }
 const PLACEHOLDER = /placeholder/i
 

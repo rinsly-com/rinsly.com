@@ -7,7 +7,7 @@
  * - A **pending** row (verifiedAt null) can be replaced by a later pending
  *   submit for the same KvK (new form data, new single-use token, new expiry).
  *   The previous token stops working.
- * - The unique index stays on (actie, kvkNummer): one row per business.
+ * - The unique index is on (actie, kvkNummer, email): one row per claim.
  * - Only verified rows count for judging. Unverified rows are purged after
  *   the token expiry (retention job).
  * - Link expiry is min(created + 7 days, entry close) (Marketeer, 2 Dec).
@@ -86,7 +86,7 @@ export type ContestVerifyEmailCopy = { subject: string; body: string; outro?: st
 export type MessagePair = { title: string; text: string }
 
 /** Labels for the "you are confirming" block (the entry form's own CMS labels). */
-export type ContestConfirmDetailLabels = { company: string; website: string; name: string }
+export type ContestConfirmDetailLabels = { kvk: string; website: string }
 
 export type ContestVerifyPageCopy = {
   confirm: MessagePair & { confirmLabel: string }
@@ -105,7 +105,7 @@ export const CONTEST_VERIFY_COPY_PLACEHOLDER: {
     text: '[PLACEHOLDER] We have sent a confirmation link. The entry counts only after you confirm. The link is valid for 7 days, and at the latest until the close.',
   },
   page: {
-    details: { company: '[PLACEHOLDER] Business name', website: '[PLACEHOLDER] Website', name: '[PLACEHOLDER] Contact name' },
+    details: { kvk: '[PLACEHOLDER] KvK number', website: '[PLACEHOLDER] Website' },
     confirm: {
       title: '[PLACEHOLDER] Confirm your entry',
       text: '[PLACEHOLDER] Click the button to confirm this entry. This is not done automatically.',
@@ -215,17 +215,20 @@ export const CONTEST_MAIL_ENTERED_LABEL: Record<ContestLocale, string> = {
 export type ContestMailTokens = {
   link: string
   privacyLink: string
-  company: string
+  kvk: string
   website: string
-  name: string
   /** Locale of the entry; picks the label language. Default `nl`. */
   locale?: ContestLocale
 }
 
-/** Code-owned lines of the details block. Marketeer's final copy (page-ui-copy.md). */
-export const CONTEST_MAIL_DETAIL_LABELS: Record<ContestLocale, { company: string; website: string; name: string }> = {
-  nl: { company: 'Bedrijfsnaam', website: 'Website', name: 'Contactpersoon' },
-  en: { company: 'Business name', website: 'Website', name: 'Contact person' },
+/**
+ * Code-owned lines of the details block. Marketeer's final copy (page-ui-copy.md,
+ * 13 Dec): KvK number and website only; business name and contact person are no
+ * longer collected (Lawyer F8).
+ */
+export const CONTEST_MAIL_DETAIL_LABELS: Record<ContestLocale, { kvk: string; website: string }> = {
+  nl: { kvk: 'KvK-nummer', website: 'Website' },
+  en: { kvk: 'KvK number', website: 'Website' },
 }
 
 /**
@@ -337,7 +340,7 @@ export function contestMailSubjectLine(value: string, locale: ContestLocale): st
  *
  *   <CMS intro: plain prose>
  *   <label>:                       fixed, per locale
- *   <company / host / name lines>  from the entry, sanitised
+ *   <KvK / host lines>             from the entry, sanitised
  *   <confirm link>                 own paragraph
  *   <CMS outro: plain prose>
  *   Privacy: <privacy link>
@@ -351,16 +354,11 @@ export function renderVerifyEmail(
 ): { subject: string; text: string } {
   const locale = tokens.locale ?? 'nl'
   const labels = CONTEST_MAIL_DETAIL_LABELS[locale]
-  const company = contestMailText(tokens.company)
-  const name = contestMailText(tokens.name)
   const block = [
     `${CONTEST_MAIL_ENTERED_LABEL[locale]}:`,
-    company ? `${labels.company}: ${company}` : '',
+    `${labels.kvk}: ${contestMailText(tokens.kvk)}`,
     `${labels.website}: ${contestMailHost(tokens.website)}`,
-    name ? `${labels.name}: ${name}` : '',
-  ]
-    .filter((line) => line !== '')
-    .join('\n')
+  ].join('\n')
   const intro = contestMailProse(copy.body)
   const outro = contestMailProse(copy.outro ?? '')
   const parts = [
@@ -385,7 +383,7 @@ export type ContestEntryBlockCopy = {
     verifyConfirm?: (MessagePairInput & { confirmLabel?: string | null }) | null
   } | null
   verifyEmail?: Partial<ContestVerifyEmailCopy> | null
-  labels?: { bedrijfsnaam?: string | null; website?: string | null; contactNaam?: string | null } | null
+  labels?: { kvkNummer?: string | null; website?: string | null } | null
 }
 
 function pair(src: MessagePairInput | null | undefined, fallback: MessagePair): MessagePair {
@@ -414,9 +412,8 @@ export function verifyPageCopyFromBlock(
   const confirmSrc = messages?.verifyConfirm
   return {
     details: {
-      company: block?.labels?.bedrijfsnaam?.trim() || fallback.details.company,
+      kvk: block?.labels?.kvkNummer?.trim() || fallback.details.kvk,
       website: block?.labels?.website?.trim() || fallback.details.website,
-      name: block?.labels?.contactNaam?.trim() || fallback.details.name,
     },
     confirm: {
       ...pair(confirmSrc, fallback.confirm),

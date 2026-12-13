@@ -306,15 +306,11 @@ async function request(origin, path, init = {}) {
 }
 
 const ENTRY = {
-  bedrijfsnaam: 'Test BV (worker test)',
+  email: 'test@example.com',
   kvkNummer: '12345678',
   website: 'https://example.com',
-  contactNaam: 'Test Persoon',
-  email: 'test@example.com',
-  motivatie: '',
-  bevoegd: true,
-  voorwaarden: true,
-  privacy: true,
+  terms: true,
+  publicityAcknowledged: true,
   locale: 'nl',
 }
 

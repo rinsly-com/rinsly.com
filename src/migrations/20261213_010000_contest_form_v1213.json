@@ -153,6 +153,13 @@
           "notNull": true,
           "autoincrement": false
         },
+        "tenant": {
+          "name": "tenant",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "totp_secret": {
           "name": "totp_secret",
           "type": "text",
@@ -253,13 +260,6 @@
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
-        },
-        "tenant": {
-          "name": "tenant",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
         }
       },
       "indexes": {
@@ -286,6 +286,74 @@
         }
       },
       "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    },
+    "users_texts": {
+      "name": "users_texts",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "order": {
+          "name": "order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "parent_id": {
+          "name": "parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "path": {
+          "name": "path",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "text": {
+          "name": "text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "users_texts_order_parent": {
+          "name": "users_texts_order_parent",
+          "columns": [
+            "order",
+            "parent_id"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {
+        "users_texts_parent_fk": {
+          "name": "users_texts_parent_fk",
+          "tableFrom": "users_texts",
+          "tableTo": "users",
+          "columnsFrom": [
+            "parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "checkConstraints": {}
@@ -5120,8 +5188,15 @@
           "notNull": false,
           "autoincrement": false
         },
-        "labels_bedrijfsnaam": {
-          "name": "labels_bedrijfsnaam",
+        "labels_email": {
+          "name": "labels_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "labels_email_placeholder": {
+          "name": "labels_email_placeholder",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
@@ -5134,6 +5209,20 @@
           "notNull": false,
           "autoincrement": false
         },
+        "labels_kvk_nummer_placeholder": {
+          "name": "labels_kvk_nummer_placeholder",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "labels_kvk_nummer_helper": {
+          "name": "labels_kvk_nummer_helper",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "labels_website": {
           "name": "labels_website",
           "type": "text",
@@ -5141,71 +5230,50 @@
           "notNull": false,
           "autoincrement": false
         },
-        "labels_contact_naam": {
-          "name": "labels_contact_naam",
+        "labels_website_placeholder": {
+          "name": "labels_website_placeholder",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
         },
-        "labels_email": {
-          "name": "labels_email",
+        "boxes_terms": {
+          "name": "boxes_terms",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
         },
-        "labels_motivatie": {
-          "name": "labels_motivatie",
+        "boxes_terms_link_label": {
+          "name": "boxes_terms_link_label",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
         },
-        "labels_motivatie_hint": {
-          "name": "labels_motivatie_hint",
+        "boxes_publicity": {
+          "name": "boxes_publicity",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
         },
-        "boxes_bevoegd": {
-          "name": "boxes_bevoegd",
+        "boxes_publicity_link_label": {
+          "name": "boxes_publicity_link_label",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
         },
-        "boxes_voorwaarden": {
-          "name": "boxes_voorwaarden",
+        "privacy_line": {
+          "name": "privacy_line",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
         },
-        "boxes_voorwaarden_link_label": {
-          "name": "boxes_voorwaarden_link_label",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "boxes_privacy": {
-          "name": "boxes_privacy",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "boxes_privacy_link_label": {
-          "name": "boxes_privacy_link_label",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "privacy_notice": {
-          "name": "privacy_notice",
+        "privacy_line_link_label": {
+          "name": "privacy_line_link_label",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
@@ -5344,6 +5412,62 @@
           "notNull": false,
           "autoincrement": false
         },
+        "errors_email_required": {
+          "name": "errors_email_required",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "errors_email_invalid": {
+          "name": "errors_email_invalid",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "errors_kvk_required": {
+          "name": "errors_kvk_required",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "errors_kvk_format": {
+          "name": "errors_kvk_format",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "errors_website_required": {
+          "name": "errors_website_required",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "errors_website_invalid": {
+          "name": "errors_website_invalid",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "errors_terms_required": {
+          "name": "errors_terms_required",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "errors_publicity_required": {
+          "name": "errors_publicity_required",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "verify_email_subject": {
           "name": "verify_email_subject",
           "type": "text",
@@ -5374,6 +5498,20 @@
         },
         "share_text": {
           "name": "share_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "share_button_label": {
+          "name": "share_button_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "share_share_text": {
+          "name": "share_share_text",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
@@ -10616,8 +10754,15 @@
           "notNull": false,
           "autoincrement": false
         },
-        "labels_bedrijfsnaam": {
-          "name": "labels_bedrijfsnaam",
+        "labels_email": {
+          "name": "labels_email",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "labels_email_placeholder": {
+          "name": "labels_email_placeholder",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
@@ -10630,6 +10775,20 @@
           "notNull": false,
           "autoincrement": false
         },
+        "labels_kvk_nummer_placeholder": {
+          "name": "labels_kvk_nummer_placeholder",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "labels_kvk_nummer_helper": {
+          "name": "labels_kvk_nummer_helper",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "labels_website": {
           "name": "labels_website",
           "type": "text",
@@ -10637,71 +10796,50 @@
           "notNull": false,
           "autoincrement": false
         },
-        "labels_contact_naam": {
-          "name": "labels_contact_naam",
+        "labels_website_placeholder": {
+          "name": "labels_website_placeholder",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
         },
-        "labels_email": {
-          "name": "labels_email",
+        "boxes_terms": {
+          "name": "boxes_terms",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
         },
-        "labels_motivatie": {
-          "name": "labels_motivatie",
+        "boxes_terms_link_label": {
+          "name": "boxes_terms_link_label",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
         },
-        "labels_motivatie_hint": {
-          "name": "labels_motivatie_hint",
+        "boxes_publicity": {
+          "name": "boxes_publicity",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
         },
-        "boxes_bevoegd": {
-          "name": "boxes_bevoegd",
+        "boxes_publicity_link_label": {
+          "name": "boxes_publicity_link_label",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
         },
-        "boxes_voorwaarden": {
-          "name": "boxes_voorwaarden",
+        "privacy_line": {
+          "name": "privacy_line",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
         },
-        "boxes_voorwaarden_link_label": {
-          "name": "boxes_voorwaarden_link_label",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "boxes_privacy": {
-          "name": "boxes_privacy",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "boxes_privacy_link_label": {
-          "name": "boxes_privacy_link_label",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "privacy_notice": {
-          "name": "privacy_notice",
+        "privacy_line_link_label": {
+          "name": "privacy_line_link_label",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
@@ -10840,6 +10978,62 @@
           "notNull": false,
           "autoincrement": false
         },
+        "errors_email_required": {
+          "name": "errors_email_required",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "errors_email_invalid": {
+          "name": "errors_email_invalid",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "errors_kvk_required": {
+          "name": "errors_kvk_required",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "errors_kvk_format": {
+          "name": "errors_kvk_format",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "errors_website_required": {
+          "name": "errors_website_required",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "errors_website_invalid": {
+          "name": "errors_website_invalid",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "errors_terms_required": {
+          "name": "errors_terms_required",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "errors_publicity_required": {
+          "name": "errors_publicity_required",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "verify_email_subject": {
           "name": "verify_email_subject",
           "type": "text",
@@ -10870,6 +11064,20 @@
         },
         "share_text": {
           "name": "share_text",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "share_button_label": {
+          "name": "share_button_label",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "share_share_text": {
+          "name": "share_share_text",
           "type": "text",
           "primaryKey": false,
           "notNull": false,
@@ -11844,13 +12052,6 @@
           "notNull": true,
           "autoincrement": false
         },
-        "bedrijfsnaam": {
-          "name": "bedrijfsnaam",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
         "kvk_nummer": {
           "name": "kvk_nummer",
           "type": "text",
@@ -11865,25 +12066,11 @@
           "notNull": true,
           "autoincrement": false
         },
-        "contact_naam": {
-          "name": "contact_naam",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
         "email": {
           "name": "email",
           "type": "text",
           "primaryKey": false,
           "notNull": true,
-          "autoincrement": false
-        },
-        "motivatie": {
-          "name": "motivatie",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
           "autoincrement": false
         },
         "locale": {
@@ -11893,25 +12080,19 @@
           "notNull": false,
           "autoincrement": false
         },
-        "bevoegd_at": {
-          "name": "bevoegd_at",
-          "type": "text",
+        "terms_accepted": {
+          "name": "terms_accepted",
+          "type": "integer",
           "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
+          "notNull": false,
+          "autoincrement": false,
+          "default": false
         },
-        "voorwaarden_at": {
-          "name": "voorwaarden_at",
+        "terms_accepted_at": {
+          "name": "terms_accepted_at",
           "type": "text",
           "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "privacy_at": {
-          "name": "privacy_at",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
+          "notNull": false,
           "autoincrement": false
         },
         "terms_version": {
@@ -11919,6 +12100,28 @@
           "type": "text",
           "primaryKey": false,
           "notNull": true,
+          "autoincrement": false
+        },
+        "publicity_acknowledged": {
+          "name": "publicity_acknowledged",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false,
+          "default": false
+        },
+        "publicity_acknowledged_at": {
+          "name": "publicity_acknowledged_at",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
+        "publicity_text_version": {
+          "name": "publicity_text_version",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
           "autoincrement": false
         },
         "winner": {
@@ -13861,74 +14064,6 @@
       "uniqueConstraints": {},
       "checkConstraints": {}
     },
-    "users_texts": {
-      "name": "users_texts",
-      "columns": {
-        "id": {
-          "name": "id",
-          "type": "integer",
-          "primaryKey": true,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "order": {
-          "name": "order",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "parent_id": {
-          "name": "parent_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "path": {
-          "name": "path",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "text": {
-          "name": "text",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        }
-      },
-      "indexes": {
-        "users_texts_order_parent": {
-          "name": "users_texts_order_parent",
-          "columns": [
-            "order",
-            "parent_id"
-          ],
-          "isUnique": false
-        }
-      },
-      "foreignKeys": {
-        "users_texts_parent_fk": {
-          "name": "users_texts_parent_fk",
-          "tableFrom": "users_texts",
-          "tableTo": "users",
-          "columnsFrom": [
-            "parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "checkConstraints": {}
-    },
     "editor_schema_migrations": {
       "name": "editor_schema_migrations",
       "columns": {
@@ -14288,273 +14423,6 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {},
       "checkConstraints": {}
-    },
-    "pages_blocks_contest_bar": {
-      "name": "pages_blocks_contest_bar",
-      "columns": {
-        "_order": {
-          "name": "_order",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "_parent_id": {
-          "name": "_parent_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "_path": {
-          "name": "_path",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "_locale": {
-          "name": "_locale",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "id": {
-          "name": "id",
-          "type": "text",
-          "primaryKey": true,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "eyebrow": {
-          "name": "eyebrow",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "title": {
-          "name": "title",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "detail": {
-          "name": "detail",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "button_label": {
-          "name": "button_label",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "anchor": {
-          "name": "anchor",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "block_name": {
-          "name": "block_name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        }
-      },
-      "indexes": {
-        "pages_blocks_contest_bar_order_idx": {
-          "name": "pages_blocks_contest_bar_order_idx",
-          "columns": [
-            "_order"
-          ],
-          "isUnique": false
-        },
-        "pages_blocks_contest_bar_parent_id_idx": {
-          "name": "pages_blocks_contest_bar_parent_id_idx",
-          "columns": [
-            "_parent_id"
-          ],
-          "isUnique": false
-        },
-        "pages_blocks_contest_bar_path_idx": {
-          "name": "pages_blocks_contest_bar_path_idx",
-          "columns": [
-            "_path"
-          ],
-          "isUnique": false
-        },
-        "pages_blocks_contest_bar_locale_idx": {
-          "name": "pages_blocks_contest_bar_locale_idx",
-          "columns": [
-            "_locale"
-          ],
-          "isUnique": false
-        }
-      },
-      "foreignKeys": {
-        "pages_blocks_contest_bar_parent_id_fk": {
-          "name": "pages_blocks_contest_bar_parent_id_fk",
-          "tableFrom": "pages_blocks_contest_bar",
-          "tableTo": "pages",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "checkConstraints": {}
-    },
-    "_pages_v_blocks_contest_bar": {
-      "name": "_pages_v_blocks_contest_bar",
-      "columns": {
-        "_order": {
-          "name": "_order",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "_parent_id": {
-          "name": "_parent_id",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "_path": {
-          "name": "_path",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "_locale": {
-          "name": "_locale",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "id": {
-          "name": "id",
-          "type": "integer",
-          "primaryKey": true,
-          "notNull": true,
-          "autoincrement": false
-        },
-        "eyebrow": {
-          "name": "eyebrow",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "title": {
-          "name": "title",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "detail": {
-          "name": "detail",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "button_label": {
-          "name": "button_label",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "anchor": {
-          "name": "anchor",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "_uuid": {
-          "name": "_uuid",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        },
-        "block_name": {
-          "name": "block_name",
-          "type": "text",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false
-        }
-      },
-      "indexes": {
-        "_pages_v_blocks_contest_bar_order_idx": {
-          "name": "_pages_v_blocks_contest_bar_order_idx",
-          "columns": [
-            "_order"
-          ],
-          "isUnique": false
-        },
-        "_pages_v_blocks_contest_bar_parent_id_idx": {
-          "name": "_pages_v_blocks_contest_bar_parent_id_idx",
-          "columns": [
-            "_parent_id"
-          ],
-          "isUnique": false
-        },
-        "_pages_v_blocks_contest_bar_path_idx": {
-          "name": "_pages_v_blocks_contest_bar_path_idx",
-          "columns": [
-            "_path"
-          ],
-          "isUnique": false
-        },
-        "_pages_v_blocks_contest_bar_locale_idx": {
-          "name": "_pages_v_blocks_contest_bar_locale_idx",
-          "columns": [
-            "_locale"
-          ],
-          "isUnique": false
-        }
-      },
-      "foreignKeys": {
-        "_pages_v_blocks_contest_bar_parent_id_fk": {
-          "name": "_pages_v_blocks_contest_bar_parent_id_fk",
-          "tableFrom": "_pages_v_blocks_contest_bar",
-          "tableTo": "_pages_v",
-          "columnsFrom": [
-            "_parent_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
-          "onDelete": "cascade",
-          "onUpdate": "no action"
-        }
-      },
-      "compositePrimaryKeys": {},
-      "uniqueConstraints": {},
-      "checkConstraints": {}
     }
   },
   "views": {},
@@ -14566,6 +14434,6 @@
   "internal": {
     "indexes": {}
   },
-  "id": "c4e1a7b2-9d30-4f18-8a6e-1b0e7d5a41f0",
-  "prevId": "bb294495-363c-425a-9036-2448c6ad676d"
+  "id": "183946b5-668e-4c81-a117-441c36149927",
+  "prevId": "00000000-0000-0000-0000-000000000000"
 }

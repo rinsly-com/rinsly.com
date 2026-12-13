@@ -12,9 +12,16 @@ import type { ContestEntryBlock } from '@/payload-types'
 import { ContestEntryForm } from '@/components/contest/ContestEntryForm'
 import { CONTEST_ENTRY_EVENT } from '@/components/contest/contestEntryOpen'
 
+const turnstile = vi.hoisted(() => ({
+  props: null as null | { action: string; onToken: (token: string | null) => void },
+}))
+
 vi.mock('@rinsly-com/site-core/ui', () => ({
-  Turnstile: () => null,
-  turnstileHeaders: () => ({}),
+  Turnstile: (props: { action: string; onToken: (token: string | null) => void }) => {
+    turnstile.props = props
+    return <div data-testid="turnstile-widget" data-action={props.action} />
+  },
+  turnstileHeaders: (token: string | null) => (token ? { 'cf-turnstile-response': token } : {}),
   Section: ({ children }: { children?: React.ReactNode }) => <section>{children}</section>,
   SectionHeading: ({ header }: { header: { title?: string } }) => <h2>{header.title}</h2>,
 }))
@@ -24,23 +31,34 @@ const block = {
   blockType: 'contestEntry',
   title: `${P} titel`,
   labels: {
-    bedrijfsnaam: `${P} bedrijfsnaam`,
-    kvkNummer: `${P} kvk`,
-    website: `${P} website`,
-    contactNaam: `${P} naam`,
     email: `${P} email`,
-    motivatie: `${P} motivatie`,
+    emailPlaceholder: 'naam@jouwbedrijf.nl',
+    kvkNummer: `${P} kvk`,
+    kvkNummerPlaceholder: '12345678',
+    kvkNummerHelper: `${P} 8 cijfers <!-- 13 Dec: Lawyer -->`,
+    website: `${P} website`,
+    websitePlaceholder: 'https://www.jouwbedrijf.nl',
   },
   boxes: {
-    bevoegd: `${P} vakje 1`,
-    voorwaarden: `${P} akkoord met de {link}.`,
-    voorwaardenLinkLabel: 'voorwaarden-link',
-    privacy: `${P} vakje 3`,
-    privacyLinkLabel: 'privacy-link',
+    terms: `${P} akkoord met de {link}. <!-- 13 Dec: Lawyer -->`,
+    termsLinkLabel: 'voorwaarden-link',
+    publicity: `${P} winnaar genoemd, zie {link}.`,
+    publicityLinkLabel: 'publiciteit-link',
   },
-  privacyNotice: `${P} privacymelding`,
+  privacyLine: `${P} privacy, lees de {link}.`,
+  privacyLineLinkLabel: 'privacy-link',
   declineNote: `${P} weigeren`,
-  submitLabel: `${P} verzenden`,
+  submitLabel: `${P} doe mee`,
+  errors: {
+    emailRequired: `${P} vul je e-mail in`,
+    emailInvalid: `${P} e-mail klopt niet`,
+    kvkRequired: `${P} vul je KvK in`,
+    kvkFormat: `${P} KvK is 8 cijfers`,
+    websiteRequired: `${P} vul je website in`,
+    websiteInvalid: `${P} website klopt niet`,
+    termsRequired: `${P} vink de voorwaarden aan`,
+    publicityRequired: `${P} vink vakje 2 aan`,
+  },
   messages: {
     missing: `${P} ontbreekt`,
     successTitle: `${P} ontvangen`,
@@ -54,7 +72,7 @@ const block = {
     closed: `${P} gesloten`,
     rateLimited: `${P} te vaak`,
   },
-  share: { title: `${P} aanraden`, text: `${P} deel`, copyLabel: `${P} kopieer` },
+  share: { title: `${P} tip een bedrijf`, text: `${P} deel`, buttonLabel: `${P} deel de link`, shareText: `${P} doe mee`, copyLabel: `${P} kopieer`, copiedLabel: `${P} gekopieerd` },
   organiser: `${P} organisator`,
 } as unknown as ContestEntryBlock
 
@@ -97,83 +115,187 @@ const openDialog = () => {
   })
 }
 
-const toLastStep = (locale: 'nl' | 'en') => {
-  openDialog()
-  fill('contest-email', 'ada@bakkerij.nl')
-  fireEvent.click(screen.getByRole('button', { name: locale === 'en' ? 'Next' : 'Volgende' }))
-  fill('contest-kvkNummer', '12345678')
+const next = (locale: 'nl' | 'en' = 'nl') => {
   fireEvent.click(screen.getByRole('button', { name: locale === 'en' ? 'Next' : 'Volgende' }))
 }
 
-describe('ContestEntryForm', () => {
-  it('stays closed on the page, then walks email, KvK, and the website with two unticked boxes', () => {
+const toLastStep = (locale: 'nl' | 'en') => {
+  openDialog()
+  fill('contest-email', 'ada@bakkerij.nl')
+  next(locale)
+  fill('contest-kvkNummer', '1234 5678')
+  next(locale)
+}
+
+const finishLastStep = () => {
+  fill('contest-website', 'bakkerij.nl')
+  for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
+  fireEvent.click(screen.getByRole('button', { name: P + ' doe mee' }))
+}
+
+describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
+  it('stays closed on the page, then walks e-mail, KvK, and the website with two unticked boxes', () => {
     hydrate(<ContestEntryForm {...block} locale="nl" />)
     expect(document.getElementById('contest-email')).toBeNull()
     expect(document.body.textContent).not.toContain('Wat is je e-mailadres?')
 
     openDialog()
+    expect(screen.getByRole('heading', { name: 'Wat is je e-mailadres?' })).toBeTruthy()
     expect(document.getElementById('contest-email')?.getAttribute('placeholder')).toBe('naam@jouwbedrijf.nl')
     expect(document.getElementById('contest-kvkNummer')).toBeNull()
 
     fill('contest-email', 'ada@bakkerij.nl')
-    fireEvent.click(screen.getByRole('button', { name: 'Volgende' }))
+    next()
     const kvk = document.getElementById('contest-kvkNummer')
     expect(kvk?.getAttribute('inputmode')).toBe('numeric')
     expect(kvk?.getAttribute('placeholder')).toBe('12345678')
+    expect(document.body.textContent).toContain(P + ' 8 cijfers')
 
     fill('contest-kvkNummer', '12345678')
-    fireEvent.click(screen.getByRole('button', { name: 'Volgende' }))
+    next()
     expect(screen.getByRole('heading', { name: 'Bijna klaar.' })).toBeTruthy()
-    expect(document.getElementById('contest-website')?.getAttribute('placeholder')).toBe('jouwbedrijf.nl')
+    expect(document.getElementById('contest-website')?.getAttribute('placeholder')).toBe('https://www.jouwbedrijf.nl')
     const boxes = screen.getAllByRole('checkbox')
     expect(boxes).toHaveLength(2)
+    expect(boxes.map((box) => box.id)).toEqual(['contest-terms', 'contest-publicityAcknowledged'])
     for (const box of boxes) expect(box.getAttribute('aria-checked')).toBe('false')
 
-    const submit = screen.getByRole('button', { name: 'Doe mee' })
-    const notice = screen.getByTestId('contest-privacy-notice')
-    expect(submit.compareDocumentPosition(notice) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(document.body.textContent).toContain(`${P} weigeren`)
-    expect(screen.getByRole('button', { name: 'Tip een bedrijf' })).toBeTruthy()
+    const submit = screen.getByRole('button', { name: P + ' doe mee' })
+    const line = screen.getByTestId('contest-privacy-line')
+    expect(submit.compareDocumentPosition(line) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(line.textContent).toBe(P + ' privacy, lees de privacy-link.')
+    expect(document.body.textContent).toContain(P + ' weigeren')
+    expect(screen.getByTestId('contest-share-button').textContent).toBe(P + ' deel de link')
     expect(document.querySelector('textarea')).toBeNull()
     expect(document.querySelector('input[type="tel"]')).toBeNull()
+    // Business name and contact name are not asked (#183, Yaron 00:08).
+    expect(document.querySelector('[name="bedrijfsnaam"], [name="contactNaam"], [name="getoond"]')).toBeNull()
   })
 
-  it('puts the terms link inline at {link} and the privacy link on the privacy page', () => {
+  it('box texts are the CMS copy (owners only), never a hard-coded "gemachtigd" text', () => {
     hydrate(<ContestEntryForm {...block} locale="nl" />)
     toLastStep('nl')
-    expect(screen.getByRole('link', { name: 'voorwaarden-link' }).getAttribute('href')).toBe(
-      '/nl/prijsvraag/actievoorwaarden',
-    )
-    expect(screen.getByRole('link', { name: 'privacy-link' }).getAttribute('href')).toBe(
-      '/nl/prijsvraag/privacy',
-    )
+    const text = document.body.textContent
+    expect(text).toContain(P + ' akkoord met de voorwaarden-link.')
+    expect(text).toContain(P + ' winnaar genoemd, zie publiciteit-link.')
+    expect(text).not.toMatch(/gemachtigd|authorised/i)
   })
 
-  it('the EN form links to the EN terms and privacy pages', () => {
+  it('renders the Turnstile widget (action actie-inzending) on the last step and sends its token as cf-turnstile-response', async () => {
+    const fetchMock = vi.fn((_url: string, _init: RequestInit) =>
+      Promise.resolve(new Response(JSON.stringify({ ok: true }), { status: 200 })),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+    hydrate(<ContestEntryForm {...block} locale="nl" />)
+    openDialog()
+    expect(screen.queryByTestId('turnstile-widget')).toBeNull()
+    fill('contest-email', 'ada@bakkerij.nl')
+    next()
+    fill('contest-kvkNummer', '12345678')
+    next()
+    expect(screen.getByTestId('turnstile-widget').getAttribute('data-action')).toBe('actie-inzending')
+    act(() => {
+      turnstile.props?.onToken('tok-1')
+    })
+    finishLastStep()
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+    })
+    const init = fetchMock.mock.calls[0]?.[1]
+    expect((init?.headers as Record<string, string>)['cf-turnstile-response']).toBe('tok-1')
+    expect(String(init?.body)).not.toContain('tok-1')
+  })
+
+  it('never renders editorial markers from the CMS (Lawyer A9)', () => {
+    hydrate(<ContestEntryForm {...block} locale="nl" />)
+    toLastStep('nl')
+    expect(document.body.innerHTML).not.toMatch(/<!--\s*13 Dec|Lawyer/)
+  })
+
+  it('puts the box links inline at {link} (terms page) and the privacy-line link on the privacy page', () => {
+    hydrate(<ContestEntryForm {...block} locale="nl" />)
+    toLastStep('nl')
+    expect(screen.getByRole('link', { name: 'voorwaarden-link' }).getAttribute('href')).toBe('/nl/prijsvraag/actievoorwaarden')
+    expect(screen.getByRole('link', { name: 'publiciteit-link' }).getAttribute('href')).toBe('/nl/prijsvraag/actievoorwaarden')
+    expect(screen.getByRole('link', { name: 'privacy-link' }).getAttribute('href')).toBe('/nl/prijsvraag/privacy')
+  })
+
+  it('the EN wizard links to the EN terms and privacy pages', () => {
     hydrate(<ContestEntryForm {...block} locale="en" />)
     toLastStep('en')
-    expect(screen.getByRole('link', { name: 'voorwaarden-link' }).getAttribute('href')).toBe(
-      '/en/contest/terms',
-    )
-    expect(screen.getByRole('link', { name: 'privacy-link' }).getAttribute('href')).toBe(
-      '/en/contest/privacy',
-    )
+    expect(screen.getByRole('link', { name: 'voorwaarden-link' }).getAttribute('href')).toBe('/en/contest/terms')
+    expect(screen.getByRole('link', { name: 'privacy-link' }).getAttribute('href')).toBe('/en/contest/privacy')
   })
 
-  it('before the open date: opening the dialog shows the wizard', () => {
-    vi.setSystemTime(new Date('2027-01-12T07:59:59.000Z'))
+  it('Volgende checks only the step: the CMS error shows at the field, linked with aria-describedby', () => {
+    hydrate(<ContestEntryForm {...block} locale="nl" />)
+    openDialog()
+    next()
+    expect(screen.getByTestId('contest-email-error').textContent).toBe(P + ' vul je e-mail in')
+    expect(document.getElementById('contest-email')?.getAttribute('aria-describedby')).toContain('contest-email-error')
+    expect(screen.getByRole('alert').textContent).toBe(P + ' ontbreekt')
+    fill('contest-email', 'geen-mail')
+    next()
+    expect(screen.getByTestId('contest-email-error').textContent).toBe(P + ' e-mail klopt niet')
+    fill('contest-email', 'ada@bakkerij.nl')
+    next()
+    fill('contest-kvkNummer', '1234567')
+    next()
+    expect(screen.getByTestId('contest-kvkNummer-error').textContent).toBe(P + ' KvK is 8 cijfers')
+  })
+
+  it('a server 422 on an earlier field sends the wizard back to that step with the CMS error', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() =>
+        Promise.resolve(
+          new Response(
+            JSON.stringify({ ok: false, error: 'validation', fields: ['email'], errors: { email: 'emailInvalid' } }),
+            { status: 422 },
+          ),
+        ),
+      ),
+    )
+    hydrate(<ContestEntryForm {...block} locale="nl" />)
+    toLastStep('nl')
+    finishLastStep()
+    await waitFor(() => {
+      expect(screen.getByTestId('contest-email-error').textContent).toBe(P + ' e-mail klopt niet')
+    })
+    expect(screen.getByRole('heading', { name: 'Wat is je e-mailadres?' })).toBeTruthy()
+  })
+
+  it('"Tip een bedrijf" only shares the plain page link: no query, no hash, nothing posted', async () => {
+    window.history.replaceState(null, '', '/nl/prijsvraag?ref=abc#inzending')
+    const fetchMock = vi.fn()
+    vi.stubGlobal('fetch', fetchMock)
+    const writeText = vi.fn((_text: string) => Promise.resolve())
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true })
+    Object.defineProperty(navigator, 'share', { value: undefined, configurable: true })
+    hydrate(<ContestEntryForm {...block} locale="nl" />)
+    toLastStep('nl')
+    fireEvent.click(screen.getByTestId('contest-share-button'))
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledWith(window.location.origin + '/nl/prijsvraag')
+    })
+    expect(fetchMock).not.toHaveBeenCalled()
+    window.history.replaceState(null, '', '/')
+  })
+
+  it('before 12 Jan the wizard is already open (Yaron 13 Dec 01:49), no opening text', () => {
+    vi.setSystemTime(new Date('2026-12-13T10:00:00.000Z'))
     hydrate(<ContestEntryForm {...block} locale="nl" />)
     openDialog()
     expect(screen.queryByTestId('contest-notYetOpen')).toBeNull()
     expect(screen.getByTestId('contest-form')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Volgende' }).hasAttribute('disabled')).toBe(false)
+    expect(document.body.textContent).not.toContain(P + ' opent op [datum uit CMS]')
   })
 
   it('after the window: the dialog shows the CMS closed text', () => {
     vi.setSystemTime(new Date('2027-04-12T15:00:00.000Z'))
     hydrate(<ContestEntryForm {...block} locale="nl" />)
     openDialog()
-    expect(screen.getByTestId('contest-closed').textContent).toContain(`${P} gesloten`)
+    expect(screen.getByTestId('contest-closed').textContent).toContain(P + ' gesloten')
     expect(screen.queryByTestId('contest-form')).toBeNull()
   })
 
@@ -182,41 +304,37 @@ describe('ContestEntryForm', () => {
     vi.stubGlobal('fetch', fetchMock)
     hydrate(<ContestEntryForm {...block} locale="nl" />)
     toLastStep('nl')
-    fireEvent.click(screen.getByRole('button', { name: 'Doe mee' }))
+    fireEvent.click(screen.getByRole('button', { name: P + ' doe mee' }))
     expect(fetchMock).not.toHaveBeenCalled()
-    expect(screen.getByRole('alert').textContent).toBe(`${P} ontbreekt`)
+    expect(screen.getByRole('alert').textContent).toBe(P + ' ontbreekt')
+    expect(screen.getByTestId('contest-terms-error').textContent).toBe(P + ' vink de voorwaarden aan')
+    expect(screen.getByTestId('contest-publicityAcknowledged-error').textContent).toBe(P + ' vink vakje 2 aan')
   })
 
-  it('posts the entry with the locale and shows the done screen', async () => {
+  it('posts the #183 body with the locale and shows the done screen', async () => {
     const fetchMock = vi.fn((_url: string, _init: RequestInit) =>
       Promise.resolve(new Response(JSON.stringify({ ok: true }), { status: 200 })),
     )
     vi.stubGlobal('fetch', fetchMock)
     hydrate(<ContestEntryForm {...block} locale="en" />)
     toLastStep('en')
-    fill('contest-website', 'bakkerij.nl')
-    for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
-    fireEvent.click(screen.getByRole('button', { name: 'Enter' }))
+    finishLastStep()
     await waitFor(() => {
       expect(screen.getByText("You're all set.")).toBeTruthy()
     })
-    expect(screen.getByText(`${P} kijk in uw e-mail`)).toBeTruthy()
-    expect(screen.getByTestId('contest-no-mail').textContent).toBe(`${P} geen mail? contact@rinsly.com`)
+    expect(screen.getByText(P + ' kijk in uw e-mail')).toBeTruthy()
+    expect(screen.getByTestId('contest-no-mail').textContent).toBe(P + ' geen mail? contact@rinsly.com')
     expect(fetchMock).toHaveBeenCalledTimes(1)
-    const [url, init] = fetchMock.mock.calls[0]
+    const [url, init] = fetchMock.mock.calls[0] ?? []
     expect(url).toBe('/api/actie-inzending')
-    expect(JSON.parse(init.body as string)).toMatchObject({
+    expect(JSON.parse(init?.body as string)).toEqual({
       email: 'ada@bakkerij.nl',
-      kvkNummer: '12345678',
+      kvkNummer: '1234 5678',
       website: 'bakkerij.nl',
-      bedrijfsnaam: '',
-      contactNaam: '',
-      bevoegd: true,
-      voorwaarden: true,
-      privacy: true,
-      getoond: true,
-      locale: 'en',
+      terms: true,
+      publicityAcknowledged: true,
       homepage: '',
+      locale: 'en',
     })
   })
 
@@ -227,13 +345,11 @@ describe('ContestEntryForm', () => {
     )
     const empty = {
       ...block,
-      messages: { ...block.messages, verifySent: { title: `${P} kijk in uw e-mail`, text: `${P} we stuurden een link` } },
+      messages: { ...block.messages, verifySent: { title: P + ' kijk in uw e-mail', text: P + ' we stuurden een link' } },
     } as unknown as ContestEntryBlock
     hydrate(<ContestEntryForm {...empty} locale="nl" />)
     toLastStep('nl')
-    fill('contest-website', 'bakkerij.nl')
-    for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
-    fireEvent.click(screen.getByRole('button', { name: 'Doe mee' }))
+    finishLastStep()
     await waitFor(() => {
       expect(screen.getByText('Je bent klaar.')).toBeTruthy()
     })
@@ -244,18 +360,14 @@ describe('ContestEntryForm', () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(() =>
-        Promise.resolve(
-          new Response(JSON.stringify({ ok: false, error: 'closed' }), { status: 404 }),
-        ),
+        Promise.resolve(new Response(JSON.stringify({ ok: false, error: 'closed' }), { status: 404 })),
       ),
     )
     hydrate(<ContestEntryForm {...block} locale="nl" />)
     toLastStep('nl')
-    fill('contest-website', 'bakkerij.nl')
-    for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
-    fireEvent.click(screen.getByRole('button', { name: 'Doe mee' }))
+    finishLastStep()
     await waitFor(() => {
-      expect(screen.getByText(`${P} gesloten`)).toBeTruthy()
+      expect(screen.getByText(P + ' gesloten')).toBeTruthy()
     })
   })
 })

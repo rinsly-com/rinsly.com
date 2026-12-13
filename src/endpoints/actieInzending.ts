@@ -101,7 +101,8 @@ function logStoreError(req: PayloadRequest, err: unknown, kind: 'unique' | 'stor
  * - Closed (404 `closed`) unless RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED is on, and also
  *   when there is no PUBLISHED landing page with a contest block for the entry's locale
  *   (nothing stored, no mail, no submit-log row; same answer as entries off).
- * - After CONTEST_WINDOW.closesAt: 403 `ended`. The open date does not block POST.
+ * - From CONTEST_WINDOW.closesAt on: 403 `ended`. Before 12 Jan entries are already
+ *   accepted (Yaron 13 Dec 01:49: "Accept signups right away, before 12 Jan").
  * - Missing CONTEST_IP_HMAC_SECRET: 503 (fail closed). No CF IP: 429.
  * - Body over 16 KiB: 413. Turnstile via site-core `turnstile.protect`; honeypot.
  * - Caps are reserve-first (Security M-1): the submit-log row is inserted, then
@@ -145,7 +146,10 @@ export const actieInzendingHandler: PayloadHandler = async (req: PayloadRequest)
   }
 
   const result = validateContestEntry(body, new Date())
-  if (!result.ok) return json({ ok: false, error: 'validation', fields: result.fields }, 422)
+  // Field errors name the field and the CMS error key (errors.*), never the value.
+  if (!result.ok) {
+    return json({ ok: false, error: 'validation', fields: result.fields, errors: result.errors }, 422)
+  }
   const entry = result.entry
 
   // No published landing page (or no contest block on it) for this locale: nothing is
@@ -431,9 +435,8 @@ async function storeAndMail(
   const mail = renderVerifyEmail(verifyEmailCopyFromBlock(block), {
     link: absoluteUrl(siteConfig, contestConfirmHref(entry.locale, token)),
     privacyLink: absoluteUrl(siteConfig, contestPath('privacy', entry.locale)),
-    company: entry.bedrijfsnaam,
+    kvk: entry.kvkNummer,
     website: entry.website,
-    name: entry.contactNaam,
     locale: entry.locale,
   })
   state.sendAttempted = true

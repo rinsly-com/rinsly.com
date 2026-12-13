@@ -605,12 +605,27 @@ body.contest-inverted .contest-lens-clip > main :is(input, textarea) {
   border-color: #000080;
   border-radius: 0;
 }
-body:has(.contest-dated):not(.contest-inverted) > main button:not(.contest-lens-switch),
-body.contest-inverted .contest-lens-clip > main button:not(.contest-lens-switch) {
+body:has(.contest-dated):not(.contest-inverted) > main button:not(.contest-lens-switch):not([role='checkbox']),
+body.contest-inverted .contest-lens-clip > main button:not(.contest-lens-switch):not([role='checkbox']) {
   background-color: #ffe14a;
   color: #001a66;
   border-radius: 0;
   box-shadow: 4px 4px 0 #ff1493;
+}
+/* Contest form boxes in the dated look: an unticked box must look unticked (form spec 13 Dec,
+   boxes start unticked). The check mark stays mounted, so only a ticked box shows it. */
+body:has(.contest-dated):not(.contest-inverted) > main button[role='checkbox'],
+body.contest-inverted .contest-lens-clip > main button[role='checkbox'] {
+  background-color: #ffffff;
+  border-color: #000080;
+  border-radius: 0;
+  box-shadow: none;
+  color: transparent;
+}
+body:has(.contest-dated):not(.contest-inverted) > main button[role='checkbox'][aria-checked='true'],
+body.contest-inverted .contest-lens-clip > main button[role='checkbox'][aria-checked='true'] {
+  background-color: #000080;
+  color: #ffe14a;
 }
 
 .contest-swatch {
@@ -929,6 +944,20 @@ body.contest-inverted .contest-lens-switch-new {
 }
 .contest-wizard-alert {
   font-weight: 700;
+}
+.contest-wizard-boxes {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 10px;
+}
+.contest-wizard-error {
+  font-size: 13px;
+  font-weight: 700;
+  color: #c4006a;
+}
+.contest-wizard-field .contest-wizard-note {
+  font-weight: 500;
 }
 .contest-wizard a {
   color: #0000ee;

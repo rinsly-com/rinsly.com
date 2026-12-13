@@ -39,16 +39,11 @@ vi.mock('../../src/lib/bindings', () => ({
 
 const NOW = new Date('2027-02-01T10:00:00.000Z')
 const body = {
-  bedrijfsnaam: 'Bakkerij Voorbeeld',
   kvkNummer: '12345678',
   website: 'https://www.bakkerij-voorbeeld.nl',
-  contactNaam: 'Echte Eigenaar',
   email: 'eigenaar@bakkerij-voorbeeld.nl',
-  motivatie: '',
-  bevoegd: true,
-  voorwaarden: true,
-  privacy: true,
-  getoond: true,
+  terms: true,
+  publicityAcknowledged: true,
   locale: 'nl',
 }
 let ipCounter = 0
@@ -129,14 +124,12 @@ describe('M-4: the owner sees what is being confirmed', () => {
   it('the confirm mail names company, website and contact name of the CURRENT data', async () => {
     const fake = createFakePayload()
     await submit(fake, body)
-    expect(fake.mails[0]!.text).toContain('Bakkerij Voorbeeld')
+    expect(fake.mails[0]!.text).toContain('KvK-nummer: 12345678')
     expect(fake.mails[0]!.text).toContain('www[.]bakkerij-voorbeeld[.]nl') // host only, defanged (M-5)
-    expect(fake.mails[0]!.text).toContain('Echte Eigenaar')
     // A third party overwrites the pending claim with other data: the next mail shows THAT.
-    await submit(fake, { ...body, website: 'https://attacker.example', contactNaam: 'Concurrent' })
+    await submit(fake, { ...body, website: 'https://attacker.example' })
     const second = fake.mails[1]!.text
     expect(second).toContain('attacker[.]example')
-    expect(second).toContain('Concurrent')
     expect(second).not.toContain('bakkerij-voorbeeld')
   })
 
@@ -169,7 +162,7 @@ describe('M-4: the owner sees what is being confirmed', () => {
     expect(LOCKED_ENTRY_FIELDS).toContain('replacedBeforeConfirm')
     const fake = createFakePayload()
     await submit(fake, body, '203.0.113.9')
-    await submit(fake, { ...body, contactNaam: 'Ander' }, '203.0.113.10')
+    await submit(fake, { ...body, website: 'https://www.bakkerij-voorbeeld.nl/ander' }, '203.0.113.10')
     await verify(fake, tokenFromMail(fake.mails.at(-1)!))
     await fake.payload.update({
       collection: 'actie-inzendingen',
@@ -179,7 +172,7 @@ describe('M-4: the owner sees what is being confirmed', () => {
     expect(fake.entries()[0]!['replacedBeforeConfirm']).toBe(true)
   })
 
-  it('details lookup: a valid token returns exactly company, website and name', async () => {
+  it('details lookup: a valid token returns exactly the KvK number and website', async () => {
     const fake = createFakePayload()
     await submit(fake, body)
     const res = await details(fake, tokenFromMail(fake.mails[0]!))
@@ -189,12 +182,11 @@ describe('M-4: the owner sees what is being confirmed', () => {
       ok: true,
       result: 'ok',
       entry: {
-        company: 'Bakkerij Voorbeeld',
+        kvk: '12345678',
         website: 'https://www.bakkerij-voorbeeld.nl/',
-        name: 'Echte Eigenaar',
       },
     })
-    expect(res.text).not.toMatch(/12345678|eigenaar@|kvk|email|motivatie|id"/i)
+    expect(res.text).not.toMatch(/eigenaar@|email|motivatie|bedrijfsnaam|contact|id"/i)
     // The lookup changes nothing.
     expect(fake.entries()[0]!['verifiedAt']).toBeNull()
   })
@@ -203,7 +195,7 @@ describe('M-4: the owner sees what is being confirmed', () => {
     const fake = createFakePayload()
     await submit(fake, body, '203.0.113.9')
     const oldToken = tokenFromMail(fake.mails[0]!)
-    await submit(fake, { ...body, contactNaam: 'Ander' }, '203.0.113.10')
+    await submit(fake, { ...body, website: 'https://www.bakkerij-voorbeeld.nl/ander' }, '203.0.113.10')
     const fresh = tokenFromMail(fake.mails[1]!)
     const invalid = '{"ok":true,"result":"invalid"}'
     expect((await details(fake, oldToken)).text).toBe(invalid) // replaced
