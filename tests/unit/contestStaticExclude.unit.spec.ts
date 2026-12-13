@@ -59,15 +59,16 @@ describe('contest static export (prod out/) stays empty while the page flag is o
     }
   })
 
-  it('build-static.mjs stashes those folders (and deploy-prod.yml does not turn the flag on)', () => {
+  it('build-static.mjs stashes those folders (and deploy-prod.yml turns the page flag on for go-live)', () => {
     const build = readFileSync(join(root, 'scripts/build-static.mjs'), 'utf8')
     expect(build).toMatch(/contestStaticExcludeDirs/)
     expect(build).toContain('...contestStaticExcludeDirs()')
     expect(build).toContain('restoreStaticBackup(root, backupDir)')
     expect(build).toContain('assertNoContestStaticOutput')
     const prod = readFileSync(join(root, '.github/workflows/deploy-prod.yml'), 'utf8')
-    expect(prod).not.toMatch(/RINSLY_FLAG_CONTEST_WOERDEN_PAGE/)
-    expect(prod).not.toMatch(/CONTEST_WOERDEN/)
+    expect(prod).toMatch(/^\s+RINSLY_FLAG_CONTEST_WOERDEN_PAGE: 'true'\s*$/m)
+    // Entries are the accp Worker's switch, never a build-time variable of the static export.
+    expect(prod).not.toMatch(/RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED:/)
   })
 })
 

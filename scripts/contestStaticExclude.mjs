@@ -1,9 +1,10 @@
 /**
  * Contest routes in the production static export (scripts/build-static.mjs).
  *
- * While RINSLY_FLAG_CONTEST_WOERDEN_PAGE is off (the default; deploy-prod.yml
- * does not set it), the two route folders are stashed so Next does not emit
- * any contest HTML under out/, even when the CMS already has the docs.
+ * While RINSLY_FLAG_CONTEST_WOERDEN_PAGE is off (the default for a build that does
+ * not set it; deploy-prod.yml sets it since the 13 Dec 2026 go-live), the two
+ * route folders are stashed so Next does not emit any contest HTML under out/,
+ * even when the CMS already has the docs.
  * Turn the flag on at build time to include them.
  */
 import {
