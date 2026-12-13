@@ -40,7 +40,11 @@ describe('ContestBar', () => {
     expect(nl).toContain('href="/nl/prijsvraag"')
     expect(nl).toContain('Wie heeft de ouderwetste bedrijfswebsite?')
     expect(nl).toContain('Gratis prijsvraag van Rinsly uit Woerden')
-    expect(nl).toContain('Meld je bedrijf gratis aan en maak kans op een nieuwe website.')
+    expect(nl).toContain(
+      'Drie winnaars krijgen het eerste contractjaar van het pakket Care gratis, bij een overeenkomst van 36 maanden.',
+    )
+    // The build is not the prize (actievoorwaarden): never promise "a new website".
+    expect(nl).not.toMatch(/nieuwe website/i)
     expect(nl).toContain('Doe gratis mee')
     expect(nl).toContain('contest-action-arrow')
     expect(nl).toContain('contest-action-now')
@@ -53,6 +57,8 @@ describe('ContestBar', () => {
     expect(en).toContain('href="/en/contest"')
     expect(en).toContain('Who has the most old-fashioned business website?')
     expect(en).toContain('Free contest by Rinsly from Woerden')
+    expect(en).toContain('Three winners get the first contract year of the Care plan free, with a 36-month agreement.')
+    expect(en).not.toMatch(/new website/i)
     expect(en).toContain('Enter for free')
     expect(en).not.toContain('Sign up!')
   })

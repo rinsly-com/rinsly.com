@@ -8,7 +8,10 @@ import { ContestBarLens } from './ContestBarLens'
 
 /**
  * Words already on the contest page. Used only when the CMS field was never
- * set. A cleared field stays blank.
+ * set. A cleared field stays blank. The detail line names the prize as the
+ * actievoorwaarden do (first contract year of Care free, 36-month agreement,
+ * three winners), never "a new website": the build is not the prize.
+ * Pending Lawyer check (13 Dec).
  */
 const CONTEST_BAR_COPY: Record<
   ContestLocale,
@@ -18,13 +21,14 @@ const CONTEST_BAR_COPY: Record<
     eyebrow: 'Gratis prijsvraag van Rinsly uit Woerden',
     title: 'Wie heeft de ouderwetste bedrijfswebsite?',
     detail:
-      'Meld je bedrijf gratis aan en maak kans op een nieuwe website. Meedoen duurt een minuut.',
+      'Meld je bedrijf gratis aan. Drie winnaars krijgen het eerste contractjaar van het pakket Care gratis, bij een overeenkomst van 36 maanden. Meedoen duurt een minuut.',
     button: 'Doe gratis mee',
   },
   en: {
     eyebrow: 'Free contest by Rinsly from Woerden',
     title: 'Who has the most old-fashioned business website?',
-    detail: 'Register your business for free and stand a chance of a new website. Entering takes a minute.',
+    detail:
+      'Register your business for free. Three winners get the first contract year of the Care plan free, with a 36-month agreement. Entering takes a minute.',
     button: 'Enter for free',
   },
 }
