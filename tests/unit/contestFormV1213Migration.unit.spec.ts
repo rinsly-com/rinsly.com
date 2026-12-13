@@ -13,7 +13,7 @@ const upSource = source.slice(source.indexOf('export async function up'), source
 
 function dropped(table: string): string[] {
   const re = new RegExp('ALTER TABLE \\W+' + table + '\\W+ DROP COLUMN \\W+([a-z_]+)', 'g')
-  return [...upSource.matchAll(re)].map((m) => String(m[1]))
+  return [...upSource.matchAll(re)].map((m) => m[1])
 }
 
 const CMS_COPY = [
