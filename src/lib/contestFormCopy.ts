@@ -50,7 +50,7 @@ export const CONTEST_FORM_V1213_COPY: Record<ContestFormLocale, ContestFormV1213
       websitePlaceholder: 'https://www.jouwbedrijf.nl',
     },
     boxes: {
-      terms: 'Ik ben eigenaar van dit bedrijf en ik ga akkoord met de {link}',
+      terms: 'Ik ben eigenaar van dit bedrijf en ik ga akkoord met de {link}.',
       termsLinkLabel: 'actievoorwaarden',
       publicity:
         'Ik begrijp dat de deelnemende website en de bedrijfsnaam openbaar worden getoond als ik een van de drie winnaars ben (zie de {link}).',
@@ -92,7 +92,7 @@ export const CONTEST_FORM_V1213_COPY: Record<ContestFormLocale, ContestFormV1213
       websitePlaceholder: 'https://www.yourbusiness.com',
     },
     boxes: {
-      terms: 'I am the owner of this business and I agree to the {link}',
+      terms: 'I am the owner of this business and I agree to the {link}.',
       termsLinkLabel: 'contest terms',
       publicity:
         'I understand that the participating website and the company name are shown publicly if I am one of the three winners (see the {link}).',

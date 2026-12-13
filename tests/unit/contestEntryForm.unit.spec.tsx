@@ -11,9 +11,16 @@ import { fireEvent, screen, waitFor } from '@testing-library/react'
 import type { ContestEntryBlock } from '@/payload-types'
 import { ContestEntryForm } from '@/components/contest/ContestEntryForm'
 
+const turnstile = vi.hoisted(() => ({
+  props: null as null | { action: string; onToken: (token: string | null) => void },
+}))
+
 vi.mock('@rinsly-com/site-core/ui', () => ({
-  Turnstile: () => null,
-  turnstileHeaders: () => ({}),
+  Turnstile: (props: { action: string; onToken: (token: string | null) => void }) => {
+    turnstile.props = props
+    return <div data-testid="turnstile-widget" data-action={props.action} />
+  },
+  turnstileHeaders: (token: string | null) => (token ? { 'cf-turnstile-response': token } : {}),
   Section: ({ children }: { children?: React.ReactNode }) => <section>{children}</section>,
   SectionHeading: ({ header }: { header: { title?: string } }) => <h2>{header.title}</h2>,
 }))
@@ -126,6 +133,30 @@ describe('ContestEntryForm', () => {
     expect(container.textContent).toContain(`${P} weigeren`)
   })
 
+  it('renders the Turnstile widget (action actie-inzending) and sends its token as cf-turnstile-response', async () => {
+    const fetchMock = vi.fn((_url: string, _init: RequestInit) =>
+      Promise.resolve(new Response(JSON.stringify({ ok: true }), { status: 200 })),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+    hydrate(<ContestEntryForm {...block} locale="nl" />)
+    expect(screen.getByTestId('turnstile-widget').getAttribute('data-action')).toBe('actie-inzending')
+    act(() => {
+      turnstile.props?.onToken('tok-1')
+    })
+    fill('contest-email', 'ada@bakkerij.nl')
+    fill('contest-kvkNummer', '12345678')
+    fill('contest-website', 'bakkerij.nl')
+    for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
+    fireEvent.click(screen.getByRole('button', { name: P + ' doe mee' }))
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+    })
+    const init = fetchMock.mock.calls[0]?.[1]
+    expect((init?.headers as Record<string, string>)['cf-turnstile-response']).toBe('tok-1')
+    // The token travels only in the header, never in the JSON body.
+    expect(String(init?.body)).not.toContain('tok-1')
+  })
+
   it('never renders editorial markers from the CMS (Lawyer A9)', () => {
     const container = hydrate(<ContestEntryForm {...block} locale="nl" />)
     expect(container.innerHTML).not.toContain('13 Dec: Lawyer')
@@ -235,13 +266,12 @@ describe('ContestEntryForm', () => {
     Object.defineProperty(navigator, 'share', { value: undefined, configurable: true })
   })
 
-  it('before the window: the form is replaced by the CMS opening text', () => {
-    vi.setSystemTime(new Date('2027-01-12T07:59:59.000Z'))
+  it('before 12 Jan the form is already open (Yaron 13 Dec 01:49), no opening text', () => {
+    vi.setSystemTime(new Date('2026-12-13T10:00:00.000Z'))
     hydrate(<ContestEntryForm {...block} locale="nl" />)
-    expect(screen.getByTestId('contest-notYetOpen').textContent).toContain(
-      `${P} opent op [datum uit CMS]`,
-    )
-    expect(screen.queryByTestId('contest-form')).toBeNull()
+    expect(screen.getByTestId('contest-form')).toBeTruthy()
+    expect(screen.queryByTestId('contest-notYetOpen')).toBeNull()
+    expect(document.body.textContent).not.toContain(`${P} opent op [datum uit CMS]`)
   })
 
   it('after the window: the form is replaced by the CMS closed text', () => {

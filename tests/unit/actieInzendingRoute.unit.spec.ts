@@ -132,7 +132,9 @@ describe('POST /api/actie-inzending', () => {
   })
 
   it.each([
-    ['2027-01-12T07:59:59.999Z', 403, 'not_open'],
+    // Signups open right away (Yaron 13 Dec 01:49): no 'not_open' before 12 Jan.
+    ['2026-12-13T10:00:00.000Z', 200, null],
+    ['2027-01-12T07:59:59.999Z', 200, null],
     ['2027-01-12T08:00:00.000Z', 200, null],
     ['2027-04-12T14:59:59.999Z', 200, null],
     ['2027-04-12T15:00:00.000Z', 403, 'ended'],

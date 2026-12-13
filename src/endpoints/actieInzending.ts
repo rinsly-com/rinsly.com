@@ -101,7 +101,8 @@ function logStoreError(req: PayloadRequest, err: unknown, kind: 'unique' | 'stor
  * - Closed (404 `closed`) unless RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED is on, and also
  *   when there is no PUBLISHED landing page with a contest block for the entry's locale
  *   (nothing stored, no mail, no submit-log row; same answer as entries off).
- * - Outside CONTEST_WINDOW: 403 `not_open` / `ended`.
+ * - From CONTEST_WINDOW.closesAt on: 403 `ended`. Before 12 Jan entries are already
+ *   accepted (Yaron 13 Dec 01:49: "Accept signups right away, before 12 Jan").
  * - Missing CONTEST_IP_HMAC_SECRET: 503 (fail closed). No CF IP: 429.
  * - Body over 16 KiB: 413. Turnstile via site-core `turnstile.protect`; honeypot.
  * - Caps are reserve-first (Security M-1): the submit-log row is inserted, then
@@ -125,7 +126,6 @@ export const actieInzendingHandler: PayloadHandler = async (req: PayloadRequest)
   }
 
   const windowState = contestWindowState(new Date())
-  if (windowState === 'notYetOpen') return json({ ok: false, error: 'not_open' }, 403)
   if (windowState === 'closed') return json({ ok: false, error: 'ended' }, 403)
 
   const secret = contestIpHmacSecret(env)

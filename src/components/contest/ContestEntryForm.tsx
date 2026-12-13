@@ -116,21 +116,17 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
   const [shared, setShared] = useState<'copied' | null>(null)
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   const turnstileRef = useRef<TurnstileHandle | null>(null)
-  // The visitor's clock picks the window. Accp renders the same instant
-  // on the server. A static export freezes the build-time window in the
-  // HTML; hydration replaces it, so a December build still opens in January.
-  // The server enforces the same window on POST; its answer wins (status below).
+  // The visitor's clock picks the window: open until the close instant
+  // (entries are accepted right away, Yaron 13 Dec 01:49). Accp renders the
+  // same instant on the server; a static export freezes the build-time state
+  // in the HTML and hydration replaces it, so an April visit shows "closed".
+  // The server enforces the close on POST; its answer wins (status below).
   const windowState = useSyncExternalStore<ContestWindowState | null>(
     noSubscribe,
     () => contestWindowState(new Date()),
     () => contestWindowState(new Date()),
   )
-  const gate: 'notYetOpen' | 'closed' | null =
-    status === 'notYetOpen' || windowState === 'notYetOpen'
-      ? 'notYetOpen'
-      : status === 'closed' || windowState === 'closed'
-        ? 'closed'
-        : null
+  const gate: 'closed' | null = status === 'closed' || windowState === 'closed' ? 'closed' : null
 
   const clientErrors = contestFieldErrors(data)
   const fieldError = (key: ContestEntryField): ContestFieldErrorKey | undefined =>
@@ -252,7 +248,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
             className="flex flex-col gap-3 border-t border-hair pt-6"
           >
             <p className="whitespace-pre-line text-base font-semibold text-ink">
-              {gate === 'notYetOpen' ? clean(block.messages.notYetOpen) : clean(block.messages.closed)}
+              {clean(block.messages.closed)}
             </p>
             <p className="text-sm text-muted">
               <InlineLink link={termsLink} />

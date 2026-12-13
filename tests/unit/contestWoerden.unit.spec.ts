@@ -242,8 +242,9 @@ describe('entry window (Yaron 2 Dec 14:13)', () => {
   })
 
   it.each([
-    ['2026-12-02T13:00:00.000Z', 'notYetOpen'],
-    ['2027-01-12T07:59:59.999Z', 'notYetOpen'],
+    // No 'notYetOpen' state any more (Yaron 13 Dec 01:49, signups open right away).
+    ['2026-12-02T13:00:00.000Z', 'open'],
+    ['2027-01-12T07:59:59.999Z', 'open'],
     ['2027-01-12T08:00:00.000Z', 'open'],
     ['2027-04-12T14:59:59.999Z', 'open'],
     ['2027-04-12T15:00:00.000Z', 'closed'],
@@ -292,7 +293,8 @@ describe('client form helpers', () => {
     expect(contestStatusFrom(200, { ok: true })).toBe('success')
     expect(contestStatusFrom(404, { ok: false, error: 'closed' })).toBe('closed')
     expect(contestStatusFrom(403, { ok: false, error: 'ended' })).toBe('closed')
-    expect(contestStatusFrom(403, { ok: false, error: 'not_open' })).toBe('notYetOpen')
+    // 'not_open' is no longer sent; an unknown error is a plain error state.
+    expect(contestStatusFrom(403, { ok: false, error: 'not_open' })).toBe('error')
     expect(contestStatusFrom(429, { ok: false, error: 'rate_limited' })).toBe('rateLimited')
     expect(contestStatusFrom(422, { ok: false, error: 'validation' })).toBe('invalid')
     expect(contestStatusFrom(500, null)).toBe('error')

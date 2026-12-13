@@ -29,7 +29,7 @@ export const CONTEST_RATE_LIMITED_MESSAGE = {
 } as const
 
 export type ContestFormStatus =
-  'idle' | 'submitting' | 'success' | 'error' | 'closed' | 'notYetOpen' | 'rateLimited' | 'invalid'
+  'idle' | 'submitting' | 'success' | 'error' | 'closed' | 'rateLimited' | 'invalid'
 
 /** Map the endpoint's answer to a form state. Unknown shapes are an error. */
 export function contestStatusFrom(
@@ -38,7 +38,6 @@ export function contestStatusFrom(
 ): ContestFormStatus {
   if (httpStatus >= 200 && httpStatus < 300 && body?.ok === true) return 'success'
   if (body?.error === 'closed' || body?.error === 'ended') return 'closed'
-  if (body?.error === 'not_open') return 'notYetOpen'
   if (body?.error === 'rate_limited' || httpStatus === 429) return 'rateLimited'
   if (body?.error === 'validation') return 'invalid'
   return 'error'

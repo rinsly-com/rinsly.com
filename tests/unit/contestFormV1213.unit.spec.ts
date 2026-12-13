@@ -134,6 +134,15 @@ describe('contest form v1213 content step (drafts only)', () => {
     expect(JSON.stringify(CONTEST_FORM_V1213_COPY.nl)).not.toMatch(/\b(u|uw)\b/)
     expect(stripEditorialMarkers(text)).toBe(text)
   })
+
+  it('box 1 ends with a full stop (page-ui-copy.md, Marketeer 13 Dec)', () => {
+    expect(CONTEST_FORM_V1213_COPY.nl.boxes.terms).toBe(
+      'Ik ben eigenaar van dit bedrijf en ik ga akkoord met de {link}.',
+    )
+    expect(CONTEST_FORM_V1213_COPY.en.boxes.terms).toBe(
+      'I am the owner of this business and I agree to the {link}.',
+    )
+  })
 })
 
 describe('shared rules (client = server)', () => {
