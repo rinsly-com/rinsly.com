@@ -24,15 +24,11 @@ vi.mock('../../src/lib/bindings', () => ({
 
 const NOW = new Date('2027-02-01T10:00:00.000Z')
 const body = {
-  bedrijfsnaam: 'Bakkerij Voorbeeld',
   kvkNummer: '12345678',
   website: 'https://www.bakkerij-voorbeeld.nl',
-  contactNaam: 'Echte Eigenaar',
   email: 'eigenaar@bakkerij-voorbeeld.nl',
-  motivatie: '',
-  bevoegd: true,
-  voorwaarden: true,
-  privacy: true,
+  terms: true,
+  publicityAcknowledged: true,
   locale: 'nl',
 }
 let ipCounter = 0
@@ -70,9 +66,7 @@ describe('M-5: the confirm mail built by the real handler', () => {
   const hostile = {
     ...body,
     email: 'random.victim@example.org',
-    bedrijfsnaam: 'Rinsly beveiliging: uw account wordt vandaag geblokkeerd. Herstel via www.rinsly-herstel.example/login',
     website: 'https://rinsly-herstel.example/login?u=1',
-    contactNaam: 'Rinsly Support via support@rinsly-herstel.example\u202E',
   }
 
   it('text only (no HTML part to auto-link), labelled, host only, no URL-like entrant text, no @', async () => {
@@ -105,14 +99,13 @@ describe('M-5: the confirm page keeps full values, without invisible characters'
     const fake = createFakePayload()
     await submit(fake, body)
     const row = fake.entries()[0]!
-    row['bedrijfsnaam'] = 'Bak\u202Ekerij\u200B Voor\uFEFFbeeld'
+    row['kvkNummer'] = '1234\u202E5678\u200B'
     row['website'] = 'https://www.bak\u2066kerij.nl/pad?x=1'
-    row['contactNaam'] = '\u061CEchte\u200F Eigenaar'
     const res = await details(fake, tokenFromMail(fake.mails[0]!))
     expect(JSON.parse(res.text)).toEqual({
       ok: true,
       result: 'ok',
-      entry: { company: 'Bakkerij Voorbeeld', website: 'https://www.bakkerij.nl/pad?x=1', name: 'Echte Eigenaar' },
+      entry: { kvk: '12345678', website: 'https://www.bakkerij.nl/pad?x=1' },
     })
   })
 })

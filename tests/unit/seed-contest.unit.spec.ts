@@ -497,7 +497,7 @@ describe('seed copy is visitor-facing only, and reports print real status', () =
     const nlLanding = JSON.stringify(pageLayout('prijsvraag', 'nl'))
     expect(nlLanding).toContain('"listType":"bullet"')
     expect(nlLanding).toContain('"type":"listitem"')
-    expect(nlLanding).toContain('Inzendingen open: dinsdag 12 januari 2027')
+    expect(nlLanding).toContain('Inzendingen open: vanaf de publicatie van deze pagina')
     expect(nlLanding).not.toContain('- Inzendingen open:')
     const nlTerms = JSON.stringify(pageLayout('prijsvraag-actievoorwaarden', 'nl'))
     // C1 v3 dropped the "geen vast aantal pagina’s" bullet; the discount conditions are a list now.

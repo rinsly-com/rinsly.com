@@ -18,15 +18,11 @@ vi.mock('../../src/lib/bindings', () => ({
 const NOW = new Date('2027-02-01T10:00:00.000Z') // inside the entry window
 
 const body = {
-  bedrijfsnaam: 'Bakkerij Voorbeeld',
   kvkNummer: '12345678',
   website: 'https://bakkerij-voorbeeld.nl',
-  contactNaam: 'Test Persoon',
   email: 'info@bakkerij-voorbeeld.nl',
-  motivatie: '',
-  bevoegd: true,
-  voorwaarden: true,
-  privacy: true,
+  terms: true,
+  publicityAcknowledged: true,
   locale: 'nl',
 }
 
@@ -115,11 +111,16 @@ describe('POST /api/actie-inzending', () => {
     vi.unstubAllEnvs()
   })
 
-  it('returns 422 with field names only for an invalid entry', async () => {
-    const { req, create } = request({ ...body, privacy: false, email: 'x' })
+  it('returns 422 with field names and error keys only (no values) for an invalid entry', async () => {
+    const { req, create } = request({ ...body, publicityAcknowledged: false, email: 'x' })
     expect(await call(req)).toEqual({
       status: 422,
-      json: { ok: false, error: 'validation', fields: ['email', 'privacy'] },
+      json: {
+        ok: false,
+        error: 'validation',
+        fields: ['email', 'publicityAcknowledged'],
+        errors: { email: 'emailInvalid', publicityAcknowledged: 'publicityRequired' },
+      },
     })
     expect(create).not.toHaveBeenCalled()
   })
@@ -131,7 +132,9 @@ describe('POST /api/actie-inzending', () => {
   })
 
   it.each([
-    ['2027-01-12T07:59:59.999Z', 403, 'not_open'],
+    // Signups open right away (Yaron 13 Dec 01:49): no 'not_open' before 12 Jan.
+    ['2026-12-13T10:00:00.000Z', 200, null],
+    ['2027-01-12T07:59:59.999Z', 200, null],
     ['2027-01-12T08:00:00.000Z', 200, null],
     ['2027-04-12T14:59:59.999Z', 200, null],
     ['2027-04-12T15:00:00.000Z', 403, 'ended'],
@@ -146,6 +149,57 @@ describe('POST /api/actie-inzending', () => {
     } else {
       expect(create).toHaveBeenCalledTimes(1)
     }
+  })
+
+  it('extra body fields never reach the created row (only whitelisted, server-set values are stored)', async () => {
+    const { req, create } = request({
+      ...body,
+      to: 'attacker@example.com',
+      status: 'winner',
+      winner: true,
+      verifiedAt: '2026-01-01T00:00:00.000Z',
+      verifyTokenHash: 'attacker-chosen',
+      bedrijfsnaam: 'Injected BV',
+      contactNaam: 'Injected',
+      privacy: true,
+      getoond: true,
+      termsAcceptedAt: '2000-01-01T00:00:00.000Z',
+      publicityTextVersion: 'attacker',
+      id: 999,
+    })
+    expect((await call(req)).status).toBe(200)
+    await vi.waitFor(() => {
+      expect(create.mock.calls.some(([c]) => c.collection === 'actie-inzendingen')).toBe(true)
+    })
+    // No create anywhere (entry row or mail reservation) carries an injected key.
+    for (const [c] of create.mock.calls)
+      for (const key of ['to', 'status', 'bedrijfsnaam', 'contactNaam', 'privacy', 'getoond', 'id'])
+        expect(c.data).not.toHaveProperty(key)
+    const data = create.mock.calls.find(([c]) => c.collection === 'actie-inzendingen')?.[0].data ?? {}
+    expect(data.winner ?? false).toBe(false)
+    expect(data.verifiedAt ?? null).toBeNull()
+    expect(data.verifyTokenHash).not.toBe('attacker-chosen')
+    expect(data.termsAcceptedAt).not.toBe('2000-01-01T00:00:00.000Z')
+    expect(data.publicityTextVersion).not.toBe('attacker')
+    expect(data).toMatchObject({
+      kvkNummer: body.kvkNummer,
+      email: body.email,
+      termsAccepted: true,
+      publicityAcknowledged: true,
+    })
+  })
+
+  it('a hidden "to" field cannot change the mail recipient: the verify mail goes to the entered email only', async () => {
+    const { req, sendEmail } = request({ ...body, to: 'attacker@example.com', cc: 'x@example.com', bcc: 'y@example.com' })
+    expect((await call(req)).status).toBe(200)
+    await vi.waitFor(() => {
+      expect(sendEmail).toHaveBeenCalledTimes(1)
+    })
+    const mail = sendEmail.mock.calls[0]?.[0] as Record<string, unknown>
+    expect(mail.to).toBe(body.email)
+    expect(JSON.stringify(mail)).not.toContain('attacker@example.com')
+    expect(mail).not.toHaveProperty('cc')
+    expect(mail).not.toHaveProperty('bcc')
   })
 
   it('rejects a non-object body', async () => {
@@ -179,7 +233,10 @@ describe('POST /api/actie-inzending', () => {
     const a = await call(fresh.req)
     const b = await call(taken.req)
     expect(a).toEqual(b)
-    expect(a).toEqual({ status: 422, json: { ok: false, error: 'validation', fields: ['email'] } })
+    expect(a).toEqual({
+      status: 422,
+      json: { ok: false, error: 'validation', fields: ['email'], errors: { email: 'emailInvalid' } },
+    })
     expect(fresh.create).not.toHaveBeenCalled()
     expect(taken.create).not.toHaveBeenCalled()
     expect(fresh.count).not.toHaveBeenCalled()

@@ -8,22 +8,16 @@ import { contestDisplayValue, contestTokenFromHash, type ContestVerifyPageCopy }
 export const CONTEST_VERIFY_PATH = '/api/actie-inzending/bevestigen'
 export const CONTEST_DETAILS_PATH = '/api/actie-inzending/details'
 
-type Details = { company: string; website: string; name: string }
+type Details = { kvk: string; website: string }
 
 function readDetails(body: unknown): Details | null {
   if (!body || typeof body !== 'object' || !('entry' in body)) return null
   const entry: unknown = body.entry
   if (!entry || typeof entry !== 'object') return null
-  const { company, website, name } = entry as Record<string, unknown>
-  if (typeof company !== 'string' || typeof website !== 'string' || typeof name !== 'string') {
-    return null
-  }
+  const { kvk, website } = entry as Record<string, unknown>
+  if (typeof kvk !== 'string' || typeof website !== 'string') return null
   // Defence in depth (M-5): no bidi or zero-width characters, whatever the API sent.
-  return {
-    company: contestDisplayValue(company),
-    website: contestDisplayValue(website),
-    name: contestDisplayValue(name),
-  }
+  return { kvk: contestDisplayValue(kvk), website: contestDisplayValue(website) }
 }
 
 // Empty on accp (same origin). The static rinsly.com build inlines the accp API
@@ -146,12 +140,10 @@ export function ContestConfirm({ copy }: { copy: ContestVerifyPageCopy }) {
           data-testid="contest-confirm-details"
           className="grid w-full max-w-md grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-lg border border-hair p-4 text-left text-sm"
         >
-          <dt className="text-muted">{copy.details.company}</dt>
-          <dd className="break-words font-semibold text-ink">{details.company}</dd>
+          <dt className="text-muted">{copy.details.kvk}</dt>
+          <dd className="break-words font-semibold text-ink">{details.kvk}</dd>
           <dt className="text-muted">{copy.details.website}</dt>
           <dd className="break-words font-semibold text-ink">{details.website}</dd>
-          <dt className="text-muted">{copy.details.name}</dt>
-          <dd className="break-words font-semibold text-ink">{details.name}</dd>
         </dl>
       ) : null}
       {view === 'confirm' ? (

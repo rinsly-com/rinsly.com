@@ -26,15 +26,11 @@ vi.mock('../../src/lib/bindings', () => ({
 const NOW = new Date('2027-02-01T10:00:00.000Z')
 const SECRET = 'test-hmac-secret-not-for-prod'
 const body = {
-  bedrijfsnaam: 'Bakkerij Voorbeeld',
   kvkNummer: '12345678',
   website: 'https://bakkerij-voorbeeld.nl',
-  contactNaam: 'Test Persoon',
   email: 'info@bakkerij-voorbeeld.nl',
-  motivatie: '',
-  bevoegd: true,
-  voorwaarden: true,
-  privacy: true,
+  terms: true,
+  publicityAcknowledged: true,
   locale: 'nl',
 }
 
@@ -106,7 +102,9 @@ describe('P1 mass assignment (adapted)', () => {
       ipHash: 'aaaa',
       createdAt: '1999-01-01T00:00:00Z',
       updatedAt: '1999-01-01T00:00:00Z',
-      bevoegdAt: '1999',
+      termsAcceptedAt: '1999',
+      publicityAcknowledgedAt: '1999',
+      publicityTextVersion: 'x',
       termsVersion: 'x',
       locale: 'xx',
       _status: 'published',
@@ -119,8 +117,12 @@ describe('P1 mass assignment (adapted)', () => {
       actie: 'ouderwetste-website-woerden',
       winner: false,
       locale: 'nl',
-      termsVersion: 'concept-pending',
-      bevoegdAt: NOW.toISOString(),
+      termsVersion: '2026-12-13',
+      termsAccepted: true,
+      termsAcceptedAt: NOW.toISOString(),
+      publicityAcknowledged: true,
+      publicityAcknowledgedAt: NOW.toISOString(),
+      publicityTextVersion: 'publicity-2026-12-13',
     })
     // ipHash no longer lives on the entry at all (HMACs sit in the submit log).
     expect(data).not.toHaveProperty('ipHash')
@@ -132,13 +134,12 @@ describe('P1 mass assignment (adapted)', () => {
 describe('P2 validation (adapted, no vestigingsplaats)', () => {
   const v = (patch: Record<string, unknown>) => validateContestEntry({ ...body, ...patch }, NOW)
   it.each([
-    ['bedrijfsnaam', 'a'.repeat(201)],
-    ['contactNaam', 'a'.repeat(201)],
-    ['email', 'a'.repeat(196) + '@x.nl'],
-    ['motivatie', 'a'.repeat(501)],
+    ['email', 'a'.repeat(250) + '@x.nl'],
+    ['website', 'https://b.nl/' + 'a'.repeat(2048)],
     ['website', 'javascript:alert(1)'],
     ['kvkNummer', '1'.repeat(100)],
-    ['bevoegd', 'true'],
+    ['terms', 'true'],
+    ['publicityAcknowledged', 'on'],
   ] as const)('%s rejected', (k, val) => {
     expect(v({ [k]: val }).ok).toBe(false)
   })
