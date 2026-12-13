@@ -23,10 +23,12 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-d1-sqlite'
  *   boxes_voorwaarden, boxes_voorwaarden_link_label, boxes_privacy, boxes_privacy_link_label,
  *   privacy_notice.
  *
- * Backup guard (Security F3): before any statement, up() counts actie_inzendingen. With one or more
- * rows it throws and changes nothing unless RINSLY_CONTEST_V1213_BACKUP_CONFIRMED=1 is set for that
- * migrate run, which Fleet sets only after taking the D1 backup (Time Travel bookmark or export).
- * On an empty table the guard is a no-op.
+ * Backup guard (Security F3, Code Review 4901753079): before any statement, up() counts the
+ * actie_inzendingen rows where any of the 6 dropped columns holds a non-empty value
+ * (COALESCE(col, '') <> '') and logs that number with the total. When it is above 0 it throws and
+ * changes nothing, unless RINSLY_CONTEST_V1213_BACKUP_CONFIRMED=1 is set for that migrate run,
+ * which Fleet sets only after taking the D1 backup (Time Travel bookmark or export). Rows without
+ * 2 Dec data (or an empty table) pass.
  * - The generator also emitted DROP TABLE for the four editor_* tables (they are created outside the
  *   Payload config by 20261207_190000_editor_drafts). Those statements were removed by hand, and the
  *   snapshot keeps the editor tables, so nothing of the editor is touched.
@@ -43,7 +45,26 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-d1-sqlite'
 /** Env var Fleet sets to 1 for the migrate run once the D1 backup is taken (Security F3). */
 export const CONTEST_V1213_BACKUP_ENV = 'RINSLY_CONTEST_V1213_BACKUP_CONFIRMED'
 
-/** Throws when actie_inzendingen has rows and the backup is not confirmed. Exported for the test. */
+/** The 6 actie_inzendingen columns this migration drops (pinned by the unit test). */
+export const CONTEST_V1213_DROPPED_ENTRY_COLUMNS = [
+  'bedrijfsnaam',
+  'contact_naam',
+  'motivatie',
+  'bevoegd_at',
+  'voorwaarden_at',
+  'privacy_at',
+] as const
+
+/** Rows with any non-empty value in a dropped column, and all rows. */
+export const CONTEST_V1213_COUNT_SQL =
+  'SELECT COUNT(*) AS total, COALESCE(SUM(CASE WHEN ' +
+  CONTEST_V1213_DROPPED_ENTRY_COLUMNS.map((col) => "COALESCE(" + col + ", '') <> ''").join(' OR ') +
+  ' THEN 1 ELSE 0 END), 0) AS n FROM actie_inzendingen'
+
+/**
+ * Throws when rows hold data in a dropped column and the backup is not confirmed. Exported for the
+ * test. rowCount is the number of rows with a non-empty value in any dropped column.
+ */
 export function assertContestV1213BackupConfirmed(
   rowCount: number,
   env: Record<string, string | undefined> = process.env,
@@ -52,7 +73,7 @@ export function assertContestV1213BackupConfirmed(
   throw new Error(
     '[contest-form-v1213] actie_inzendingen has ' +
       String(rowCount) +
-      ' row(s) and this migration drops 6 of its columns. Take the D1 backup first, then rerun ' +
+      ' row(s) with data in the 6 columns this migration drops. Take the D1 backup first, then rerun ' +
       'the migrate with ' +
       CONTEST_V1213_BACKUP_ENV +
       '=1. Nothing was changed.',
@@ -61,13 +82,17 @@ export function assertContestV1213BackupConfirmed(
 
 export async function up({ db, payload }: MigrateUpArgs): Promise<void> {
   // Count with drizzle sql.raw so lint-migrations does not treat the SELECT as unchecked.
-  const rows = (await db.all(sql.raw('SELECT COUNT(*) AS n FROM actie_inzendingen'))) as Array<{
+  const rows = (await db.all(sql.raw(CONTEST_V1213_COUNT_SQL))) as Array<{
     n?: number | string | null
+    total?: number | string | null
   }>
   const rowCount = Number(rows[0]?.n ?? 0)
   payload.logger.info(
-    '[contest-form-v1213] actie_inzendingen rows before dropping the 2 Dec form columns: ' +
-      String(rowCount),
+    '[contest-form-v1213] actie_inzendingen rows with data in the 6 dropped 2 Dec columns: ' +
+      String(rowCount) +
+      ' (of ' +
+      String(Number(rows[0]?.total ?? 0)) +
+      ' rows)',
   )
   assertContestV1213BackupConfirmed(rowCount)
   await db.run(sql`ALTER TABLE \`pages_blocks_contest\` ADD \`labels_email_placeholder\` text;`)
