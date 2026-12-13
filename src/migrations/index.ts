@@ -32,6 +32,7 @@ import * as migration_20261213_010000_contest_form_v1213 from './20261213_010000
 import * as migration_20261213_010050_contest_bar from './20261213_010050_contest_bar';
 import * as migration_20261213_010060_contest_bar_detail from './20261213_010060_contest_bar_detail';
 import * as migration_20261213_010100_contest_form_v1213_copy from './20261213_010100_contest_form_v1213_copy';
+import * as migration_20261213_020000_remove_eyebrows from './20261213_020000_remove_eyebrows';
 
 export const migrations = [
   {
@@ -203,5 +204,10 @@ export const migrations = [
     up: migration_20261213_010100_contest_form_v1213_copy.up,
     down: migration_20261213_010100_contest_form_v1213_copy.down,
     name: '20261213_010100_contest_form_v1213_copy',
+  },
+  {
+    up: migration_20261213_020000_remove_eyebrows.up,
+    down: migration_20261213_020000_remove_eyebrows.down,
+    name: '20261213_020000_remove_eyebrows',
   },
 ];

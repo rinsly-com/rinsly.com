@@ -58,7 +58,14 @@ function DoorColumn({
   return (
     <article data-door={index} className={divided ? 'md:border-l md:border-hair md:pl-12' : 'md:pr-12'}>
       {door.label && <p className="text-[11px] font-bold tracking-[0.14em] text-accent uppercase">{door.label}</p>}
-      <Heading className="mt-2 text-[clamp(26px,3vw,34px)] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink">
+      <Heading
+        className={[
+          door.label ? 'mt-2' : '',
+          'text-[clamp(26px,3vw,34px)] font-extrabold leading-[1.08] tracking-[-0.03em] text-ink',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+      >
         {door.title}
       </Heading>
       {door.price && (
@@ -71,7 +78,7 @@ function DoorColumn({
       )}
       {door.howLine && <p className="mt-6 text-xs font-semibold text-ink">{door.howLine}</p>}
       {door.bullets?.length ? (
-        <ul className="mt-2 flex flex-col gap-1.5">
+        <ul className={[door.howLine ? 'mt-2' : 'mt-6', 'flex flex-col gap-1.5'].join(' ')}>
           {door.bullets.map((bullet, j) => (
             <li key={bullet.id ?? j} className="text-sm leading-relaxed text-muted">
               {bullet.text}
