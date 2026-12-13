@@ -167,7 +167,9 @@ export function ContestLens() {
     // A url(#id) mask is snapshotted on first use in mobile browsers, so the
     // ring moves with the finger and the hole stays where it first painted.
     // clip-path: path() carries the shape in the style, so it has to update.
-    const holeByClip = window.CSS?.supports?.('clip-path', 'path("M0 0H1V1H0Z")') === true
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- feature detection: missing in older browsers and jsdom
+    const holeByClip = window.CSS?.supports?.('clip-path', 'path("M0 0H1V1H0Z")') ?? false
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- feature detection: missing in older browsers and jsdom
     if (!holeByClip && !window.CSS?.supports?.('mask-image', 'radial-gradient(circle, black, transparent)')) return
 
     const motionOk = window.matchMedia('(prefers-reduced-motion: no-preference)').matches
@@ -533,6 +535,7 @@ export function ContestLens() {
     }
 
     const highlight =
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- feature detection: missing in older browsers and jsdom
       typeof Highlight === 'function' && CSS.highlights ? new Highlight() : null
     if (highlight) CSS.highlights.set('contest-lens-selection', highlight)
 
@@ -781,7 +784,9 @@ export function ContestLens() {
       pointerAt = event.timeStamp
       follow(event.clientX, event.clientY)
     }
-    const onPointerMove = (event: PointerEvent) => trackPointer(event)
+    const onPointerMove = (event: PointerEvent) => {
+      trackPointer(event)
+    }
     // Firefox can drop pointermove while a text field is focused and still
     // deliver mousemove. Either sample is enough; both land on the same point.
     const onMouseMove = (event: MouseEvent) => {
@@ -893,7 +898,7 @@ export function ContestLens() {
     const elementPath = (node: Element, root: Element) => {
       const path: number[] = []
       let current: Element | null = node
-      while (current && current !== root) {
+      while (current !== root) {
         const index = elementIndex(current)
         if (index < 0 || !current.parentElement) return null
         path.push(index)
@@ -972,7 +977,10 @@ export function ContestLens() {
     document.addEventListener('focusin', onFocus)
     document.addEventListener('selectionchange', mirrorSelection)
     switcher.addEventListener('click', onSwitch)
-    void document.fonts?.ready.then(() => scheduleSync())
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- feature detection: missing in older browsers and jsdom
+    void document.fonts?.ready.then(() => {
+      scheduleSync()
+    })
 
     return () => {
       alive = false
@@ -993,6 +1001,7 @@ export function ContestLens() {
       window.removeEventListener(CONTEST_LENS_GRAB_EVENT, grabPointer)
       document.removeEventListener('focusin', onFocus)
       document.removeEventListener('selectionchange', mirrorSelection)
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- feature detection: missing in older browsers and jsdom
       CSS.highlights?.delete('contest-lens-selection')
       switcher.remove()
       caption.remove()
