@@ -14476,6 +14476,13 @@
           "notNull": false,
           "autoincrement": false
         },
+        "detail": {
+          "name": "detail",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "button_label": {
           "name": "button_label",
           "type": "text",
@@ -14599,6 +14606,13 @@
           "notNull": false,
           "autoincrement": false
         },
+        "detail": {
+          "name": "detail",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": false,
+          "autoincrement": false
+        },
         "button_label": {
           "name": "button_label",
           "type": "text",
@@ -14687,6 +14701,6 @@
   "internal": {
     "indexes": {}
   },
-  "id": "d6d0eb65-ac28-49fa-8d09-44d12b2bc81f",
-  "prevId": "d5a154e5-e694-4845-bd2f-1584ece4ba41"
+  "id": "39874acd-0d32-4d19-ac70-14b31ad239f1",
+  "prevId": "d6d0eb65-ac28-49fa-8d09-44d12b2bc81f"
 }

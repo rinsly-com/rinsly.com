@@ -28,9 +28,9 @@ import * as migration_20261209_173000_contest_c1v3_je from './20261209_173000_co
 import * as migration_20261212_190000_pricelist_v2_redraft from './20261212_190000_pricelist_v2_redraft';
 import * as migration_20261212_235000_prijzen_managed_faq from './20261212_235000_prijzen_managed_faq';
 import * as migration_20261213_010000_contest_form_v1213 from './20261213_010000_contest_form_v1213';
+import * as migration_20261213_010050_contest_bar from './20261213_010050_contest_bar';
+import * as migration_20261213_010060_contest_bar_detail from './20261213_010060_contest_bar_detail';
 import * as migration_20261213_010100_contest_form_v1213_copy from './20261213_010100_contest_form_v1213_copy';
-import * as migration_20261213_020000_contest_bar from './20261213_020000_contest_bar';
-import * as migration_20261213_020100_contest_bar_detail from './20261213_020100_contest_bar_detail';
 
 export const migrations = [
   {
@@ -184,18 +184,18 @@ export const migrations = [
     name: '20261213_010000_contest_form_v1213',
   },
   {
+    up: migration_20261213_010050_contest_bar.up,
+    down: migration_20261213_010050_contest_bar.down,
+    name: '20261213_010050_contest_bar',
+  },
+  {
+    up: migration_20261213_010060_contest_bar_detail.up,
+    down: migration_20261213_010060_contest_bar_detail.down,
+    name: '20261213_010060_contest_bar_detail',
+  },
+  {
     up: migration_20261213_010100_contest_form_v1213_copy.up,
     down: migration_20261213_010100_contest_form_v1213_copy.down,
     name: '20261213_010100_contest_form_v1213_copy',
-  },
-  {
-    up: migration_20261213_020000_contest_bar.up,
-    down: migration_20261213_020000_contest_bar.down,
-    name: '20261213_020000_contest_bar',
-  },
-  {
-    up: migration_20261213_020100_contest_bar_detail.up,
-    down: migration_20261213_020100_contest_bar_detail.down,
-    name: '20261213_020100_contest_bar_detail',
   },
 ];
