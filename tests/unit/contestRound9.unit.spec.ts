@@ -40,6 +40,7 @@ const entry = {
   bevoegd: true,
   voorwaarden: true,
   privacy: true,
+  getoond: true,
   locale: 'nl',
 }
 let ip = 0

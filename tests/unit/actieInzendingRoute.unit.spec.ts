@@ -27,6 +27,7 @@ const body = {
   bevoegd: true,
   voorwaarden: true,
   privacy: true,
+  getoond: true,
   locale: 'nl',
 }
 
@@ -131,7 +132,7 @@ describe('POST /api/actie-inzending', () => {
   })
 
   it.each([
-    ['2027-01-12T07:59:59.999Z', 403, 'not_open'],
+    ['2027-01-12T07:59:59.999Z', 200, null],
     ['2027-01-12T08:00:00.000Z', 200, null],
     ['2027-04-12T14:59:59.999Z', 200, null],
     ['2027-04-12T15:00:00.000Z', 403, 'ended'],

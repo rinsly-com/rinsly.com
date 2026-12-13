@@ -112,6 +112,7 @@ export type ContestEntryField =
   | 'bevoegd'
   | 'voorwaarden'
   | 'privacy'
+  | 'getoond'
 
 export type ValidContestEntry = {
   bedrijfsnaam: string
@@ -148,13 +149,17 @@ const ticked = (value: unknown): boolean => value === true
 
 /**
  * Server-side validation of a self-entry (plan §4.1, §12.3 Option A; Marketeer
- * spec 2 Dec 2026; Yaron 2 Dec 14:41: no location requirement). Required:
- * bedrijfsnaam, Dutch KvK (exactly 8 digits after spaces/dots/hyphens are
- * stripped; there is no official checksum — Yaron 2 Dec 15:06, Q16), website,
- * contact name, e-mail, and the three unticked-by-default boxes. No vestigingsplaats.
- * Optional: motivatie, at most {@link CONTEST_MOTIVATION_MAX} characters.
- * No phone, no publicity box, no newsletter opt-in, and nothing about any
- * other (nominated) business.
+ * spec 2 Dec 2026; Yaron 2 Dec 14:41: no location requirement). The public
+ * wizard asks for e-mail, a Dutch KvK (exactly 8 digits after spaces, dots
+ * and hyphens are stripped; there is no official checksum — Yaron 2 Dec
+ * 15:06, Q16), the website, agreement to the actievoorwaarden by the owner
+ * or someone the owner authorised (`bevoegd` and `voorwaarden`), and an
+ * acknowledgement that only the three winners are shown (`getoond`, required
+ * to submit, not stored as its own column). The short privacy line is on
+ * that last step, so `privacy` is still a literal true. Business name and
+ * contact name may be empty. Optional: motivatie, at most
+ * {@link CONTEST_MOTIVATION_MAX} characters. No phone, no newsletter opt-in,
+ * and nothing about any other (nominated) business.
  */
 export function validateContestEntry(raw: Record<string, unknown>, now: Date): ContestEntryResult {
   const fields: ContestEntryField[] = []
@@ -168,15 +173,16 @@ export function validateContestEntry(raw: Record<string, unknown>, now: Date): C
   const kvkNummer = normalizeKvk(raw['kvkNummer'])
   const website = normalizeEntryUrl(str(raw['website']))
 
-  if (!bedrijfsnaam || bedrijfsnaam.length > SHORT_TEXT_MAX) fields.push('bedrijfsnaam')
+  if (bedrijfsnaam.length > SHORT_TEXT_MAX) fields.push('bedrijfsnaam')
   if (!kvkNummer) fields.push('kvkNummer')
   if (!website) fields.push('website')
-  if (!contactNaam || contactNaam.length > SHORT_TEXT_MAX) fields.push('contactNaam')
+  if (contactNaam.length > SHORT_TEXT_MAX) fields.push('contactNaam')
   if (email.length > SHORT_TEXT_MAX || !PAYLOAD_EMAIL_RE.test(email)) fields.push('email')
   if (motivatie.length > CONTEST_MOTIVATION_MAX) fields.push('motivatie')
   if (!ticked(raw['bevoegd'])) fields.push('bevoegd')
   if (!ticked(raw['voorwaarden'])) fields.push('voorwaarden')
   if (!ticked(raw['privacy'])) fields.push('privacy')
+  if (!ticked(raw['getoond'])) fields.push('getoond')
 
   if (fields.length > 0 || !kvkNummer || !website) return { ok: false, fields }
 

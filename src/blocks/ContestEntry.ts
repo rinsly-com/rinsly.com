@@ -12,10 +12,12 @@ import { anchor, t, text, textarea } from './product/fields'
  * Every visible word comes from here (CMS), so Marketeer's copy goes in through
  * the admin or the content endpoint, never through code. The field set itself
  * (what the form asks) is fixed in code and validated server-side by
- * POST /api/actie-inzending: required business name, KvK, website, contact
- * name, e-mail; optional motivation (max 500); three required boxes that
- * are never pre-ticked. No vestigingsplaats (Yaron 2 Dec 14:41: no location
- * requirement to compete). No phone, no publicity or newsletter box, and no
+ * POST /api/actie-inzending. The public wizard asks for e-mail, KvK, the
+ * website, and two boxes that are never pre-ticked: owner or authorised by
+ * the owner plus the actievoorwaarden, and that only the three winners are
+ * shown. Business name and contact name may be empty. Optional motivation
+ * (max 500) is not on the wizard. No vestigingsplaats (Yaron 2 Dec 14:41:
+ * no location requirement to compete). No phone, no newsletter box, and no
  * field about another business (D1 = Option A: a recommendation is only the
  * share link the nominator sends himself).
  *

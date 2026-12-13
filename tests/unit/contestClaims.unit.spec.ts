@@ -46,6 +46,7 @@ const body = {
   bevoegd: true,
   voorwaarden: true,
   privacy: true,
+  getoond: true,
   locale: 'nl',
 }
 const OK = { status: 200, text: '{"ok":true}' }

@@ -159,7 +159,7 @@ export const CONTEST_SEED_COPY = {
           }
         ]
       },
-      "formLead": "Vul het formulier in als je bevoegd bent namens je bedrijf. Lees de [actievoorwaarden](/nl/prijsvraag/actievoorwaarden) en de [privacyverklaring bij deze prijsvraag](/nl/prijsvraag/privacy) voordat je verzendt. Na het verzenden vragen wij je om je inzending te bevestigen via de link in de e-mail.",
+      "formLead": "Vul het [formulier](#inzending) in als je bevoegd bent namens je bedrijf. Lees de [actievoorwaarden](/nl/prijsvraag/actievoorwaarden) en de [privacyverklaring bij deze prijsvraag](/nl/prijsvraag/privacy) voordat je verzendt. Na het verzenden vragen wij je om je inzending te bevestigen via de link in de e-mail.",
       "form": {
         "title": "Doe mee",
         "intro": "Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Een stichting of vereniging mag alleen meedoen als zij een onderneming drijft. De campagne in en rond Woerden is geen voorwaarde voor deelname. Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die op de openingsdatum van de actie klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden. Per bedrijf is één inzending mogelijk. Deelname is gratis.",
@@ -369,7 +369,7 @@ export const CONTEST_SEED_COPY = {
           }
         ]
       },
-      "formLead": "Fill in the form if you are authorised to act for your business. Please read the [contest terms](/en/contest/terms) and the [privacy notice for this contest](/en/contest/privacy) before you send. After you send, we will ask you to confirm your entry via the link in the e-mail.",
+      "formLead": "Fill in the [form](#inzending) if you are authorised to act for your business. Please read the [contest terms](/en/contest/terms) and the [privacy notice for this contest](/en/contest/privacy) before you send. After you send, we will ask you to confirm your entry via the link in the e-mail.",
       "form": {
         "title": "Enter",
         "intro": "Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. A foundation or association may enter only if it runs a business. The campaign in and around Woerden is not a condition of entry. The following may not enter: consumers, hobby sites, web agencies and freelance site builders; Rinsly, the jury members and their direct blood or in-law relatives; Up2Brand and Buro J.A.Z.Z., and their employees and owners; businesses that, on the opening date of the action, are clients of Rinsly or Up2Brand; and profiles on third-party platforms. One entry per business. Entry is free.",

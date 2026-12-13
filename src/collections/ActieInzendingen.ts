@@ -198,7 +198,13 @@ export const ActieInzendingen: CollectionConfig = {
       name: 'bedrijfsnaam',
       label: { en: 'Business name', nl: 'Bedrijfsnaam' },
       type: 'text',
-      required: true,
+      required: false,
+      admin: {
+        description: {
+          en: 'The public wizard does not ask for this. It can stay empty.',
+          nl: 'De publieke wizard vraagt dit niet. Het mag leeg blijven.',
+        },
+      },
     },
     {
       name: 'kvkNummer',
@@ -212,7 +218,13 @@ export const ActieInzendingen: CollectionConfig = {
       name: 'contactNaam',
       label: { en: 'Contact name', nl: 'Naam contactpersoon' },
       type: 'text',
-      required: true,
+      required: false,
+      admin: {
+        description: {
+          en: 'The public wizard does not ask for this. It can stay empty.',
+          nl: 'De publieke wizard vraagt dit niet. Het mag leeg blijven.',
+        },
+      },
     },
     { name: 'email', label: { en: 'E-mail', nl: 'E-mail' }, type: 'email', required: true },
     {

@@ -48,6 +48,7 @@ const body = {
   bevoegd: true,
   voorwaarden: true,
   privacy: true,
+  getoond: true,
   locale: 'nl',
 }
 let ipCounter = 0

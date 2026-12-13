@@ -2,6 +2,8 @@
 
 import { useLayoutEffect } from 'react'
 
+import { CONTEST_LENS_GRAB_EVENT } from './contestEntryOpen'
+
 /**
  * The contest page starts as the dated site. This paints the same page again,
  * in the current Rinsly skin, and shows it only inside a blob that follows
@@ -672,12 +674,20 @@ export function ContestLens() {
         if (!alive) return
         wobbleTime = now / 1000
         if (motionOk) {
-          const dt = lastPaint ? Math.min(2.2, (now - lastPaint) / 16.67) : 1
+          // A zero delta (two frames, one timestamp, common while a field is
+          // taking keys) makes the stretch NaN. The path then fails to parse
+          // and the blob stays on the last good frame.
+          const dt = Math.min(2.2, Math.max(lastPaint ? (now - lastPaint) / 16.67 : 1, 0.05))
           lastPaint = now
+          if (!Number.isFinite(sx)) sx = 0
+          if (!Number.isFinite(sy)) sy = 0
           const aim = presenceTarget()
           presence += (aim - presence) * Math.min(1, 0.2 * dt)
           if (Math.abs(aim - presence) < 0.01) presence = aim
-          if (now - pointerAt < 1500) {
+          // Once the pointer has been used, keep the blob on that sample.
+          // A focused field must not park it: typing fires focus long after
+          // the last pointer event, and the 1500ms window would have expired.
+          if (usingPointer || now - pointerAt < 1500) {
             vx = pointerX
             vy = pointerY
           }
@@ -756,18 +766,25 @@ export function ContestLens() {
     }
 
     // A click focuses the control under the cursor. Following that focus
-    // parks the blob on the middle of the button until the pointer is released.
+    // parks the blob on the middle of the button. The same happens when the
+    // entry dialog closes: focus returns to Doe mee and the blob leaves the
+    // cursor. Only keyboard focus (Tab, arrows) may pull the blob.
     let pointerHeld = false
+    let usingPointer = false
     let pointerX = vx
     let pointerY = vy
     let pointerAt = 0
-    const trackPointer = (event: PointerEvent) => {
+    const trackPointer = (event: { clientX: number; clientY: number; timeStamp: number }) => {
+      usingPointer = true
       pointerX = event.clientX
       pointerY = event.clientY
       pointerAt = event.timeStamp
       follow(event.clientX, event.clientY)
     }
     const onPointerMove = (event: PointerEvent) => trackPointer(event)
+    // Firefox can drop pointermove while a text field is focused and still
+    // deliver mousemove. Either sample is enough; both land on the same point.
+    const onMouseMove = (event: MouseEvent) => trackPointer(event)
     const onPointerDown = (event: PointerEvent) => {
       pointerHeld = true
       fingerDown = event.pointerType !== 'mouse'
@@ -825,10 +842,31 @@ export function ContestLens() {
       }
       if (!motionOk) place()
     }
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target
+      // Typing must leave the blob on the cursor. Tab and arrows on the page
+      // are the only keys that hand it to the focused control.
+      if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) {
+        usingPointer = true
+        return
+      }
+      if (event.key !== 'Tab' && !event.key.startsWith('Arrow')) return
+      if (target instanceof Element && target.closest('.contest-wizard-root')) return
+      usingPointer = false
+    }
+    // Closing the dialog restores focus after the pointer has been idle, past
+    // the guard in onFocus. Sit back on the last pointer sample. That sample
+    // is where the cursor is: moves were tracked while the dialog was open.
+    const grabPointer = () => {
+      if (!usingPointer) return
+      pointerAt = performance.now()
+      follow(pointerX, pointerY)
+    }
     const onFocus = (event: FocusEvent) => {
-      if (pointerHeld || event.timeStamp - pointerAt < 1500) return
+      if (usingPointer || pointerHeld || event.timeStamp - pointerAt < 1500) return
       const target = event.target
       if (!(target instanceof HTMLElement)) return
+      if (target.closest('input, textarea, select, [contenteditable="true"]')) return
       if (!main.contains(target) && !(header instanceof HTMLElement && header.contains(target))) return
       const box = target.getBoundingClientRect()
       if (box.width < 2 && box.height < 2) return
@@ -919,13 +957,16 @@ export function ContestLens() {
     resized.observe(main)
     if (header instanceof HTMLElement) resized.observe(header)
 
-    window.addEventListener('pointermove', onPointerMove, { passive: true })
-    window.addEventListener('pointerdown', onPointerDown, { passive: true })
-    window.addEventListener('pointerup', onPointerUp, { passive: true })
-    window.addEventListener('pointercancel', endPointer, { passive: true })
+    window.addEventListener('pointermove', onPointerMove, { passive: true, capture: true })
+    window.addEventListener('mousemove', onMouseMove, { passive: true, capture: true })
+    window.addEventListener('pointerdown', onPointerDown, { passive: true, capture: true })
+    window.addEventListener('pointerup', onPointerUp, { passive: true, capture: true })
+    window.addEventListener('pointercancel', endPointer, { passive: true, capture: true })
     window.addEventListener('dblclick', onDouble)
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onResize)
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener(CONTEST_LENS_GRAB_EVENT, grabPointer)
     document.addEventListener('focusin', onFocus)
     document.addEventListener('selectionchange', mirrorSelection)
     switcher.addEventListener('click', onSwitch)
@@ -938,13 +979,16 @@ export function ContestLens() {
       resized.disconnect()
       cancelAnimationFrame(syncFrame)
       cancelAnimationFrame(paintFrame)
-      window.removeEventListener('pointermove', onPointerMove)
-      window.removeEventListener('pointerdown', onPointerDown)
-      window.removeEventListener('pointerup', onPointerUp)
-      window.removeEventListener('pointercancel', endPointer)
+      window.removeEventListener('pointermove', onPointerMove, true)
+      window.removeEventListener('mousemove', onMouseMove, true)
+      window.removeEventListener('pointerdown', onPointerDown, true)
+      window.removeEventListener('pointerup', onPointerUp, true)
+      window.removeEventListener('pointercancel', endPointer, true)
       window.removeEventListener('dblclick', onDouble)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener(CONTEST_LENS_GRAB_EVENT, grabPointer)
       document.removeEventListener('focusin', onFocus)
       document.removeEventListener('selectionchange', mirrorSelection)
       CSS.highlights?.delete('contest-lens-selection')

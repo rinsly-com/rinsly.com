@@ -43,44 +43,53 @@ export function splitLinkToken(text: string): { before: string; after: string; i
   return { before: text.slice(0, index), after: text.slice(index + '{link}'.length), inline: true }
 }
 
+/** What the wizard asks. Company name and contact name are not on the form. */
 export type ContestFormData = {
-  bedrijfsnaam: string
+  email: string
   kvkNummer: string
   website: string
-  contactNaam: string
-  email: string
-  motivatie: string
-  bevoegd: boolean
-  voorwaarden: boolean
-  privacy: boolean
+  /** Owner, or authorised by the owner, and agreement to the actievoorwaarden. */
+  owner: boolean
+  /** If they win, the site and company name are shown. Only the three winners. */
+  shown: boolean
   /** Honeypot: hidden from people; a filled value is dropped server-side. */
   homepage: string
 }
 
 export const EMPTY_CONTEST_FORM: ContestFormData = {
-  bedrijfsnaam: '',
+  email: '',
   kvkNummer: '',
   website: '',
-  contactNaam: '',
-  email: '',
-  motivatie: '',
-  bevoegd: false,
-  voorwaarden: false,
-  privacy: false,
+  owner: false,
+  shown: false,
   homepage: '',
 }
 
-/** Quick client check (the server re-validates everything). Returns the missing keys. */
-export function missingContestFields(data: ContestFormData): Array<keyof ContestFormData> {
+export type ContestWizardStep = 0 | 1 | 2
+
+const emailOk = (value: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
+const kvkOk = (value: string) => /^[0-9]{8}$/.test(value.replace(/[-. ]/g, ''))
+const websiteOk = (value: string) => /.\../.test(value.trim())
+
+/**
+ * What is still missing on this wizard step. The server re-validates the
+ * whole entry. Earlier steps are not re-checked here.
+ */
+export function missingContestFields(
+  data: ContestFormData,
+  step: ContestWizardStep = 2,
+): Array<keyof ContestFormData> {
   const missing: Array<keyof ContestFormData> = []
-  if (!data.bedrijfsnaam.trim()) missing.push('bedrijfsnaam')
-  if (!/^[0-9]{8}$/.test(data.kvkNummer.replace(/[-. ]/g, ''))) missing.push('kvkNummer')
-  if (!/.\../.test(data.website.trim())) missing.push('website')
-  if (!data.contactNaam.trim()) missing.push('contactNaam')
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) missing.push('email')
-  if (data.motivatie.length > CONTEST_MOTIVATION_MAX) missing.push('motivatie')
-  if (!data.bevoegd) missing.push('bevoegd')
-  if (!data.voorwaarden) missing.push('voorwaarden')
-  if (!data.privacy) missing.push('privacy')
+  if (step === 0) {
+    if (!emailOk(data.email)) missing.push('email')
+    return missing
+  }
+  if (step === 1) {
+    if (!kvkOk(data.kvkNummer)) missing.push('kvkNummer')
+    return missing
+  }
+  if (!websiteOk(data.website)) missing.push('website')
+  if (!data.owner) missing.push('owner')
+  if (!data.shown) missing.push('shown')
   return missing
 }

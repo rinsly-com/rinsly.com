@@ -351,12 +351,16 @@ export function renderVerifyEmail(
 ): { subject: string; text: string } {
   const locale = tokens.locale ?? 'nl'
   const labels = CONTEST_MAIL_DETAIL_LABELS[locale]
+  const company = contestMailText(tokens.company)
+  const name = contestMailText(tokens.name)
   const block = [
     `${CONTEST_MAIL_ENTERED_LABEL[locale]}:`,
-    `${labels.company}: ${contestMailText(tokens.company)}`,
+    company ? `${labels.company}: ${company}` : '',
     `${labels.website}: ${contestMailHost(tokens.website)}`,
-    `${labels.name}: ${contestMailText(tokens.name)}`,
-  ].join('\n')
+    name ? `${labels.name}: ${name}` : '',
+  ]
+    .filter((line) => line !== '')
+    .join('\n')
   const intro = contestMailProse(copy.body)
   const outro = contestMailProse(copy.outro ?? '')
   const parts = [

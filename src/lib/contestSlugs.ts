@@ -123,8 +123,9 @@ export function hasOwnLocaleLayout(localized: LocalePage, dutch: LocalePage): bo
  * Entry window (Yaron, 2 Dec 2026, 14:13; exact times from Marketeer):
  * opens Tue 12 Jan 2027 09:00 CET, closes Mon 12 Apr 2027 17:00 CEST
  * (Europe/Amsterdam). Explicit offsets, so the instants do not depend on the
- * server or browser time zone. Open means opensAt <= now < closesAt. The
- * server enforces this (POST /api/actie-inzending); the form only mirrors it.
+ * server or browser time zone. `contestWindowState` still reports
+ * `notYetOpen` before opensAt. That state no longer hides the form or
+ * rejects POST. The close instant does: POST returns 403 `ended`.
  * Visible date texts come from the CMS, not from here.
  */
 /**

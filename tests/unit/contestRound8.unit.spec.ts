@@ -128,6 +128,7 @@ describe('Info-3: the confirm mail copy comes from the published landing page on
     bevoegd: true,
     voorwaarden: true,
     privacy: true,
+    getoond: true,
     locale: 'nl',
   }
   const page = (status: string | undefined, subject: string): Row => ({

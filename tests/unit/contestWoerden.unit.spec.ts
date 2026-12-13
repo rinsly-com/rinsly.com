@@ -42,6 +42,7 @@ const valid = {
   bevoegd: true,
   voorwaarden: true,
   privacy: true,
+  getoond: true,
 }
 
 describe('validateContestEntry', () => {
@@ -112,14 +113,27 @@ describe('validateContestEntry', () => {
     })
   })
 
+  it('allows an entry with no business name and no contact name', () => {
+    const result = validateContestEntry({ ...valid, bedrijfsnaam: '  ', contactNaam: '' }, NOW)
+    expect(result.ok).toBe(true)
+    if (!result.ok) return
+    expect(result.entry.bedrijfsnaam).toBe('')
+    expect(result.entry.contactNaam).toBe('')
+  })
+
+  it('requires the winners-shown acknowledgement as a literal true', () => {
+    expect(validateContestEntry({ ...valid, getoond: false }, NOW)).toEqual({
+      ok: false,
+      fields: ['getoond'],
+    })
+  })
+
   it.each([
-    ['bedrijfsnaam', { bedrijfsnaam: '  ' }],
     ['kvkNummer', { kvkNummer: '1234567' }],
     ['kvkNummer', { kvkNummer: 12345678 }],
     ['website', { website: 'geen site' }],
     ['website', { website: 'javascript:alert(1)' }],
     ['website', { website: 'https://user:pw@example.nl' }],
-    ['contactNaam', { contactNaam: '' }],
     ['email', { email: 'not-an-email' }],
   ])('rejects a bad %s', (field, patch) => {
     expect(validateContestEntry({ ...valid, ...patch }, NOW)).toEqual({
@@ -284,19 +298,10 @@ describe('client form helpers', () => {
   })
 
   it('starts with every box unticked and reports them missing', () => {
-    expect(
-      EMPTY_CONTEST_FORM.bevoegd || EMPTY_CONTEST_FORM.voorwaarden || EMPTY_CONTEST_FORM.privacy,
-    ).toBe(false)
-    expect(missingContestFields(EMPTY_CONTEST_FORM)).toEqual([
-      'bedrijfsnaam',
-      'kvkNummer',
-      'website',
-      'contactNaam',
-      'email',
-      'bevoegd',
-      'voorwaarden',
-      'privacy',
-    ])
+    expect(EMPTY_CONTEST_FORM.owner || EMPTY_CONTEST_FORM.shown).toBe(false)
+    expect(missingContestFields(EMPTY_CONTEST_FORM, 0)).toEqual(['email'])
+    expect(missingContestFields(EMPTY_CONTEST_FORM, 1)).toEqual(['kvkNummer'])
+    expect(missingContestFields(EMPTY_CONTEST_FORM)).toEqual(['website', 'owner', 'shown'])
   })
 })
 
@@ -326,6 +331,7 @@ describe('Dutch KvK number (Yaron 2 Dec 15:06, Q16)', () => {
           bevoegd: true,
           voorwaarden: true,
           privacy: true,
+  getoond: true,
         },
       },
       new Date('2027-02-01T10:00:00.000Z'),

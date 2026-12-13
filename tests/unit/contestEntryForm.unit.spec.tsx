@@ -10,6 +10,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react'
 
 import type { ContestEntryBlock } from '@/payload-types'
 import { ContestEntryForm } from '@/components/contest/ContestEntryForm'
+import { CONTEST_ENTRY_EVENT } from '@/components/contest/contestEntryOpen'
 
 vi.mock('@rinsly-com/site-core/ui', () => ({
   Turnstile: () => null,
@@ -90,37 +91,56 @@ const fill = (id: string, value: string) => {
   fireEvent.change(el, { target: { value } })
 }
 
+const openDialog = () => {
+  act(() => {
+    window.dispatchEvent(new Event(CONTEST_ENTRY_EVENT))
+  })
+}
+
+const toLastStep = (locale: 'nl' | 'en') => {
+  openDialog()
+  fill('contest-email', 'ada@bakkerij.nl')
+  fireEvent.click(screen.getByRole('button', { name: locale === 'en' ? 'Next' : 'Volgende' }))
+  fill('contest-kvkNummer', '12345678')
+  fireEvent.click(screen.getByRole('button', { name: locale === 'en' ? 'Next' : 'Volgende' }))
+}
+
 describe('ContestEntryForm', () => {
-  it('renders the agreed fields only, three unticked boxes, and the privacy notice before the send button', () => {
-    const container = hydrate(<ContestEntryForm {...block} locale="nl" />)
-    const ids = [
-      ...container.querySelectorAll('input:not([type="checkbox"]):not([type="hidden"]), textarea'),
-    ].map((el) => el.getAttribute('name'))
-    expect(ids).toEqual([
-      'homepage',
-      'bedrijfsnaam',
-      'kvkNummer',
-      'website',
-      'contactNaam',
-      'email',
-      'motivatie',
-    ])
-    expect(container.querySelector('input[type="tel"]')).toBeNull()
+  it('stays closed on the page, then walks email, KvK, and the website with two unticked boxes', () => {
+    hydrate(<ContestEntryForm {...block} locale="nl" />)
+    expect(document.getElementById('contest-email')).toBeNull()
+    expect(document.body.textContent).not.toContain('Wat is je e-mailadres?')
+
+    openDialog()
+    expect(document.getElementById('contest-email')?.getAttribute('placeholder')).toBe('naam@jouwbedrijf.nl')
+    expect(document.getElementById('contest-kvkNummer')).toBeNull()
+
+    fill('contest-email', 'ada@bakkerij.nl')
+    fireEvent.click(screen.getByRole('button', { name: 'Volgende' }))
+    const kvk = document.getElementById('contest-kvkNummer')
+    expect(kvk?.getAttribute('inputmode')).toBe('numeric')
+    expect(kvk?.getAttribute('placeholder')).toBe('12345678')
+
+    fill('contest-kvkNummer', '12345678')
+    fireEvent.click(screen.getByRole('button', { name: 'Volgende' }))
+    expect(screen.getByRole('heading', { name: 'Bijna klaar.' })).toBeTruthy()
+    expect(document.getElementById('contest-website')?.getAttribute('placeholder')).toBe('jouwbedrijf.nl')
     const boxes = screen.getAllByRole('checkbox')
-    expect(boxes).toHaveLength(3)
+    expect(boxes).toHaveLength(2)
     for (const box of boxes) expect(box.getAttribute('aria-checked')).toBe('false')
 
+    const submit = screen.getByRole('button', { name: 'Doe mee' })
     const notice = screen.getByTestId('contest-privacy-notice')
-    const submit = screen.getByRole('button', { name: `${P} verzenden` })
-    expect(notice.compareDocumentPosition(submit) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
-    expect(notice.textContent).toContain(`${P} weigeren`)
-    expect(container.querySelector('textarea[name="motivatie"]')?.getAttribute('maxlength')).toBe(
-      '500',
-    )
+    expect(submit.compareDocumentPosition(notice) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(document.body.textContent).toContain(`${P} weigeren`)
+    expect(screen.getByRole('button', { name: 'Tip een bedrijf' })).toBeTruthy()
+    expect(document.querySelector('textarea')).toBeNull()
+    expect(document.querySelector('input[type="tel"]')).toBeNull()
   })
 
   it('puts the terms link inline at {link} and the privacy link on the privacy page', () => {
     hydrate(<ContestEntryForm {...block} locale="nl" />)
+    toLastStep('nl')
     expect(screen.getByRole('link', { name: 'voorwaarden-link' }).getAttribute('href')).toBe(
       '/nl/prijsvraag/actievoorwaarden',
     )
@@ -131,6 +151,7 @@ describe('ContestEntryForm', () => {
 
   it('the EN form links to the EN terms and privacy pages', () => {
     hydrate(<ContestEntryForm {...block} locale="en" />)
+    toLastStep('en')
     expect(screen.getByRole('link', { name: 'voorwaarden-link' }).getAttribute('href')).toBe(
       '/en/contest/terms',
     )
@@ -139,56 +160,61 @@ describe('ContestEntryForm', () => {
     )
   })
 
-  it('before the window: the form is replaced by the CMS opening text', () => {
+  it('before the open date: opening the dialog shows the wizard', () => {
     vi.setSystemTime(new Date('2027-01-12T07:59:59.000Z'))
     hydrate(<ContestEntryForm {...block} locale="nl" />)
-    expect(screen.getByTestId('contest-notYetOpen').textContent).toContain(
-      `${P} opent op [datum uit CMS]`,
-    )
-    expect(screen.queryByTestId('contest-form')).toBeNull()
+    openDialog()
+    expect(screen.queryByTestId('contest-notYetOpen')).toBeNull()
+    expect(screen.getByTestId('contest-form')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Volgende' }).hasAttribute('disabled')).toBe(false)
   })
 
-  it('after the window: the form is replaced by the CMS closed text', () => {
+  it('after the window: the dialog shows the CMS closed text', () => {
     vi.setSystemTime(new Date('2027-04-12T15:00:00.000Z'))
     hydrate(<ContestEntryForm {...block} locale="nl" />)
+    openDialog()
     expect(screen.getByTestId('contest-closed').textContent).toContain(`${P} gesloten`)
     expect(screen.queryByTestId('contest-form')).toBeNull()
   })
 
-  it('does not post until every required field and box is done', () => {
+  it('does not post until the website and both boxes are done', () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
     hydrate(<ContestEntryForm {...block} locale="nl" />)
-    fireEvent.click(screen.getByRole('button', { name: `${P} verzenden` }))
+    toLastStep('nl')
+    fireEvent.click(screen.getByRole('button', { name: 'Doe mee' }))
     expect(fetchMock).not.toHaveBeenCalled()
     expect(screen.getByRole('alert').textContent).toBe(`${P} ontbreekt`)
   })
 
-  it('posts the entry with the locale and shows the CMS success text', async () => {
+  it('posts the entry with the locale and shows the done screen', async () => {
     const fetchMock = vi.fn((_url: string, _init: RequestInit) =>
       Promise.resolve(new Response(JSON.stringify({ ok: true }), { status: 200 })),
     )
     vi.stubGlobal('fetch', fetchMock)
     hydrate(<ContestEntryForm {...block} locale="en" />)
-    fill('contest-bedrijfsnaam', 'Bakkerij')
-    fill('contest-kvkNummer', '12345678')
+    toLastStep('en')
     fill('contest-website', 'bakkerij.nl')
-    fill('contest-contactNaam', 'Ada')
-    fill('contest-email', 'ada@bakkerij.nl')
     for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
-    fireEvent.click(screen.getByRole('button', { name: `${P} verzenden` }))
+    fireEvent.click(screen.getByRole('button', { name: 'Enter' }))
     await waitFor(() => {
-      expect(screen.getByText(`${P} kijk in uw e-mail`)).toBeTruthy()
+      expect(screen.getByText("You're all set.")).toBeTruthy()
     })
-    // M-2: the success view tells the entrant where to turn when no mail arrives.
+    expect(screen.getByText(`${P} kijk in uw e-mail`)).toBeTruthy()
     expect(screen.getByTestId('contest-no-mail').textContent).toBe(`${P} geen mail? contact@rinsly.com`)
     expect(fetchMock).toHaveBeenCalledTimes(1)
     const [url, init] = fetchMock.mock.calls[0]
     expect(url).toBe('/api/actie-inzending')
     expect(JSON.parse(init.body as string)).toMatchObject({
+      email: 'ada@bakkerij.nl',
+      kvkNummer: '12345678',
+      website: 'bakkerij.nl',
+      bedrijfsnaam: '',
+      contactNaam: '',
       bevoegd: true,
       voorwaarden: true,
       privacy: true,
+      getoond: true,
       locale: 'en',
       homepage: '',
     })
@@ -204,15 +230,12 @@ describe('ContestEntryForm', () => {
       messages: { ...block.messages, verifySent: { title: `${P} kijk in uw e-mail`, text: `${P} we stuurden een link` } },
     } as unknown as ContestEntryBlock
     hydrate(<ContestEntryForm {...empty} locale="nl" />)
-    fill('contest-bedrijfsnaam', 'Bakkerij')
-    fill('contest-kvkNummer', '12345678')
+    toLastStep('nl')
     fill('contest-website', 'bakkerij.nl')
-    fill('contest-contactNaam', 'Ada')
-    fill('contest-email', 'ada@bakkerij.nl')
     for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
-    fireEvent.click(screen.getByRole('button', { name: `${P} verzenden` }))
+    fireEvent.click(screen.getByRole('button', { name: 'Doe mee' }))
     await waitFor(() => {
-      expect(screen.getByText(`${P} kijk in uw e-mail`)).toBeTruthy()
+      expect(screen.getByText('Je bent klaar.')).toBeTruthy()
     })
     expect(screen.queryByTestId('contest-no-mail')).toBeNull()
   })
@@ -227,13 +250,10 @@ describe('ContestEntryForm', () => {
       ),
     )
     hydrate(<ContestEntryForm {...block} locale="nl" />)
-    fill('contest-bedrijfsnaam', 'Bakkerij')
-    fill('contest-kvkNummer', '12345678')
+    toLastStep('nl')
     fill('contest-website', 'bakkerij.nl')
-    fill('contest-contactNaam', 'Ada')
-    fill('contest-email', 'ada@bakkerij.nl')
     for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
-    fireEvent.click(screen.getByRole('button', { name: `${P} verzenden` }))
+    fireEvent.click(screen.getByRole('button', { name: 'Doe mee' }))
     await waitFor(() => {
       expect(screen.getByText(`${P} gesloten`)).toBeTruthy()
     })
