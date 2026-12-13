@@ -303,8 +303,18 @@ export const PINNED_BLOCKS = [
   },
   // BD-31 eyebrows (Marketeer's accp review, 9 Dec 2026; Yaron 13:31): an eyebrow
   // must not repeat its heading. Marketeer writes the new texts after merge.
-  { page: 'prijzen', blockType: 'productHero', field: 'eyebrow', label: 'BD-31 /prijzen hero eyebrow' },
-  { page: 'over', blockType: 'contact', field: 'header.eyebrow', label: 'BD-31 /over data eyebrow' },
+  {
+    page: 'prijzen',
+    blockType: 'productHero',
+    field: 'eyebrow',
+    label: 'BD-31 /prijzen hero eyebrow',
+  },
+  {
+    page: 'over',
+    blockType: 'contact',
+    field: 'header.eyebrow',
+    label: 'BD-31 /over data eyebrow',
+  },
 ]
 
 /**
@@ -321,6 +331,65 @@ export const PINNED_GLOBALS = [
   },
   { global: 'footer', field: 'copyright', label: 'P2-22 footer copyright' },
 ]
+
+/**
+ * Niche landing pages (migration 20261213_001000_niche_landing_pages, Yaron's OK 12 Dec 2026).
+ * The migration creates them as drafts, so the published pages API cannot show their ids.
+ * It writes fixed row ids instead (src/lib/contentRefactor/nichePages.ts, `nicheId`), and
+ * these pins are built from the same scheme without reading the API.
+ * tests/unit/nichePages.unit.spec.ts checks that every pin is a plain-text leaf of the page the
+ * migration builds, in its own locale, and that every plain-text leaf there is pinned. FAQ
+ * answers (`body`, rich text) are seeded by the migration and never pinned. Until Yaron
+ * publishes a page the endpoint refuses writes to it anyway (a draft is a conflict).
+ */
+export const NICHE_PAGES = [
+  { key: 'cultuur', slug: 'website-voor-cultuur' },
+  { key: 'praktijken', slug: 'website-voor-praktijken' },
+  { key: 'kantoren', slug: 'website-voor-kantoren' },
+  { key: 'ontwerpstudios', slug: 'voor-ontwerpstudios' },
+]
+
+/** Rows per niche page and locale: hero buttons, service cards, FAQ items. */
+export const NICHE_SHAPE = { buttons: 2, cards: 5, faq: 4 }
+
+/** The fixed row id the niche migration writes (same scheme as nicheId in nichePages.ts). */
+export const nicheRowId = (locale, key, part) => `v1-20261212-${locale}-${key}-${part}`
+
+/** Pins for the niche pages, in a fixed order: page, locale, block order. */
+export function collectNichePins() {
+  const pins = []
+  for (const page of NICHE_PAGES) {
+    for (const locale of LOCALES) {
+      const id = (part) => nicheRowId(locale, page.key, part)
+      const at = `${locale} niche /${page.slug}`
+      const pin = (path, what) => pins.push({ path, comment: `${at} ${what}` })
+      const hero = id('hero')
+      for (const field of ['eyebrow', 'title', 'intro']) {
+        pin(`layout.${hero}.header.${field}`, `hero ${field}`)
+      }
+      for (let n = 1; n <= NICHE_SHAPE.buttons; n++) {
+        pin(`layout.${hero}.buttons.${id(`hero-btn-${n}`)}.label`, `hero button ${n} label`)
+      }
+      for (const field of ['title', 'description']) {
+        for (let n = 1; n <= NICHE_SHAPE.cards; n++) {
+          pin(`layout.${id('services')}.cards.${id(`card-${n}`)}.${field}`, `card ${n} ${field}`)
+        }
+      }
+      pin(`layout.${id('note')}.text`, 'footnote')
+      for (let n = 1; n <= NICHE_SHAPE.faq; n++) {
+        pin(`layout.${id('faq')}.items.${id(`faq-${n}`)}.title`, `FAQ question ${n}`)
+      }
+      for (const field of ['eyebrow', 'title', 'text'])
+        pin(`layout.${id('cta')}.${field}`, `CTA ${field}`)
+      pin(`layout.${id('cta')}.button.label`, 'CTA button label')
+    }
+  }
+  for (const { path } of pins) {
+    const ids = path.split('.').filter((part) => part.startsWith('v1-'))
+    for (const rowId of ids) assertId(rowId, 'niche', path)
+  }
+  return pins
+}
 
 // Payload row ids on D1 are 24-char lowercase hex (ObjectId-style). Rows written by the
 // 3 Dec redesign migration carry readable ids of one fixed shape
@@ -549,6 +618,8 @@ export function collectPins(responses) {
       pins.push(...pinsForBlock(block, spec, locale))
     }
   }
+  // Draft pages with fixed ids: not in the published API, pinned by construction.
+  pins.push(...collectNichePins())
   return pins
 }
 

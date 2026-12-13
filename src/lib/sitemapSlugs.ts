@@ -20,7 +20,16 @@ import {
  * content endpoint or in the admin, and remove the slug from this set, or
  * the page stays noindex while the sitemap lists it.
  */
-export const PLACEHOLDER_NOINDEX_SLUGS = new Set(['cases', 'website-laten-maken-woerden'])
+export const PLACEHOLDER_NOINDEX_SLUGS = new Set([
+  'cases',
+  'website-laten-maken-woerden',
+  // Niche landing pages (migration 20261213_001000): drafts until Yaron's publish OK. The slugs
+  // are proposals; they stay noindex and out of the sitemap until Yaron says otherwise.
+  'website-voor-cultuur',
+  'website-voor-praktijken',
+  'website-voor-kantoren',
+  'voor-ontwerpstudios',
+])
 
 /**
  * CMS slugs of the contest pages stay out of sitemap.xml permanently (they are
