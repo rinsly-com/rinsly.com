@@ -1,0 +1,36 @@
+[
+ {
+  "path": "/en/over",
+  "viewport": "desktop",
+  "label": "after",
+  "eyebrows": [
+   "Details"
+  ],
+  "h1Text": "A technical company, not a website maker",
+  "h1MarginTop": "0px",
+  "h1TopInHero": 77,
+  "heroPicture": {
+   "engineFleet": false,
+   "aboutRows": true,
+   "browserFrame": false
+  },
+  "height": 1873
+ },
+ {
+  "path": "/en/over",
+  "viewport": "mobile",
+  "label": "after",
+  "eyebrows": [
+   "Details"
+  ],
+  "h1Text": "A technical company, not a website maker",
+  "h1MarginTop": "0px",
+  "h1TopInHero": 48,
+  "heroPicture": {
+   "engineFleet": false,
+   "aboutRows": true,
+   "browserFrame": false
+  },
+  "height": 2617
+ }
+]

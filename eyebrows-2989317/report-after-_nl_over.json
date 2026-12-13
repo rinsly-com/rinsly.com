@@ -1,0 +1,36 @@
+[
+ {
+  "path": "/nl/over",
+  "viewport": "desktop",
+  "label": "after",
+  "eyebrows": [
+   "Gegevens"
+  ],
+  "h1Text": "Een technisch bedrijf, geen websitebouwer",
+  "h1MarginTop": "0px",
+  "h1TopInHero": 64,
+  "heroPicture": {
+   "engineFleet": false,
+   "aboutRows": true,
+   "browserFrame": false
+  },
+  "height": 1901
+ },
+ {
+  "path": "/nl/over",
+  "viewport": "mobile",
+  "label": "after",
+  "eyebrows": [
+   "Gegevens"
+  ],
+  "h1Text": "Een technisch bedrijf, geen websitebouwer",
+  "h1MarginTop": "0px",
+  "h1TopInHero": 48,
+  "heroPicture": {
+   "engineFleet": false,
+   "aboutRows": true,
+   "browserFrame": false
+  },
+  "height": 2687
+ }
+]

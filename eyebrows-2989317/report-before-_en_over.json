@@ -1,0 +1,40 @@
+[
+ {
+  "path": "/en/over",
+  "viewport": "desktop",
+  "label": "before",
+  "eyebrows": [
+   "About Rinsly",
+   "How we work",
+   "Details"
+  ],
+  "h1Text": "A technical company, not a website maker",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 92,
+  "heroPicture": {
+   "engineFleet": false,
+   "aboutRows": true,
+   "browserFrame": false
+  },
+  "height": 1904
+ },
+ {
+  "path": "/en/over",
+  "viewport": "mobile",
+  "label": "before",
+  "eyebrows": [
+   "About Rinsly",
+   "How we work",
+   "Details"
+  ],
+  "h1Text": "A technical company, not a website maker",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 76,
+  "heroPicture": {
+   "engineFleet": false,
+   "aboutRows": true,
+   "browserFrame": false
+  },
+  "height": 2673
+ }
+]

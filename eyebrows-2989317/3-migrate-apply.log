@@ -1,0 +1,20 @@
+[WARN] Failed to replace env in config: ${GITHUB_PACKAGES_TOKEN_BOX}
+$ cross-env NODE_OPTIONS=--no-deprecation payload migrate
+[01:41:40] [32mINFO[39m: [36mReading migration files from /workspace/builder-eyebrows/rinsly.com/src/migrations[39m
+[01:41:40] [32mINFO[39m: [36mMigrating: 20261213_020000_remove_eyebrows[39m
+[01:41:42] [32mINFO[39m: [36m[eyebrow-removal up] wrote home.nl (draft)[39m
+[01:41:42] [32mINFO[39m: [36m[eyebrow-removal up] wrote home.en (draft)[39m
+[01:41:43] [32mINFO[39m: [36m[eyebrow-removal up] wrote partnerprogramma.nl (draft)[39m
+[01:41:43] [32mINFO[39m: [36m[eyebrow-removal up] wrote partnerprogramma.en (draft)[39m
+[01:41:44] [32mINFO[39m: [36m[eyebrow-removal up] wrote platform.nl (draft)[39m
+[01:41:44] [32mINFO[39m: [36m[eyebrow-removal up] wrote platform.en (draft)[39m
+[01:41:44] [32mINFO[39m: [36m[eyebrow-removal up] wrote prijzen.nl (draft)[39m
+[01:41:45] [32mINFO[39m: [36m[eyebrow-removal up] wrote prijzen.en (draft)[39m
+[01:41:45] [32mINFO[39m: [36m[eyebrow-removal up] wrote website.nl (draft)[39m
+[01:41:46] [32mINFO[39m: [36m[eyebrow-removal up] wrote website.en (draft)[39m
+[01:41:46] [32mINFO[39m: [36m[eyebrow-removal up] wrote over.nl (draft)[39m
+[01:41:46] [32mINFO[39m: [36m[eyebrow-removal up] wrote over.en (draft)[39m
+[01:41:46] [32mINFO[39m: [36m[eyebrow-removal up] wrote contact.nl (draft)[39m
+[01:41:47] [32mINFO[39m: [36m[eyebrow-removal up] wrote contact.en (draft)[39m
+[01:41:47] [32mINFO[39m: [36mMigrated:  20261213_020000_remove_eyebrows (6503ms)[39m
+[01:41:47] [32mINFO[39m: [36mDone.[39m

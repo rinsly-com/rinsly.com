@@ -1,0 +1,36 @@
+[
+ {
+  "path": "/nl/prijzen",
+  "viewport": "desktop",
+  "label": "after",
+  "eyebrows": [
+   "Pakketten en limieten"
+  ],
+  "h1Text": "Prijzen: hosting vanaf €19,95 per maand",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 92,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": false
+  },
+  "height": 3073
+ },
+ {
+  "path": "/nl/prijzen",
+  "viewport": "mobile",
+  "label": "after",
+  "eyebrows": [
+   "Pakketten en limieten"
+  ],
+  "h1Text": "Prijzen: hosting vanaf €19,95 per maand",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 76,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": false
+  },
+  "height": 4076
+ }
+]

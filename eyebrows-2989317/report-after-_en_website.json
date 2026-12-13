@@ -1,0 +1,32 @@
+[
+ {
+  "path": "/en/website",
+  "viewport": "desktop",
+  "label": "after",
+  "eyebrows": [],
+  "h1Text": "A website for your business, built and maintained by Rinsly",
+  "h1MarginTop": "0px",
+  "h1TopInHero": 64,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 2366
+ },
+ {
+  "path": "/en/website",
+  "viewport": "mobile",
+  "label": "after",
+  "eyebrows": [],
+  "h1Text": "A website for your business, built and maintained by Rinsly",
+  "h1MarginTop": "0px",
+  "h1TopInHero": 48,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 2948
+ }
+]

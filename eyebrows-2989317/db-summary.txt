@@ -1,0 +1,52 @@
+head 2989317b9dbf16e48d87f28e45de5f41fabc1e88
+== 1 fresh empty DB, full chain (payload migrate)
+exit 0
+[01:40:54] WARN: [eyebrow-removal up] SKIPPED over.nl: page not found
+[01:40:54] WARN: [eyebrow-removal up] SKIPPED over.en: page not found
+[01:40:54] WARN: [eyebrow-removal up] SKIPPED contact.nl: page not found
+[01:40:54] WARN: [eyebrow-removal up] SKIPPED contact.en: page not found
+[01:40:54] INFO: Migrated:  20261213_020000_remove_eyebrows (14ms)
+[01:40:54] INFO: Done.
+[{"results":[{"migrations":30}],"success":true,"meta":{"duration":0}}]
+== 2 load accp pages (published) of 13 Dec
+exit 0
+loaded pages 14:prijsvraag-privacy 13:prijsvraag-actievoorwaarden 12:prijsvraag 11:website-laten-maken-woerden 10:hidden-placeholder-10 9:contact 8:over 7:website 6:prijzen 5:platform 4:partnerprogramma 3:voorwaarden 2:privacy 1:home
+== 3 migration on the populated DB (record removed, payload migrate)
+exit 0
+[01:41:40] INFO: Migrating: 20261213_020000_remove_eyebrows
+[01:41:42] INFO: [eyebrow-removal up] wrote home.nl (draft)
+[01:41:42] INFO: [eyebrow-removal up] wrote home.en (draft)
+[01:41:43] INFO: [eyebrow-removal up] wrote partnerprogramma.nl (draft)
+[01:41:43] INFO: [eyebrow-removal up] wrote partnerprogramma.en (draft)
+[01:41:44] INFO: [eyebrow-removal up] wrote platform.nl (draft)
+[01:41:44] INFO: [eyebrow-removal up] wrote platform.en (draft)
+[01:41:44] INFO: [eyebrow-removal up] wrote prijzen.nl (draft)
+[01:41:45] INFO: [eyebrow-removal up] wrote prijzen.en (draft)
+[01:41:45] INFO: [eyebrow-removal up] wrote website.nl (draft)
+[01:41:46] INFO: [eyebrow-removal up] wrote website.en (draft)
+[01:41:46] INFO: [eyebrow-removal up] wrote over.nl (draft)
+[01:41:46] INFO: [eyebrow-removal up] wrote over.en (draft)
+[01:41:46] INFO: [eyebrow-removal up] wrote contact.nl (draft)
+[01:41:47] INFO: [eyebrow-removal up] wrote contact.en (draft)
+[01:41:47] INFO: Migrated:  20261213_020000_remove_eyebrows (6503ms)
+[01:41:47] INFO: Done.
+[{"results":[{"slug":"home","status":"draft","snapshot":null,"latest":1},{"slug":"privacy","status":"draft","snapshot":1,"latest":1},{"slug":"voorwaarden","status":"draft","snapshot":1,"latest":1},{"slug":"partnerprogramma","status":"draft","snapshot":null,"latest":1},{"slug":"platform","status":"draft","snapshot":null,"latest":1},{"slug":"prijzen","status":"draft","snapshot":null,"latest":1},{"slug":"website","status":"draft","snapshot":null,"latest":1},{"slug":"over","status":"draft","snapshot":null,"latest":1},{"slug":"contact","status":"draft","snapshot":null,"latest":1},{"slug":"hidden-placeholder-10","status":"published","snapshot":null,"latest":1},{"slug":"website-laten-maken-woerden","status":"draft","snapshot":1,"latest":1},{"slug":"prijsvraag","status":"draft","snapshot":1,"latest":1},{"slug":"prijsvraag-actievoorwaarden","status":"draft","snapshot":1,"latest":1},{"slug":"prijsvraag-privacy","status":"draft","snapshot":1,"latest":1}],"success":true,"meta":{"duration":0}}]
+== 4 rerun (record removed again): idempotent
+exit 0
+[01:41:56] INFO: Migrating: 20261213_020000_remove_eyebrows
+[01:41:57] INFO: [eyebrow-removal up] unchanged home.nl
+[01:41:57] INFO: [eyebrow-removal up] unchanged home.en
+[01:41:57] INFO: [eyebrow-removal up] unchanged partnerprogramma.nl
+[01:41:57] INFO: [eyebrow-removal up] unchanged partnerprogramma.en
+[01:41:57] INFO: [eyebrow-removal up] unchanged platform.nl
+[01:41:57] INFO: [eyebrow-removal up] unchanged platform.en
+[01:41:57] INFO: [eyebrow-removal up] unchanged prijzen.nl
+[01:41:57] INFO: [eyebrow-removal up] unchanged prijzen.en
+[01:41:57] INFO: [eyebrow-removal up] unchanged website.nl
+[01:41:57] INFO: [eyebrow-removal up] unchanged website.en
+[01:41:57] INFO: [eyebrow-removal up] unchanged over.nl
+[01:41:57] INFO: [eyebrow-removal up] unchanged over.en
+[01:41:57] INFO: [eyebrow-removal up] unchanged contact.nl
+[01:41:57] INFO: [eyebrow-removal up] unchanged contact.en
+[01:41:57] INFO: Migrated:  20261213_020000_remove_eyebrows (812ms)
+[01:41:57] INFO: Done.

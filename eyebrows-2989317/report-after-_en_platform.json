@@ -1,0 +1,32 @@
+[
+ {
+  "path": "/en/platform",
+  "viewport": "desktop",
+  "label": "after",
+  "eyebrows": [],
+  "h1Text": "One engine, every site, one monthly fee",
+  "h1MarginTop": "0px",
+  "h1TopInHero": 86,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 3106
+ },
+ {
+  "path": "/en/platform",
+  "viewport": "mobile",
+  "label": "after",
+  "eyebrows": [],
+  "h1Text": "One engine, every site, one monthly fee",
+  "h1MarginTop": "0px",
+  "h1TopInHero": 48,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 3407
+ }
+]

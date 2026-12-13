@@ -1,0 +1,42 @@
+[
+ {
+  "path": "/en/website",
+  "viewport": "desktop",
+  "label": "before",
+  "eyebrows": [
+   "Directly from Rinsly",
+   "What you get",
+   "How it goes",
+   "Get started"
+  ],
+  "h1Text": "A website for your business, built and maintained by Rinsly",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 92,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 2472
+ },
+ {
+  "path": "/en/website",
+  "viewport": "mobile",
+  "label": "before",
+  "eyebrows": [
+   "Directly from Rinsly",
+   "What you get",
+   "How it goes",
+   "Get started"
+  ],
+  "h1Text": "A website for your business, built and maintained by Rinsly",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 76,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 3054
+ }
+]

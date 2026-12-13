@@ -1,0 +1,40 @@
+[
+ {
+  "path": "/nl/over",
+  "viewport": "desktop",
+  "label": "before",
+  "eyebrows": [
+   "Over Rinsly",
+   "Hoe we werken",
+   "Gegevens"
+  ],
+  "h1Text": "Een technisch bedrijf, geen websitebouwer",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 92,
+  "heroPicture": {
+   "engineFleet": false,
+   "aboutRows": true,
+   "browserFrame": false
+  },
+  "height": 1957
+ },
+ {
+  "path": "/nl/over",
+  "viewport": "mobile",
+  "label": "before",
+  "eyebrows": [
+   "Over Rinsly",
+   "Hoe we werken",
+   "Gegevens"
+  ],
+  "h1Text": "Een technisch bedrijf, geen websitebouwer",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 76,
+  "heroPicture": {
+   "engineFleet": false,
+   "aboutRows": true,
+   "browserFrame": false
+  },
+  "height": 2743
+ }
+]

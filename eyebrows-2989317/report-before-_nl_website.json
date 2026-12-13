@@ -1,0 +1,42 @@
+[
+ {
+  "path": "/nl/website",
+  "viewport": "desktop",
+  "label": "before",
+  "eyebrows": [
+   "Direct bij Rinsly",
+   "Wat u krijgt",
+   "Hoe het gaat",
+   "Aan de slag"
+  ],
+  "h1Text": "Een website voor uw bedrijf, gebouwd en onderhouden door Rin",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 92,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 2520
+ },
+ {
+  "path": "/nl/website",
+  "viewport": "mobile",
+  "label": "before",
+  "eyebrows": [
+   "Direct bij Rinsly",
+   "Wat u krijgt",
+   "Hoe het gaat",
+   "Aan de slag"
+  ],
+  "h1Text": "Een website voor uw bedrijf, gebouwd en onderhouden door Rin",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 76,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 3144
+ }
+]

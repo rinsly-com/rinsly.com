@@ -1,0 +1,32 @@
+[
+ {
+  "path": "/nl/partnerprogramma",
+  "viewport": "desktop",
+  "label": "after",
+  "eyebrows": [],
+  "h1Text": "Jullie ontwerpen. Rinsly bouwt en host.",
+  "h1MarginTop": "0px",
+  "h1TopInHero": 104,
+  "heroPicture": {
+   "engineFleet": false,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 4353
+ },
+ {
+  "path": "/nl/partnerprogramma",
+  "viewport": "mobile",
+  "label": "after",
+  "eyebrows": [],
+  "h1Text": "Jullie ontwerpen. Rinsly bouwt en host.",
+  "h1MarginTop": "0px",
+  "h1TopInHero": 80,
+  "heroPicture": {
+   "engineFleet": false,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 5244
+ }
+]

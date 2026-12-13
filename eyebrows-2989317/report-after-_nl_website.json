@@ -1,0 +1,32 @@
+[
+ {
+  "path": "/nl/website",
+  "viewport": "desktop",
+  "label": "after",
+  "eyebrows": [],
+  "h1Text": "Een website voor uw bedrijf, gebouwd en onderhouden door Rin",
+  "h1MarginTop": "0px",
+  "h1TopInHero": 64,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 2414
+ },
+ {
+  "path": "/nl/website",
+  "viewport": "mobile",
+  "label": "after",
+  "eyebrows": [],
+  "h1Text": "Een website voor uw bedrijf, gebouwd en onderhouden door Rin",
+  "h1MarginTop": "0px",
+  "h1TopInHero": 48,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 3038
+ }
+]

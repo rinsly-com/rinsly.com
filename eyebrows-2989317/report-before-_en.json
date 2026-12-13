@@ -1,0 +1,46 @@
+[
+ {
+  "path": "/en",
+  "viewport": "desktop",
+  "label": "before",
+  "eyebrows": [
+   "Website build and hosting, for design studios and businesses",
+   "Door 1",
+   "Door 2",
+   "Step 1",
+   "Step 2",
+   "Step 3"
+  ],
+  "h1Text": "We build and host your website.",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 100,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 2454
+ },
+ {
+  "path": "/en",
+  "viewport": "mobile",
+  "label": "before",
+  "eyebrows": [
+   "Website build and hosting, for design studios and businesses",
+   "Door 1",
+   "Door 2",
+   "Step 1",
+   "Step 2",
+   "Step 3"
+  ],
+  "h1Text": "We build and host your website.",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 92,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 3897
+ }
+]

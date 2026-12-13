@@ -1,0 +1,52 @@
+[
+ {
+  "path": "/nl/partnerprogramma",
+  "viewport": "desktop",
+  "label": "before",
+  "eyebrows": [
+   "Voor ontwerpstudio’s",
+   "Omzetaandeel",
+   "Hoe het werkt",
+   "Stap 1",
+   "Stap 2",
+   "Stap 3",
+   "Rekenen",
+   "Twee routes",
+   "Veelgestelde vragen"
+  ],
+  "h1Text": "Jullie ontwerpen. Rinsly bouwt en host.",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 132,
+  "heroPicture": {
+   "engineFleet": false,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 4541
+ },
+ {
+  "path": "/nl/partnerprogramma",
+  "viewport": "mobile",
+  "label": "before",
+  "eyebrows": [
+   "Voor ontwerpstudio’s",
+   "Omzetaandeel",
+   "Hoe het werkt",
+   "Stap 1",
+   "Stap 2",
+   "Stap 3",
+   "Rekenen",
+   "Twee routes",
+   "Veelgestelde vragen"
+  ],
+  "h1Text": "Jullie ontwerpen. Rinsly bouwt en host.",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 108,
+  "heroPicture": {
+   "engineFleet": false,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 5488
+ }
+]

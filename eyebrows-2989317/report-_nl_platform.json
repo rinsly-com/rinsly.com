@@ -1,0 +1,74 @@
+[
+ {
+  "path": "/nl/platform",
+  "viewport": "desktop",
+  "label": "before",
+  "eyebrows": [
+   "Het platform",
+   "De stack",
+   "Al onze sites",
+   "Goed om te weten",
+   "Meten"
+  ],
+  "h1Text": "Eén engine, al onze sites, één maandbedrag",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 92,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 3225
+ },
+ {
+  "path": "/nl/platform",
+  "viewport": "desktop",
+  "label": "after",
+  "eyebrows": [],
+  "h1Text": "Eén engine, al onze sites, één maandbedrag",
+  "h1MarginTop": "0px",
+  "h1TopInHero": 72,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 3106
+ },
+ {
+  "path": "/nl/platform",
+  "viewport": "mobile",
+  "label": "before",
+  "eyebrows": [
+   "Het platform",
+   "De stack",
+   "Al onze sites",
+   "Goed om te weten",
+   "Meten"
+  ],
+  "h1Text": "Eén engine, al onze sites, één maandbedrag",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 76,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 3639
+ },
+ {
+  "path": "/nl/platform",
+  "viewport": "mobile",
+  "label": "after",
+  "eyebrows": [],
+  "h1Text": "Eén engine, al onze sites, één maandbedrag",
+  "h1MarginTop": "0px",
+  "h1TopInHero": 48,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 3505
+ }
+]

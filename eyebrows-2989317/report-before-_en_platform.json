@@ -1,0 +1,44 @@
+[
+ {
+  "path": "/en/platform",
+  "viewport": "desktop",
+  "label": "before",
+  "eyebrows": [
+   "The platform",
+   "The stack",
+   "Every site",
+   "Good to know",
+   "Measure"
+  ],
+  "h1Text": "One engine, every site, one monthly fee",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 100,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 3212
+ },
+ {
+  "path": "/en/platform",
+  "viewport": "mobile",
+  "label": "before",
+  "eyebrows": [
+   "The platform",
+   "The stack",
+   "Every site",
+   "Good to know",
+   "Measure"
+  ],
+  "h1Text": "One engine, every site, one monthly fee",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 76,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 3541
+ }
+]

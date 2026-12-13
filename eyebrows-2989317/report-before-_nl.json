@@ -1,0 +1,46 @@
+[
+ {
+  "path": "/nl",
+  "viewport": "desktop",
+  "label": "before",
+  "eyebrows": [
+   "Bouw en hosting van websites, voor ontwerpstudio’s en bedrijven",
+   "Deur 1",
+   "Deur 2",
+   "Stap 1",
+   "Stap 2",
+   "Stap 3"
+  ],
+  "h1Text": "Wij bouwen en hosten uw website.",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 108,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 2504
+ },
+ {
+  "path": "/nl",
+  "viewport": "mobile",
+  "label": "before",
+  "eyebrows": [
+   "Bouw en hosting van websites, voor ontwerpstudio’s en bedrijven",
+   "Deur 1",
+   "Deur 2",
+   "Stap 1",
+   "Stap 2",
+   "Stap 3"
+  ],
+  "h1Text": "Wij bouwen en hosten uw website.",
+  "h1MarginTop": "12px",
+  "h1TopInHero": 92,
+  "heroPicture": {
+   "engineFleet": true,
+   "aboutRows": false,
+   "browserFrame": true
+  },
+  "height": 3927
+ }
+]

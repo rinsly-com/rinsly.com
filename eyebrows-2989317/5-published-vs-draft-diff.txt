@@ -1,0 +1,95 @@
+DIFF prijsvraag-privacy nl 0
+DIFF prijsvraag-privacy en 0
+DIFF prijsvraag-actievoorwaarden nl 0
+DIFF prijsvraag-actievoorwaarden en 0
+DIFF prijsvraag nl 0
+DIFF prijsvraag en 0
+DIFF website-laten-maken-woerden nl 0
+DIFF website-laten-maken-woerden en 0
+DIFF hidden-placeholder-10 nl 0
+DIFF hidden-placeholder-10 en 0
+DIFF contact nl 2
+   [6b087194bb5dd40a0f68b106].header.eyebrow: "Contact" -> ""
+   [6b087194bb5dd40a0f68b10a].header.eyebrow: "Stuur een bericht" -> ""
+DIFF contact en 2
+   [6b087195bb5dd40a0f68b10b].header.eyebrow: "Contact" -> ""
+   [6b087195bb5dd40a0f68b10f].header.eyebrow: "Send a message" -> ""
+DIFF over nl 2
+   [6b087189bb5dd40a0f68b0f0].header.eyebrow: "Over Rinsly" -> ""
+   [6b087189bb5dd40a0f68b0f1].header.eyebrow: "Hoe we werken" -> ""
+DIFF over en 2
+   [6b08718bbb5dd40a0f68b0fb].header.eyebrow: "About Rinsly" -> ""
+   [6b08718bbb5dd40a0f68b0fc].header.eyebrow: "How we work" -> ""
+DIFF website nl 4
+   [6b087172bb5dd40a0f68b0b7].header.eyebrow: "Direct bij Rinsly" -> ""
+   [6b087172bb5dd40a0f68b0c1].header.eyebrow: "Wat u krijgt" -> ""
+   [6b087172bb5dd40a0f68b0c2].header.eyebrow: "Hoe het gaat" -> ""
+   [6b087172bb5dd40a0f68b0c6].eyebrow: "Aan de slag" -> ""
+DIFF website en 4
+   [6b087175bb5dd40a0f68b0c8].header.eyebrow: "Directly from Rinsly" -> ""
+   [6b087175bb5dd40a0f68b0d2].header.eyebrow: "What you get" -> ""
+   [6b087175bb5dd40a0f68b0d3].header.eyebrow: "How it goes" -> ""
+   [6b087175bb5dd40a0f68b0d7].eyebrow: "Get started" -> ""
+DIFF prijzen nl 2
+   [v5-20261127-nl-prijzen-showcase].eyebrow: "Wat de klant betaalt" -> ""
+   [6b087164bb5dd40a0f68b089].header.eyebrow: "Veelgestelde vragen" -> ""
+DIFF prijzen en 2
+   [v5-20261127-en-prijzen-showcase].eyebrow: "What the client pays" -> ""
+   [6b087167bb5dd40a0f68b0b4].header.eyebrow: "FAQ" -> ""
+DIFF platform nl 5
+   [6b087159bb5dd40a0f68b032].header.eyebrow: "Het platform" -> ""
+   [6b087159bb5dd40a0f68b03f].header.eyebrow: "De stack" -> ""
+   [6b087159bb5dd40a0f68b040].eyebrow: "Al onze sites" -> ""
+   [6b087159bb5dd40a0f68b047].header.eyebrow: "Goed om te weten" -> ""
+   [6b087159bb5dd40a0f68b048].eyebrow: "Meten" -> ""
+DIFF platform en 5
+   [6b08715bbb5dd40a0f68b049].header.eyebrow: "The platform" -> ""
+   [6b08715bbb5dd40a0f68b056].header.eyebrow: "The stack" -> ""
+   [6b08715bbb5dd40a0f68b057].eyebrow: "Every site" -> ""
+   [6b08715bbb5dd40a0f68b05e].header.eyebrow: "Good to know" -> ""
+   [6b08715bbb5dd40a0f68b05f].eyebrow: "Measure" -> ""
+DIFF partnerprogramma nl 10
+   [v5-20261127-nl-partner-hero].eyebrow: "Voor ontwerpstudio’s" -> ""
+   [v5-20261127-nl-partner-ladder].eyebrow: "Omzetaandeel" -> ""
+   [v5-20261127-nl-partner-steps].eyebrow: "Hoe het werkt" -> ""
+   [v5-20261127-nl-partner-steps].steps[v5-20261127-nl-partner-step-1].label: "Stap 1" -> ""
+   [v5-20261127-nl-partner-steps].steps[v5-20261127-nl-partner-step-2].label: "Stap 2" -> ""
+   [v5-20261127-nl-partner-steps].steps[v5-20261127-nl-partner-step-3].label: "Stap 3" -> ""
+   [6b087147bb5dd40a0f68afed].eyebrow: "Rekenen" -> ""
+   [6b087147bb5dd40a0f68afef].eyebrow: "Twee routes" -> ""
+   [6b087147bb5dd40a0f68aff6].header.eyebrow: "Veelgestelde vragen" -> ""
+   [6b087147bb5dd40a0f68aff6].header.title: "Eerlijk antwoord" -> "Veelgestelde vragen"
+DIFF partnerprogramma en 10
+   [v5-20261127-en-partner-hero].eyebrow: "For design studios" -> ""
+   [v5-20261127-en-partner-ladder].eyebrow: "Revenue share" -> ""
+   [v5-20261127-en-partner-steps].eyebrow: "How it works" -> ""
+   [v5-20261127-en-partner-steps].steps[v5-20261127-en-partner-step-1].label: "Step 1" -> ""
+   [v5-20261127-en-partner-steps].steps[v5-20261127-en-partner-step-2].label: "Step 2" -> ""
+   [v5-20261127-en-partner-steps].steps[v5-20261127-en-partner-step-3].label: "Step 3" -> ""
+   [6b08714bbb5dd40a0f68b027].eyebrow: "Do the maths" -> ""
+   [6b08714bbb5dd40a0f68b029].eyebrow: "Two routes" -> ""
+   [6b08714bbb5dd40a0f68b030].header.eyebrow: "FAQ" -> ""
+   [6b08714bbb5dd40a0f68b030].header.title: "Straight answers" -> "FAQ"
+DIFF voorwaarden nl 0
+DIFF voorwaarden en 0
+DIFF privacy nl 0
+DIFF privacy en 0
+DIFF home nl 8
+   [v5-20261127-nl-home-hero].eyebrow: "Bouw en hosting van websites, voor ontwerpstudio’s en bedrijven" -> ""
+   [v5-20261127-nl-home-doors].doors[v5-20261127-nl-home-door-1].label: "Deur 1" -> ""
+   [v5-20261127-nl-home-doors].doors[v5-20261127-nl-home-door-1].howLine: "Hoe het werkt" -> ""
+   [v5-20261127-nl-home-doors].doors[v5-20261127-nl-home-door-2].label: "Deur 2" -> ""
+   [v5-20261127-nl-home-doors].doors[v5-20261127-nl-home-door-2].howLine: "Hoe het werkt" -> ""
+   [v5-20261127-nl-home-steps].steps[v5-20261127-nl-home-step-1].label: "Stap 1" -> ""
+   [v5-20261127-nl-home-steps].steps[v5-20261127-nl-home-step-2].label: "Stap 2" -> ""
+   [v5-20261127-nl-home-steps].steps[v5-20261127-nl-home-step-3].label: "Stap 3" -> ""
+DIFF home en 8
+   [v5-20261127-en-home-hero].eyebrow: "Website build and hosting, for design studios and businesses" -> ""
+   [v5-20261127-en-home-doors].doors[v5-20261127-en-home-door-1].label: "Door 1" -> ""
+   [v5-20261127-en-home-doors].doors[v5-20261127-en-home-door-1].howLine: "How it works" -> ""
+   [v5-20261127-en-home-doors].doors[v5-20261127-en-home-door-2].label: "Door 2" -> ""
+   [v5-20261127-en-home-doors].doors[v5-20261127-en-home-door-2].howLine: "How it works" -> ""
+   [v5-20261127-en-home-steps].steps[v5-20261127-en-home-step-1].label: "Step 1" -> ""
+   [v5-20261127-en-home-steps].steps[v5-20261127-en-home-step-2].label: "Step 2" -> ""
+   [v5-20261127-en-home-steps].steps[v5-20261127-en-home-step-3].label: "Step 3" -> ""
+DIFF total 66
