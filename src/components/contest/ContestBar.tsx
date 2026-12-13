@@ -11,7 +11,7 @@ import { ContestBarLens } from './ContestBarLens'
  * set. A cleared field stays blank. The detail line names the prize as the
  * actievoorwaarden do (first contract year of Care free, 36-month agreement,
  * three winners), never "a new website": the build is not the prize.
- * Pending Lawyer check (13 Dec).
+ * Lawyer-checked 13 Dec 2026 (privacy-align-2026-12-13.md, section 2.5).
  */
 const CONTEST_BAR_COPY: Record<
   ContestLocale,
