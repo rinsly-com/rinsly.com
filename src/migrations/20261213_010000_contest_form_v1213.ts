@@ -12,8 +12,21 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-d1-sqlite'
  * - actie_inzendingen: terms_accepted(_at), publicity_acknowledged(_at), publicity_text_version are
  *   added (nullable; the endpoint always sets them); bedrijfsnaam, contact_naam, motivatie,
  *   bevoegd_at, voorwaarden_at and privacy_at are dropped (data minimisation: the 13 Dec form no
- *   longer asks for them). Entries are not accepted anywhere yet (entries flag off, window opens
- *   12 Jan 2027), so only test rows can hold these columns. up() logs the row count first.
+ *   longer asks for them). Entries are not accepted anywhere yet (entries flag off), so only test
+ *   rows can hold these columns.
+ *
+ * Dropped, exactly (pinned by tests/unit/contestFormV1213Migration.unit.spec.ts):
+ * - actie_inzendingen (6): bedrijfsnaam, contact_naam, motivatie (entrant data) and bevoegd_at,
+ *   voorwaarden_at, privacy_at (the 2 Dec consent timestamps).
+ * - pages_blocks_contest and _pages_blocks_contest_v (10 each, 20 in total, CMS copy only):
+ *   labels_bedrijfsnaam, labels_contact_naam, labels_motivatie, labels_motivatie_hint, boxes_bevoegd,
+ *   boxes_voorwaarden, boxes_voorwaarden_link_label, boxes_privacy, boxes_privacy_link_label,
+ *   privacy_notice.
+ *
+ * Backup guard (Security F3): before any statement, up() counts actie_inzendingen. With one or more
+ * rows it throws and changes nothing unless RINSLY_CONTEST_V1213_BACKUP_CONFIRMED=1 is set for that
+ * migrate run, which Fleet sets only after taking the D1 backup (Time Travel bookmark or export).
+ * On an empty table the guard is a no-op.
  * - The generator also emitted DROP TABLE for the four editor_* tables (they are created outside the
  *   Payload config by 20261207_190000_editor_drafts). Those statements were removed by hand, and the
  *   snapshot keeps the editor tables, so nothing of the editor is touched.
@@ -27,15 +40,36 @@ import { MigrateUpArgs, MigrateDownArgs, sql } from '@payloadcms/db-d1-sqlite'
  * Not applied to remote D1 in the PR. Yaron merges; the normal deploy path applies it.
  */
 
+/** Env var Fleet sets to 1 for the migrate run once the D1 backup is taken (Security F3). */
+export const CONTEST_V1213_BACKUP_ENV = 'RINSLY_CONTEST_V1213_BACKUP_CONFIRMED'
+
+/** Throws when actie_inzendingen has rows and the backup is not confirmed. Exported for the test. */
+export function assertContestV1213BackupConfirmed(
+  rowCount: number,
+  env: Record<string, string | undefined> = process.env,
+): void {
+  if (rowCount === 0 || env[CONTEST_V1213_BACKUP_ENV] === '1') return
+  throw new Error(
+    '[contest-form-v1213] actie_inzendingen has ' +
+      String(rowCount) +
+      ' row(s) and this migration drops 6 of its columns. Take the D1 backup first, then rerun ' +
+      'the migrate with ' +
+      CONTEST_V1213_BACKUP_ENV +
+      '=1. Nothing was changed.',
+  )
+}
+
 export async function up({ db, payload }: MigrateUpArgs): Promise<void> {
   // Count with drizzle sql.raw so lint-migrations does not treat the SELECT as unchecked.
   const rows = (await db.all(sql.raw('SELECT COUNT(*) AS n FROM actie_inzendingen'))) as Array<{
     n?: number | string | null
   }>
+  const rowCount = Number(rows[0]?.n ?? 0)
   payload.logger.info(
     '[contest-form-v1213] actie_inzendingen rows before dropping the 2 Dec form columns: ' +
-      String(Number(rows[0]?.n ?? 0)),
+      String(rowCount),
   )
+  assertContestV1213BackupConfirmed(rowCount)
   await db.run(sql`ALTER TABLE \`pages_blocks_contest\` ADD \`labels_email_placeholder\` text;`)
   await db.run(sql`ALTER TABLE \`pages_blocks_contest\` ADD \`labels_kvk_nummer_placeholder\` text;`)
   await db.run(sql`ALTER TABLE \`pages_blocks_contest\` ADD \`labels_kvk_nummer_helper\` text;`)
