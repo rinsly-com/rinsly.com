@@ -146,7 +146,10 @@ export const actieInzendingHandler: PayloadHandler = async (req: PayloadRequest)
   }
 
   const result = validateContestEntry(body, new Date())
-  if (!result.ok) return json({ ok: false, error: 'validation', fields: result.fields }, 422)
+  // Field errors name the field and the CMS error key (errors.*), never the value.
+  if (!result.ok) {
+    return json({ ok: false, error: 'validation', fields: result.fields, errors: result.errors }, 422)
+  }
   const entry = result.entry
 
   // No published landing page (or no contest block on it) for this locale: nothing is
@@ -432,9 +435,8 @@ async function storeAndMail(
   const mail = renderVerifyEmail(verifyEmailCopyFromBlock(block), {
     link: absoluteUrl(siteConfig, contestConfirmHref(entry.locale, token)),
     privacyLink: absoluteUrl(siteConfig, contestPath('privacy', entry.locale)),
-    company: entry.bedrijfsnaam,
+    kvk: entry.kvkNummer,
     website: entry.website,
-    name: entry.contactNaam,
     locale: entry.locale,
   })
   state.sendAttempted = true

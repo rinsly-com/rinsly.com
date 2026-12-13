@@ -72,9 +72,8 @@ describe('L-2: the contact@rinsly.com exception matches whole words only', () =>
       {
         link: 'https://rinsly.com/nl/prijsvraag/bevestigen#token=t',
         privacyLink: 'https://rinsly.com/nl/prijsvraag/privacy',
-        company: 'B',
+        kvk: 'B',
         website: 'https://w.nl/',
-        name: 'N',
       },
     )
     expect(mail.subject).toBe('Bevestig contact')
@@ -112,9 +111,8 @@ describe('L-2: tel:, javascript: and data: text is stripped from intro, outro an
       {
         link: 'https://rinsly.com/nl/prijsvraag/bevestigen#token=t',
         privacyLink: 'https://rinsly.com/nl/prijsvraag/privacy',
-        company: 'B',
+        kvk: 'B',
         website: 'https://w.nl/',
-        name: 'N',
       },
     )
     expect(mail.text).not.toMatch(/tel:|javascript:|data:/i)

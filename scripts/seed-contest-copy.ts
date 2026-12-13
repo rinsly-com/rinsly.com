@@ -3,6 +3,8 @@
  * /home/box/Rinsly/marketing/contest-woerden/ (landing-copy-nl/en.md,
  * actievoorwaarden-nl/en.md, privacy-notice-nl/en.md, entry-form.md,
  * page-ui-copy.md). Editorial notes and HTML comments are not included.
+ * The entry form's field labels, boxes, privacy line, submit label, field errors and share
+ * block follow the 13 Dec 2026 form spec and live in src/lib/contestFormCopy.ts.
  * Visitor-facing only; lint-content.mjs scans this file for em dashes.
  */
 export type ContestLocale = 'nl' | 'en'
@@ -163,25 +165,7 @@ export const CONTEST_SEED_COPY = {
       "form": {
         "title": "Doe mee",
         "intro": "Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Een stichting of vereniging mag alleen meedoen als zij een onderneming drijft. De campagne in en rond Woerden is geen voorwaarde voor deelname. Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die op de openingsdatum van de actie klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden. Per bedrijf is één inzending mogelijk. Deelname is gratis.",
-        "labels": {
-          "bedrijfsnaam": "Bedrijfsnaam",
-          "kvkNummer": "KvK-nummer",
-          "website": "Website-URL",
-          "contactNaam": "Naam contactpersoon",
-          "email": "E-mailadres",
-          "motivatie": "Korte toelichting (waarom deze site)",
-          "motivatieHint": "Optioneel, maximaal ongeveer 500 tekens. Je mag toelichten waarom deze huidige website in aanmerking komt, bijvoorbeeld op uitstraling, vindbaarheid (SEO), snelheid, kwaliteit/techniek of verhaal. De jury beoordeelt de live website van de deelnemer. Dit veld gaat niet over Rinsly."
-        },
-        "boxes": {
-          "bevoegd": "Ik ben bevoegd om namens dit bedrijf deze website in te zenden en aan de jury te tonen.",
-          "voorwaarden": "Ik heb de {link} gelezen en ga daarmee akkoord. Meedoen is geen overeenkomst voor het bouwen van een website.",
-          "voorwaardenLinkLabel": "actievoorwaarden",
-          "privacy": "Ik heb de {link} gelezen.",
-          "privacyLinkLabel": "privacyverklaring bij deze prijsvraag"
-        },
-        "privacyNotice": "Persoonsgegevens.\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is verantwoordelijk voor de verwerking van de gegevens die je in het inzendformulier invult.\n\nWelke gegevens.. Bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en, als je die invult, een korte toelichting. Voor de beoordeling mag Rinsly interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Wij vragen geen telefoonnummer en geen aanmelding voor een nieuwsbrief.\n\nDoel.. Het uitvoeren en beoordelen van deze prijsvraag, je e-mailadres bevestigen, het contact over je inzending, het contact met de winnaars over de prijs, en, alleen als je de deelnemerskorting aanvraagt, het controleren van je deelname voor die korting. Wij sturen geen aparte actiemail. Meedoen is geen overeenkomst voor het bouwen van een website.\n\nGrondslag.. De uitvoering van je deelname (artikel 6 lid 1 onder b AVG). Bekendmaking van een winnaar gebeurt alleen als die winnaar vrijwillig akkoord gaat met de exacte tekst. Medewerking aan publiciteit is vrijwillig en is geen voorwaarde voor de prijs.\n\nOntvangers.. De jury ziet je inzending om te beoordelen. De jury bestaat uit Yaron (Rinsly) en Sven de Boer (Up2Brand, een partner van Rinsly). Inzendingen worden met Sven pas gedeeld na een verwerkersovereenkomst en een NDA (Sven/Up2Brand is dan verwerker van Rinsly). Gegevens gaan verder niet naar derden, behalve naar onze verwerkers voor hosting en e-mail, onder een verwerkersovereenkomst. De bevestigingsmail wordt verzonden via Cloudflare (Cloudflare Email Sending), vanaf noreply@rinsly.com; Cloudflare is daarbij onze verwerker. Cloudflare kan daarbij gegevens buiten de EER verwerken; dat gebeurt onder de waarborgen in de verwerkersovereenkomst van Cloudflare (standaardcontractbepalingen van de EU en/of het EU-VS Data Privacy Framework).\n\nBewaartermijn.. Een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij je alsnog een bevestigingslink kunnen sturen of je kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. Gegevens van de winnaars bewaren wij onder de overeenkomst van 36 maanden.\n\nJe rechten.. Je hebt recht op inzage, correctie, verwijdering, beperking en overdraagbaarheid. Je kunt een klacht indienen bij de Autoriteit Persoonsgegevens. Mail daarvoor naar contact@rinsly.com.\n\nDe bevestigingsmail is een servicebericht, geen marketing. Wij gebruiken deze gegevens niet voor een nieuwsbrief of andere marketing, tenzij je daar later zelf om vraagt.",
         "declineNote": "Wij kunnen een inzending weigeren als die niet aan de voorwaarden voldoet.",
-        "submitLabel": "Inzenden",
         "organiser": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com",
         "messages": {
           "missing": "Niet alle verplichte velden zijn (geldig) ingevuld. Controleer de gemarkeerde velden en de verklaringen, en probeer het opnieuw.",
@@ -214,12 +198,6 @@ export const CONTEST_SEED_COPY = {
           "subject": "Bevestig je inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’",
           "body": "Goedendag,\n\nJe ontvangt deze e-mail omdat er een inzending is gedaan voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ van Rinsly, met dit e-mailadres. Je inzending telt pas mee als je die bevestigt via de knop of de link hieronder. Je hebt daar 7 dagen de tijd voor, en uiterlijk tot de sluiting van de inschrijving.\n\nHeb je je niet aangemeld? Dan kun je dit bericht negeren. Zonder bevestiging verwijderen wij de gegevens.",
           "outro": "Dit is een servicebericht over je inzending, geen marketing.\n\nVragen? Mail naar contact@rinsly.com.\n\nMet vriendelijke groet,\nRinsly\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835"
-        },
-        "share": {
-          "title": "Ken je een bedrijf dat in aanmerking komt?",
-          "text": "Ken je een bedrijf waarvan de website in aanmerking komt? Stuur zelf de link naar deze pagina door. Rinsly bewaart je tip niet en neemt zelf geen contact op.",
-          "copyLabel": "Kopieer de link",
-          "copiedLabel": "Link gekopieerd"
         }
       }
     },
@@ -373,25 +351,7 @@ export const CONTEST_SEED_COPY = {
       "form": {
         "title": "Enter",
         "intro": "Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. A foundation or association may enter only if it runs a business. The campaign in and around Woerden is not a condition of entry. The following may not enter: consumers, hobby sites, web agencies and freelance site builders; Rinsly, the jury members and their direct blood or in-law relatives; Up2Brand and Buro J.A.Z.Z., and their employees and owners; businesses that, on the opening date of the action, are clients of Rinsly or Up2Brand; and profiles on third-party platforms. One entry per business. Entry is free.",
-        "labels": {
-          "bedrijfsnaam": "Business name",
-          "kvkNummer": "Chamber of Commerce (KvK) number / Dutch Commercial Register (Handelsregister)",
-          "website": "Website URL",
-          "contactNaam": "Contact name",
-          "email": "E-mail address",
-          "motivatie": "Short note (why this site)",
-          "motivatieHint": "Optional, maximum about 500 characters. You may explain why this current website may qualify, for example on look, discoverability (SEO), speed, quality/technique or story. The jury assesses the entrant’s live website. This field is not about Rinsly."
-        },
-        "boxes": {
-          "bevoegd": "I am authorised to enter this website on behalf of this business and to show it to the jury.",
-          "voorwaarden": "I have read the {link} and I agree to them. Entering is not a contract to build a website.",
-          "voorwaardenLinkLabel": "contest terms",
-          "privacy": "I have read the {link}.",
-          "privacyLinkLabel": "privacy notice for this contest"
-        },
-        "privacyNotice": "Personal data.\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is the controller for the data you enter on the entry form.\n\nWhat we collect.. Business name, Chamber of Commerce (KvK) number, website address, contact person’s name, e-mail address, and, if you add one, a short note. For judging, Rinsly may make internal screenshots of the entered website; there is no public use without a separate written OK. We do not ask for a phone number and we do not offer a newsletter sign-up on this form.\n\nPurpose.. Running and judging this contest, confirming your e-mail address, contacting you about your entry, contacting the winners about the prize, and, only if you claim the participant discount, checking your entry for that discount. We do not send a separate promotional e-mail. Entering is not a contract to build a website.\n\nLegal basis.. Performance of your entry (Article 6(1)(b) GDPR). A winner is named only if that winner voluntarily approves the exact wording. Cooperation with publicity is voluntary and is not a condition of the prize.\n\nRecipients.. The jury sees your entry in order to judge it. The jury is Yaron (Rinsly) and Sven de Boer (Up2Brand, a Rinsly partner). Entries are shared with Sven only after a data-processing agreement and an NDA (Sven/Up2Brand would then be Rinsly’s processor). We do not give the data to other third parties, except to our processors for hosting and e-mail, under a data-processing agreement. The confirmation e-mail is sent through Cloudflare (Cloudflare Email Sending), from noreply@rinsly.com; Cloudflare is our processor for this. Cloudflare may process data outside the EEA; this happens under the safeguards in Cloudflare’s data processing addendum (EU standard contractual clauses and/or the EU-US Data Privacy Framework).\n\nRetention.. An unconfirmed entry is deleted, as a rule, after 7 days, or earlier if the entry window has already closed. If the confirmation e-mail could not be sent because of send limits, the entry stays unconfirmed until the close, Monday 12 April 2027, 17:00 (Europe/Amsterdam), so that we can still send you a confirmation link, or you can confirm by e-mailing contact@rinsly.com from the address you gave. After that we delete the data if the entry is still unconfirmed. Entries that do not win are deleted 3 months after the result is announced. The winners’ data is kept under the 36-month agreement.\n\nYour rights.. You have the right of access, rectification, erasure, restriction and portability. You may complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens). Write to contact@rinsly.com.\n\nThe confirmation e-mail is a service message, not marketing. We do not use this data for a newsletter or other marketing, unless you later ask us to.",
         "declineNote": "We may decline an entry that does not meet the terms.",
-        "submitLabel": "Submit",
         "organiser": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com",
         "messages": {
           "missing": "Not all required fields have been completed (or are valid). Please check the marked fields and the declarations, and try again.",
@@ -424,12 +384,6 @@ export const CONTEST_SEED_COPY = {
           "subject": "Confirm your entry for the ‘Most old-fashioned business website’ contest",
           "body": "Hello,\n\nYou are receiving this e-mail because an entry was made for Rinsly’s ‘Most old-fashioned business website’ contest, using this e-mail address. Your entry counts only after you confirm it via the button or the link below. You have 7 days to do so, and at the latest until entries close.\n\nDid you not enter? Then you can ignore this message. Without confirmation we delete the data.",
           "outro": "This is a service message about your entry, not marketing.\n\nQuestions? Mail contact@rinsly.com.\n\nKind regards,\nRinsly\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835"
-        },
-        "share": {
-          "title": "Know a business that may qualify?",
-          "text": "Know a business whose website may qualify? Send the link to this page yourself. Rinsly does not store your tip and will not make contact.",
-          "copyLabel": "Copy the link",
-          "copiedLabel": "Link copied"
         }
       }
     }

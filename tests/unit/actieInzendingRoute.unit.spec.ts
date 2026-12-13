@@ -18,15 +18,11 @@ vi.mock('../../src/lib/bindings', () => ({
 const NOW = new Date('2027-02-01T10:00:00.000Z') // inside the entry window
 
 const body = {
-  bedrijfsnaam: 'Bakkerij Voorbeeld',
   kvkNummer: '12345678',
   website: 'https://bakkerij-voorbeeld.nl',
-  contactNaam: 'Test Persoon',
   email: 'info@bakkerij-voorbeeld.nl',
-  motivatie: '',
-  bevoegd: true,
-  voorwaarden: true,
-  privacy: true,
+  terms: true,
+  publicityAcknowledged: true,
   locale: 'nl',
 }
 
@@ -115,11 +111,16 @@ describe('POST /api/actie-inzending', () => {
     vi.unstubAllEnvs()
   })
 
-  it('returns 422 with field names only for an invalid entry', async () => {
-    const { req, create } = request({ ...body, privacy: false, email: 'x' })
+  it('returns 422 with field names and error keys only (no values) for an invalid entry', async () => {
+    const { req, create } = request({ ...body, publicityAcknowledged: false, email: 'x' })
     expect(await call(req)).toEqual({
       status: 422,
-      json: { ok: false, error: 'validation', fields: ['email', 'privacy'] },
+      json: {
+        ok: false,
+        error: 'validation',
+        fields: ['email', 'publicityAcknowledged'],
+        errors: { email: 'emailInvalid', publicityAcknowledged: 'publicityRequired' },
+      },
     })
     expect(create).not.toHaveBeenCalled()
   })
@@ -179,7 +180,10 @@ describe('POST /api/actie-inzending', () => {
     const a = await call(fresh.req)
     const b = await call(taken.req)
     expect(a).toEqual(b)
-    expect(a).toEqual({ status: 422, json: { ok: false, error: 'validation', fields: ['email'] } })
+    expect(a).toEqual({
+      status: 422,
+      json: { ok: false, error: 'validation', fields: ['email'], errors: { email: 'emailInvalid' } },
+    })
     expect(fresh.create).not.toHaveBeenCalled()
     expect(taken.create).not.toHaveBeenCalled()
     expect(fresh.count).not.toHaveBeenCalled()

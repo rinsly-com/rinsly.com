@@ -12,12 +12,14 @@ import { Input } from '@rinsly-com/ui/input'
 import type { ContestEntryBlock } from '@/payload-types'
 import {
   CONTEST_ENTRY_PATH,
-  CONTEST_MOTIVATION_MAX,
   CONTEST_RATE_LIMITED_MESSAGE,
   EMPTY_CONTEST_FORM,
+  contestFieldErrors,
   contestStatusFrom,
-  missingContestFields,
   splitLinkToken,
+  stripEditorialMarkers as clean,
+  type ContestEntryField,
+  type ContestFieldErrorKey,
   type ContestFormData,
   type ContestFormStatus,
 } from '@/lib/contestForm'
@@ -40,8 +42,8 @@ const TURNSTILE_REQUIRED = Boolean(publicString(process.env.NEXT_PUBLIC_TURNSTIL
 const inputClass =
   'w-full rounded-lg border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-accent'
 
-type TextKey = 'bedrijfsnaam' | 'kvkNummer' | 'website' | 'contactNaam' | 'email'
-type BoxKey = 'bevoegd' | 'voorwaarden' | 'privacy'
+type TextKey = 'email' | 'kvkNummer' | 'website'
+type BoxKey = 'terms' | 'publicityAcknowledged'
 
 const TEXT_FIELDS: Array<{
   key: TextKey
@@ -50,16 +52,14 @@ const TEXT_FIELDS: Array<{
   inputMode?: 'numeric'
   wide?: boolean
 }> = [
-  { key: 'bedrijfsnaam', type: 'text', autoComplete: 'organization' },
+  { key: 'email', type: 'email', autoComplete: 'email' },
   { key: 'kvkNummer', type: 'text', autoComplete: 'off', inputMode: 'numeric' },
   { key: 'website', type: 'url', autoComplete: 'url', wide: true },
-  { key: 'contactNaam', type: 'text', autoComplete: 'name' },
-  { key: 'email', type: 'email', autoComplete: 'email' },
 ]
 
-type BoxLinkData = { label: string; href: string }
+type LinkData = { label: string; href: string }
 
-function BoxLink({ link }: { link: BoxLinkData | undefined }) {
+function InlineLink({ link }: { link: LinkData | undefined }) {
   if (!link?.label) return null
   return (
     <a href={link.href} className="font-semibold text-accent underline">
@@ -68,20 +68,52 @@ function BoxLink({ link }: { link: BoxLinkData | undefined }) {
   )
 }
 
+/** A CMS text with an optional {link} token; without the token the link follows in brackets. */
+function TextWithLink({ text, link }: { text: string; link: LinkData }) {
+  const parts = splitLinkToken(clean(text))
+  return (
+    <>
+      {parts.before}
+      {parts.inline ? <InlineLink link={link} /> : null}
+      {parts.after}
+      {!parts.inline && link.label ? (
+        <>
+          {' '}
+          (<InlineLink link={link} />)
+        </>
+      ) : null}
+    </>
+  )
+}
+
+/** The page's own address, without query or hash: no tracking or per-person parameters (spec §7). */
+function plainPageUrl(): string {
+  return `${window.location.origin}${window.location.pathname}`
+}
+
 /**
- * Self-entry form for 'Ouderwetste website van Woerden' (block `contestEntry`).
- * All words come from the CMS block. The three boxes start unticked; the short
- * privacy notice sits above the send button. Recommending another business is
- * only copying this page's link (nothing is sent or stored).
+ * Self-entry form for 'Ouderwetste website van Woerden' (block `contestEntry`),
+ * form spec 13 Dec 2026. All words come from the CMS block. Fields: e-mail,
+ * KvK number, participating website; two boxes that start unticked; "Doe mee";
+ * the privacy line under the button. Errors show at the field (errors.*) with
+ * messages.missing as the general line. "Tip een bedrijf" only shares this
+ * page's plain link (nothing is sent or stored). HTML comments in CMS strings
+ * are never rendered (Lawyer A9).
  */
 const noSubscribe = () => () => {}
+
+const BOX_TO_FIELD: Record<BoxKey, 'terms' | 'publicity'> = {
+  terms: 'terms',
+  publicityAcknowledged: 'publicity',
+}
 
 export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { locale: Locale }) {
   const formLocale = locale === 'en' ? 'en' : 'nl'
   const [data, setData] = useState<ContestFormData>(EMPTY_CONTEST_FORM)
   const [status, setStatus] = useState<ContestFormStatus>('idle')
   const [touched, setTouched] = useState(false)
-  const [copied, setCopied] = useState(false)
+  const [serverErrors, setServerErrors] = useState<Partial<Record<ContestEntryField, ContestFieldErrorKey>>>({})
+  const [shared, setShared] = useState<'copied' | null>(null)
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   const turnstileRef = useRef<TurnstileHandle | null>(null)
   // The visitor's clock picks the window. Accp renders the same instant
@@ -100,22 +132,32 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
         ? 'closed'
         : null
 
-  const missing = missingContestFields(data)
-  const showMissing = touched && missing.length > 0
-  const invalid = (key: keyof ContestFormData) => touched && missing.includes(key)
-  const setText =
-    (key: TextKey | 'motivatie' | 'homepage') =>
-    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      setData((d) => ({ ...d, [key]: e.target.value }))
-    }
+  const clientErrors = contestFieldErrors(data)
+  const fieldError = (key: ContestEntryField): ContestFieldErrorKey | undefined =>
+    touched ? (clientErrors[key] ?? serverErrors[key]) : undefined
+  const anyError = touched && Object.keys(clientErrors).length > 0
+  const errorText = (key: ContestEntryField): string => {
+    const code = fieldError(key)
+    if (!code) return ''
+    return clean(block.errors[code]) || clean(block.messages.missing)
+  }
+  const termsLink: LinkData = {
+    label: clean(block.boxes.termsLinkLabel),
+    href: contestTermsHref(formLocale),
+  }
+  const setText = (key: TextKey | 'homepage') => (e: React.ChangeEvent<HTMLInputElement>) => {
+    setData((d) => ({ ...d, [key]: e.target.value }))
+    if (key !== 'homepage') setServerErrors((s) => ({ ...s, [key]: undefined }))
+  }
   const setBox = (key: BoxKey) => (checked: boolean) => {
     setData((d) => ({ ...d, [key]: checked }))
+    setServerErrors((s) => ({ ...s, [key]: undefined }))
   }
 
   async function submit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
     setTouched(true)
-    if (missing.length > 0 || status === 'submitting' || windowState !== 'open') return
+    if (Object.keys(clientErrors).length > 0 || status === 'submitting' || windowState !== 'open') return
     setStatus('submitting')
     const tokenToSend = turnstileToken
     setTurnstileToken(null)
@@ -125,11 +167,12 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
         headers: { 'content-type': 'application/json', ...turnstileHeaderRecord(tokenToSend) },
         body: JSON.stringify({ ...data, locale: formLocale }),
       })
-      const parsed = formAckSchema.safeParse(
-        await readJsonResponse(res, '[actie-inzending] response was not JSON'),
-      )
+      const json = await readJsonResponse(res, '[actie-inzending] response was not JSON')
+      const parsed = formAckSchema.safeParse(json)
       if (!parsed.success) logCaught('[actie-inzending] response failed validation', parsed.error)
-      setStatus(contestStatusFrom(res.status, parsed.success ? parsed.data : null))
+      const next = contestStatusFrom(res.status, parsed.success ? parsed.data : null)
+      if (next === 'invalid') setServerErrors(readServerErrors(json))
+      setStatus(next)
     } catch (err) {
       logCaught('[actie-inzending] submit failed', err)
       setStatus('error')
@@ -140,22 +183,45 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
 
   async function copyLink() {
     try {
-      await navigator.clipboard.writeText(
-        window.location.href.split('#')[0] ?? window.location.href,
-      )
-      setCopied(true)
+      await navigator.clipboard.writeText(plainPageUrl())
+      setShared('copied')
     } catch (err) {
       logCaught('[actie-inzending] copy link failed', err)
     }
   }
 
-  const header = { eyebrow: block.eyebrow, title: block.title, intro: block.intro }
+  /** Web Share where available (page URL + share text), otherwise copy the plain link. */
+  async function shareLink() {
+    const url = plainPageUrl()
+    const text = clean(block.share?.shareText)
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ url, ...(text ? { text } : {}) })
+        return
+      } catch (err) {
+        // The visitor closed the share sheet: nothing to do.
+        if (err instanceof Error && err.name === 'AbortError') return
+      }
+    }
+    await copyLink()
+  }
+
+  const header = {
+    eyebrow: clean(block.eyebrow),
+    title: clean(block.title),
+    intro: clean(block.intro),
+  }
   const share = block.share
   const notice: Partial<Record<ContestFormStatus, string>> = {
-    error: block.messages.error,
-    rateLimited: block.messages.rateLimited.trim() || CONTEST_RATE_LIMITED_MESSAGE[formLocale],
-    invalid: block.messages.missing,
+    error: clean(block.messages.error),
+    rateLimited: clean(block.messages.rateLimited) || CONTEST_RATE_LIMITED_MESSAGE[formLocale],
+    invalid: clean(block.messages.missing),
   }
+  const shareTitle = clean(share?.title)
+  const shareText = clean(share?.text)
+  const shareButton = clean(share?.buttonLabel)
+  const copyLabel = clean(share?.copyLabel)
+  const copiedLabel = clean(share?.copiedLabel)
 
   return (
     <Section id="inzending" className="scroll-mt-20 border-t border-hair py-8 sm:py-10">
@@ -168,14 +234,14 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
             className="flex flex-col items-start gap-3 border-t border-good/40 pt-6"
           >
             <h3 className="text-lg font-bold text-ink">
-              {block.messages.verifySent.title}
+              {clean(block.messages.verifySent.title)}
             </h3>
             <p className="max-w-md whitespace-pre-line text-sm text-ink">
-              {block.messages.verifySent.text}
+              {clean(block.messages.verifySent.text)}
             </p>
-            {block.messages.verifySent.noMail ? (
+            {clean(block.messages.verifySent.noMail) ? (
               <p className="max-w-md whitespace-pre-line text-xs text-muted" data-testid="contest-no-mail">
-                {block.messages.verifySent.noMail}
+                {clean(block.messages.verifySent.noMail)}
               </p>
             ) : null}
           </div>
@@ -186,15 +252,10 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
             className="flex flex-col gap-3 border-t border-hair pt-6"
           >
             <p className="whitespace-pre-line text-base font-semibold text-ink">
-              {gate === 'notYetOpen' ? block.messages.notYetOpen : block.messages.closed}
+              {gate === 'notYetOpen' ? clean(block.messages.notYetOpen) : clean(block.messages.closed)}
             </p>
             <p className="text-sm text-muted">
-              <a
-                href={contestTermsHref(formLocale)}
-                className="font-semibold text-accent underline"
-              >
-                {block.boxes.voorwaardenLinkLabel}
-              </a>
+              <InlineLink link={termsLink} />
             </p>
           </div>
         ) : (
@@ -219,145 +280,145 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
                 className="hidden"
               />
               <div className="grid gap-4 sm:grid-cols-2">
-              {TEXT_FIELDS.map(({ key, type, autoComplete, inputMode, wide }) => (
-                <Field.Root
-                  key={key}
-                  className={[
-                    'flex flex-col gap-1.5 text-sm font-semibold text-ink',
-                    wide ? 'sm:col-span-2' : '',
-                  ].join(' ')}
-                >
-                  <Field.Label>{block.labels[key]}</Field.Label>
-                  <Input
-                    id={`contest-${key}`}
-                    type={type}
-                    name={key}
-                    required
-                    autoComplete={autoComplete}
-                    {...(inputMode ? { inputMode } : {})}
-                    aria-invalid={invalid(key) || undefined}
-                    value={data[key]}
-                    onChange={setText(key)}
-                    className={`${inputClass} ${invalid(key) ? 'border-accent' : 'border-hair'}`}
-                  />
-                </Field.Root>
-              ))}
+              {TEXT_FIELDS.map(({ key, type, autoComplete, inputMode, wide }) => {
+                const error = errorText(key)
+                const placeholder = clean(block.labels[`${key}Placeholder`])
+                const helper = key === 'kvkNummer' ? clean(block.labels.kvkNummerHelper) : ''
+                const describedBy = [
+                  helper ? `contest-${key}-help` : '',
+                  error ? `contest-${key}-error` : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ')
+                return (
+                  <Field.Root
+                    key={key}
+                    className={[
+                      'flex flex-col gap-1.5 text-sm font-semibold text-ink',
+                      wide ? 'sm:col-span-2' : '',
+                    ].join(' ')}
+                  >
+                    <Field.Label>{clean(block.labels[key])}</Field.Label>
+                    <Input
+                      id={`contest-${key}`}
+                      type={type}
+                      name={key}
+                      required
+                      autoComplete={autoComplete}
+                      {...(inputMode ? { inputMode } : {})}
+                      {...(placeholder ? { placeholder } : {})}
+                      {...(describedBy ? { 'aria-describedby': describedBy } : {})}
+                      aria-invalid={error ? true : undefined}
+                      value={data[key]}
+                      onChange={setText(key)}
+                      className={`${inputClass} ${error ? 'border-accent' : 'border-hair'}`}
+                    />
+                    {helper ? (
+                      <span id={`contest-${key}-help`} className="text-xs font-normal text-muted">
+                        {helper}
+                      </span>
+                    ) : null}
+                    {error ? (
+                      <span
+                        id={`contest-${key}-error`}
+                        className="text-xs font-semibold text-accent"
+                        data-testid={`contest-${key}-error`}
+                      >
+                        {error}
+                      </span>
+                    ) : null}
+                  </Field.Root>
+                )
+              })}
               </div>
-              <Field.Root className="flex flex-col gap-1.5 text-sm font-semibold text-ink">
-                <Field.Label>{block.labels.motivatie}</Field.Label>
-                <textarea
-                  id="contest-motivatie"
-                  name="motivatie"
-                  rows={4}
-                  maxLength={CONTEST_MOTIVATION_MAX}
-                  aria-invalid={invalid('motivatie') || undefined}
-                  value={data.motivatie}
-                  onChange={setText('motivatie')}
-                  className={`${inputClass} border-hair`}
-                />
-                <span className="flex justify-between text-xs font-normal text-muted">
-                  <span>{block.labels.motivatieHint}</span>
-                  <span aria-live="polite">
-                    {data.motivatie.length}/{CONTEST_MOTIVATION_MAX}
-                  </span>
-                </span>
-              </Field.Root>
 
               <div className="flex flex-col gap-3" role="group">
-                {(['bevoegd', 'voorwaarden', 'privacy'] as const).map((key) => {
-                  const link: BoxLinkData | undefined =
-                    key === 'voorwaarden'
-                      ? {
-                          label: block.boxes.voorwaardenLinkLabel,
-                          href: contestTermsHref(formLocale),
-                        }
-                      : key === 'privacy'
-                        ? {
-                            label: block.boxes.privacyLinkLabel,
-                            href: contestPrivacyHref(formLocale),
-                          }
-                        : undefined
-                  const parts = splitLinkToken(block.boxes[key])
+                {(['terms', 'publicityAcknowledged'] as const).map((key) => {
+                  const cmsKey = BOX_TO_FIELD[key]
+                  const link: LinkData = {
+                    label: clean(block.boxes[`${cmsKey}LinkLabel`]),
+                    href: contestTermsHref(formLocale),
+                  }
                   const checked = data[key]
+                  const error = errorText(key)
                   return (
-                    <div
-                      key={key}
-                      className={[
-                        'flex items-start gap-3 rounded-xl border px-4 py-3 text-sm transition-colors',
-                        checked
-                          ? 'border-accent bg-accent-soft'
-                          : invalid(key)
-                            ? 'border-accent'
-                            : 'border-hair',
-                      ].join(' ')}
-                    >
-                      <Checkbox.Root
-                        id={`contest-${key}`}
-                        name={key}
-                        nativeButton
-                        checked={checked}
-                        aria-required="true"
-                        aria-invalid={invalid(key) || undefined}
-                        aria-labelledby={`contest-${key}-label`}
-                        onCheckedChange={setBox(key)}
-                        render={<button type="button" />}
+                    <div key={key} className="flex flex-col gap-1">
+                      <div
                         className={[
-                          'mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border p-0 transition-all',
+                          'flex items-start gap-3 rounded-xl border px-4 py-3 text-sm transition-colors',
                           checked
-                            ? 'border-accent bg-accent text-white'
-                            : 'border-hair bg-paper text-transparent',
+                            ? 'border-accent bg-accent-soft'
+                            : error
+                              ? 'border-accent'
+                              : 'border-hair',
                         ].join(' ')}
                       >
-                        <Checkbox.Indicator keepMounted>
-                          <svg
-                            width="12"
-                            height="12"
-                            viewBox="0 0 24 24"
-                            fill="none"
-                            aria-hidden="true"
-                          >
-                            <path
-                              d="M5 12.5l4.5 4.5L19 7.5"
-                              stroke="currentColor"
-                              strokeWidth="3"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </Checkbox.Indicator>
-                      </Checkbox.Root>
-                      <span id={`contest-${key}-label`} className="text-ink">
-                        {parts.before}
-                        {parts.inline ? <BoxLink link={link} /> : null}
-                        {parts.after}
-                        {!parts.inline && link?.label ? (
-                          <>
-                            {' '}
-                            (<BoxLink link={link} />)
-                          </>
-                        ) : null}
-                      </span>
+                        <Checkbox.Root
+                          id={`contest-${key}`}
+                          name={key}
+                          nativeButton
+                          checked={checked}
+                          aria-required="true"
+                          aria-invalid={error ? true : undefined}
+                          aria-labelledby={`contest-${key}-label`}
+                          {...(error ? { 'aria-describedby': `contest-${key}-error` } : {})}
+                          onCheckedChange={setBox(key)}
+                          render={<button type="button" />}
+                          className={[
+                            'mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border p-0 transition-all',
+                            checked
+                              ? 'border-accent bg-accent text-white'
+                              : 'border-hair bg-paper text-transparent',
+                          ].join(' ')}
+                        >
+                          <Checkbox.Indicator keepMounted>
+                            <svg
+                              width="12"
+                              height="12"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              aria-hidden="true"
+                            >
+                              <path
+                                d="M5 12.5l4.5 4.5L19 7.5"
+                                stroke="currentColor"
+                                strokeWidth="3"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                              />
+                            </svg>
+                          </Checkbox.Indicator>
+                        </Checkbox.Root>
+                        <span id={`contest-${key}-label`} className="text-ink">
+                          <TextWithLink text={block.boxes[cmsKey]} link={link} />
+                        </span>
+                      </div>
+                      {error ? (
+                        <span
+                          id={`contest-${key}-error`}
+                          className="px-1 text-xs font-semibold text-accent"
+                          data-testid={`contest-${key}-error`}
+                        >
+                          {error}
+                        </span>
+                      ) : null}
                     </div>
                   )
                 })}
               </div>
 
-              <div
-                className="border-t border-hair pt-4 text-xs leading-relaxed text-ink"
-                data-testid="contest-privacy-notice"
-              >
-                <p className="whitespace-pre-line">{block.privacyNotice}</p>
-                {block.declineNote ? (
-                  <p className="mt-2 whitespace-pre-line">{block.declineNote}</p>
-                ) : null}
-              </div>
+              {clean(block.declineNote) ? (
+                <p className="whitespace-pre-line text-xs leading-relaxed text-ink">
+                  {clean(block.declineNote)}
+                </p>
+              ) : null}
 
-              {showMissing && status !== 'submitting' && (
+              {anyError && status !== 'submitting' && (
                 <p className="text-sm text-muted" role="alert">
-                  {block.messages.missing}
+                  {clean(block.messages.missing)}
                 </p>
               )}
-              {notice[status] && !showMissing && (
+              {notice[status] && !anyError && (
                 <p className="whitespace-pre-line text-sm font-semibold text-ink" role="alert">
                   {notice[status]}
                 </p>
@@ -378,38 +439,91 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
                 }
                 className="inline-flex items-center justify-center gap-2 self-start rounded-pill bg-accent px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
               >
-                {status === 'submitting' ? '…' : block.submitLabel}
+                {status === 'submitting' ? '…' : clean(block.submitLabel)}
               </Button>
+              <p
+                className="text-xs leading-relaxed text-ink"
+                data-testid="contest-privacy-line"
+              >
+                <TextWithLink
+                  text={block.privacyLine}
+                  link={{
+                    label: clean(block.privacyLineLinkLabel),
+                    href: contestPrivacyHref(formLocale),
+                  }}
+                />
+              </p>
             </form>
           </div>
         )}
 
         <aside className="flex flex-col gap-4 border-t border-hair pt-6">
-          {share?.title || share?.text ? (
-            <div>
-              {share.title ? <h3 className="text-base font-bold text-ink">{share.title}</h3> : null}
-              {share.text ? (
-                <p className="mt-2 whitespace-pre-line text-sm text-ink">{share.text}</p>
+          {shareTitle || shareText || shareButton ? (
+            <div data-testid="contest-share">
+              {shareTitle ? <h3 className="text-base font-bold text-ink">{shareTitle}</h3> : null}
+              {shareText ? (
+                <p className="mt-2 whitespace-pre-line text-sm text-ink">{shareText}</p>
               ) : null}
-              {share.copyLabel ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    void copyLink()
-                  }}
-                  className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-accent"
-                >
-                  {copied && share.copiedLabel ? share.copiedLabel : share.copyLabel}
-                </button>
-              ) : null}
+              <div className="mt-4 flex flex-wrap items-center gap-4">
+                {shareButton ? (
+                  <button
+                    type="button"
+                    data-testid="contest-share-button"
+                    onClick={() => {
+                      void shareLink()
+                    }}
+                    className="inline-flex items-center gap-2 rounded-pill border border-accent px-5 py-2.5 text-sm font-semibold text-accent"
+                  >
+                    {shareButton}
+                  </button>
+                ) : null}
+                {copyLabel ? (
+                  <button
+                    type="button"
+                    data-testid="contest-copy-link"
+                    onClick={() => {
+                      void copyLink()
+                    }}
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-accent"
+                  >
+                    {copyLabel}
+                  </button>
+                ) : null}
+                {shared === 'copied' && copiedLabel ? (
+                  <span role="status" className="text-sm text-muted" data-testid="contest-copied">
+                    {copiedLabel}
+                  </span>
+                ) : null}
+              </div>
             </div>
           ) : null}
           <p className="whitespace-pre-line text-xs text-muted" data-testid="contest-organiser">
-            {block.organiser}
+            {clean(block.organiser)}
           </p>
         </aside>
       </div>
       </div>
     </Section>
   )
+}
+
+/** The 422 body's `errors` map, keeping only known fields and keys. */
+function readServerErrors(body: unknown): Partial<Record<ContestEntryField, ContestFieldErrorKey>> {
+  const out: Partial<Record<ContestEntryField, ContestFieldErrorKey>> = {}
+  if (!body || typeof body !== 'object' || !('errors' in body)) return out
+  const errors: unknown = body.errors
+  if (!errors || typeof errors !== 'object') return out
+  const allowed: Record<ContestEntryField, readonly ContestFieldErrorKey[]> = {
+    email: ['emailRequired', 'emailInvalid'],
+    kvkNummer: ['kvkRequired', 'kvkFormat'],
+    website: ['websiteRequired', 'websiteInvalid'],
+    terms: ['termsRequired'],
+    publicityAcknowledged: ['publicityRequired'],
+  }
+  for (const [field, keys] of Object.entries(allowed) as Array<[ContestEntryField, readonly ContestFieldErrorKey[]]>) {
+    const value: unknown = (errors as Record<string, unknown>)[field]
+    const match = keys.find((key) => key === value)
+    if (match) out[field] = match
+  }
+  return out
 }

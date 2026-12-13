@@ -10,13 +10,14 @@ import { json, readToken } from './actieInzendingVerify'
  * POST /api/actie-inzending/details — what a confirm link is about to confirm
  * (Security M-4). The static confirm page cannot know the entry data, and a
  * third party who knows an owner's KvK and address can refresh the owner's
- * pending claim with other data, so the owner must SEE company, website and
- * contact name before pressing the button.
+ * pending claim with other data, so the owner must SEE the KvK number and the
+ * website before pressing the button (since 13 Dec no business name or contact
+ * name is collected).
  *
  * Token-bound and non-enumerable: the only input is the 256-bit mailed token;
  * a wrong, expired, replaced or unknown token gets the same
- * `{ok:true,result:'invalid'}`. The answer carries exactly three fields
- * (company, website, name) and nothing else (no KvK, e-mail, id, flags). No
+ * `{ok:true,result:'invalid'}`. The answer carries exactly two fields
+ * (kvk, website), both already in the mail, and nothing else (no e-mail, id, flags). No
  * state changes; a mail scanner calling it learns nothing the mail doesn't say.
  * Confirmed rows answer `invalid` (their token hash is cleared on confirm, L-2).
  */
@@ -50,9 +51,8 @@ export const actieInzendingDetailsHandler: PayloadHandler = async (req: PayloadR
     result: 'ok',
     // Full values, without bidi/zero-width characters (M-5); the page renders them as text.
     entry: {
-      company: contestDisplayValue(row.bedrijfsnaam),
+      kvk: contestDisplayValue(row.kvkNummer),
       website: contestDisplayValue(row.website),
-      name: contestDisplayValue(row.contactNaam),
     },
   })
 }

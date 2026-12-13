@@ -10,7 +10,6 @@ import {
 
 export type VerifiedRow = {
   id: number | string
-  bedrijfsnaam: string
   kvkNummer: string
   emailDomainMismatch?: boolean | null
 }
@@ -28,10 +27,7 @@ export async function notifyContestVerified(payload: Payload, row: VerifiedRow):
         err: err instanceof Error ? err.message : String(err),
       })
     })
-  await send(
-    contestMailSubject(row.bedrijfsnaam),
-    contestNotificationText({ bedrijfsnaam: row.bedrijfsnaam }),
-  )
+  await send(contestMailSubject(row.kvkNummer), contestNotificationText({ kvkNummer: row.kvkNummer }))
   try {
     // Only already-verified claims for this KvK: unverified junk claims cannot
     // push a verified one out of the window (Security round 6, NEW-M2). The row

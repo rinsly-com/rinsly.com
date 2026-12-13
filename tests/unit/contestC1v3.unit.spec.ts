@@ -44,6 +44,12 @@ const plan = (slug: string, l: Locale) =>
 const text = (value: unknown): string => JSON.stringify(value)
 const seedText = JSON.stringify(CONTEST_SEED_COPY)
 const escaped = (s: string) => JSON.stringify(s).slice(1, -1)
+/** The form's privacyNotice text on the live page (a field removed by contest_form_v1213). */
+const droppedInV1213 = (slug: string, l: Locale): string => {
+  const layout = fixture(slug, l).layout as unknown as Array<Record<string, unknown>>
+  const block = layout.find((b) => b['blockType'] === 'contestEntry')
+  return typeof block?.['privacyNotice'] === 'string' ? block['privacyNotice'] : ''
+}
 
 const META = {
   prijsvraag: {
@@ -305,7 +311,12 @@ describe('seed copy (scripts/seed-contest-copy.ts) matches the migrated pages', 
             for (const s of Object.values(n).flat() as string[])
               if (![...keepNew].some((k) => k.includes(s))) expect(seedText.includes(escaped(s)), s.slice(0, 60)).toBe(false)
         }
+        // The form spec of 13 Dec 2026 (contest_form_v1213) dropped the form's privacyNotice
+        // field (replaced by the one-line privacyLine); swaps that only lived in it are gone
+        // from the seed with it. The full notice stays on the privacy page.
+        const dropped = droppedInV1213(slug, l)
         for (const s of e.swaps) {
+          if (dropped.includes(s.from)) continue
           expect(seedText.includes(escaped(je(s.to))), s.to.slice(0, 60)).toBe(true)
           expect(seedText.includes(escaped(s.from)), s.from.slice(0, 60)).toBe(false)
         }

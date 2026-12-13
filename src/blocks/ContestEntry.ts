@@ -10,21 +10,24 @@ import { anchor, t, text, textarea } from './product/fields'
  * §12.3; Marketeer form spec 2 Dec 2026; BD-20).
  *
  * Every visible word comes from here (CMS), so Marketeer's copy goes in through
- * the admin or the content endpoint, never through code. The field set itself
- * (what the form asks) is fixed in code and validated server-side by
- * POST /api/actie-inzending: required business name, KvK, website, contact
- * name, e-mail; optional motivation (max 500); three required boxes that
- * are never pre-ticked. No vestigingsplaats (Yaron 2 Dec 14:41: no location
- * requirement to compete). No phone, no publicity or newsletter box, and no
- * field about another business (D1 = Option A: a recommendation is only the
- * share link the nominator sends himself).
+ * the admin or a migration, never through code. The field set itself (what
+ * the form asks) is fixed in code and validated server-side by
+ * POST /api/actie-inzending (form spec 13 Dec 2026, Yaron 13 Dec 00:08 and
+ * 00:34, Lawyer GO 13 Dec): required e-mail, KvK number (8 digits) and the
+ * participating website, and two required boxes that are never pre-ticked:
+ * box 1 owner + actievoorwaarden, box 2 the acknowledgement that the three
+ * winners' website and company name are shown publicly (a condition of entry,
+ * not consent, Lawyer F1). Owners only: no field about another business;
+ * "Tip een bedrijf" only shares this page's link. No phone, no newsletter box.
+ * HTML comments (editorial markers such as "<!-- 13 Dec: Lawyer -->") are never
+ * rendered (Lawyer A9).
  *
  * The page around it (hero, how it works, prize, criteria, jury, FAQ) uses the
  * core blocks. The actievoorwaarden are their own page made of core richText
  * blocks; the privacy notice is its own page (/nl/prijsvraag/privacy,
  * /en/contest/privacy). Public paths live in src/lib/contestSlugs.ts.
  * Layout is localized as a whole, so NL and EN each have their own rows.
- * Schema: migration 20261202_150447_contest_woerden.
+ * Schema: migrations 20261202_150447_contest_woerden, 20261213_010000_contest_form_v1213.
  */
 export const contestEntryBlock: Block = {
   slug: 'contestEntry',
@@ -44,66 +47,50 @@ export const contestEntryBlock: Block = {
       label: t('Field labels', 'Veldlabels'),
       type: 'group',
       fields: [
-        text('bedrijfsnaam', 'Business name', 'Bedrijfsnaam', { required: true }),
-        text('kvkNummer', 'KvK number', 'KvK-nummer', { required: true }),
-        text('website', 'Website URL', 'Website-adres', { required: true }),
-        text('contactNaam', 'Contact name', 'Naam contactpersoon', { required: true }),
         text('email', 'E-mail', 'E-mailadres', { required: true }),
-        text('motivatie', 'Motivation (optional)', 'Motivatie (optioneel)', { required: true }),
-        text('motivatieHint', 'Motivation hint', 'Hint bij motivatie'),
+        text('emailPlaceholder', 'E-mail placeholder', 'Placeholder e-mail'),
+        text('kvkNummer', 'KvK number', 'KvK-nummer', { required: true }),
+        text('kvkNummerPlaceholder', 'KvK placeholder', 'Placeholder KvK'),
+        text('kvkNummerHelper', 'KvK helper line (under the field)', 'Hulpregel KvK (onder het veld)'),
+        text('website', 'Participating website', 'Deelnemende website', { required: true }),
+        text('websitePlaceholder', 'Website placeholder', 'Placeholder website'),
       ],
     },
     {
       name: 'boxes',
-      label: t('Declarations (never pre-ticked)', 'Verklaringen (nooit vooraf aangevinkt)'),
+      label: t('Declarations (never pre-ticked, both required)', 'Verklaringen (nooit vooraf aangevinkt, allebei verplicht)'),
       type: 'group',
       admin: {
         description: t(
-          'Write {link} in a box text where its link goes. Without {link} the link follows the text. The link targets are fixed in code (src/lib/contestSlugs.ts): the actievoorwaarden page and the privacy page.',
-          'Zet {link} in de tekst van een vakje waar de link moet staan. Zonder {link} staat de link achter de tekst. De linkdoelen staan vast in de code (src/lib/contestSlugs.ts): de pagina actievoorwaarden en de privacy-pagina.',
+          'Write {link} in a box text where its link goes. Without {link} the link follows the text. Both links go to the actievoorwaarden page; the target is fixed in code (src/lib/contestSlugs.ts). Box 2 is an acknowledgement and a condition of entry, never “toestemming” (Lawyer F1).',
+          'Zet {link} in de tekst van een vakje waar de link moet staan. Zonder {link} staat de link achter de tekst. Beide links gaan naar de pagina actievoorwaarden; het doel staat vast in de code (src/lib/contestSlugs.ts). Vakje 2 is een kennisname en een voorwaarde voor deelname, nooit “toestemming” (Lawyer F1).',
         ),
       },
       fields: [
-        text('bevoegd', 'Box 1: authorised to enter', 'Vakje 1: bevoegd om mee te doen', {
+        text('terms', 'Box 1: owner of this business, agrees to the actievoorwaarden', 'Vakje 1: eigenaar van dit bedrijf, akkoord met de actievoorwaarden', {
           required: true,
         }),
-        text(
-          'voorwaarden',
-          'Box 2: agree to the actievoorwaarden',
-          'Vakje 2: akkoord met de actievoorwaarden',
-          { required: true },
-        ),
-        text(
-          'voorwaardenLinkLabel',
-          'Box 2 link text (goes to the actievoorwaarden page)',
-          'Linktekst vakje 2 (naar de pagina actievoorwaarden)',
-          { required: true },
-        ),
-        text('privacy', 'Box 3: read the privacy notice', 'Vakje 3: privacyverklaring gelezen', {
+        text('termsLinkLabel', 'Box 1 link text (actievoorwaarden page)', 'Linktekst vakje 1 (pagina actievoorwaarden)', {
           required: true,
         }),
-        text(
-          'privacyLinkLabel',
-          'Box 3 link text (goes to the privacy notice for this action)',
-          'Linktekst vakje 3 (naar de privacyverklaring voor deze actie)',
-          { required: true },
-        ),
+        text('publicity', 'Box 2: understands the three winners are shown publicly', 'Vakje 2: begrijpt dat de drie winnaars openbaar worden getoond', {
+          required: true,
+        }),
+        text('publicityLinkLabel', 'Box 2 link text (actievoorwaarden page)', 'Linktekst vakje 2 (pagina actievoorwaarden)', {
+          required: true,
+        }),
       ],
     },
-    textarea(
-      'privacyNotice',
-      'Short privacy notice (shown above the send button)',
-      'Korte privacymelding (staat boven de verzendknop)',
-      {
-        required: true,
-        admin: {
-          description: t(
-            'Plan §12.2: the short notice must be visible before Send. Link to the full notice through box 3.',
-            'Plan §12.2: de korte melding moet vóór Verzenden zichtbaar zijn. De volledige tekst via vakje 3.',
-          ),
-        },
+    textarea('privacyLine', 'Privacy line (under the send button)', 'Privacyregel (onder de verzendknop)', {
+      required: true,
+      admin: {
+        description: t(
+          'Write {link} where the link to the privacy page for this contest goes (target fixed in code). Without {link} the link follows the text.',
+          'Zet {link} waar de link naar de privacyverklaring bij deze prijsvraag moet staan (doel staat vast in de code). Zonder {link} staat de link achter de tekst.',
+        ),
       },
-    ),
+    }),
+    text('privacyLineLinkLabel', 'Privacy line link text', 'Linktekst privacyregel', { required: true }),
     textarea(
       'declineNote',
       'Line under the notice (entries may be declined)',
@@ -204,6 +191,27 @@ export const contestEntryBlock: Block = {
       ],
     },
     {
+      name: 'errors',
+      label: t('Field errors (shown at the field)', 'Veldfouten (bij het veld)'),
+      type: 'group',
+      admin: {
+        description: t(
+          'Shown under the field that is wrong; messages.missing stays the general line. The e-mail-domain check never shows a message (spec §4).',
+          'Getoond onder het veld dat niet klopt; messages.missing blijft de algemene regel. De controle van het e-maildomein toont nooit een melding (spec §4).',
+        ),
+      },
+      fields: [
+        text('emailRequired', 'E-mail empty', 'E-mail leeg', { required: true }),
+        text('emailInvalid', 'E-mail invalid', 'E-mail ongeldig', { required: true }),
+        text('kvkRequired', 'KvK empty', 'KvK leeg', { required: true }),
+        text('kvkFormat', 'KvK not 8 digits', 'KvK geen 8 cijfers', { required: true }),
+        text('websiteRequired', 'Website empty', 'Website leeg', { required: true }),
+        text('websiteInvalid', 'Website invalid', 'Website ongeldig', { required: true }),
+        text('termsRequired', 'Box 1 not ticked', 'Vakje 1 niet aangevinkt', { required: true }),
+        text('publicityRequired', 'Box 2 not ticked', 'Vakje 2 niet aangevinkt', { required: true }),
+      ],
+    },
+    {
       name: 'verifyEmail',
       label: t('Verification e-mail', 'Bevestigingsmail'),
       type: 'group',
@@ -236,13 +244,15 @@ export const contestEntryBlock: Block = {
       type: 'group',
       admin: {
         description: t(
-          'D1 = Option A: a visitor can only copy the page link and send it himself. Rinsly stores nothing about the recommended business and contacts nobody.',
-          'D1 = optie A: een bezoeker kan alleen de paginalink kopiëren en zelf doorsturen. Rinsly slaat niets op over het aangeraden bedrijf en benadert niemand.',
+          'Owners only (Yaron 13 Dec): the “Tip a business” button only shares this page’s plain link (Web Share, or copy where that is missing), with the share text. No form, no input, no tracking or UTM parameters; Rinsly stores nothing and contacts nobody (spec §7).',
+          'Alleen eigenaren (Yaron 13 dec): de knop “Tip een bedrijf” deelt alleen de kale link van deze pagina (Web Share, of kopiëren als dat ontbreekt), met de deeltekst. Geen formulier, geen invoer, geen tracking- of UTM-parameters; Rinsly slaat niets op en benadert niemand (spec §7).',
         ),
       },
       fields: [
         text('title', 'Title', 'Titel'),
         textarea('text', 'Text', 'Tekst'),
+        text('buttonLabel', 'Share button (“Tip a business”)', 'Deelknop (“Tip een bedrijf”)'),
+        textarea('shareText', 'Text sent along with the link', 'Tekst die met de link wordt meegestuurd'),
         text('copyLabel', 'Copy-link button', 'Knop link kopiëren'),
         text('copiedLabel', 'Copied confirmation', 'Bevestiging gekopieerd'),
       ],
