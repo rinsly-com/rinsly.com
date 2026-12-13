@@ -181,6 +181,8 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
   const turnstileRef = useRef<TurnstileHandle | null>(null)
   const fieldRef = useRef<HTMLInputElement | null>(null)
   const backdropPress = useRef(false)
+  const rootRef = useRef<HTMLDivElement | null>(null)
+  const dialogRef = useRef<HTMLDivElement | null>(null)
   const closeRef = useRef<() => void>(() => {})
   const windowState = useSyncExternalStore<ContestWindowState | null>(
     noSubscribe,
@@ -211,7 +213,12 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
   useLayoutEffect(() => {
     if (!open) return
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeRef.current()
+      if (event.key === 'Escape') {
+        closeRef.current()
+        return
+      }
+      // Focus stays inside the dialog (Bugbot): Tab wraps at both ends.
+      if (event.key === 'Tab') trapTab(event, dialogRef.current)
     }
     window.addEventListener('keydown', onKey)
     // overflow:hidden can drop window.scrollY and leave it there. Remember the
@@ -233,6 +240,24 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
       window.dispatchEvent(new Event(CONTEST_LENS_GRAB_EVENT))
     }
   }, [open])
+
+  // Modal for real (Bugbot): the page behind is inert while the dialog is open,
+  // and focus goes back to whatever opened it (Doe mee) when it closes.
+  useLayoutEffect(() => {
+    if (!open || !mounted) return
+    const root = rootRef.current
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const made: Element[] = []
+    for (const child of Array.from(document.body.children)) {
+      if (child === root || child.hasAttribute('inert')) continue
+      child.setAttribute('inert', '')
+      made.push(child)
+    }
+    return () => {
+      for (const child of made) child.removeAttribute('inert')
+      if (opener?.isConnected) opener.focus()
+    }
+  }, [open, mounted])
 
   useEffect(() => {
     if (!open || status === 'success' || gate) return
@@ -431,6 +456,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
 
   const panel = (
     <div
+      ref={rootRef}
       className="contest-wizard-root"
       onPointerDown={(event) => {
         backdropPress.current = event.target === event.currentTarget
@@ -445,6 +471,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
       }}
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="contest-wizard-title"
@@ -578,6 +605,28 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
   )
 
   return createPortal(panel, document.body)
+}
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]):not([tabindex="-1"]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
+
+/** Keep Tab inside the dialog: from the last focusable go to the first, and back. */
+function trapTab(event: KeyboardEvent, dialog: HTMLElement | null) {
+  if (!dialog) return
+  const items = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+    (el) => !el.closest('[aria-hidden="true"], .hidden'),
+  )
+  const first = items.at(0)
+  const last = items.at(-1)
+  if (!first || !last) return
+  const active = document.activeElement
+  if (event.shiftKey && (active === first || !dialog.contains(active))) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
+    event.preventDefault()
+    first.focus()
+  }
 }
 
 function Box({

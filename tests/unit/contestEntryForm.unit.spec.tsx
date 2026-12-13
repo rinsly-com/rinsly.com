@@ -282,6 +282,38 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     window.history.replaceState(null, '', '/')
   })
 
+  it('is modal: the page behind is inert, Tab wraps inside, Escape closes and focus returns to the opener', () => {
+    const opener = document.createElement('button')
+    opener.textContent = 'Doe mee (page)'
+    document.body.appendChild(opener)
+    const container = hydrate(<ContestEntryForm {...block} locale="nl" />)
+    opener.focus()
+    openDialog()
+    const dialog = screen.getByTestId('contest-wizard')
+    expect(opener.hasAttribute('inert')).toBe(true)
+    expect(container.hasAttribute('inert')).toBe(true)
+    expect(dialog.closest('[inert]')).toBeNull()
+    const focusables = Array.from(dialog.querySelectorAll<HTMLElement>('button, input:not([tabindex="-1"])'))
+    const last = focusables.at(-1)
+    const first = focusables.at(0)
+    last?.focus()
+    fireEvent.keyDown(window, { key: 'Tab' })
+    expect(document.activeElement).toBe(first)
+    fireEvent.keyDown(window, { key: 'Tab', shiftKey: true })
+    expect(document.activeElement).toBe(last)
+    fireEvent.keyDown(window, { key: 'Escape' })
+    expect(screen.queryByTestId('contest-wizard')).toBeNull()
+    expect(opener.hasAttribute('inert')).toBe(false)
+    expect(document.activeElement).toBe(opener)
+  })
+
+  it('the close control is the first element in the dialog (sticky in the scroll box, never scrolled away)', () => {
+    hydrate(<ContestEntryForm {...block} locale="nl" />)
+    toLastStep('nl')
+    const dialog = screen.getByTestId('contest-wizard')
+    expect(dialog.firstElementChild?.getAttribute('aria-label')).toBe('Sluiten')
+  })
+
   it('before 12 Jan the wizard is already open (Yaron 13 Dec 01:49), no opening text', () => {
     vi.setSystemTime(new Date('2026-12-13T10:00:00.000Z'))
     hydrate(<ContestEntryForm {...block} locale="nl" />)
