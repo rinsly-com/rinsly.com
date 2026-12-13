@@ -256,6 +256,7 @@ export interface Page {
         | ProductShowcaseBlock
         | LadderStepsBlock
         | ContestEntryBlock
+        | ContestBarBlock
       )[]
     | null;
   meta?: {
@@ -1075,6 +1076,35 @@ export interface ContestEntryBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContestBarBlock".
+ */
+export interface ContestBarBlock {
+  /**
+   * Optional. When this has never been set, the contest eyebrow is used.
+   */
+  eyebrow?: string | null;
+  /**
+   * Optional. When this has never been set, the contest title is used.
+   */
+  title?: string | null;
+  /**
+   * Optional line under the title. When this has never been set, the card uses its own line.
+   */
+  detail?: string | null;
+  /**
+   * The yellow label. The bar always links to the contest page. When this has never been set, the label is Enter for free / Doe gratis mee.
+   */
+  buttonLabel?: string | null;
+  /**
+   * Optional. Public hash for menu links. Lowercase letters, numbers and dashes.
+   */
+  anchor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contestBar';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "offertes".
  */
 export interface Offerte {
@@ -1486,6 +1516,7 @@ export interface PagesSelect<T extends boolean = true> {
         productShowcase?: T | ProductShowcaseBlockSelect<T>;
         ladderSteps?: T | LadderStepsBlockSelect<T>;
         contestEntry?: T | ContestEntryBlockSelect<T>;
+        contestBar?: T | ContestBarBlockSelect<T>;
       };
   meta?:
     | T
@@ -2077,6 +2108,19 @@ export interface ContestEntryBlockSelect<T extends boolean = true> {
         copiedLabel?: T;
       };
   organiser?: T;
+  anchor?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContestBarBlock_select".
+ */
+export interface ContestBarBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  title?: T;
+  detail?: T;
+  buttonLabel?: T;
   anchor?: T;
   id?: T;
   blockName?: T;

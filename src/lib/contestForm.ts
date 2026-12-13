@@ -185,6 +185,32 @@ export function contestFieldErrors(
   return errors
 }
 
+/** Wizard steps (#182): 0 e-mail, 1 KvK, 2 website and the two boxes. */
+export type ContestWizardStep = 0 | 1 | 2
+
+export const CONTEST_WIZARD_STEP_FIELDS: Record<ContestWizardStep, readonly ContestEntryField[]> = {
+  0: ['email'],
+  1: ['kvkNummer'],
+  2: ['website', 'terms', 'publicityAcknowledged'],
+}
+
+/**
+ * The same rule set as {@link contestFieldErrors}, limited to one wizard step,
+ * so "Volgende" only checks what that step asks. The server re-validates all.
+ */
+export function contestStepErrors(
+  data: ContestFormData,
+  step: ContestWizardStep,
+): Partial<Record<ContestEntryField, ContestFieldErrorKey>> {
+  const all = contestFieldErrors(data)
+  const out: Partial<Record<ContestEntryField, ContestFieldErrorKey>> = {}
+  for (const key of CONTEST_WIZARD_STEP_FIELDS[step]) {
+    const code = all[key]
+    if (code) out[key] = code
+  }
+  return out
+}
+
 /** Quick client check (the server re-validates everything). Returns the invalid keys. */
 export function missingContestFields(data: ContestFormData): ContestEntryField[] {
   const errors = contestFieldErrors(data)

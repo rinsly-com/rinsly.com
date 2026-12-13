@@ -1,27 +1,27 @@
 'use client'
 
-import { useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { createPortal } from 'react-dom'
 
 import type { Locale } from '@rinsly-com/site-core'
-import { Section, SectionHeading, Turnstile, type TurnstileHandle } from '@rinsly-com/site-core/ui'
-import { Button } from '@rinsly-com/ui/button'
+import { Turnstile, type TurnstileHandle } from '@rinsly-com/site-core/ui'
 import { Checkbox } from '@rinsly-com/ui/checkbox'
-import { Field } from '@rinsly-com/ui/field'
-import { Input } from '@rinsly-com/ui/input'
 
 import type { ContestEntryBlock } from '@/payload-types'
 import {
   CONTEST_ENTRY_PATH,
   CONTEST_RATE_LIMITED_MESSAGE,
+  CONTEST_WIZARD_STEP_FIELDS,
   EMPTY_CONTEST_FORM,
-  contestFieldErrors,
   contestStatusFrom,
+  contestStepErrors,
   splitLinkToken,
   stripEditorialMarkers as clean,
   type ContestEntryField,
   type ContestFieldErrorKey,
   type ContestFormData,
   type ContestFormStatus,
+  type ContestWizardStep,
 } from '@/lib/contestForm'
 import {
   contestPrivacyHref,
@@ -34,54 +34,105 @@ import { formAckSchema, readJsonResponse } from '@/lib/json'
 import { logCaught } from '@/lib/logCaught'
 import { turnstileHeaderRecord } from '@/lib/turnstileHeaders'
 
+import { CONTEST_ENTRY_EVENT, CONTEST_LENS_GRAB_EVENT } from './contestEntryOpen'
+import { ContestWizardArt } from './ContestWizardArt'
+
 // Empty on accp (same origin). The static rinsly.com build inlines the accp API
 // origin and posts cross-origin, the same wiring as the other public forms.
 const API_BASE = publicString(process.env.NEXT_PUBLIC_API_URL).replace(/\/+$/, '')
 const TURNSTILE_REQUIRED = Boolean(publicString(process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY))
 
-const inputClass =
-  'w-full rounded-lg border bg-paper px-3.5 py-2.5 text-sm text-ink outline-none transition-colors placeholder:text-muted focus:border-accent'
+const noSubscribe = () => () => {}
 
+type Lang = 'nl' | 'en'
 type TextKey = 'email' | 'kvkNummer' | 'website'
 type BoxKey = 'terms' | 'publicityAcknowledged'
 
-const TEXT_FIELDS: Array<{
-  key: TextKey
-  type: string
-  autoComplete: string
-  inputMode?: 'numeric'
-  wide?: boolean
-}> = [
-  { key: 'email', type: 'email', autoComplete: 'email' },
-  { key: 'kvkNummer', type: 'text', autoComplete: 'off', inputMode: 'numeric' },
-  { key: 'website', type: 'url', autoComplete: 'url', wide: true },
-]
+/**
+ * Wizard chrome only (step questions, buttons, progress). Every field label,
+ * placeholder, box text, error, the privacy line and "Doe mee" come from the
+ * CMS block (Lawyer-approved copy, #183); these are not entry terms.
+ */
+const WIZARD: Record<
+  Lang,
+  {
+    steps: [string, string, string]
+    next: string
+    back: string
+    share: string
+    copied: string
+    done: string
+    closed: string
+    close: string
+    stepOf: (n: number) => string
+  }
+> = {
+  nl: {
+    steps: ['Wat is je e-mailadres?', 'Wat is je KvK-nummer?', 'Bijna klaar.'],
+    next: 'Volgende',
+    back: 'Terug',
+    share: 'Tip een bedrijf',
+    copied: 'Link gekopieerd',
+    done: 'Je bent klaar.',
+    closed: 'Inschrijven kan nu niet',
+    close: 'Sluiten',
+    stepOf: (n) => `Stap ${n} van 3`,
+  },
+  en: {
+    steps: ['What is your e-mail address?', 'What is your KvK number?', 'Almost there.'],
+    next: 'Next',
+    back: 'Back',
+    share: 'Tip a business',
+    copied: 'Link copied',
+    done: "You're all set.",
+    closed: "Entries aren't open right now",
+    close: 'Close',
+    stepOf: (n) => `Step ${n} of 3`,
+  },
+}
 
-type LinkData = { label: string; href: string }
+const ART = ['mail', 'kvk', 'site'] as const
 
-function InlineLink({ link }: { link: LinkData | undefined }) {
-  if (!link?.label) return null
-  return (
-    <a href={link.href} className="font-semibold text-accent underline">
-      {link.label}
-    </a>
-  )
+const TEXT_FIELDS: Record<
+  TextKey,
+  { type: string; autoComplete: string; inputMode?: 'numeric' }
+> = {
+  email: { type: 'email', autoComplete: 'email' },
+  kvkNummer: { type: 'text', autoComplete: 'off', inputMode: 'numeric' },
+  website: { type: 'url', autoComplete: 'url' },
+}
+
+const BOX_TO_CMS: Record<BoxKey, 'terms' | 'publicity'> = {
+  terms: 'terms',
+  publicityAcknowledged: 'publicity',
 }
 
 /** A CMS text with an optional {link} token; without the token the link follows in brackets. */
-function TextWithLink({ text, link }: { text: string; link: LinkData }) {
+function LinkedText({ text, href, label }: { text: string; href: string; label: string }) {
   const parts = splitLinkToken(clean(text))
+  const link = label ? (
+    <a href={href} className="font-semibold underline">
+      {label}
+    </a>
+  ) : null
+  if (!parts.inline) {
+    return (
+      <>
+        {parts.before}
+        {link ? (
+          <>
+            {' '}
+            ({link})
+          </>
+        ) : null}
+      </>
+    )
+  }
   return (
     <>
       {parts.before}
-      {parts.inline ? <InlineLink link={link} /> : null}
+      {link}
       {parts.after}
-      {!parts.inline && link.label ? (
-        <>
-          {' '}
-          (<InlineLink link={link} />)
-        </>
-      ) : null}
     </>
   )
 }
@@ -91,36 +142,51 @@ function plainPageUrl(): string {
   return `${window.location.origin}${window.location.pathname}`
 }
 
-/**
- * Self-entry form for 'Ouderwetste website van Woerden' (block `contestEntry`),
- * form spec 13 Dec 2026. All words come from the CMS block. Fields: e-mail,
- * KvK number, participating website; two boxes that start unticked; "Doe mee";
- * the privacy line under the button. Errors show at the field (errors.*) with
- * messages.missing as the general line. "Tip een bedrijf" only shares this
- * page's plain link (nothing is sent or stored). HTML comments in CMS strings
- * are never rendered (Lawyer A9).
- */
-const noSubscribe = () => () => {}
-
-const BOX_TO_FIELD: Record<BoxKey, 'terms' | 'publicity'> = {
-  terms: 'terms',
-  publicityAcknowledged: 'publicity',
+/** First wizard step that holds one of these fields (a 422 can name a field from an earlier step). */
+function stepOf(fields: ContestEntryField[]): ContestWizardStep | null {
+  for (const step of [0, 1, 2] as const) {
+    if (CONTEST_WIZARD_STEP_FIELDS[step].some((key) => fields.includes(key))) return step
+  }
+  return null
 }
 
+/**
+ * Entry wizard in a dialog (#182). Nothing is drawn on the information page
+ * until Doe mee (or a #inzending link) opens it. Three steps (e-mail, KvK,
+ * website + the two unticked boxes), then a done screen after the confirm mail
+ * is requested. Fields, rules and copy are #183's: the one client = server
+ * rule set (contestFieldErrors), CMS words with editorial markers stripped
+ * (Lawyer A9), body { email, kvkNummer, website, terms, publicityAcknowledged,
+ * homepage, locale }, Turnstile token in the cf-turnstile-response header.
+ * Entries are open right away; only after the close does it show the closed text.
+ */
 export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { locale: Locale }) {
-  const formLocale = locale === 'en' ? 'en' : 'nl'
+  const formLocale: Lang = locale === 'en' ? 'en' : 'nl'
+  const copy = WIZARD[formLocale]
+  // A #inzending link opens the dialog on arrival. Nothing renders before
+  // hydration (mounted is false on the server and during hydration), so the
+  // lazy client-only initial value cannot cause a hydration mismatch.
+  const [open, setOpen] = useState(
+    () => typeof window !== 'undefined' && window.location.hash === '#inzending',
+  )
+  const mounted = useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false,
+  )
+  const [step, setStep] = useState<ContestWizardStep>(0)
   const [data, setData] = useState<ContestFormData>(EMPTY_CONTEST_FORM)
   const [status, setStatus] = useState<ContestFormStatus>('idle')
-  const [touched, setTouched] = useState(false)
+  const [tried, setTried] = useState(false)
   const [serverErrors, setServerErrors] = useState<Partial<Record<ContestEntryField, ContestFieldErrorKey>>>({})
-  const [shared, setShared] = useState<'copied' | null>(null)
+  const [copied, setCopied] = useState(false)
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   const turnstileRef = useRef<TurnstileHandle | null>(null)
-  // The visitor's clock picks the window: open until the close instant
-  // (entries are accepted right away, Yaron 13 Dec 01:49). Accp renders the
-  // same instant on the server; a static export freezes the build-time state
-  // in the HTML and hydration replaces it, so an April visit shows "closed".
-  // The server enforces the close on POST; its answer wins (status below).
+  const fieldRef = useRef<HTMLInputElement | null>(null)
+  const backdropPress = useRef(false)
+  const rootRef = useRef<HTMLDivElement | null>(null)
+  const dialogRef = useRef<HTMLDivElement | null>(null)
+  const closeRef = useRef<() => void>(() => {})
   const windowState = useSyncExternalStore<ContestWindowState | null>(
     noSubscribe,
     () => contestWindowState(new Date()),
@@ -128,32 +194,142 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
   )
   const gate: 'closed' | null = status === 'closed' || windowState === 'closed' ? 'closed' : null
 
-  const clientErrors = contestFieldErrors(data)
+  useEffect(() => {
+    const show = () => {
+      setOpen(true)
+    }
+    const onClick = (event: MouseEvent) => {
+      const target = event.target
+      if (!(target instanceof Element)) return
+      if (!target.closest('a[href="#inzending"]')) return
+      event.preventDefault()
+      setOpen(true)
+    }
+    window.addEventListener(CONTEST_ENTRY_EVENT, show)
+    document.addEventListener('click', onClick)
+    return () => {
+      window.removeEventListener(CONTEST_ENTRY_EVENT, show)
+      document.removeEventListener('click', onClick)
+    }
+  }, [])
+
+  useLayoutEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeRef.current()
+        return
+      }
+      // Focus stays inside the dialog (Bugbot): Tab wraps at both ends.
+      if (event.key === 'Tab') trapTab(event, dialogRef.current)
+    }
+    window.addEventListener('keydown', onKey)
+    // overflow:hidden can drop window.scrollY and leave it there. Remember the
+    // page position and put it back before paint, or the lens comes back over
+    // a different part of the page.
+    const scrollY = window.scrollY
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previous
+      window.scrollTo(0, scrollY)
+    }
+  }, [open])
+
+  useLayoutEffect(() => {
+    if (!open) return
+    return () => {
+      window.dispatchEvent(new Event(CONTEST_LENS_GRAB_EVENT))
+    }
+  }, [open])
+
+  // Modal for real (Bugbot): the page behind is inert while the dialog is open,
+  // and focus goes back to whatever opened it (Doe mee) when it closes.
+  useLayoutEffect(() => {
+    if (!open || !mounted) return
+    const root = rootRef.current
+    const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const made: Element[] = []
+    for (const child of Array.from(document.body.children)) {
+      if (child === root || child.hasAttribute('inert')) continue
+      child.setAttribute('inert', '')
+      made.push(child)
+    }
+    return () => {
+      for (const child of made) child.removeAttribute('inert')
+      if (opener?.isConnected) opener.focus()
+    }
+  }, [open, mounted])
+
+  useEffect(() => {
+    if (!open || status === 'success' || gate) return
+    fieldRef.current?.focus()
+  }, [open, step, status, gate])
+
+  function close() {
+    setOpen(false)
+    if (status === 'success') {
+      setStatus('idle')
+      setData(EMPTY_CONTEST_FORM)
+      setStep(0)
+      setTried(false)
+      setServerErrors({})
+    }
+  }
+  useLayoutEffect(() => {
+    closeRef.current = close
+  })
+
+  const stepErrors = contestStepErrors(data, step)
+  const hasStepErrors = Object.keys(stepErrors).length > 0
+  const showMissing = tried && hasStepErrors
   const fieldError = (key: ContestEntryField): ContestFieldErrorKey | undefined =>
-    touched ? (clientErrors[key] ?? serverErrors[key]) : undefined
-  const anyError = touched && Object.keys(clientErrors).length > 0
+    tried ? (stepErrors[key] ?? serverErrors[key]) : serverErrors[key]
   const errorText = (key: ContestEntryField): string => {
     const code = fieldError(key)
     if (!code) return ''
     return clean(block.errors[code]) || clean(block.messages.missing)
   }
-  const termsLink: LinkData = {
-    label: clean(block.boxes.termsLinkLabel),
-    href: contestTermsHref(formLocale),
-  }
-  const setText = (key: TextKey | 'homepage') => (e: React.ChangeEvent<HTMLInputElement>) => {
-    setData((d) => ({ ...d, [key]: e.target.value }))
-    if (key !== 'homepage') setServerErrors((s) => ({ ...s, [key]: undefined }))
+
+  const setText = (key: TextKey) => (event: React.ChangeEvent<HTMLInputElement>) => {
+    const value = event.target.value
+    setData((current) => ({ ...current, [key]: value }))
+    setServerErrors((current) => ({ ...current, [key]: undefined }))
   }
   const setBox = (key: BoxKey) => (checked: boolean) => {
-    setData((d) => ({ ...d, [key]: checked }))
-    setServerErrors((s) => ({ ...s, [key]: undefined }))
+    setData((current) => ({ ...current, [key]: checked }))
+    setServerErrors((current) => ({ ...current, [key]: undefined }))
   }
 
-  async function submit(e: React.SubmitEvent<HTMLFormElement>) {
-    e.preventDefault()
-    setTouched(true)
-    if (Object.keys(clientErrors).length > 0 || status === 'submitting' || windowState !== 'open') return
+  function goNext() {
+    setTried(true)
+    if (hasStepErrors) return
+    setTried(false)
+    // A 422 on an earlier step leaves status 'invalid' (or 'error' /
+    // 'rateLimited'). Once the visitor fixes it and moves on, that alert is
+    // stale, so clear it (Code Review 6317338509). Only error states are
+    // cleared: never 'submitting', so Terug + Volgende while a POST is in
+    // flight cannot drop the in-flight guard (Security B1 / Bugbot).
+    setStatus((current) =>
+      current === 'invalid' || current === 'error' || current === 'rateLimited' ? 'idle' : current,
+    )
+    setStep((current) => (current < 2 ? ((current + 1) as ContestWizardStep) : current))
+  }
+
+  function goBack() {
+    setTried(false)
+    setStep((current) => (current > 0 ? ((current - 1) as ContestWizardStep) : current))
+  }
+
+  async function submit(event: React.SubmitEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (step < 2) {
+      goNext()
+      return
+    }
+    setTried(true)
+    if (hasStepErrors || status === 'submitting' || windowState !== 'open') return
     setStatus('submitting')
     const tokenToSend = turnstileToken
     setTurnstileToken(null)
@@ -167,7 +343,15 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
       const parsed = formAckSchema.safeParse(json)
       if (!parsed.success) logCaught('[actie-inzending] response failed validation', parsed.error)
       const next = contestStatusFrom(res.status, parsed.success ? parsed.data : null)
-      if (next === 'invalid') setServerErrors(readServerErrors(json))
+      if (next === 'invalid') {
+        const errors = readServerErrors(json)
+        setServerErrors(errors)
+        const back = stepOf(Object.keys(errors) as ContestEntryField[])
+        if (back !== null && back < 2) {
+          setTried(false)
+          setStep(back)
+        }
+      }
       setStatus(next)
     } catch (err) {
       logCaught('[actie-inzending] submit failed', err)
@@ -177,329 +361,347 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
     }
   }
 
-  async function copyLink() {
-    try {
-      await navigator.clipboard.writeText(plainPageUrl())
-      setShared('copied')
-    } catch (err) {
-      logCaught('[actie-inzending] copy link failed', err)
-    }
-  }
-
-  /** Web Share where available (page URL + share text), otherwise copy the plain link. */
-  async function shareLink() {
+  async function share() {
     const url = plainPageUrl()
     const text = clean(block.share?.shareText)
-    if (typeof navigator.share === 'function') {
-      try {
+    try {
+      if (typeof navigator.share === 'function') {
         await navigator.share({ url, ...(text ? { text } : {}) })
         return
-      } catch (err) {
-        // The visitor closed the share sheet: nothing to do.
-        if (err instanceof Error && err.name === 'AbortError') return
+      }
+      await navigator.clipboard.writeText(url)
+      setCopied(true)
+    } catch (err) {
+      if (err instanceof DOMException && err.name === 'AbortError') return
+      logCaught('[actie-inzending] share failed', err)
+      try {
+        await navigator.clipboard.writeText(url)
+        setCopied(true)
+      } catch (copyErr) {
+        logCaught('[actie-inzending] copy link failed', copyErr)
       }
     }
-    await copyLink()
   }
 
-  const header = {
-    eyebrow: clean(block.eyebrow),
-    title: clean(block.title),
-    intro: clean(block.intro),
-  }
-  const share = block.share
+  if (!open || !mounted) return null
+
+  const termsHref = contestTermsHref(formLocale)
+  const termsLabel = clean(block.boxes.termsLinkLabel)
   const notice: Partial<Record<ContestFormStatus, string>> = {
     error: clean(block.messages.error),
     rateLimited: clean(block.messages.rateLimited) || CONTEST_RATE_LIMITED_MESSAGE[formLocale],
     invalid: clean(block.messages.missing),
   }
-  const shareTitle = clean(share?.title)
-  const shareText = clean(share?.text)
-  const shareButton = clean(share?.buttonLabel)
-  const copyLabel = clean(share?.copyLabel)
-  const copiedLabel = clean(share?.copiedLabel)
+  const done = status === 'success'
+  const art = done ? 'done' : ART[step]
 
-  return (
-    <Section id="inzending" className="scroll-mt-20 border-t border-hair py-8 sm:py-10">
-      <div className="mx-auto max-w-2xl">
-      <SectionHeading header={header} />
-      <div className="mt-6 grid gap-8">
-        {status === 'success' ? (
-          <div
-            role="status"
-            className="flex flex-col items-start gap-3 border-t border-good/40 pt-6"
-          >
-            <h3 className="text-lg font-bold text-ink">
-              {clean(block.messages.verifySent.title)}
-            </h3>
-            <p className="max-w-md whitespace-pre-line text-sm text-ink">
-              {clean(block.messages.verifySent.text)}
-            </p>
+  const shareButton = (
+    <button
+      type="button"
+      className="contest-wizard-share"
+      data-testid="contest-share-button"
+      onClick={() => void share()}
+    >
+      {copied
+        ? clean(block.share?.copiedLabel) || copy.copied
+        : clean(block.share?.buttonLabel) || copy.share}
+    </button>
+  )
+
+  const textField = (key: TextKey) => {
+    const spec = TEXT_FIELDS[key]
+    const error = errorText(key)
+    const placeholder = clean(block.labels[`${key}Placeholder`])
+    const helper = key === 'kvkNummer' ? clean(block.labels.kvkNummerHelper) : ''
+    const describedBy = [helper ? `contest-${key}-help` : '', error ? `contest-${key}-error` : '']
+      .filter(Boolean)
+      .join(' ')
+    return (
+      <label className="contest-wizard-field">
+        {clean(block.labels[key])}
+        <input
+          ref={fieldRef}
+          id={`contest-${key}`}
+          name={key}
+          type={spec.type}
+          required
+          autoComplete={spec.autoComplete}
+          {...(spec.inputMode ? { inputMode: spec.inputMode } : {})}
+          {...(placeholder ? { placeholder } : {})}
+          {...(describedBy ? { 'aria-describedby': describedBy } : {})}
+          aria-invalid={error ? true : undefined}
+          value={data[key]}
+          onChange={setText(key)}
+        />
+        {helper ? (
+          <span id={`contest-${key}-help`} className="contest-wizard-note">
+            {helper}
+          </span>
+        ) : null}
+        {error ? (
+          <span id={`contest-${key}-error`} className="contest-wizard-error" data-testid={`contest-${key}-error`}>
+            {error}
+          </span>
+        ) : null}
+      </label>
+    )
+  }
+
+  const box = (key: BoxKey) => {
+    const cmsKey = BOX_TO_CMS[key]
+    const error = errorText(key)
+    return (
+      <Box
+        key={key}
+        id={`contest-${key}`}
+        name={key}
+        checked={data[key]}
+        invalid={Boolean(error)}
+        error={error}
+        onCheckedChange={setBox(key)}
+      >
+        <LinkedText text={block.boxes[cmsKey]} href={termsHref} label={clean(block.boxes[`${cmsKey}LinkLabel`])} />
+      </Box>
+    )
+  }
+
+  const panel = (
+    <div
+      ref={rootRef}
+      className="contest-wizard-root"
+      onPointerDown={(event) => {
+        backdropPress.current = event.target === event.currentTarget
+      }}
+      onPointerUp={(event) => {
+        const pressed = backdropPress.current
+        backdropPress.current = false
+        // Unmounting on pointerdown drops the hit target mid-gesture, and the
+        // browser then stops delivering moves until the next click. The lens
+        // stays where the dialog was. Close after pointerup instead.
+        if (pressed && event.target === event.currentTarget) close()
+      }}
+    >
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="contest-wizard-title"
+        className="contest-wizard"
+        data-testid="contest-wizard"
+      >
+        <button type="button" className="contest-wizard-close" onClick={close} aria-label={copy.close}>
+          ×
+        </button>
+        <ContestWizardArt kind={art} />
+        {done ? (
+          <div role="status" className="contest-wizard-done">
+            <h2 id="contest-wizard-title">{copy.done}</h2>
+            <p className="contest-wizard-lead">{clean(block.messages.verifySent.title)}</p>
+            <p className="whitespace-pre-line">{clean(block.messages.verifySent.text)}</p>
             {clean(block.messages.verifySent.noMail) ? (
-              <p className="max-w-md whitespace-pre-line text-xs text-muted" data-testid="contest-no-mail">
+              <p className="contest-wizard-note" data-testid="contest-no-mail">
                 {clean(block.messages.verifySent.noMail)}
               </p>
             ) : null}
+            {shareButton}
           </div>
         ) : gate ? (
-          <div
-            role="status"
-            data-testid={`contest-${gate}`}
-            className="flex flex-col gap-3 border-t border-hair pt-6"
-          >
-            <p className="whitespace-pre-line text-base font-semibold text-ink">
-              {clean(block.messages.closed)}
-            </p>
-            <p className="text-sm text-muted">
-              <InlineLink link={termsLink} />
-            </p>
+          <div role="status" data-testid="contest-closed">
+            <h2 id="contest-wizard-title">{copy.closed}</h2>
+            <p className="whitespace-pre-line">{clean(block.messages.closed)}</p>
+            {termsLabel ? (
+              <p>
+                <a href={termsHref} className="font-semibold underline">
+                  {termsLabel}
+                </a>
+              </p>
+            ) : null}
           </div>
         ) : (
-          <div>
-            <form
-              onSubmit={(event) => {
-                void submit(event)
+          <form
+            onSubmit={(event) => void submit(event)}
+            noValidate
+            data-testid="contest-form"
+            className="contest-wizard-form"
+          >
+            <p className="contest-wizard-progress">{copy.stepOf(step + 1)}</p>
+            <h2 id="contest-wizard-title">{copy.steps[step]}</h2>
+            {/* Honeypot: hidden from real visitors; a filled value is dropped server-side. */}
+            <input
+              type="text"
+              name="homepage"
+              value={data.homepage}
+              onChange={(event) => {
+                const value = event.target.value
+                setData((current) => ({ ...current, homepage: value }))
               }}
-              noValidate
-              className="flex flex-col gap-4"
-              data-testid="contest-form"
-            >
-              {/* Honeypot: hidden from real visitors; a filled value is dropped server-side. */}
-              <input
-                type="text"
-                name="homepage"
-                value={data.homepage}
-                onChange={setText('homepage')}
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden
-                className="hidden"
-              />
-              <div className="grid gap-4 sm:grid-cols-2">
-              {TEXT_FIELDS.map(({ key, type, autoComplete, inputMode, wide }) => {
-                const error = errorText(key)
-                const placeholder = clean(block.labels[`${key}Placeholder`])
-                const helper = key === 'kvkNummer' ? clean(block.labels.kvkNummerHelper) : ''
-                const describedBy = [
-                  helper ? `contest-${key}-help` : '',
-                  error ? `contest-${key}-error` : '',
-                ]
-                  .filter(Boolean)
-                  .join(' ')
-                return (
-                  <Field.Root
-                    key={key}
-                    className={[
-                      'flex flex-col gap-1.5 text-sm font-semibold text-ink',
-                      wide ? 'sm:col-span-2' : '',
-                    ].join(' ')}
-                  >
-                    <Field.Label>{clean(block.labels[key])}</Field.Label>
-                    <Input
-                      id={`contest-${key}`}
-                      type={type}
-                      name={key}
-                      required
-                      autoComplete={autoComplete}
-                      {...(inputMode ? { inputMode } : {})}
-                      {...(placeholder ? { placeholder } : {})}
-                      {...(describedBy ? { 'aria-describedby': describedBy } : {})}
-                      aria-invalid={error ? true : undefined}
-                      value={data[key]}
-                      onChange={setText(key)}
-                      className={`${inputClass} ${error ? 'border-accent' : 'border-hair'}`}
-                    />
-                    {helper ? (
-                      <span id={`contest-${key}-help`} className="text-xs font-normal text-muted">
-                        {helper}
-                      </span>
-                    ) : null}
-                    {error ? (
-                      <span
-                        id={`contest-${key}-error`}
-                        className="text-xs font-semibold text-accent"
-                        data-testid={`contest-${key}-error`}
-                      >
-                        {error}
-                      </span>
-                    ) : null}
-                  </Field.Root>
-                )
-              })}
-              </div>
-
-              <div className="flex flex-col gap-3" role="group">
-                {(['terms', 'publicityAcknowledged'] as const).map((key) => {
-                  const cmsKey = BOX_TO_FIELD[key]
-                  const link: LinkData = {
-                    label: clean(block.boxes[`${cmsKey}LinkLabel`]),
-                    href: contestTermsHref(formLocale),
-                  }
-                  const checked = data[key]
-                  const error = errorText(key)
-                  return (
-                    <div key={key} className="flex flex-col gap-1">
-                      <div
-                        className={[
-                          'flex items-start gap-3 rounded-xl border px-4 py-3 text-sm transition-colors',
-                          checked
-                            ? 'border-accent bg-accent-soft'
-                            : error
-                              ? 'border-accent'
-                              : 'border-hair',
-                        ].join(' ')}
-                      >
-                        <Checkbox.Root
-                          id={`contest-${key}`}
-                          name={key}
-                          nativeButton
-                          checked={checked}
-                          aria-required="true"
-                          aria-invalid={error ? true : undefined}
-                          aria-labelledby={`contest-${key}-label`}
-                          {...(error ? { 'aria-describedby': `contest-${key}-error` } : {})}
-                          onCheckedChange={setBox(key)}
-                          render={<button type="button" />}
-                          className={[
-                            'mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border p-0 transition-all',
-                            checked
-                              ? 'border-accent bg-accent text-white'
-                              : 'border-hair bg-paper text-transparent',
-                          ].join(' ')}
-                        >
-                          <Checkbox.Indicator keepMounted>
-                            <svg
-                              width="12"
-                              height="12"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              aria-hidden="true"
-                            >
-                              <path
-                                d="M5 12.5l4.5 4.5L19 7.5"
-                                stroke="currentColor"
-                                strokeWidth="3"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                              />
-                            </svg>
-                          </Checkbox.Indicator>
-                        </Checkbox.Root>
-                        <span id={`contest-${key}-label`} className="text-ink">
-                          <TextWithLink text={block.boxes[cmsKey]} link={link} />
-                        </span>
-                      </div>
-                      {error ? (
-                        <span
-                          id={`contest-${key}-error`}
-                          className="px-1 text-xs font-semibold text-accent"
-                          data-testid={`contest-${key}-error`}
-                        >
-                          {error}
-                        </span>
-                      ) : null}
-                    </div>
-                  )
-                })}
-              </div>
-
-              {clean(block.declineNote) ? (
-                <p className="whitespace-pre-line text-xs leading-relaxed text-ink">
-                  {clean(block.declineNote)}
-                </p>
-              ) : null}
-
-              {anyError && status !== 'submitting' && (
-                <p className="text-sm text-muted" role="alert">
-                  {clean(block.messages.missing)}
-                </p>
-              )}
-              {notice[status] && !anyError && (
-                <p className="whitespace-pre-line text-sm font-semibold text-ink" role="alert">
-                  {notice[status]}
-                </p>
-              )}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden
+              className="hidden"
+            />
+            {step === 0 ? textField('email') : null}
+            {step === 1 ? textField('kvkNummer') : null}
+            {step === 2 ? (
+              <>
+                {textField('website')}
+                <div className="contest-wizard-boxes" role="group">
+                  {box('terms')}
+                  {box('publicityAcknowledged')}
+                </div>
+              </>
+            ) : null}
+            {showMissing && status !== 'submitting' ? (
+              <p className="contest-wizard-alert" role="alert">
+                {clean(block.messages.missing)}
+              </p>
+            ) : null}
+            {notice[status] && !showMissing ? (
+              <p className="contest-wizard-alert" role="alert">
+                {notice[status]}
+              </p>
+            ) : null}
+            {step === 2 ? (
               <Turnstile
                 action="actie-inzending"
                 onToken={setTurnstileToken}
-                onReady={(h) => {
-                  turnstileRef.current = h
+                onReady={(handle) => {
+                  turnstileRef.current = handle
                 }}
               />
-              <Button
-                type="submit"
-                disabled={
-                  status === 'submitting' ||
-                  windowState !== 'open' ||
-                  (TURNSTILE_REQUIRED && !turnstileToken)
-                }
-                className="inline-flex items-center justify-center gap-2 self-start rounded-pill bg-accent px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
-              >
-                {status === 'submitting' ? '…' : clean(block.submitLabel)}
-              </Button>
-              <p
-                className="text-xs leading-relaxed text-ink"
-                data-testid="contest-privacy-line"
-              >
-                <TextWithLink
-                  text={block.privacyLine}
-                  link={{
-                    label: clean(block.privacyLineLinkLabel),
-                    href: contestPrivacyHref(formLocale),
-                  }}
-                />
-              </p>
-            </form>
-          </div>
-        )}
-
-        <aside className="flex flex-col gap-4 border-t border-hair pt-6">
-          {shareTitle || shareText || shareButton ? (
-            <div data-testid="contest-share">
-              {shareTitle ? <h3 className="text-base font-bold text-ink">{shareTitle}</h3> : null}
-              {shareText ? (
-                <p className="mt-2 whitespace-pre-line text-sm text-ink">{shareText}</p>
+            ) : null}
+            <div className="contest-wizard-actions">
+              {step > 0 ? (
+                <button
+                  type="button"
+                  className="contest-wizard-back"
+                  onClick={goBack}
+                  disabled={status === 'submitting'}
+                >
+                  {copy.back}
+                </button>
               ) : null}
-              <div className="mt-4 flex flex-wrap items-center gap-4">
-                {shareButton ? (
-                  <button
-                    type="button"
-                    data-testid="contest-share-button"
-                    onClick={() => {
-                      void shareLink()
-                    }}
-                    className="inline-flex items-center gap-2 rounded-pill border border-accent px-5 py-2.5 text-sm font-semibold text-accent"
-                  >
-                    {shareButton}
-                  </button>
-                ) : null}
-                {copyLabel ? (
-                  <button
-                    type="button"
-                    data-testid="contest-copy-link"
-                    onClick={() => {
-                      void copyLink()
-                    }}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-accent"
-                  >
-                    {copyLabel}
-                  </button>
-                ) : null}
-                {shared === 'copied' && copiedLabel ? (
-                  <span role="status" className="text-sm text-muted" data-testid="contest-copied">
-                    {copiedLabel}
-                  </span>
-                ) : null}
-              </div>
+              {step < 2 ? (
+                <button
+                  type="submit"
+                  className="contest-wizard-next"
+                  disabled={status === 'submitting'}
+                >
+                  {copy.next}
+                </button>
+              ) : (
+                <button
+                  type="submit"
+                  className="contest-wizard-next"
+                  disabled={
+                    status === 'submitting' ||
+                    windowState !== 'open' ||
+                    (TURNSTILE_REQUIRED && !turnstileToken)
+                  }
+                >
+                  {status === 'submitting' ? '…' : clean(block.submitLabel)}
+                </button>
+              )}
             </div>
-          ) : null}
-          <p className="whitespace-pre-line text-xs text-muted" data-testid="contest-organiser">
-            {clean(block.organiser)}
-          </p>
-        </aside>
+            {step === 2 ? (
+              <>
+                <p className="contest-wizard-privacy" data-testid="contest-privacy-line">
+                  <LinkedText
+                    text={block.privacyLine}
+                    href={contestPrivacyHref(formLocale)}
+                    label={clean(block.privacyLineLinkLabel)}
+                  />
+                </p>
+                {clean(block.declineNote) ? (
+                  <p className="contest-wizard-note">{clean(block.declineNote)}</p>
+                ) : null}
+                {shareButton}
+              </>
+            ) : null}
+          </form>
+        )}
       </div>
+    </div>
+  )
+
+  return createPortal(panel, document.body)
+}
+
+const FOCUSABLE =
+  'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]):not([tabindex="-1"]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])'
+
+/** Keep Tab inside the dialog: from the last focusable go to the first, and back. */
+function trapTab(event: KeyboardEvent, dialog: HTMLElement | null) {
+  if (!dialog) return
+  const items = Array.from(dialog.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+    (el) => !el.closest('[aria-hidden="true"], .hidden'),
+  )
+  const first = items.at(0)
+  const last = items.at(-1)
+  if (!first || !last) return
+  const active = document.activeElement
+  if (event.shiftKey && (active === first || !dialog.contains(active))) {
+    event.preventDefault()
+    last.focus()
+  } else if (!event.shiftKey && (active === last || !dialog.contains(active))) {
+    event.preventDefault()
+    first.focus()
+  }
+}
+
+function Box({
+  id,
+  name,
+  checked,
+  invalid,
+  error,
+  onCheckedChange,
+  children,
+}: {
+  id: string
+  name: string
+  checked: boolean
+  invalid: boolean
+  error: string
+  onCheckedChange: (checked: boolean) => void
+  children: React.ReactNode
+}) {
+  return (
+    <div className="flex flex-col gap-1">
+      <div className={['contest-wizard-box', checked ? 'is-on' : '', invalid ? 'is-invalid' : ''].join(' ')}>
+        <Checkbox.Root
+          id={id}
+          name={name}
+          nativeButton
+          checked={checked}
+          aria-required="true"
+          aria-invalid={invalid || undefined}
+          aria-labelledby={`${id}-label`}
+          {...(error ? { 'aria-describedby': `${id}-error` } : {})}
+          onCheckedChange={onCheckedChange}
+          render={<button type="button" />}
+          className="contest-wizard-check"
+        >
+          <Checkbox.Indicator keepMounted>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M5 12.5l4.5 4.5L19 7.5"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </Checkbox.Indicator>
+        </Checkbox.Root>
+        <span id={`${id}-label`}>{children}</span>
       </div>
-    </Section>
+      {error ? (
+        <span id={`${id}-error`} className="contest-wizard-error" data-testid={`${id}-error`}>
+          {error}
+        </span>
+      ) : null}
+    </div>
   )
 }
 
