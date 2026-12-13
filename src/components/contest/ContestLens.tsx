@@ -12,11 +12,15 @@ import { CONTEST_LENS_GRAB_EVENT } from './contestEntryOpen'
  * skins swapped: Rinsly everywhere, the 2000s site inside the blob.
  * Clicks pass through the blob. The effect leaves with this component.
  *
- * Phones (< 640px, BD-31): the blob only shows while a finger is down and
- * during a switch, so at rest no ring or label lies across the mockups or the
- * eligibility text. The ring carries no label there; the switch button and
- * its label sit in a reserved slot in the hero (`data-contest-switch-slot`),
- * in the page flow, instead of floating over the text.
+ * Phones (< 640px, BD-31): the blob stays hidden while the page scrolls, and
+ * at rest, so a flick does not drag a hole across the text. It shows when a
+ * finger is held still, and while a switch is covering the screen. Once the
+ * skins have swapped, the hole stays gone: there is no cursor for it to
+ * return to. The ring carries no label there;
+ * the switch button and its label sit in a reserved slot in the hero
+ * (`data-contest-switch-slot`), in the page flow, instead of floating over
+ * the text. A double tap on the page (not on a link or button) switches the
+ * skin. iOS would otherwise use that second tap to zoom.
  * The copy of the page moves with a transform, not `top`, so following the
  * scroll is not counted as a layout shift (CLS).
  */
@@ -709,7 +713,17 @@ export function ContestLens() {
               inverted = !inverted
               document.body.classList.toggle('contest-inverted', inverted)
               switcher.setAttribute('aria-pressed', String(inverted))
-              play = 'reveal'
+              // Desktop grows a new blob on the cursor. A phone has nothing
+              // for that blob to follow, so it would appear on the button or
+              // the double tap and then hide again.
+              if (small()) {
+                play = 'idle'
+                presence = 0
+                fingerDown = false
+                clearHold()
+              } else {
+                play = 'reveal'
+              }
               playT = 0
               sx = 0
               sy = 0
@@ -777,6 +791,31 @@ export function ContestLens() {
     let pointerX = vx
     let pointerY = vy
     let pointerAt = 0
+    // Phones: a flick must not paint the hole. The blob waits until the finger
+    // has stayed within 10px for 220ms. A scroll cancels that wait and snaps
+    // the hole shut, instead of easing it out across the moving page.
+    let touching = false
+    let touchScroll = false
+    let holdTimer = 0
+    let holdX = 0
+    let holdY = 0
+    let lastTap = 0
+    // pointerup and touchend can arrive in either order. Whichever sees the
+    // second tap first arms this, so the other can still cancel the zoom.
+    let swapThisLift = false
+    const clearHold = () => {
+      if (!holdTimer) return
+      window.clearTimeout(holdTimer)
+      holdTimer = 0
+    }
+    const markScroll = () => {
+      touchScroll = true
+      lastTap = 0
+      clearHold()
+      fingerDown = false
+      presence = 0
+      if (!motionOk) place()
+    }
     const trackPointer = (event: { clientX: number; clientY: number; timeStamp: number }) => {
       usingPointer = true
       pointerX = event.clientX
@@ -785,6 +824,11 @@ export function ContestLens() {
       follow(event.clientX, event.clientY)
     }
     const onPointerMove = (event: PointerEvent) => {
+      if (touching && holdTimer) {
+        const dx = event.clientX - holdX
+        const dy = event.clientY - holdY
+        if (dx * dx + dy * dy > 100) markScroll()
+      }
       trackPointer(event)
     }
     // Firefox can drop pointermove while a text field is focused and still
@@ -794,33 +838,76 @@ export function ContestLens() {
     }
     const onPointerDown = (event: PointerEvent) => {
       pointerHeld = true
-      fingerDown = event.pointerType !== 'mouse'
+      if (
+        event.pointerType === 'mouse' ||
+        (event.target instanceof Element && event.target.closest('.contest-wizard-root'))
+      ) {
+        trackPointer(event)
+        return
+      }
+      touching = true
+      touchScroll = false
+      swapThisLift = false
+      holdX = event.clientX
+      holdY = event.clientY
+      fingerDown = false
+      clearHold()
+      holdTimer = window.setTimeout(() => {
+        holdTimer = 0
+        if (!alive || !pointerHeld || touchScroll) return
+        fingerDown = true
+        if (!motionOk) place()
+      }, 220)
       trackPointer(event)
     }
     const endPointer = (event: PointerEvent) => {
       pointerHeld = false
+      touching = false
+      clearHold()
       fingerDown = false
+      if (touchScroll) presence = 0
       trackPointer(event)
+    }
+    const onPointerCancel = (event: PointerEvent) => {
+      touchScroll = true
+      endPointer(event)
     }
     const onPointerUp = (event: PointerEvent) => {
       endPointer(event)
       onTap(event)
     }
-    const interactive = (target: EventTarget | null) =>
+    // Links and controls keep their own tap. Text used to be in this list, so
+    // a double tap on the page never reached the switch: the whole contest
+    // page is headings, paragraphs and sections.
+    const controls = (target: EventTarget | null) =>
       target instanceof Element &&
-      Boolean(target.closest('a, button, input, textarea, select, label, summary, [role="button"], p, h1, h2, h3, li, section'))
+      Boolean(
+        target.closest('a, button, input, textarea, select, label, summary, [role="button"], .contest-wizard-root'),
+      )
     const onDouble = (event: MouseEvent) => {
-      if (interactive(event.target)) return
+      if (controls(event.target)) return
       beginSwap()
     }
-    let lastTap = 0
+    // A phone double tap is slower than a mouse double click. The floor drops
+    // a second pointerup from the same tap.
+    const secondTap = (now: number) => now - lastTap < 450 && now - lastTap > 40
+    // Not passive: the second tap has to cancel iOS double-tap zoom and the
+    // word selection that still eats the gesture on text. The first tap, and
+    // any scroll, keep the browser default. touch-action: manipulation stops
+    // the zoom as well.
+    const onTouchEnd = (event: TouchEvent) => {
+      if (controls(event.target) || touchScroll) return
+      if (swapThisLift || secondTap(event.timeStamp)) event.preventDefault()
+    }
     const onTap = (event: PointerEvent) => {
-      if (event.pointerType === 'mouse' || interactive(event.target)) return
+      if (event.pointerType === 'mouse' || touchScroll || controls(event.target)) return
       const now = event.timeStamp
-      if (now - lastTap < 320) {
+      if (secondTap(now)) {
+        swapThisLift = true
         lastTap = 0
         beginSwap()
       } else {
+        swapThisLift = false
         lastTap = now
       }
     }
@@ -837,16 +924,8 @@ export function ContestLens() {
     // decision through restWatch (one per frame). Reduced motion has no paint
     // loop, so the lens is redrawn here.
     const onScroll = () => {
-      if (waiting) {
-        if (small()) {
-          // Phones (unchanged): park on the CTA straight away.
-          parkOnCta()
-          ox = vx
-          oy = vy
-        } else {
-          restWatch.schedule()
-        }
-      }
+      if (touching) markScroll()
+      if (waiting && !small()) restWatch.schedule()
       if (!motionOk) place()
     }
     const onKeyDown = (event: KeyboardEvent) => {
@@ -970,7 +1049,8 @@ export function ContestLens() {
     window.addEventListener('mousemove', onMouseMove, { passive: true, capture: true })
     window.addEventListener('pointerdown', onPointerDown, { passive: true, capture: true })
     window.addEventListener('pointerup', onPointerUp, { passive: true, capture: true })
-    window.addEventListener('pointercancel', endPointer, { passive: true, capture: true })
+    window.addEventListener('pointercancel', onPointerCancel, { passive: true, capture: true })
+    window.addEventListener('touchend', onTouchEnd, { passive: false, capture: true })
     window.addEventListener('dblclick', onDouble)
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onResize)
@@ -987,6 +1067,7 @@ export function ContestLens() {
     return () => {
       alive = false
       restWatch.stop()
+      clearHold()
       observer.disconnect()
       resized.disconnect()
       cancelAnimationFrame(syncFrame)
@@ -995,7 +1076,8 @@ export function ContestLens() {
       window.removeEventListener('mousemove', onMouseMove, true)
       window.removeEventListener('pointerdown', onPointerDown, true)
       window.removeEventListener('pointerup', onPointerUp, true)
-      window.removeEventListener('pointercancel', endPointer, true)
+      window.removeEventListener('pointercancel', onPointerCancel, true)
+      window.removeEventListener('touchend', onTouchEnd, true)
       window.removeEventListener('dblclick', onDouble)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)

@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest'
 
 import { ActieInzendingen } from '../../src/collections/ActieInzendingen'
-import { CONTEST_FORM_V1213_COPY } from '../../src/lib/contestFormCopy'
+import { CONTEST_FORM_V1213_COPY, contestCmsText } from '../../src/lib/contestFormCopy'
 import { contestFieldErrors, normalizeContestKvk, stripEditorialMarkers } from '../../src/lib/contestForm'
 import { emailDomainMismatch, isFreeMailDomain } from '../../src/lib/contestEmailDomain'
 import {
@@ -133,6 +133,18 @@ describe('contest form v1213 content step (drafts only)', () => {
     expect(text).not.toMatch(/<!--|-->|Lawyer/)
     expect(JSON.stringify(CONTEST_FORM_V1213_COPY.nl)).not.toMatch(/\b(u|uw)\b/)
     expect(stripEditorialMarkers(text)).toBe(text)
+  })
+
+  it('a stored column name is not shown as the placeholder', () => {
+    expect(contestCmsText('nl', ['labels', 'emailPlaceholder'], 'labels_email_placeholder')).toBe(
+      'jij@jouwbedrijf.nl',
+    )
+    expect(contestCmsText('en', ['labels', 'emailPlaceholder'], 'labels_email_placeholder')).toBe(
+      'you@yourbusiness.com',
+    )
+    expect(contestCmsText('nl', ['boxes', 'terms'], 'boxes_terms')).toBe(CONTEST_FORM_V1213_COPY.nl.boxes.terms)
+    expect(contestCmsText('nl', ['labels', 'email'], 'E-mailadres')).toBe('E-mailadres')
+    expect(contestCmsText('nl', ['labels', 'emailPlaceholder'], 'naam@jouwbedrijf.nl')).toBe('naam@jouwbedrijf.nl')
   })
 
   it('box 1 ends with a full stop (page-ui-copy.md, Marketeer 13 Dec)', () => {
