@@ -31,7 +31,9 @@ export function ServiceRows({ block, edit }: { block: ServicesBlock; edit?: Edit
                 <button
                   type="button"
                   aria-pressed={on}
-                  onClick={() => setActive(i)}
+                  onClick={() => {
+                    setActive(i)
+                  }}
                   className="grid w-full grid-cols-[auto_1fr] gap-x-4 py-5 text-left motion-reduce:transition-none"
                 >
                   <span

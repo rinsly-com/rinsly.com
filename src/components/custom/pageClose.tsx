@@ -1,7 +1,7 @@
 import { RichText } from '@payloadcms/richtext-lexical/react'
 
 import type { BlockRenderer, Locale } from '@rinsly-com/site-core'
-import { CMSLink, Section, type LinkFields } from '@rinsly-com/site-core/ui'
+import { CMSLink, Section } from '@rinsly-com/site-core/ui'
 import { Cta } from '../../../node_modules/@rinsly-com/site-core/src/components/frontend/blocks/Cta'
 
 import { FaqList } from './FaqList'
@@ -70,7 +70,7 @@ function QuoteClose({ block, locale }: { block: QuoteBlock; locale: Locale }) {
           <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-ink sm:text-[30px]">{block.title}</h2>
           {block.text && <p className="mt-2 max-w-[52ch] text-[15px] leading-relaxed text-muted">{block.text}</p>}
         </div>
-        {block.button?.label && <CMSLink link={block.button as LinkFields} locale={locale} />}
+        {block.button?.label && <CMSLink link={block.button} locale={locale} />}
       </div>
     </Section>
   )

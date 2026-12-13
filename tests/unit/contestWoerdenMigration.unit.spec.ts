@@ -158,10 +158,16 @@ describe('contest_woerden migration (static)', () => {
     }
   })
 
-  it('is registered last in index.ts with a snapshot', () => {
+  it('is registered in filename order in index.ts with a snapshot', () => {
     const { ts, index, snap } = migration()
     const names = [...index.matchAll(/name: '([^']+)'/g)].map((m) => m[1])
-    expect(names.at(-1)).toBe(ts.replace(/\.ts$/, ''))
+    const name = ts.replace(/\.ts$/, '')
+    const at = names.indexOf(name)
+    expect(at).toBeGreaterThan(0)
+    expect(names.filter((n) => n === name)).toHaveLength(1)
+    // Filename order: every earlier migration sorts before it, every later one after it.
+    expect(names.slice(0, at).every((n) => n < name)).toBe(true)
+    expect(names.slice(at + 1).every((n) => n > name)).toBe(true)
     expect(JSON.parse(snap)).toHaveProperty('tables.actie_inzendingen')
   })
 })

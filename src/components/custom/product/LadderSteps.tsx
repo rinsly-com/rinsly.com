@@ -9,7 +9,7 @@ import type { LadderStepsBlock } from '@/payload-types'
 type Props = Omit<LadderStepsBlock, 'blockType'>
 
 function sharePoints(percent: string | null | undefined): number {
-  const match = String(percent ?? '').match(/\d+/)
+  const match = (percent ?? '').match(/\d+/)
   return match ? Number.parseInt(match[0], 10) : 0
 }
 
@@ -41,14 +41,16 @@ export function LadderSteps({ eyebrow, title, intro, rungs, footnote }: Props) {
       <div className="grid items-end gap-8 lg:grid-cols-[minmax(0,1fr)_auto]">
         <ol className="border-b border-hair">
           {rows.map((rung, i) => {
-            const pressed = on[i] === true
+            const pressed = on[i]
             return (
               <li key={rung.id ?? i} className="border-t border-hair">
                 <button
                   type="button"
                   aria-pressed={pressed}
                   aria-disabled={i === 0}
-                  onClick={() => toggle(i)}
+                  onClick={() => {
+                    toggle(i)
+                  }}
                   className="flex w-full items-baseline gap-4 py-4 text-left"
                 >
                   <span
