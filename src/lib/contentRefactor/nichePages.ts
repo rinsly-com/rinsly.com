@@ -20,6 +20,12 @@
  *  - Links go to the contact page and the secondary target by page id. When one of those pages
  *    is missing (a fresh database before the seed) nothing is created and the run says why.
  *
+ * Eyebrows: Yaron, 13 Dec 2026 01:11 Amsterdam: "Also i would like you to remove most
+ * eyebrows. Only when they are absolutely needed (which is almost never)". The hero and CTA
+ * eyebrows are seeded empty. Both renderers skip an empty eyebrow, and the hero picture
+ * (StoryHero) depends on the eyebrow only for /platform and /over, so no niche page changes
+ * beyond the label. The eyebrow paths stay allowlisted, so one can be added later.
+ *
  * FAQ answers are rich text, which the endpoint refuses, so this seeds the full copy. The
  * endpoint also refuses any write on a page whose current state is a draft (conflict), so
  * plain-text changes through the endpoint start after Yaron publishes.
@@ -71,7 +77,7 @@ export function buildNicheLayout(def: NichePageDef, locale: Locale): Json[] {
       id: id('hero'),
       blockType: 'hero',
       variant: 'quiet',
-      header: { eyebrow: c.eyebrow, title: c.title, intro: c.intro },
+      header: { eyebrow: '', title: c.title, intro: c.intro },
       buttons: [
         {
           id: id('hero-btn-1'),
@@ -105,7 +111,7 @@ export function buildNicheLayout(def: NichePageDef, locale: Locale): Json[] {
     {
       id: id('cta'),
       blockType: 'cta',
-      eyebrow: c.ctaEyebrow,
+      eyebrow: '',
       title: c.ctaTitle,
       text: c.ctaText,
       button: {

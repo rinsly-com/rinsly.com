@@ -171,6 +171,23 @@ describe('niche pages: what the migration builds', () => {
     }
   })
 
+  it('seeds all 16 eyebrow fields empty (hero and CTA, 4 pages, NL and EN)', () => {
+    let count = 0
+    for (const def of NICHE_PAGES) {
+      for (const l of NICHE_LOCALES) {
+        const layout = buildNichePage(def, l).layout as Any[]
+        expect(layout[0].header.eyebrow).toBe('')
+        expect(layout[4].eyebrow).toBe('')
+        count += 2
+        // The copy itself keeps its eyebrow text; it is just not seeded.
+        expect(def.copy[l].eyebrow.trim()).not.toBe('')
+      }
+    }
+    expect(count).toBe(16)
+    const pinned = (collectNichePins() as { path: string }[]).map((p) => p.path)
+    expect(pinned.filter((p) => p.endsWith('.eyebrow'))).toHaveLength(16)
+  })
+
   it('keeps each page out of the sitemap even if its noindex flag is ever lost', () => {
     for (const def of NICHE_PAGES) expect(PLACEHOLDER_NOINDEX_SLUGS.has(def.slug)).toBe(true)
     const slugs = slugsForSitemapFromPages(
@@ -196,7 +213,9 @@ describe('niche pages: allowlist pins (scripts/content-allowlist-ids.mjs)', () =
     for (const def of NICHE_PAGES) {
       for (const l of NICHE_LOCALES) {
         const text = textLeaves(buildNichePage(def, l).layout)
-        for (const value of text.values()) expect(value.trim()).not.toBe('')
+        // Eyebrows are seeded empty (Yaron, 13 Dec 2026); every other leaf holds copy.
+        for (const [path, value] of text)
+          if (!path.endsWith('.eyebrow')) expect(value.trim(), path).not.toBe('')
         expect(text.size).toBe(24)
         expected.push(...text.keys())
       }
