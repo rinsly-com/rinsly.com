@@ -21,14 +21,14 @@ const CONTEST_BAR_COPY: Record<
     eyebrow: 'Gratis prijsvraag van Rinsly uit Woerden',
     title: 'Wie heeft de ouderwetste bedrijfswebsite?',
     detail:
-      'Meld je bedrijf gratis aan. Drie winnaars krijgen het eerste contractjaar van het pakket Care gratis, bij een overeenkomst van 36 maanden. Meedoen duurt een minuut.',
+      'Meld je bedrijf gratis aan. Drie winnaars krijgen het eerste contractjaar van het pakket Care gratis, bij een overeenkomst voor 36 maanden. Meedoen duurt een minuut.',
     button: 'Doe gratis mee',
   },
   en: {
     eyebrow: 'Free contest by Rinsly from Woerden',
     title: 'Who has the most old-fashioned business website?',
     detail:
-      'Register your business for free. Three winners get the first contract year of the Care plan free, with a 36-month agreement. Entering takes a minute.',
+      'Register your business for free. Three winners get the first contract year of the Care plan free, under an agreement for 36 months. Entering takes a minute.',
     button: 'Enter for free',
   },
 }
