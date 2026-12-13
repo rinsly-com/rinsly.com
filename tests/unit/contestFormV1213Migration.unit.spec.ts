@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import {
   CONTEST_V1213_BACKUP_ENV,
+  CONTEST_V1213_COUNT_SQL,
+  CONTEST_V1213_DROPPED_ENTRY_COLUMNS,
   assertContestV1213BackupConfirmed,
   up,
 } from '../../src/migrations/20261213_010000_contest_form_v1213'
@@ -46,6 +48,13 @@ describe('migration 20261213_010000_contest_form_v1213: dropped columns (Securit
     expect(dropped('_pages_blocks_contest_v')).toEqual(CMS_COPY)
   })
 
+  it('the guard counts non-empty values in exactly the dropped entry columns (Code Review 4901753079)', () => {
+    expect([...CONTEST_V1213_DROPPED_ENTRY_COLUMNS]).toEqual(dropped('actie_inzendingen'))
+    for (const col of CONTEST_V1213_DROPPED_ENTRY_COLUMNS)
+      expect(CONTEST_V1213_COUNT_SQL).toContain("COALESCE(" + col + ", '') <> ''")
+    expect(CONTEST_V1213_COUNT_SQL).toMatch(/^SELECT COUNT\(\*\) AS total, COALESCE\(SUM\(CASE WHEN /)
+  })
+
   it('drops nothing else: 26 DROP COLUMN in up(), no DROP TABLE, DELETE or UPDATE', () => {
     expect(upSource.match(/DROP COLUMN/g)?.length).toBe(26)
     expect(upSource).not.toMatch(/DROP TABLE|DELETE FROM|UPDATE /)
@@ -80,7 +89,7 @@ describe('migration 20261213_010000_contest_form_v1213: backup guard (Security F
 
   function fakeDb(n: number) {
     const run = vi.fn(() => Promise.resolve(undefined))
-    const all = vi.fn(() => Promise.resolve([{ n }]))
+    const all = vi.fn(() => Promise.resolve([{ n, total: n + 3 }]))
     const args = { db: { run, all }, payload: { logger: { info: vi.fn() } } } as unknown as Parameters<typeof up>[0]
     return { run, args }
   }
@@ -92,7 +101,7 @@ describe('migration 20261213_010000_contest_form_v1213: backup guard (Security F
     expect(run).not.toHaveBeenCalled()
   })
 
-  it('up() runs every statement on an empty table, and on a table with rows once the backup is confirmed', async () => {
+  it('up() runs every statement when no row has 2 Dec data, and on a table with rows once the backup is confirmed', async () => {
     vi.stubEnv(CONTEST_V1213_BACKUP_ENV, '')
     const empty = fakeDb(0)
     await up(empty.args)
