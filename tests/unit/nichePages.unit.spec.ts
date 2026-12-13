@@ -358,10 +358,15 @@ describe('migration 20261213_001000_niche_landing_pages (fake Payload)', () => {
     await expect(down({} as never)).resolves.toBeUndefined()
   })
 
-  it('is registered last in index.ts, with the unchanged schema snapshot', () => {
+  it('is registered in filename order in index.ts, with the unchanged schema snapshot', () => {
     const index = readFileSync('src/migrations/index.ts', 'utf8')
     const names = [...index.matchAll(/name: '([^']+)'/g)].map((m) => m[1])
-    expect(names[names.length - 1]).toBe('20261213_001000_niche_landing_pages')
+    const at = names.indexOf('20261213_001000_niche_landing_pages')
+    expect(at).toBeGreaterThan(0)
+    expect(names.filter((n) => n === '20261213_001000_niche_landing_pages')).toHaveLength(1)
+    // Filename order: every earlier migration sorts before it, every later one after it.
+    expect(names.slice(0, at).every((n) => n < '20261213_001000_niche_landing_pages')).toBe(true)
+    expect(names.slice(at + 1).every((n) => n > '20261213_001000_niche_landing_pages')).toBe(true)
     expect(readFileSync('src/migrations/20261213_001000_niche_landing_pages.json', 'utf8')).toBe(
       readFileSync('src/migrations/20261212_190000_pricelist_v2_redraft.json', 'utf8'),
     )
