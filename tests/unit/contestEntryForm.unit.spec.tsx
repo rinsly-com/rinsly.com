@@ -151,10 +151,10 @@ describe('ContestEntryForm', () => {
     await waitFor(() => {
       expect(fetchMock).toHaveBeenCalledTimes(1)
     })
-    const init = fetchMock.mock.calls[0]?.[1]
-    expect((init?.headers as Record<string, string>)['cf-turnstile-response']).toBe('tok-1')
+    const [, init] = fetchMock.mock.calls[0]
+    expect((init.headers as Record<string, string>)['cf-turnstile-response']).toBe('tok-1')
     // The token travels only in the header, never in the JSON body.
-    expect(String(init?.body)).not.toContain('tok-1')
+    expect(init.body as string).not.toContain('tok-1')
   })
 
   it('never renders editorial markers from the CMS (Lawyer A9)', () => {

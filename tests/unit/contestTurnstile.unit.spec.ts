@@ -25,11 +25,10 @@ function req(headers: Record<string, string>): PayloadRequest {
 function wrapped(): { handler: PayloadHandler; inner: ReturnType<typeof vi.fn> } {
   const inner = vi.fn(() => Promise.resolve(new Response('{"ok":true}', { status: 200 })))
   const endpoints: Endpoint[] = [
-    { path: '/actie-inzending', method: 'post', handler: inner as unknown as PayloadHandler },
+    { path: '/actie-inzending', method: 'post', handler: inner },
   ]
   const [ep] = applyTurnstileProtect(endpoints, { protect: ['/actie-inzending'] })
-  if (!ep) throw new Error('no endpoint')
-  return { handler: ep.handler as PayloadHandler, inner }
+  return { handler: ep.handler, inner }
 }
 
 function siteverify(body: unknown) {
@@ -93,9 +92,9 @@ describe('contest entry: Turnstile', () => {
     const res = await handler(req({ 'cf-turnstile-response': 'tok-1', 'cf-connecting-ip': '198.51.100.7' }))
     expect(res.status).toBe(200)
     expect(inner).toHaveBeenCalledTimes(1)
-    const [url, init] = fetchMock.mock.calls[0] ?? []
+    const [url, init] = fetchMock.mock.calls[0]
     expect(url).toBe('https://challenges.cloudflare.com/turnstile/v0/siteverify')
-    const sent = new URLSearchParams(String(init?.body))
+    const sent = new URLSearchParams(init.body as URLSearchParams)
     expect([...sent.keys()].sort()).toEqual(['remoteip', 'response', 'secret'])
     expect(sent.get('response')).toBe('tok-1')
     expect(sent.get('remoteip')).toBe('198.51.100.7')
