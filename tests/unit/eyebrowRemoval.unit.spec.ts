@@ -292,7 +292,11 @@ describe('eyebrow removal: registration', () => {
     expect(names.at(-1)).toBe('20261213_020000_remove_eyebrows')
     expect([...names].sort()).toEqual(names)
     const snap = readFileSync('src/migrations/20261213_020000_remove_eyebrows.json', 'utf8')
-    const prev = readFileSync('src/migrations/20261212_235000_prijzen_managed_faq.json', 'utf8')
+    const previousName = names.at(-2)
+    if (!previousName) throw new Error('no migration before this one')
+    // The snapshot must be the schema of the migration just before this one in index.ts, whichever that is
+    // after #183 and #180 merge in (compare against the entry before this one, not a hard-coded name).
+    const prev = readFileSync(`src/migrations/${previousName}.json`, 'utf8')
     expect(snap).toBe(prev)
   })
 })
