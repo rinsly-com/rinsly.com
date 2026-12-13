@@ -361,16 +361,16 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     expect(screen.getByTestId('contest-closed').textContent).toContain(P + ' gesloten')
     expect(screen.queryByTestId('contest-form')).toBeNull()
     // The closed state gets its own heading, not the step-3 "Bijna klaar." (Code Review 6317338509).
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('De inschrijving is gesloten.')
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Prijsvraag gesloten')
     expect(screen.queryByRole('heading', { name: 'Bijna klaar.' })).toBeNull()
   })
 
-  it('after the window: the EN dialog is headed "Entries are closed.", not "Almost there."', () => {
+  it('after the window: the EN dialog is headed "Contest closed", not "Almost there."', () => {
     vi.setSystemTime(new Date('2027-04-12T15:00:00.000Z'))
     hydrate(<ContestEntryForm {...block} locale="en" />)
     openDialog()
     expect(screen.getByTestId('contest-closed')).toBeTruthy()
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Entries are closed.')
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Contest closed')
     expect(screen.queryByRole('heading', { name: 'Almost there.' })).toBeNull()
   })
 
