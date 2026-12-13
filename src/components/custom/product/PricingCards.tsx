@@ -49,7 +49,9 @@ export function PricingCards({ eyebrow, title, plans, sharedLine, limitsNote, lo
               <button
                 type="button"
                 aria-pressed={on}
-                onClick={() => setSelected(i)}
+                onClick={() => {
+                  setSelected(i)
+                }}
                 className="text-left motion-reduce:transition-none"
               >
                 {plan.tag && (

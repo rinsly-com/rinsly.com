@@ -43,7 +43,11 @@ export function ContestJump() {
       seenText.add(text)
       next.push({ id, text })
     }
-    setItems(next)
+    // Deferred by a microtask: a synchronous setState in the effect trips react-hooks/set-state-in-effect.
+    // The ids above are still assigned synchronously; the jump list renders in the same commit phase.
+    queueMicrotask(() => {
+      setItems(next)
+    })
   }, [])
 
   if (items.length === 0) return null

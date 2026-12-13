@@ -131,7 +131,9 @@ export function RinslyMotion() {
         gsap.utils.toArray<HTMLElement>('[data-doors]').forEach((group) => {
           const doors = gsap.utils.toArray<HTMLElement>(group.querySelectorAll('[data-door]'))
           if (!doors.length) return
-          doors.forEach((door, i) => gsap.set(door, { x: i === 0 ? -20 : 20 }))
+          doors.forEach((door, i) => {
+            gsap.set(door, { x: i === 0 ? -20 : 20 })
+          })
           ScrollTrigger.create({
             trigger: group,
             start: 'top 84%',
