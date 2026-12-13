@@ -512,4 +512,31 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     })
     expect(fetchMock).toHaveBeenCalledTimes(1)
   })
+
+  it('closing the wizard restores the page scroll instantly, despite html { scroll-behavior: smooth } (Bugbot #185)', () => {
+    const scrollTo = vi.fn()
+    vi.stubGlobal('scrollTo', scrollTo)
+    Object.defineProperty(window, 'scrollY', { value: 840, configurable: true })
+    hydrate(<ContestEntryForm {...block} locale="nl" />)
+    openDialog()
+    expect(screen.getByTestId('contest-wizard')).toBeTruthy()
+    scrollTo.mockClear()
+    fireEvent.click(screen.getByRole('button', { name: 'Sluiten' }))
+    expect(screen.queryByTestId('contest-wizard')).toBeNull()
+    expect(scrollTo).toHaveBeenCalledTimes(1)
+    expect(scrollTo).toHaveBeenCalledWith({ left: 0, top: 840, behavior: 'instant' })
+  })
+
+  it('closing the wizard returns focus to the opener without scrolling it into view (Bugbot #185)', () => {
+    const opener = document.createElement('button')
+    opener.textContent = 'Doe mee (page)'
+    document.body.appendChild(opener)
+    hydrate(<ContestEntryForm {...block} locale="nl" />)
+    opener.focus()
+    const focus = vi.spyOn(opener, 'focus')
+    openDialog()
+    fireEvent.click(screen.getByRole('button', { name: 'Sluiten' }))
+    expect(document.activeElement).toBe(opener)
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true })
+  })
 })

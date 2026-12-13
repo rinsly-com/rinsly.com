@@ -233,7 +233,10 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
     return () => {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = previous
-      window.scrollTo(0, scrollY)
+      // html has scroll-behavior: smooth, so a plain scrollTo animates and can
+      // land elsewhere once focus returns to the opener. Restore instantly,
+      // before paint (Bugbot #185).
+      window.scrollTo({ left: 0, top: scrollY, behavior: 'instant' })
     }
   }, [open])
 
@@ -258,7 +261,10 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
     }
     return () => {
       for (const child of made) child.removeAttribute('inert')
-      if (opener?.isConnected) opener.focus()
+      // preventScroll: focusing the opener would otherwise scroll it into view,
+      // smoothly because of html { scroll-behavior: smooth }, and undo the
+      // restore above when the opener is off screen (Bugbot #185).
+      if (opener?.isConnected) opener.focus({ preventScroll: true })
     }
   }, [open, mounted])
 

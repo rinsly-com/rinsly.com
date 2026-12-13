@@ -851,10 +851,12 @@ export function ContestLens() {
     }
     const onKeyDown = (event: KeyboardEvent) => {
       const target = event.target
-      // Typing must leave the blob on the cursor. Tab and arrows on the page
-      // are the only keys that hand it to the focused control.
+      // Typing must leave the blob where it is. Switching to the pointer here
+      // pins it to pointerX/pointerY, which still hold the rest position when
+      // the pointer never moved, so the lens jumped while typing (Bugbot #185).
+      // Tab and arrows on the page are the only keys that hand it to the
+      // focused control.
       if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) {
-        usingPointer = true
         return
       }
       if (event.key !== 'Tab' && !event.key.startsWith('Arrow')) return
