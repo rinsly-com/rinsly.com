@@ -160,8 +160,17 @@ function stepOf(fields: ContestEntryField[]): ContestWizardStep | null {
 export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { locale: Locale }) {
   const formLocale: Lang = locale === 'en' ? 'en' : 'nl'
   const copy = WIZARD[formLocale]
-  const [open, setOpen] = useState(false)
-  const [mounted, setMounted] = useState(false)
+  // A #inzending link opens the dialog on arrival. Nothing renders before
+  // hydration (mounted is false on the server and during hydration), so the
+  // lazy client-only initial value cannot cause a hydration mismatch.
+  const [open, setOpen] = useState(
+    () => typeof window !== 'undefined' && window.location.hash === '#inzending',
+  )
+  const mounted = useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false,
+  )
   const [step, setStep] = useState<ContestWizardStep>(0)
   const [data, setData] = useState<ContestFormData>(EMPTY_CONTEST_FORM)
   const [status, setStatus] = useState<ContestFormStatus>('idle')
@@ -181,8 +190,9 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
   const gate: 'closed' | null = status === 'closed' || windowState === 'closed' ? 'closed' : null
 
   useEffect(() => {
-    setMounted(true)
-    const show = () => setOpen(true)
+    const show = () => {
+      setOpen(true)
+    }
     const onClick = (event: MouseEvent) => {
       const target = event.target
       if (!(target instanceof Element)) return
@@ -192,7 +202,6 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
     }
     window.addEventListener(CONTEST_ENTRY_EVENT, show)
     document.addEventListener('click', onClick)
-    if (window.location.hash === '#inzending') setOpen(true)
     return () => {
       window.removeEventListener(CONTEST_ENTRY_EVENT, show)
       document.removeEventListener('click', onClick)
@@ -240,7 +249,9 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
       setServerErrors({})
     }
   }
-  closeRef.current = close
+  useLayoutEffect(() => {
+    closeRef.current = close
+  })
 
   const stepErrors = contestStepErrors(data, step)
   const hasStepErrors = Object.keys(stepErrors).length > 0

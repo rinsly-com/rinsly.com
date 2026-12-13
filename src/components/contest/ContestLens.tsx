@@ -784,7 +784,9 @@ export function ContestLens() {
     const onPointerMove = (event: PointerEvent) => trackPointer(event)
     // Firefox can drop pointermove while a text field is focused and still
     // deliver mousemove. Either sample is enough; both land on the same point.
-    const onMouseMove = (event: MouseEvent) => trackPointer(event)
+    const onMouseMove = (event: MouseEvent) => {
+      trackPointer(event)
+    }
     const onPointerDown = (event: PointerEvent) => {
       pointerHeld = true
       fingerDown = event.pointerType !== 'mouse'
