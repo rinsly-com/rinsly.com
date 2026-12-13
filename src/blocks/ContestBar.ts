@@ -6,8 +6,8 @@ import { anchor, t, text } from './product/fields'
  * `contestBar` — a 2000s strip other pages can drop in to send visitors to
  * the prijsvraag. The link target is fixed in code (the contest landing).
  * Words come from the CMS. When a field was never set, the renderer uses the
- * card's own lines. Schema: migration 20261213_010000_contest_bar, plus
- * `detail` in 20261213_020000_contest_bar_detail.
+ * card's own lines. Schema: migration 20261213_010050_contest_bar, plus
+ * `detail` in 20261213_010060_contest_bar_detail.
  */
 export const contestBarBlock: Block = {
   slug: 'contestBar',

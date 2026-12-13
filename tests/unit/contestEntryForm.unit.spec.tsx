@@ -265,6 +265,37 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     expect(screen.getByRole('heading', { name: 'Wat is je e-mailadres?' })).toBeTruthy()
   })
 
+  it('after a 422 step-back, the stale generic alert is gone once the visitor fixes the field and moves on (Code Review 6317338509)', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() =>
+        Promise.resolve(
+          new Response(
+            JSON.stringify({
+              ok: false,
+              error: 'validation',
+              fields: ['kvkNummer'],
+              errors: { kvkNummer: 'kvkFormat' },
+            }),
+            { status: 422 },
+          ),
+        ),
+      ),
+    )
+    hydrate(<ContestEntryForm {...block} locale="nl" />)
+    toLastStep('nl')
+    finishLastStep()
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { name: 'Wat is je KvK-nummer?' })).toBeTruthy()
+    })
+    expect(screen.getByTestId('contest-kvkNummer-error').textContent).toBe(P + ' KvK is 8 cijfers')
+    fill('contest-kvkNummer', '87654321')
+    next()
+    expect(screen.getByRole('heading', { name: 'Bijna klaar.' })).toBeTruthy()
+    expect(screen.queryByRole('alert')).toBeNull()
+    expect(document.body.textContent).not.toContain(P + ' ontbreekt')
+  })
+
   it('"Tip een bedrijf" only shares the plain page link: no query, no hash, nothing posted', async () => {
     window.history.replaceState(null, '', '/nl/prijsvraag?ref=abc#inzending')
     const fetchMock = vi.fn()
@@ -329,6 +360,18 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     openDialog()
     expect(screen.getByTestId('contest-closed').textContent).toContain(P + ' gesloten')
     expect(screen.queryByTestId('contest-form')).toBeNull()
+    // The closed state gets its own heading, not the step-3 "Bijna klaar." (Code Review 6317338509).
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('De inschrijving is gesloten.')
+    expect(screen.queryByRole('heading', { name: 'Bijna klaar.' })).toBeNull()
+  })
+
+  it('after the window: the EN dialog is headed "Entries are closed.", not "Almost there."', () => {
+    vi.setSystemTime(new Date('2027-04-12T15:00:00.000Z'))
+    hydrate(<ContestEntryForm {...block} locale="en" />)
+    openDialog()
+    expect(screen.getByTestId('contest-closed')).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Entries are closed.')
+    expect(screen.queryByRole('heading', { name: 'Almost there.' })).toBeNull()
   })
 
   it('does not post until the website and both boxes are done', () => {

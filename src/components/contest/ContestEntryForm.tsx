@@ -62,6 +62,7 @@ const WIZARD: Record<
     share: string
     copied: string
     done: string
+    closed: string
     close: string
     stepOf: (n: number) => string
   }
@@ -73,6 +74,7 @@ const WIZARD: Record<
     share: 'Tip een bedrijf',
     copied: 'Link gekopieerd',
     done: 'Je bent klaar.',
+    closed: 'De inschrijving is gesloten.',
     close: 'Sluiten',
     stepOf: (n) => `Stap ${n} van 3`,
   },
@@ -83,6 +85,7 @@ const WIZARD: Record<
     share: 'Tip a business',
     copied: 'Link copied',
     done: "You're all set.",
+    closed: 'Entries are closed.',
     close: 'Close',
     stepOf: (n) => `Step ${n} of 3`,
   },
@@ -303,6 +306,10 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
     setTried(true)
     if (hasStepErrors) return
     setTried(false)
+    // A 422 on an earlier step leaves status 'invalid' (or 'error' /
+    // 'rateLimited'). Once the visitor fixes it and moves on, that alert is
+    // stale, so clear it (Code Review 6317338509).
+    setStatus('idle')
     setStep((current) => (current < 2 ? ((current + 1) as ContestWizardStep) : current))
   }
 
@@ -496,7 +503,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
           </div>
         ) : gate ? (
           <div role="status" data-testid="contest-closed">
-            <h2 id="contest-wizard-title">{copy.steps[2]}</h2>
+            <h2 id="contest-wizard-title">{copy.closed}</h2>
             <p className="whitespace-pre-line">{clean(block.messages.closed)}</p>
             {termsLabel ? (
               <p>
