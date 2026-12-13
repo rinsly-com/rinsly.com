@@ -56,8 +56,8 @@ describe('ActieInzendingen access and consent locks (Security L4)', () => {
     const originalDoc = {
       actie: 'ouderwetste-website-woerden',
       termsAcceptedAt: '2027-02-01T10:00:00.000Z',
-      voorwaardenAt: '2027-02-01T10:00:00.000Z',
-      privacyAt: '2027-02-01T10:00:00.000Z',
+      publicityAcknowledgedAt: '2027-02-01T10:00:00.000Z',
+      publicityTextVersion: 'lawyer-a1-2026-12-13',
       termsVersion: 'concept-pending',
       ipHash: 'abcd',
       locale: 'nl',
@@ -76,6 +76,8 @@ describe('ActieInzendingen access and consent locks (Security L4)', () => {
       originalDoc,
     } as never) as typeof data & { termsAcceptedAt: string; locale: string }
     expect(out.termsAcceptedAt).toBe(originalDoc.termsAcceptedAt)
+    expect(out).not.toHaveProperty('voorwaardenAt')
+    expect(out).not.toHaveProperty('privacyAt')
     expect(out.locale).toBe('nl')
     expect(out.ipHash).toBeNull()
     expect(out.winner).toBe(true)

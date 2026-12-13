@@ -78,7 +78,7 @@ describe('POST /api/actie-inzending/bevestigen', () => {
       verifyTokenHash: hash,
       verifiedAt: null,
       verifyExpiresAt: '2027-02-01T10:00:00.000Z',
-      bedrijfsnaam: 'B',
+      kvkNummer: '12345678',
     })
     expect(await call(expired.req)).toEqual({ status: 200, json: { ok: true, result: 'invalid' } })
     expect(expired.update).not.toHaveBeenCalled()
@@ -92,7 +92,7 @@ describe('POST /api/actie-inzending/bevestigen', () => {
       verifyTokenHash: hash,
       verifiedAt: null,
       verifyExpiresAt: '2027-02-10T10:00:00.000Z',
-      bedrijfsnaam: 'Bakkerij',
+      kvkNummer: '87654321',
     }
     const first = request(token, pending)
     expect(await call(first.req)).toEqual({ status: 200, json: { ok: true, result: 'ok' } })

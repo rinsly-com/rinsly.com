@@ -151,6 +151,57 @@ describe('POST /api/actie-inzending', () => {
     }
   })
 
+  it('extra body fields never reach the created row (only whitelisted, server-set values are stored)', async () => {
+    const { req, create } = request({
+      ...body,
+      to: 'attacker@example.com',
+      status: 'winner',
+      winner: true,
+      verifiedAt: '2026-01-01T00:00:00.000Z',
+      verifyTokenHash: 'attacker-chosen',
+      bedrijfsnaam: 'Injected BV',
+      contactNaam: 'Injected',
+      privacy: true,
+      getoond: true,
+      termsAcceptedAt: '2000-01-01T00:00:00.000Z',
+      publicityTextVersion: 'attacker',
+      id: 999,
+    })
+    expect((await call(req)).status).toBe(200)
+    await vi.waitFor(() => {
+      expect(create.mock.calls.some(([c]) => c.collection === 'actie-inzendingen')).toBe(true)
+    })
+    // No create anywhere (entry row or mail reservation) carries an injected key.
+    for (const [c] of create.mock.calls)
+      for (const key of ['to', 'status', 'bedrijfsnaam', 'contactNaam', 'privacy', 'getoond', 'id'])
+        expect(c.data).not.toHaveProperty(key)
+    const data = create.mock.calls.find(([c]) => c.collection === 'actie-inzendingen')?.[0].data ?? {}
+    expect(data.winner ?? false).toBe(false)
+    expect(data.verifiedAt ?? null).toBeNull()
+    expect(data.verifyTokenHash).not.toBe('attacker-chosen')
+    expect(data.termsAcceptedAt).not.toBe('2000-01-01T00:00:00.000Z')
+    expect(data.publicityTextVersion).not.toBe('attacker')
+    expect(data).toMatchObject({
+      kvkNummer: body.kvkNummer,
+      email: body.email,
+      termsAccepted: true,
+      publicityAcknowledged: true,
+    })
+  })
+
+  it('a hidden "to" field cannot change the mail recipient: the verify mail goes to the entered email only', async () => {
+    const { req, sendEmail } = request({ ...body, to: 'attacker@example.com', cc: 'x@example.com', bcc: 'y@example.com' })
+    expect((await call(req)).status).toBe(200)
+    await vi.waitFor(() => {
+      expect(sendEmail).toHaveBeenCalledTimes(1)
+    })
+    const mail = sendEmail.mock.calls[0]?.[0] as Record<string, unknown>
+    expect(mail.to).toBe(body.email)
+    expect(JSON.stringify(mail)).not.toContain('attacker@example.com')
+    expect(mail).not.toHaveProperty('cc')
+    expect(mail).not.toHaveProperty('bcc')
+  })
+
   it('rejects a non-object body', async () => {
     const { req } = request(['x'])
     expect((await call(req)).status).toBe(400)
