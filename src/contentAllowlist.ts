@@ -198,6 +198,198 @@ export const contentAllowlist = {
       'layout.v5-20261127-en-prijzen-hero.eyebrow', // en BD-31 /prijzen hero eyebrow
       'layout.6b087189bb5dd40a0f68b0fa.header.eyebrow', // nl BD-31 /over data eyebrow
       'layout.6b08718bbb5dd40a0f68b105.header.eyebrow', // en BD-31 /over data eyebrow
+      'layout.v1-20261212-nl-cultuur-hero.header.eyebrow', // nl niche /website-voor-cultuur hero eyebrow
+      'layout.v1-20261212-nl-cultuur-hero.header.title', // nl niche /website-voor-cultuur hero title
+      'layout.v1-20261212-nl-cultuur-hero.header.intro', // nl niche /website-voor-cultuur hero intro
+      'layout.v1-20261212-nl-cultuur-hero.buttons.v1-20261212-nl-cultuur-hero-btn-1.label', // nl niche /website-voor-cultuur hero button 1 label
+      'layout.v1-20261212-nl-cultuur-hero.buttons.v1-20261212-nl-cultuur-hero-btn-2.label', // nl niche /website-voor-cultuur hero button 2 label
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-1.title', // nl niche /website-voor-cultuur card 1 title
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-2.title', // nl niche /website-voor-cultuur card 2 title
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-3.title', // nl niche /website-voor-cultuur card 3 title
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-4.title', // nl niche /website-voor-cultuur card 4 title
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-5.title', // nl niche /website-voor-cultuur card 5 title
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-1.description', // nl niche /website-voor-cultuur card 1 description
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-2.description', // nl niche /website-voor-cultuur card 2 description
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-3.description', // nl niche /website-voor-cultuur card 3 description
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-4.description', // nl niche /website-voor-cultuur card 4 description
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-5.description', // nl niche /website-voor-cultuur card 5 description
+      'layout.v1-20261212-nl-cultuur-note.text', // nl niche /website-voor-cultuur footnote
+      'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-1.title', // nl niche /website-voor-cultuur FAQ question 1
+      'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-2.title', // nl niche /website-voor-cultuur FAQ question 2
+      'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-3.title', // nl niche /website-voor-cultuur FAQ question 3
+      'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-4.title', // nl niche /website-voor-cultuur FAQ question 4
+      'layout.v1-20261212-nl-cultuur-cta.eyebrow', // nl niche /website-voor-cultuur CTA eyebrow
+      'layout.v1-20261212-nl-cultuur-cta.title', // nl niche /website-voor-cultuur CTA title
+      'layout.v1-20261212-nl-cultuur-cta.text', // nl niche /website-voor-cultuur CTA text
+      'layout.v1-20261212-nl-cultuur-cta.button.label', // nl niche /website-voor-cultuur CTA button label
+      'layout.v1-20261212-en-cultuur-hero.header.eyebrow', // en niche /website-voor-cultuur hero eyebrow
+      'layout.v1-20261212-en-cultuur-hero.header.title', // en niche /website-voor-cultuur hero title
+      'layout.v1-20261212-en-cultuur-hero.header.intro', // en niche /website-voor-cultuur hero intro
+      'layout.v1-20261212-en-cultuur-hero.buttons.v1-20261212-en-cultuur-hero-btn-1.label', // en niche /website-voor-cultuur hero button 1 label
+      'layout.v1-20261212-en-cultuur-hero.buttons.v1-20261212-en-cultuur-hero-btn-2.label', // en niche /website-voor-cultuur hero button 2 label
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-1.title', // en niche /website-voor-cultuur card 1 title
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-2.title', // en niche /website-voor-cultuur card 2 title
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-3.title', // en niche /website-voor-cultuur card 3 title
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-4.title', // en niche /website-voor-cultuur card 4 title
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-5.title', // en niche /website-voor-cultuur card 5 title
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-1.description', // en niche /website-voor-cultuur card 1 description
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-2.description', // en niche /website-voor-cultuur card 2 description
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-3.description', // en niche /website-voor-cultuur card 3 description
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-4.description', // en niche /website-voor-cultuur card 4 description
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-5.description', // en niche /website-voor-cultuur card 5 description
+      'layout.v1-20261212-en-cultuur-note.text', // en niche /website-voor-cultuur footnote
+      'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-1.title', // en niche /website-voor-cultuur FAQ question 1
+      'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-2.title', // en niche /website-voor-cultuur FAQ question 2
+      'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-3.title', // en niche /website-voor-cultuur FAQ question 3
+      'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-4.title', // en niche /website-voor-cultuur FAQ question 4
+      'layout.v1-20261212-en-cultuur-cta.eyebrow', // en niche /website-voor-cultuur CTA eyebrow
+      'layout.v1-20261212-en-cultuur-cta.title', // en niche /website-voor-cultuur CTA title
+      'layout.v1-20261212-en-cultuur-cta.text', // en niche /website-voor-cultuur CTA text
+      'layout.v1-20261212-en-cultuur-cta.button.label', // en niche /website-voor-cultuur CTA button label
+      'layout.v1-20261212-nl-praktijken-hero.header.eyebrow', // nl niche /website-voor-praktijken hero eyebrow
+      'layout.v1-20261212-nl-praktijken-hero.header.title', // nl niche /website-voor-praktijken hero title
+      'layout.v1-20261212-nl-praktijken-hero.header.intro', // nl niche /website-voor-praktijken hero intro
+      'layout.v1-20261212-nl-praktijken-hero.buttons.v1-20261212-nl-praktijken-hero-btn-1.label', // nl niche /website-voor-praktijken hero button 1 label
+      'layout.v1-20261212-nl-praktijken-hero.buttons.v1-20261212-nl-praktijken-hero-btn-2.label', // nl niche /website-voor-praktijken hero button 2 label
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-1.title', // nl niche /website-voor-praktijken card 1 title
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-2.title', // nl niche /website-voor-praktijken card 2 title
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-3.title', // nl niche /website-voor-praktijken card 3 title
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-4.title', // nl niche /website-voor-praktijken card 4 title
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-5.title', // nl niche /website-voor-praktijken card 5 title
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-1.description', // nl niche /website-voor-praktijken card 1 description
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-2.description', // nl niche /website-voor-praktijken card 2 description
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-3.description', // nl niche /website-voor-praktijken card 3 description
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-4.description', // nl niche /website-voor-praktijken card 4 description
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-5.description', // nl niche /website-voor-praktijken card 5 description
+      'layout.v1-20261212-nl-praktijken-note.text', // nl niche /website-voor-praktijken footnote
+      'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-1.title', // nl niche /website-voor-praktijken FAQ question 1
+      'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-2.title', // nl niche /website-voor-praktijken FAQ question 2
+      'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-3.title', // nl niche /website-voor-praktijken FAQ question 3
+      'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-4.title', // nl niche /website-voor-praktijken FAQ question 4
+      'layout.v1-20261212-nl-praktijken-cta.eyebrow', // nl niche /website-voor-praktijken CTA eyebrow
+      'layout.v1-20261212-nl-praktijken-cta.title', // nl niche /website-voor-praktijken CTA title
+      'layout.v1-20261212-nl-praktijken-cta.text', // nl niche /website-voor-praktijken CTA text
+      'layout.v1-20261212-nl-praktijken-cta.button.label', // nl niche /website-voor-praktijken CTA button label
+      'layout.v1-20261212-en-praktijken-hero.header.eyebrow', // en niche /website-voor-praktijken hero eyebrow
+      'layout.v1-20261212-en-praktijken-hero.header.title', // en niche /website-voor-praktijken hero title
+      'layout.v1-20261212-en-praktijken-hero.header.intro', // en niche /website-voor-praktijken hero intro
+      'layout.v1-20261212-en-praktijken-hero.buttons.v1-20261212-en-praktijken-hero-btn-1.label', // en niche /website-voor-praktijken hero button 1 label
+      'layout.v1-20261212-en-praktijken-hero.buttons.v1-20261212-en-praktijken-hero-btn-2.label', // en niche /website-voor-praktijken hero button 2 label
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-1.title', // en niche /website-voor-praktijken card 1 title
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-2.title', // en niche /website-voor-praktijken card 2 title
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-3.title', // en niche /website-voor-praktijken card 3 title
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-4.title', // en niche /website-voor-praktijken card 4 title
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-5.title', // en niche /website-voor-praktijken card 5 title
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-1.description', // en niche /website-voor-praktijken card 1 description
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-2.description', // en niche /website-voor-praktijken card 2 description
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-3.description', // en niche /website-voor-praktijken card 3 description
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-4.description', // en niche /website-voor-praktijken card 4 description
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-5.description', // en niche /website-voor-praktijken card 5 description
+      'layout.v1-20261212-en-praktijken-note.text', // en niche /website-voor-praktijken footnote
+      'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-1.title', // en niche /website-voor-praktijken FAQ question 1
+      'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-2.title', // en niche /website-voor-praktijken FAQ question 2
+      'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-3.title', // en niche /website-voor-praktijken FAQ question 3
+      'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-4.title', // en niche /website-voor-praktijken FAQ question 4
+      'layout.v1-20261212-en-praktijken-cta.eyebrow', // en niche /website-voor-praktijken CTA eyebrow
+      'layout.v1-20261212-en-praktijken-cta.title', // en niche /website-voor-praktijken CTA title
+      'layout.v1-20261212-en-praktijken-cta.text', // en niche /website-voor-praktijken CTA text
+      'layout.v1-20261212-en-praktijken-cta.button.label', // en niche /website-voor-praktijken CTA button label
+      'layout.v1-20261212-nl-kantoren-hero.header.eyebrow', // nl niche /website-voor-kantoren hero eyebrow
+      'layout.v1-20261212-nl-kantoren-hero.header.title', // nl niche /website-voor-kantoren hero title
+      'layout.v1-20261212-nl-kantoren-hero.header.intro', // nl niche /website-voor-kantoren hero intro
+      'layout.v1-20261212-nl-kantoren-hero.buttons.v1-20261212-nl-kantoren-hero-btn-1.label', // nl niche /website-voor-kantoren hero button 1 label
+      'layout.v1-20261212-nl-kantoren-hero.buttons.v1-20261212-nl-kantoren-hero-btn-2.label', // nl niche /website-voor-kantoren hero button 2 label
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-1.title', // nl niche /website-voor-kantoren card 1 title
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-2.title', // nl niche /website-voor-kantoren card 2 title
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-3.title', // nl niche /website-voor-kantoren card 3 title
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-4.title', // nl niche /website-voor-kantoren card 4 title
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-5.title', // nl niche /website-voor-kantoren card 5 title
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-1.description', // nl niche /website-voor-kantoren card 1 description
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-2.description', // nl niche /website-voor-kantoren card 2 description
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-3.description', // nl niche /website-voor-kantoren card 3 description
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-4.description', // nl niche /website-voor-kantoren card 4 description
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-5.description', // nl niche /website-voor-kantoren card 5 description
+      'layout.v1-20261212-nl-kantoren-note.text', // nl niche /website-voor-kantoren footnote
+      'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-1.title', // nl niche /website-voor-kantoren FAQ question 1
+      'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-2.title', // nl niche /website-voor-kantoren FAQ question 2
+      'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-3.title', // nl niche /website-voor-kantoren FAQ question 3
+      'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-4.title', // nl niche /website-voor-kantoren FAQ question 4
+      'layout.v1-20261212-nl-kantoren-cta.eyebrow', // nl niche /website-voor-kantoren CTA eyebrow
+      'layout.v1-20261212-nl-kantoren-cta.title', // nl niche /website-voor-kantoren CTA title
+      'layout.v1-20261212-nl-kantoren-cta.text', // nl niche /website-voor-kantoren CTA text
+      'layout.v1-20261212-nl-kantoren-cta.button.label', // nl niche /website-voor-kantoren CTA button label
+      'layout.v1-20261212-en-kantoren-hero.header.eyebrow', // en niche /website-voor-kantoren hero eyebrow
+      'layout.v1-20261212-en-kantoren-hero.header.title', // en niche /website-voor-kantoren hero title
+      'layout.v1-20261212-en-kantoren-hero.header.intro', // en niche /website-voor-kantoren hero intro
+      'layout.v1-20261212-en-kantoren-hero.buttons.v1-20261212-en-kantoren-hero-btn-1.label', // en niche /website-voor-kantoren hero button 1 label
+      'layout.v1-20261212-en-kantoren-hero.buttons.v1-20261212-en-kantoren-hero-btn-2.label', // en niche /website-voor-kantoren hero button 2 label
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-1.title', // en niche /website-voor-kantoren card 1 title
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-2.title', // en niche /website-voor-kantoren card 2 title
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-3.title', // en niche /website-voor-kantoren card 3 title
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-4.title', // en niche /website-voor-kantoren card 4 title
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-5.title', // en niche /website-voor-kantoren card 5 title
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-1.description', // en niche /website-voor-kantoren card 1 description
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-2.description', // en niche /website-voor-kantoren card 2 description
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-3.description', // en niche /website-voor-kantoren card 3 description
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-4.description', // en niche /website-voor-kantoren card 4 description
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-5.description', // en niche /website-voor-kantoren card 5 description
+      'layout.v1-20261212-en-kantoren-note.text', // en niche /website-voor-kantoren footnote
+      'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-1.title', // en niche /website-voor-kantoren FAQ question 1
+      'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-2.title', // en niche /website-voor-kantoren FAQ question 2
+      'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-3.title', // en niche /website-voor-kantoren FAQ question 3
+      'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-4.title', // en niche /website-voor-kantoren FAQ question 4
+      'layout.v1-20261212-en-kantoren-cta.eyebrow', // en niche /website-voor-kantoren CTA eyebrow
+      'layout.v1-20261212-en-kantoren-cta.title', // en niche /website-voor-kantoren CTA title
+      'layout.v1-20261212-en-kantoren-cta.text', // en niche /website-voor-kantoren CTA text
+      'layout.v1-20261212-en-kantoren-cta.button.label', // en niche /website-voor-kantoren CTA button label
+      'layout.v1-20261212-nl-ontwerpstudios-hero.header.eyebrow', // nl niche /voor-ontwerpstudios hero eyebrow
+      'layout.v1-20261212-nl-ontwerpstudios-hero.header.title', // nl niche /voor-ontwerpstudios hero title
+      'layout.v1-20261212-nl-ontwerpstudios-hero.header.intro', // nl niche /voor-ontwerpstudios hero intro
+      'layout.v1-20261212-nl-ontwerpstudios-hero.buttons.v1-20261212-nl-ontwerpstudios-hero-btn-1.label', // nl niche /voor-ontwerpstudios hero button 1 label
+      'layout.v1-20261212-nl-ontwerpstudios-hero.buttons.v1-20261212-nl-ontwerpstudios-hero-btn-2.label', // nl niche /voor-ontwerpstudios hero button 2 label
+      'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-1.title', // nl niche /voor-ontwerpstudios card 1 title
+      'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-2.title', // nl niche /voor-ontwerpstudios card 2 title
+      'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-3.title', // nl niche /voor-ontwerpstudios card 3 title
+      'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-4.title', // nl niche /voor-ontwerpstudios card 4 title
+      'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-5.title', // nl niche /voor-ontwerpstudios card 5 title
+      'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-1.description', // nl niche /voor-ontwerpstudios card 1 description
+      'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-2.description', // nl niche /voor-ontwerpstudios card 2 description
+      'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-3.description', // nl niche /voor-ontwerpstudios card 3 description
+      'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-4.description', // nl niche /voor-ontwerpstudios card 4 description
+      'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-5.description', // nl niche /voor-ontwerpstudios card 5 description
+      'layout.v1-20261212-nl-ontwerpstudios-note.text', // nl niche /voor-ontwerpstudios footnote
+      'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-1.title', // nl niche /voor-ontwerpstudios FAQ question 1
+      'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-2.title', // nl niche /voor-ontwerpstudios FAQ question 2
+      'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-3.title', // nl niche /voor-ontwerpstudios FAQ question 3
+      'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-4.title', // nl niche /voor-ontwerpstudios FAQ question 4
+      'layout.v1-20261212-nl-ontwerpstudios-cta.eyebrow', // nl niche /voor-ontwerpstudios CTA eyebrow
+      'layout.v1-20261212-nl-ontwerpstudios-cta.title', // nl niche /voor-ontwerpstudios CTA title
+      'layout.v1-20261212-nl-ontwerpstudios-cta.text', // nl niche /voor-ontwerpstudios CTA text
+      'layout.v1-20261212-nl-ontwerpstudios-cta.button.label', // nl niche /voor-ontwerpstudios CTA button label
+      'layout.v1-20261212-en-ontwerpstudios-hero.header.eyebrow', // en niche /voor-ontwerpstudios hero eyebrow
+      'layout.v1-20261212-en-ontwerpstudios-hero.header.title', // en niche /voor-ontwerpstudios hero title
+      'layout.v1-20261212-en-ontwerpstudios-hero.header.intro', // en niche /voor-ontwerpstudios hero intro
+      'layout.v1-20261212-en-ontwerpstudios-hero.buttons.v1-20261212-en-ontwerpstudios-hero-btn-1.label', // en niche /voor-ontwerpstudios hero button 1 label
+      'layout.v1-20261212-en-ontwerpstudios-hero.buttons.v1-20261212-en-ontwerpstudios-hero-btn-2.label', // en niche /voor-ontwerpstudios hero button 2 label
+      'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-1.title', // en niche /voor-ontwerpstudios card 1 title
+      'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-2.title', // en niche /voor-ontwerpstudios card 2 title
+      'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-3.title', // en niche /voor-ontwerpstudios card 3 title
+      'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-4.title', // en niche /voor-ontwerpstudios card 4 title
+      'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-5.title', // en niche /voor-ontwerpstudios card 5 title
+      'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-1.description', // en niche /voor-ontwerpstudios card 1 description
+      'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-2.description', // en niche /voor-ontwerpstudios card 2 description
+      'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-3.description', // en niche /voor-ontwerpstudios card 3 description
+      'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-4.description', // en niche /voor-ontwerpstudios card 4 description
+      'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-5.description', // en niche /voor-ontwerpstudios card 5 description
+      'layout.v1-20261212-en-ontwerpstudios-note.text', // en niche /voor-ontwerpstudios footnote
+      'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-1.title', // en niche /voor-ontwerpstudios FAQ question 1
+      'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-2.title', // en niche /voor-ontwerpstudios FAQ question 2
+      'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-3.title', // en niche /voor-ontwerpstudios FAQ question 3
+      'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-4.title', // en niche /voor-ontwerpstudios FAQ question 4
+      'layout.v1-20261212-en-ontwerpstudios-cta.eyebrow', // en niche /voor-ontwerpstudios CTA eyebrow
+      'layout.v1-20261212-en-ontwerpstudios-cta.title', // en niche /voor-ontwerpstudios CTA title
+      'layout.v1-20261212-en-ontwerpstudios-cta.text', // en niche /voor-ontwerpstudios CTA text
+      'layout.v1-20261212-en-ontwerpstudios-cta.button.label', // en niche /voor-ontwerpstudios CTA button label
     ],
   },
   globals: {
