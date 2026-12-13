@@ -233,7 +233,10 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
     return () => {
       window.removeEventListener('keydown', onKey)
       document.body.style.overflow = previous
-      window.scrollTo(0, scrollY)
+      // html has scroll-behavior: smooth, so a plain scrollTo animates and can
+      // land elsewhere once focus returns to the opener. Restore instantly,
+      // before paint (Bugbot #185).
+      window.scrollTo({ left: 0, top: scrollY, behavior: 'instant' })
     }
   }, [open])
 
