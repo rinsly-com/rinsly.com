@@ -181,6 +181,8 @@ export const migrations = [
     up: migration_20261213_001000_niche_landing_pages.up,
     down: migration_20261213_001000_niche_landing_pages.down,
     name: '20261213_001000_niche_landing_pages',
+  },
+  {
     up: migration_20261213_010000_contest_form_v1213.up,
     down: migration_20261213_010000_contest_form_v1213.down,
     name: '20261213_010000_contest_form_v1213',
