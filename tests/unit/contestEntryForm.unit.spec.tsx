@@ -526,4 +526,17 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     expect(scrollTo).toHaveBeenCalledTimes(1)
     expect(scrollTo).toHaveBeenCalledWith({ left: 0, top: 840, behavior: 'instant' })
   })
+
+  it('closing the wizard returns focus to the opener without scrolling it into view (Bugbot #185)', () => {
+    const opener = document.createElement('button')
+    opener.textContent = 'Doe mee (page)'
+    document.body.appendChild(opener)
+    hydrate(<ContestEntryForm {...block} locale="nl" />)
+    opener.focus()
+    const focus = vi.spyOn(opener, 'focus')
+    openDialog()
+    fireEvent.click(screen.getByRole('button', { name: 'Sluiten' }))
+    expect(document.activeElement).toBe(opener)
+    expect(focus).toHaveBeenCalledWith({ preventScroll: true })
+  })
 })
