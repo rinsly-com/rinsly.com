@@ -22,6 +22,7 @@ import {
   PINNED_BLOCKS,
   PINNED_GLOBALS,
   collectGlobalPins,
+  collectNichePins,
   collectPins,
   findBlock,
   parseArgs,
@@ -69,6 +70,14 @@ const ANY_ROW = `(?:${ROW}|${V5_ROW})`
 const PINNED_PATH_RE = new RegExp(
   `^layout\\.${ANY_ROW}\\.(header\\.(title|eyebrow|intro)|text|eyebrow|title|showcase\\.badge|priceChip\\.amount|cards\\.${ROW}\\.(title|description)|items\\.${ROW}\\.title|plans\\.${V5_ROW}\\.(title|tag|tagline|price|period|priceNote)|plans\\.${V5_ROW}\\.features\\.${V5_ROW}\\.text|invoiceRows\\.${V5_ROW}\\.(label|amount)|doors\\.${V5_ROW}\\.price)$`,
 )
+// Niche landing pages (migration 20261213_001000): drafts with fixed readable ids, pinned by
+// construction (tests/unit/nichePages.unit.spec.ts checks them against the migration's pages).
+const NICHE_ROW = 'v1-20261212-(?:nl|en)-[a-z0-9-]+'
+const NICHE_PATH_RE = new RegExp(
+  `^layout\\.${NICHE_ROW}\\.(header\\.(eyebrow|title|intro)|buttons\\.${NICHE_ROW}\\.label|cards\\.${NICHE_ROW}\\.(title|description)|items\\.${NICHE_ROW}\\.title|text|eyebrow|title|button\\.label)$`,
+)
+const isNichePath = (path: string) => (path.split('.')[1] ?? '').startsWith('v1-20261212-')
+const nichePinPaths = () => (collectNichePins() as { path: string }[]).map((pin) => pin.path)
 const FOOTER_PATH_RE = new RegExp(`^(copyright|menuItems\\.${ROW}\\.label)$`)
 
 describe('src/contentAllowlist.ts', () => {
@@ -92,8 +101,9 @@ describe('src/contentAllowlist.ts', () => {
 
   it('has no wildcard, index or env-style entry, only exact row ids', () => {
     for (const path of pinnedPaths) {
-      expect(path).toMatch(PINNED_PATH_RE)
+      expect(path).toMatch(isNichePath(path) ? NICHE_PATH_RE : PINNED_PATH_RE)
     }
+    expect(pinnedPaths.filter(isNichePath)).toEqual(nichePinPaths())
     expect(pagePaths.some((path) => path.includes('*'))).toBe(false)
     expect(pagePaths.some((path) => /layout\.\d+\./.test(path))).toBe(false)
     for (const path of footerPaths) expect(path).toMatch(FOOTER_PATH_RE)
@@ -855,7 +865,7 @@ function expectedFixturePaths(): string[] {
     `layout.${IDS.woerdenCta.nl}.text`,
     `layout.${IDS.woerdenCta.en}.text`,
   )
-  return [...paths, ...expectedBatchAPaths()]
+  return [...paths, ...expectedBatchAPaths(), ...nichePinPaths()]
 }
 
 /** Batch A: spec order, nl then en per spec, resolved to row ids. */
@@ -1416,16 +1426,20 @@ describe('page ownership of the pinned ids (accp snapshot, depth 0)', () => {
     return sourceMap
   }
 
-  const committed = [
+  const allCommitted = [
     ...read('src/contentAllowlist.ts').matchAll(/^\s+'(layout\.[^']+)', \/\/ (nl|en) /gm),
   ].map((match) => ({ path: match[1], locale: match[2] as Locale }))
+  // The niche pages are drafts, so they are not in this published snapshot; their ownership
+  // is checked against the pages the migration builds (tests/unit/nichePages.unit.spec.ts).
+  const committed = allCommitted.filter((pin) => !isNichePath(pin.path))
+  const snapshotPinned = pinnedPaths.filter((path) => !isNichePath(path))
 
   it('snapshot regenerates exactly the committed allowlist (the snapshot is not stale)', () => {
-    expect(committed.map((pin) => pin.path)).toEqual(pinnedPaths)
+    expect(allCommitted.map((pin) => pin.path)).toEqual(pinnedPaths)
     expect(renderModule(collectPins(snaps) as Pin[], collectGlobalPins(snaps) as Pin[])).toBe(
       read('src/contentAllowlist.ts'),
     )
-    expect([...buildSourceMap().keys()].sort()).toEqual([...pinnedPaths].sort())
+    expect([...buildSourceMap().keys()].sort()).toEqual([...snapshotPinned].sort())
   })
 
   it('block ids are unique across pages and locales, so an id names exactly one page', () => {
@@ -1441,7 +1455,7 @@ describe('page ownership of the pinned ids (accp snapshot, depth 0)', () => {
   })
 
   it('each pinned block id belongs to the page its spec names, in its own locale', () => {
-    expect(committed).toHaveLength(pinnedPaths.length)
+    expect(committed).toHaveLength(snapshotPinned.length)
     const sourceMap = buildSourceMap()
     for (const { path, locale } of committed) {
       const [, blockId] = path.split('.')

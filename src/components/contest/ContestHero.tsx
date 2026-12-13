@@ -1,6 +1,7 @@
 import type { Locale } from '@rinsly-com/site-core'
 import { Eyebrow, Section } from '@rinsly-com/site-core/ui'
 
+import { ContestEnterButton } from './ContestEnterButton'
 import { ContestJump } from './ContestJump'
 import { ContestLens } from './ContestLens'
 
@@ -81,7 +82,12 @@ export function ContestHero({ block, locale }: { block: HeroBlock; locale: Local
             {header?.title && (
               <h1
                 data-hero-title
-                className="mt-3 text-[clamp(36px,5vw,56px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-ink"
+                className={[
+                  header.eyebrow ? 'mt-3' : '',
+                  'text-[clamp(36px,5vw,56px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-ink',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
               >
                 {header.title}
               </h1>
@@ -91,12 +97,7 @@ export function ContestHero({ block, locale }: { block: HeroBlock; locale: Local
           <div className="lg:col-start-2 lg:row-start-1">
             <ThenAndNow />
           </div>
-          <a
-            href="#meedoen"
-            className="contest-cta inline-flex w-full items-center justify-center border-[3px] border-accent bg-accent px-6 py-5 text-center text-[clamp(28px,8vw,52px)] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap text-accent-ink lg:col-span-2 lg:row-start-2"
-          >
-            {enter}
-          </a>
+          <ContestEnterButton label={enter} />
           {rest && (
             <p className="text-[15px] leading-relaxed text-muted lg:col-span-2 lg:row-start-3">{rest}</p>
           )}

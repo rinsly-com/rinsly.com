@@ -25,6 +25,7 @@ import type { Payload } from 'payload'
 
 import { CONTEST_PAGES, type ContestLocale } from '../src/lib/contestSlugs'
 import { idRowSchema } from '../src/lib/rows'
+import { CONTEST_FORM_V1213_COPY } from '../src/lib/contestFormCopy'
 import { CONTEST_SEED_COPY, type ProseNode } from './seed-contest-copy'
 import {
   CONTEST_SEED_SLUGS,
@@ -144,18 +145,21 @@ function landingLayout(locale: Locale): Record<string, unknown>[] {
       body: proseToLexical([{ p: item.a }]),
     })),
   })
+  const v1213 = CONTEST_FORM_V1213_COPY[locale]
   blocks.push({
     blockType: 'contestEntry',
     title: form.title,
     intro: form.intro,
-    labels: form.labels,
-    boxes: form.boxes,
-    privacyNotice: form.privacyNotice,
+    labels: v1213.labels,
+    boxes: v1213.boxes,
+    privacyLine: v1213.privacyLine,
+    privacyLineLinkLabel: v1213.privacyLineLinkLabel,
     declineNote: form.declineNote,
-    submitLabel: form.submitLabel,
+    submitLabel: v1213.submitLabel,
     messages: form.messages,
+    errors: v1213.errors,
     verifyEmail: form.verifyEmail,
-    share: form.share,
+    share: v1213.share,
     organiser: form.organiser,
   })
   return blocks

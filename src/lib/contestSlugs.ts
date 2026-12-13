@@ -123,8 +123,11 @@ export function hasOwnLocaleLayout(localized: LocalePage, dutch: LocalePage): bo
  * Entry window (Yaron, 2 Dec 2026, 14:13; exact times from Marketeer):
  * opens Tue 12 Jan 2027 09:00 CET, closes Mon 12 Apr 2027 17:00 CEST
  * (Europe/Amsterdam). Explicit offsets, so the instants do not depend on the
- * server or browser time zone. Open means opensAt <= now < closesAt. The
- * server enforces this (POST /api/actie-inzending); the form only mirrors it.
+ * server or browser time zone. Since Yaron 13 Dec 2026 01:49 ("Accept signups
+ * right away, before 12 Jan") the opening instant no longer gates anything:
+ * entries are open from now until closesAt. opensAt stays as the campaign's
+ * announced opening date only. The server enforces the close (POST
+ * /api/actie-inzending answers 403 `ended`); the form only mirrors it.
  * Visible date texts come from the CMS, not from here.
  */
 /**
@@ -139,14 +142,12 @@ export const CONTEST_WINDOW = {
   closesAt: '2027-04-12T17:00:00+02:00',
 } as const
 
-export type ContestWindowState = 'notYetOpen' | 'open' | 'closed'
+export type ContestWindowState = 'open' | 'closed'
 
+/** Open until closesAt; there is no "not yet open" state (Yaron 13 Dec 01:49). */
 export function contestWindowState(
   now: Date,
-  window: { opensAt: string; closesAt: string } = CONTEST_WINDOW,
+  window: { closesAt: string } = CONTEST_WINDOW,
 ): ContestWindowState {
-  const t = now.getTime()
-  if (t < Date.parse(window.opensAt)) return 'notYetOpen'
-  if (t >= Date.parse(window.closesAt)) return 'closed'
-  return 'open'
+  return now.getTime() >= Date.parse(window.closesAt) ? 'closed' : 'open'
 }

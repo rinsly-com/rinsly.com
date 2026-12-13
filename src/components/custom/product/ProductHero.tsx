@@ -55,7 +55,10 @@ export function ProductHero({ eyebrow, title, sub, priceChip, buttons, variant, 
                   <Eyebrow>{eyebrow}</Eyebrow>
                 </span>
               )}
-              <h1 data-hero-title className="mt-3 text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.06] tracking-[-0.025em]">
+              <h1
+                data-hero-title
+                className={[eyebrow ? 'mt-3' : '', 'text-[clamp(32px,4vw,44px)] font-extrabold leading-[1.06] tracking-[-0.025em]'].filter(Boolean).join(' ')}
+              >
                 {title}
               </h1>
               <p data-hero-el style={{ animationDelay: '0.14s' }} className="mt-3 max-w-[46ch] text-[17px] leading-relaxed text-slate-ink/75">
@@ -109,7 +112,7 @@ export function ProductHero({ eyebrow, title, sub, priceChip, buttons, variant, 
                 <Eyebrow>{eyebrow}</Eyebrow>
               </span>
             )}
-            <h1 data-hero-title className="mt-3 text-[clamp(32px,4.4vw,46px)] font-extrabold leading-[1.06] tracking-[-0.025em] text-ink">
+            <h1 data-hero-title className={[eyebrow ? 'mt-3' : '', 'text-[clamp(32px,4.4vw,46px)] font-extrabold leading-[1.06] tracking-[-0.025em] text-ink'].filter(Boolean).join(' ')}>
               {title}
             </h1>
             <p data-hero-el style={{ animationDelay: '0.14s' }} className="mt-3 max-w-[52ch] text-[17px] leading-relaxed text-muted">
@@ -150,7 +153,7 @@ export function ProductHero({ eyebrow, title, sub, priceChip, buttons, variant, 
             )}
             <h1
               data-hero-title
-              className="mt-3 text-[clamp(32px,4.4vw,46px)] font-extrabold leading-[1.06] tracking-[-0.025em] text-ink"
+              className={[eyebrow ? 'mt-3' : '', 'text-[clamp(32px,4.4vw,46px)] font-extrabold leading-[1.06] tracking-[-0.025em] text-ink'].filter(Boolean).join(' ')}
             >
               {title}
             </h1>

@@ -47,6 +47,9 @@ describe('redesign v8 frames', () => {
     )
     expect(html).toContain('>Live<')
     expect(html).not.toContain('data-count')
-    expect(html).toContain('Voorbeeldindeling')
+    // The centred prijzen hero (627d144, 8 Dec 2026, merged in #152) draws the Live/Staging
+    // windows side by side without the browser frame, and no longer renders showcase.caption.
+    expect(html).not.toContain('Voorbeeldindeling')
+    expect(html).not.toContain('<figcaption')
   })
 })

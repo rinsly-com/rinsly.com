@@ -8,14 +8,15 @@ import { ContestHero, isContestHero } from '@/components/contest/ContestHero'
 
 import { BrowserFrame, MiniBusinessSite } from './product/Frames'
 
-type HeroBlock = {
+export type HeroBlock = {
+  id?: string | null
   variant?: string | null
   header?: { eyebrow?: string | null; title?: string | null; intro?: string | null } | null
   buttons?: Parameters<typeof Buttons>[0]['buttons']
   edit?: unknown
 }
 
-type Story = 'website' | 'platform' | 'about'
+export type Story = 'website' | 'platform' | 'about'
 
 const ABOUT: Record<Locale, [string, string][]> = {
   nl: [
@@ -31,16 +32,39 @@ const ABOUT: Record<Locale, [string, string][]> = {
 }
 
 /**
- * The text hero is shared by several pages. These three are the only ones
- * that should open with their own picture: website is the only `offset`
- * hero, and the other two are matched on the eyebrow they already publish.
+ * Row ids of the /platform and /over hero blocks (NL and EN). The ids are stable (the seed lock
+ * never rewrites a row id), so the picture no longer depends on any copy: blanking or rewording
+ * the eyebrow, title or intro, in the admin or through the content endpoint, keeps it.
  */
-function storyOf(block: HeroBlock): Story | null {
-  if (block.variant === 'offset') return 'website'
-  const eyebrow = block.header?.eyebrow
+const STORY_BY_BLOCK_ID: Partial<Record<string, Story>> = {
+  '6b087159bb5dd40a0f68b032': 'platform', // /platform NL
+  '6b08715bbb5dd40a0f68b049': 'platform', // /platform EN
+  '6b087189bb5dd40a0f68b0f0': 'about', // /over NL
+  '6b08718bbb5dd40a0f68b0fb': 'about', // /over EN
+}
+
+/**
+ * Fallback for a database that holds these two pages under other row ids (a local seed from
+ * scripts/seed.ts publishes them with these eyebrows). The block id wins; nothing else depends
+ * on the eyebrow.
+ */
+function legacyStoryOf(eyebrow: string | null | undefined): Story | null {
   if (eyebrow === 'Het platform' || eyebrow === 'The platform') return 'platform'
   if (eyebrow === 'Over Rinsly' || eyebrow === 'About Rinsly') return 'about'
   return null
+}
+
+/**
+ * The text hero is shared by several pages. These three are the only ones
+ * that should open with their own picture: website is the only `offset`
+ * hero, and the other two are picked by their block id (STORY_BY_BLOCK_ID),
+ * not by the text they publish.
+ */
+export function storyOf(block: HeroBlock): Story | null {
+  if (block.variant === 'offset') return 'website'
+  // Object.hasOwn: a block id like "constructor" or "toString" must not match Object.prototype.
+  const byId = block.id && Object.hasOwn(STORY_BY_BLOCK_ID, block.id) ? STORY_BY_BLOCK_ID[block.id] : undefined
+  return byId ?? legacyStoryOf(block.header?.eyebrow)
 }
 
 function Copy({
@@ -65,7 +89,12 @@ function Copy({
       {header?.title && (
         <h1
           data-hero-title
-          className="mt-3 text-[clamp(32px,4.4vw,46px)] font-extrabold leading-[1.06] tracking-[-0.025em] text-ink"
+          className={[
+            header.eyebrow ? 'mt-3' : '',
+            'text-[clamp(32px,4.4vw,46px)] font-extrabold leading-[1.06] tracking-[-0.025em] text-ink',
+          ]
+            .filter(Boolean)
+            .join(' ')}
         >
           {header.title}
         </h1>
@@ -233,7 +262,7 @@ function PlatformHero({ block, locale }: { block: HeroBlock; locale: Locale }) {
 }
 
 function AboutHero({ block, locale }: { block: HeroBlock; locale: Locale }) {
-  const rows = ABOUT[locale] ?? ABOUT.nl
+  const rows = ABOUT[locale]
   return (
     <div data-hero className="relative">
       <Section className="pt-12 pb-8 sm:pt-16">

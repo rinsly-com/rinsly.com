@@ -139,7 +139,9 @@ const restoreRoutes = () => {
 
 const fetchJson = async (url) => {
   const res = await fetch(url, { headers: { accept: 'application/json' } })
-  if (!res.ok) throw new Error(`GET ${url} -> HTTP ${res.status}`)
+  if (!res.ok) {
+    throw Object.assign(new Error(`GET ${url} -> HTTP ${res.status}`), { status: res.status })
+  }
   return res.json()
 }
 
@@ -175,7 +177,15 @@ const snapshotContent = async () => {
           `global-${slug}-${locale}`,
           await fetchJson(`${API_URL}/api/globals/${slug}?depth=2&locale=${locale}`),
         )
-      } catch {
+      } catch (err) {
+        // Say which global failed and with what HTTP status. Only the slug,
+        // locale and status are logged, never the URL or the error text (the
+        // URL can carry query strings and the API origin).
+        const status =
+          err && typeof err === 'object' && typeof err.status === 'number'
+            ? `HTTP ${err.status}`
+            : `no HTTP status (${err instanceof Error ? err.name : typeof err})`
+        console.warn(`⚠ snapshot: global "${slug}" (${locale}) could not be fetched: ${status}`)
         write(`global-${slug}-${locale}`, null)
       }
     }

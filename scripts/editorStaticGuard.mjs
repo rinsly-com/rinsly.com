@@ -10,8 +10,13 @@ export const EDITOR_STATIC_FORBIDDEN_MARKERS = ['RINSLY_EDITOR_OVERLAY_CHUNK', '
 /** Files under outDir/_next that contain an editor marker, as `relative/path: marker`. */
 export function editorMarkersInNext(outDir) {
   const nextDir = path.join(outDir, '_next')
-  if (!existsSync(nextDir)) return []
+  if (!existsSync(nextDir)) {
+    throw new Error(
+      `static export has no out/_next directory (${nextDir}); the editor-chunk guard cannot check it`,
+    )
+  }
   const hits = []
+  let jsFiles = 0
   const walk = (dir) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       const full = path.join(dir, entry.name)
@@ -20,6 +25,7 @@ export function editorMarkersInNext(outDir) {
         continue
       }
       if (!entry.isFile()) continue
+      if (entry.name.endsWith('.js')) jsFiles++
       const text = readFileSync(full, 'latin1')
       for (const marker of EDITOR_STATIC_FORBIDDEN_MARKERS) {
         if (text.includes(marker)) hits.push(`${path.relative(outDir, full)}: ${marker}`)
@@ -27,6 +33,11 @@ export function editorMarkersInNext(outDir) {
     }
   }
   walk(nextDir)
+  if (jsFiles === 0) {
+    throw new Error(
+      `static export has no .js files under out/_next (${nextDir}); the editor-chunk guard cannot check it`,
+    )
+  }
   return hits.sort()
 }
 

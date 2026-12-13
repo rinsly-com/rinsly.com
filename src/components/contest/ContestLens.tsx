@@ -2,6 +2,8 @@
 
 import { useLayoutEffect } from 'react'
 
+import { CONTEST_LENS_GRAB_EVENT } from './contestEntryOpen'
+
 /**
  * The contest page starts as the dated site. This paints the same page again,
  * in the current Rinsly skin, and shows it only inside a blob that follows
@@ -10,11 +12,15 @@ import { useLayoutEffect } from 'react'
  * skins swapped: Rinsly everywhere, the 2000s site inside the blob.
  * Clicks pass through the blob. The effect leaves with this component.
  *
- * Phones (< 640px, BD-31): the blob only shows while a finger is down and
- * during a switch, so at rest no ring or label lies across the mockups or the
- * eligibility text. The ring carries no label there; the switch button and
- * its label sit in a reserved slot in the hero (`data-contest-switch-slot`),
- * in the page flow, instead of floating over the text.
+ * Phones (< 640px, BD-31): the blob stays hidden while the page scrolls, and
+ * at rest, so a flick does not drag a hole across the text. It shows when a
+ * finger is held still, and while a switch is covering the screen. Once the
+ * skins have swapped, the hole stays gone: there is no cursor for it to
+ * return to. The ring carries no label there;
+ * the switch button and its label sit in a reserved slot in the hero
+ * (`data-contest-switch-slot`), in the page flow, instead of floating over
+ * the text. A double tap on the page (not on a link or button) switches the
+ * skin. iOS would otherwise use that second tap to zoom.
  * The copy of the page moves with a transform, not `top`, so following the
  * scroll is not counted as a layout shift (CLS).
  */
@@ -165,7 +171,9 @@ export function ContestLens() {
     // A url(#id) mask is snapshotted on first use in mobile browsers, so the
     // ring moves with the finger and the hole stays where it first painted.
     // clip-path: path() carries the shape in the style, so it has to update.
-    const holeByClip = window.CSS?.supports?.('clip-path', 'path("M0 0H1V1H0Z")') === true
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- feature detection: missing in older browsers and jsdom
+    const holeByClip = window.CSS?.supports?.('clip-path', 'path("M0 0H1V1H0Z")') ?? false
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- feature detection: missing in older browsers and jsdom
     if (!holeByClip && !window.CSS?.supports?.('mask-image', 'radial-gradient(circle, black, transparent)')) return
 
     const motionOk = window.matchMedia('(prefers-reduced-motion: no-preference)').matches
@@ -531,6 +539,7 @@ export function ContestLens() {
     }
 
     const highlight =
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- feature detection: missing in older browsers and jsdom
       typeof Highlight === 'function' && CSS.highlights ? new Highlight() : null
     if (highlight) CSS.highlights.set('contest-lens-selection', highlight)
 
@@ -672,12 +681,20 @@ export function ContestLens() {
         if (!alive) return
         wobbleTime = now / 1000
         if (motionOk) {
-          const dt = lastPaint ? Math.min(2.2, (now - lastPaint) / 16.67) : 1
+          // A zero delta (two frames, one timestamp, common while a field is
+          // taking keys) makes the stretch NaN. The path then fails to parse
+          // and the blob stays on the last good frame.
+          const dt = Math.min(2.2, Math.max(lastPaint ? (now - lastPaint) / 16.67 : 1, 0.05))
           lastPaint = now
+          if (!Number.isFinite(sx)) sx = 0
+          if (!Number.isFinite(sy)) sy = 0
           const aim = presenceTarget()
           presence += (aim - presence) * Math.min(1, 0.2 * dt)
           if (Math.abs(aim - presence) < 0.01) presence = aim
-          if (now - pointerAt < 1500) {
+          // Once the pointer has been used, keep the blob on that sample.
+          // A focused field must not park it: typing fires focus long after
+          // the last pointer event, and the 1500ms window would have expired.
+          if (usingPointer || now - pointerAt < 1500) {
             vx = pointerX
             vy = pointerY
           }
@@ -696,7 +713,17 @@ export function ContestLens() {
               inverted = !inverted
               document.body.classList.toggle('contest-inverted', inverted)
               switcher.setAttribute('aria-pressed', String(inverted))
-              play = 'reveal'
+              // Desktop grows a new blob on the cursor. A phone has nothing
+              // for that blob to follow, so it would appear on the button or
+              // the double tap and then hide again.
+              if (small()) {
+                play = 'idle'
+                presence = 0
+                fingerDown = false
+                clearHold()
+              } else {
+                play = 'reveal'
+              }
               playT = 0
               sx = 0
               sy = 0
@@ -756,47 +783,131 @@ export function ContestLens() {
     }
 
     // A click focuses the control under the cursor. Following that focus
-    // parks the blob on the middle of the button until the pointer is released.
+    // parks the blob on the middle of the button. The same happens when the
+    // entry dialog closes: focus returns to Doe mee and the blob leaves the
+    // cursor. Only keyboard focus (Tab, arrows) may pull the blob.
     let pointerHeld = false
+    let usingPointer = false
     let pointerX = vx
     let pointerY = vy
     let pointerAt = 0
-    const trackPointer = (event: PointerEvent) => {
+    // Phones: a flick must not paint the hole. The blob waits until the finger
+    // has stayed within 10px for 220ms. A scroll cancels that wait and snaps
+    // the hole shut, instead of easing it out across the moving page.
+    let touching = false
+    let touchScroll = false
+    let holdTimer = 0
+    let holdX = 0
+    let holdY = 0
+    let lastTap = 0
+    // pointerup and touchend can arrive in either order. Whichever sees the
+    // second tap first arms this, so the other can still cancel the zoom.
+    let swapThisLift = false
+    const clearHold = () => {
+      if (!holdTimer) return
+      window.clearTimeout(holdTimer)
+      holdTimer = 0
+    }
+    const markScroll = () => {
+      touchScroll = true
+      lastTap = 0
+      clearHold()
+      fingerDown = false
+      presence = 0
+      if (!motionOk) place()
+    }
+    const trackPointer = (event: { clientX: number; clientY: number; timeStamp: number }) => {
+      usingPointer = true
       pointerX = event.clientX
       pointerY = event.clientY
       pointerAt = event.timeStamp
       follow(event.clientX, event.clientY)
     }
-    const onPointerMove = (event: PointerEvent) => trackPointer(event)
+    const onPointerMove = (event: PointerEvent) => {
+      if (touching && holdTimer) {
+        const dx = event.clientX - holdX
+        const dy = event.clientY - holdY
+        if (dx * dx + dy * dy > 100) markScroll()
+      }
+      trackPointer(event)
+    }
+    // Firefox can drop pointermove while a text field is focused and still
+    // deliver mousemove. Either sample is enough; both land on the same point.
+    const onMouseMove = (event: MouseEvent) => {
+      trackPointer(event)
+    }
     const onPointerDown = (event: PointerEvent) => {
       pointerHeld = true
-      fingerDown = event.pointerType !== 'mouse'
+      if (
+        event.pointerType === 'mouse' ||
+        (event.target instanceof Element && event.target.closest('.contest-wizard-root'))
+      ) {
+        trackPointer(event)
+        return
+      }
+      touching = true
+      touchScroll = false
+      swapThisLift = false
+      holdX = event.clientX
+      holdY = event.clientY
+      fingerDown = false
+      clearHold()
+      holdTimer = window.setTimeout(() => {
+        holdTimer = 0
+        if (!alive || !pointerHeld || touchScroll) return
+        fingerDown = true
+        if (!motionOk) place()
+      }, 220)
       trackPointer(event)
     }
     const endPointer = (event: PointerEvent) => {
       pointerHeld = false
+      touching = false
+      clearHold()
       fingerDown = false
+      if (touchScroll) presence = 0
       trackPointer(event)
+    }
+    const onPointerCancel = (event: PointerEvent) => {
+      touchScroll = true
+      endPointer(event)
     }
     const onPointerUp = (event: PointerEvent) => {
       endPointer(event)
       onTap(event)
     }
-    const interactive = (target: EventTarget | null) =>
+    // Links and controls keep their own tap. Text used to be in this list, so
+    // a double tap on the page never reached the switch: the whole contest
+    // page is headings, paragraphs and sections.
+    const controls = (target: EventTarget | null) =>
       target instanceof Element &&
-      Boolean(target.closest('a, button, input, textarea, select, label, summary, [role="button"], p, h1, h2, h3, li, section'))
+      Boolean(
+        target.closest('a, button, input, textarea, select, label, summary, [role="button"], .contest-wizard-root'),
+      )
     const onDouble = (event: MouseEvent) => {
-      if (interactive(event.target)) return
+      if (controls(event.target)) return
       beginSwap()
     }
-    let lastTap = 0
+    // A phone double tap is slower than a mouse double click. The floor drops
+    // a second pointerup from the same tap.
+    const secondTap = (now: number) => now - lastTap < 450 && now - lastTap > 40
+    // Not passive: the second tap has to cancel iOS double-tap zoom and the
+    // word selection that still eats the gesture on text. The first tap, and
+    // any scroll, keep the browser default. touch-action: manipulation stops
+    // the zoom as well.
+    const onTouchEnd = (event: TouchEvent) => {
+      if (controls(event.target) || touchScroll) return
+      if (swapThisLift || secondTap(event.timeStamp)) event.preventDefault()
+    }
     const onTap = (event: PointerEvent) => {
-      if (event.pointerType === 'mouse' || interactive(event.target)) return
+      if (event.pointerType === 'mouse' || touchScroll || controls(event.target)) return
       const now = event.timeStamp
-      if (now - lastTap < 320) {
+      if (secondTap(now)) {
+        swapThisLift = true
         lastTap = 0
         beginSwap()
       } else {
+        swapThisLift = false
         lastTap = now
       }
     }
@@ -813,22 +924,37 @@ export function ContestLens() {
     // decision through restWatch (one per frame). Reduced motion has no paint
     // loop, so the lens is redrawn here.
     const onScroll = () => {
-      if (waiting) {
-        if (small()) {
-          // Phones (unchanged): park on the CTA straight away.
-          parkOnCta()
-          ox = vx
-          oy = vy
-        } else {
-          restWatch.schedule()
-        }
-      }
+      if (touching) markScroll()
+      if (waiting && !small()) restWatch.schedule()
       if (!motionOk) place()
     }
+    const onKeyDown = (event: KeyboardEvent) => {
+      const target = event.target
+      // Typing must leave the blob where it is. Switching to the pointer here
+      // pins it to pointerX/pointerY, which still hold the rest position when
+      // the pointer never moved, so the lens jumped while typing (Bugbot #185).
+      // Tab and arrows on the page are the only keys that hand it to the
+      // focused control.
+      if (target instanceof Element && target.closest('input, textarea, select, [contenteditable="true"]')) {
+        return
+      }
+      if (event.key !== 'Tab' && !event.key.startsWith('Arrow')) return
+      if (target instanceof Element && target.closest('.contest-wizard-root')) return
+      usingPointer = false
+    }
+    // Closing the dialog restores focus after the pointer has been idle, past
+    // the guard in onFocus. Sit back on the last pointer sample. That sample
+    // is where the cursor is: moves were tracked while the dialog was open.
+    const grabPointer = () => {
+      if (!usingPointer) return
+      pointerAt = performance.now()
+      follow(pointerX, pointerY)
+    }
     const onFocus = (event: FocusEvent) => {
-      if (pointerHeld || event.timeStamp - pointerAt < 1500) return
+      if (usingPointer || pointerHeld || event.timeStamp - pointerAt < 1500) return
       const target = event.target
       if (!(target instanceof HTMLElement)) return
+      if (target.closest('input, textarea, select, [contenteditable="true"]')) return
       if (!main.contains(target) && !(header instanceof HTMLElement && header.contains(target))) return
       const box = target.getBoundingClientRect()
       if (box.width < 2 && box.height < 2) return
@@ -853,7 +979,7 @@ export function ContestLens() {
     const elementPath = (node: Element, root: Element) => {
       const path: number[] = []
       let current: Element | null = node
-      while (current && current !== root) {
+      while (current !== root) {
         const index = elementIndex(current)
         if (index < 0 || !current.parentElement) return null
         path.push(index)
@@ -919,34 +1045,47 @@ export function ContestLens() {
     resized.observe(main)
     if (header instanceof HTMLElement) resized.observe(header)
 
-    window.addEventListener('pointermove', onPointerMove, { passive: true })
-    window.addEventListener('pointerdown', onPointerDown, { passive: true })
-    window.addEventListener('pointerup', onPointerUp, { passive: true })
-    window.addEventListener('pointercancel', endPointer, { passive: true })
+    window.addEventListener('pointermove', onPointerMove, { passive: true, capture: true })
+    window.addEventListener('mousemove', onMouseMove, { passive: true, capture: true })
+    window.addEventListener('pointerdown', onPointerDown, { passive: true, capture: true })
+    window.addEventListener('pointerup', onPointerUp, { passive: true, capture: true })
+    window.addEventListener('pointercancel', onPointerCancel, { passive: true, capture: true })
+    window.addEventListener('touchend', onTouchEnd, { passive: false, capture: true })
     window.addEventListener('dblclick', onDouble)
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('resize', onResize)
+    window.addEventListener('keydown', onKeyDown)
+    window.addEventListener(CONTEST_LENS_GRAB_EVENT, grabPointer)
     document.addEventListener('focusin', onFocus)
     document.addEventListener('selectionchange', mirrorSelection)
     switcher.addEventListener('click', onSwitch)
-    void document.fonts?.ready.then(() => scheduleSync())
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- feature detection: missing in older browsers and jsdom
+    void document.fonts?.ready.then(() => {
+      scheduleSync()
+    })
 
     return () => {
       alive = false
       restWatch.stop()
+      clearHold()
       observer.disconnect()
       resized.disconnect()
       cancelAnimationFrame(syncFrame)
       cancelAnimationFrame(paintFrame)
-      window.removeEventListener('pointermove', onPointerMove)
-      window.removeEventListener('pointerdown', onPointerDown)
-      window.removeEventListener('pointerup', onPointerUp)
-      window.removeEventListener('pointercancel', endPointer)
+      window.removeEventListener('pointermove', onPointerMove, true)
+      window.removeEventListener('mousemove', onMouseMove, true)
+      window.removeEventListener('pointerdown', onPointerDown, true)
+      window.removeEventListener('pointerup', onPointerUp, true)
+      window.removeEventListener('pointercancel', onPointerCancel, true)
+      window.removeEventListener('touchend', onTouchEnd, true)
       window.removeEventListener('dblclick', onDouble)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onResize)
+      window.removeEventListener('keydown', onKeyDown)
+      window.removeEventListener(CONTEST_LENS_GRAB_EVENT, grabPointer)
       document.removeEventListener('focusin', onFocus)
       document.removeEventListener('selectionchange', mirrorSelection)
+      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- feature detection: missing in older browsers and jsdom
       CSS.highlights?.delete('contest-lens-selection')
       switcher.remove()
       caption.remove()

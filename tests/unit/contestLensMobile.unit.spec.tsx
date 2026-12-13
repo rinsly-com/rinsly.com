@@ -70,6 +70,23 @@ describe('contest lens on phones', () => {
     )
   })
 
+  it('a scroll hides the blob, and a double tap on text can switch', () => {
+    expect(lensSource).not.toContain("fingerDown = event.pointerType !== 'mouse'")
+    expect(lensSource).toContain('touchScroll')
+    expect(lensSource).toContain('if (touching) markScroll()')
+    const onTap = lensSource.slice(lensSource.indexOf('const onTap = (event: PointerEvent)'))
+    const onTapBody = onTap.slice(0, onTap.indexOf('\n    }'))
+    expect(onTapBody).toContain('touchScroll')
+    expect(onTapBody).not.toContain('h1')
+    expect(onTapBody).not.toContain('section')
+    expect(css).toContain('touch-action: manipulation')
+  })
+
+  it('after a phone swap the blob does not grow back', () => {
+    expect(lensSource).toMatch(/if \(small\(\)\) \{\s*play = 'idle'\s*presence = 0\s*fingerDown = false/)
+    expect(lensSource).toContain("play = 'reveal'")
+  })
+
   it('a swap grows the cover from the radius on screen, not from base (Bugbot 4857345160)', () => {
     expect(lensSource).toContain('const start = base * presence')
     expect(lensSource).toContain('return start + (cover - start) * eased')

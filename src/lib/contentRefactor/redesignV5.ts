@@ -184,7 +184,7 @@ function home(base: PageDoc, l: Locale): PageDoc {
         button: link(null, quote(l), '@contact'),
         anchor: 'offerte',
       },
-    ],
+    ] satisfies Obj[],
   }
 }
 
@@ -269,7 +269,7 @@ function prijzen(base: PageDoc, l: Locale): PageDoc {
         layout: 'copyLeft',
         frame: { kind: 'invoice', url: tx(p.invoiceUrl, l), title: tx(p.invoiceTitle, l) },
         invoiceRows: tiers.map((tier, i) => ({ id: v5Id(l, `prijzen-row-${String(i + 1)}`), label: str(tier.name), amount: str(tier.price) })),
-        button: { label: null, variant: 'primary', type: 'internal', page: null, url: null, anchor: null, newTab: false },
+        button: { label: null, variant: 'primary', type: 'internal', page: null, url: null, anchor: null, newTab: false } satisfies Obj,
         anchor: 'wat-de-klant-betaalt',
       },
       {
@@ -284,7 +284,7 @@ function prijzen(base: PageDoc, l: Locale): PageDoc {
         text: tx(p.sub, l),
         button: { ...obj(cta.button), label: quote(l), variant: 'primary' },
       },
-    ],
+    ] satisfies Obj[],
   }
 }
 
@@ -369,7 +369,7 @@ function partner(base: PageDoc, l: Locale): PageDoc {
       },
       // No eyebrow, as on prijzen (v5 mockup; contrast on the dark band).
       { ...closing, eyebrow: null, button: { ...obj(closing.button), label: PARTNER.closingTitle[l] } },
-    ],
+    ] satisfies Obj[],
   }
 }
 

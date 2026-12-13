@@ -12,7 +12,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react'
 import type { ContestVerifyPageCopy } from '@/lib/contestVerify'
 
 const copy: ContestVerifyPageCopy = {
-  details: { company: 'Bedrijf', website: 'Website', name: 'Contactpersoon' },
+  details: { kvk: 'Bedrijf', website: 'Website' },
   confirm: { title: 'Bevestig', text: 'Klik op de knop', confirmLabel: 'Bevestig mijn inzending' },
   verified: { title: 'Bevestigd', text: 'Dank u' },
   expired: { title: 'Niet geldig', text: 'Verlopen of al gebruikt' },
@@ -45,7 +45,7 @@ afterEach(() => {
   vi.unstubAllEnvs()
 })
 
-const DETAILS = { company: 'Bakkerij Voorbeeld', website: 'https://www.bakkerij-voorbeeld.nl', name: 'Echte Eigenaar' }
+const DETAILS = { kvk: 'Bakkerij Voorbeeld', website: 'https://www.bakkerij-voorbeeld.nl' }
 const reply = (body: unknown) => Promise.resolve(new Response(JSON.stringify(body), { status: 200 }))
 
 /** fetch stub: the details lookup answers `details`, the confirm POST answers `verify`. */
@@ -64,7 +64,7 @@ describe('ContestConfirm (static-export confirm page, Security F1 / L-2 / M-4)',
     expect(html).not.toContain('Bakkerij')
   })
 
-  it('M-4: looks the claim up with the token, shows company, website and name BEFORE the button works', async () => {
+  it('M-4: looks the claim up with the token, shows KvK number and website BEFORE the button works', async () => {
     window.location.hash = '#token=abc123'
     const fetchMock = api()
     vi.stubGlobal('fetch', fetchMock)
@@ -73,8 +73,7 @@ describe('ContestConfirm (static-export confirm page, Security F1 / L-2 / M-4)',
     const details = await screen.findByTestId('contest-confirm-details')
     expect(details.textContent).toContain('Bakkerij Voorbeeld')
     expect(details.textContent).toContain('https://www.bakkerij-voorbeeld.nl')
-    expect(details.textContent).toContain('Echte Eigenaar')
-    expect(details.textContent).toContain('Contactpersoon')
+    expect(details.textContent).not.toContain('Contactpersoon')
     // Only the lookup ran; nothing was confirmed yet.
     expect(calls(fetchMock).map(([url]) => url)).toEqual(['/api/actie-inzending/details'])
     const [, init] = calls(fetchMock)[0]
@@ -109,7 +108,7 @@ describe('ContestConfirm (static-export confirm page, Security F1 / L-2 / M-4)',
     window.location.hash = '#token=abc123'
     vi.stubGlobal(
       'fetch',
-      api({ ok: true, result: 'ok', entry: { ...DETAILS, company: '<img src=x onerror=alert(1)>' } }),
+      api({ ok: true, result: 'ok', entry: { ...DETAILS, kvk: '<img src=x onerror=alert(1)>' } }),
     )
     const ContestConfirm = await load('')
     const container = hydrate(<ContestConfirm copy={copy} />)
@@ -194,7 +193,7 @@ describe('ContestConfirm (static-export confirm page, Security F1 / L-2 / M-4)',
   })
 
   describe('round 6 (Bugbot): state is per token, also on hashchange', () => {
-    const DETAILS_B = { company: 'Tweede BV', website: 'https://tweede.nl', name: 'Tweede Persoon' }
+    const DETAILS_B = { kvk: 'Tweede BV', website: 'https://tweede.nl' }
     /** details/verify answered per token, so the two links can be told apart. */
     function perToken(outcomes: Record<string, { details: unknown; verify: unknown }>) {
       return vi.fn((url: string, init: RequestInit) => {

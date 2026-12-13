@@ -13,21 +13,16 @@ export const contestEntryNeverUpdate: FieldAccess = () => false
  * Identity fields: replaceable while the row is pending, frozen once verified
  * so a late replace or an admin edit cannot rewrite who confirmed (Security L-1).
  */
-export const VERIFIED_LOCKED_PII_FIELDS = [
-  'bedrijfsnaam',
-  'kvkNummer',
-  'website',
-  'contactNaam',
-  'email',
-  'motivatie',
-] as const
+export const VERIFIED_LOCKED_PII_FIELDS = ['kvkNummer', 'website', 'email'] as const
 
 export const LOCKED_ENTRY_FIELDS = [
   'actie',
-  'bevoegdAt',
-  'voorwaardenAt',
-  'privacyAt',
+  'termsAccepted',
+  'termsAcceptedAt',
   'termsVersion',
+  'publicityAcknowledged',
+  'publicityAcknowledgedAt',
+  'publicityTextVersion',
   'emailDomainMismatch',
   'mailCapped',
   'locale',
@@ -61,7 +56,13 @@ export const LOCKED_ENTRY_FIELDS = [
  * on every run; non-winning verified rows go 3 months after the announcement
  * (dry-run unless --apply). The jury ticks `winner` so that row is kept.
  *
- * Schema: migration 20261202_150447_contest_woerden.
+ * Field set since 13 Dec 2026 (form spec, Yaron 13 Dec 00:08/00:34, Lawyer GO):
+ * KvK number, website and e-mail only, plus the two boxes with their server
+ * timestamps and text versions. No business name, contact name or motivation
+ * (dropped by 20261213_010000_contest_form_v1213; the business name of a winner
+ * is looked up by hand later, spec §5).
+ *
+ * Schema: migrations 20261202_150447_contest_woerden, 20261213_010000_contest_form_v1213.
  */
 export const ActieInzendingen: CollectionConfig = {
   slug: 'actie-inzendingen',
@@ -70,9 +71,8 @@ export const ActieInzendingen: CollectionConfig = {
     plural: { en: 'Contest entries', nl: 'Actie-inzendingen' },
   },
   admin: {
-    useAsTitle: 'bedrijfsnaam',
+    useAsTitle: 'kvkNummer',
     defaultColumns: [
-      'bedrijfsnaam',
       'kvkNummer',
       'website',
       'emailDomainMismatch',
@@ -195,12 +195,6 @@ export const ActieInzendingen: CollectionConfig = {
       admin: { readOnly: true },
     },
     {
-      name: 'bedrijfsnaam',
-      label: { en: 'Business name', nl: 'Bedrijfsnaam' },
-      type: 'text',
-      required: true,
-    },
-    {
       name: 'kvkNummer',
       label: { en: 'KvK number', nl: 'KvK-nummer' },
       type: 'text',
@@ -208,19 +202,7 @@ export const ActieInzendingen: CollectionConfig = {
       index: true,
     },
     { name: 'website', label: { en: 'Website', nl: 'Website' }, type: 'text', required: true },
-    {
-      name: 'contactNaam',
-      label: { en: 'Contact name', nl: 'Naam contactpersoon' },
-      type: 'text',
-      required: true,
-    },
     { name: 'email', label: { en: 'E-mail', nl: 'E-mail' }, type: 'email', required: true },
-    {
-      name: 'motivatie',
-      label: { en: 'Motivation', nl: 'Motivatie' },
-      type: 'textarea',
-      maxLength: 500,
-    },
     {
       name: 'locale',
       label: { en: 'Form language', nl: 'Taal formulier' },
@@ -237,29 +219,17 @@ export const ActieInzendingen: CollectionConfig = {
       label: { en: 'Declarations (server time)', nl: 'Verklaringen (servertijd)' },
       fields: [
         {
-          name: 'bevoegdAt',
-          label: {
-            en: 'Authorised to enter: ticked at',
-            nl: 'Bevoegd om mee te doen: aangevinkt op',
-          },
-          type: 'date',
-          required: true,
+          name: 'termsAccepted',
+          label: { en: 'Box 1: owner and agrees to the actievoorwaarden', nl: 'Vakje 1: eigenaar en akkoord met de actievoorwaarden' },
+          type: 'checkbox',
+          defaultValue: false,
           access: { update: contestEntryNeverUpdate },
-          admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } },
+          admin: { readOnly: true },
         },
         {
-          name: 'voorwaardenAt',
-          label: { en: 'Agreed to the actievoorwaarden at', nl: 'Akkoord actievoorwaarden op' },
+          name: 'termsAcceptedAt',
+          label: { en: 'Box 1 ticked at', nl: 'Vakje 1 aangevinkt op' },
           type: 'date',
-          required: true,
-          access: { update: contestEntryNeverUpdate },
-          admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } },
-        },
-        {
-          name: 'privacyAt',
-          label: { en: 'Read the privacy notice at', nl: 'Privacyverklaring gelezen op' },
-          type: 'date',
-          required: true,
           access: { update: contestEntryNeverUpdate },
           admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } },
         },
@@ -270,6 +240,34 @@ export const ActieInzendingen: CollectionConfig = {
           required: true,
           access: { update: contestEntryNeverUpdate },
           admin: { readOnly: true },
+        },
+        {
+          name: 'publicityAcknowledged',
+          label: { en: 'Box 2: understands the winners are announced publicly', nl: 'Vakje 2: begrijpt dat de winnaars openbaar worden bekendgemaakt' },
+          type: 'checkbox',
+          defaultValue: false,
+          access: { update: contestEntryNeverUpdate },
+          admin: { readOnly: true },
+        },
+        {
+          name: 'publicityAcknowledgedAt',
+          label: { en: 'Box 2 ticked at', nl: 'Vakje 2 aangevinkt op' },
+          type: 'date',
+          access: { update: contestEntryNeverUpdate },
+          admin: { readOnly: true, date: { pickerAppearance: 'dayAndTime' } },
+        },
+        {
+          name: 'publicityTextVersion',
+          label: { en: 'Box 2 text version', nl: 'Versie tekst vakje 2' },
+          type: 'text',
+          access: { update: contestEntryNeverUpdate },
+          admin: {
+            readOnly: true,
+            description: {
+              en: 'An acknowledgement and a condition of entry, not consent (Lawyer F1). A winner who objects to the announcement does so by e-mail to contact@rinsly.com; there is no withdrawal field.',
+              nl: 'Een kennisname en een voorwaarde voor deelname, geen toestemming (Lawyer F1). Een winnaar die bezwaar maakt tegen de bekendmaking doet dat per e-mail aan contact@rinsly.com; er is geen intrekveld.',
+            },
+          },
         },
       ],
     },
@@ -307,8 +305,8 @@ export const ActieInzendingen: CollectionConfig = {
       admin: {
         readOnly: true,
         description: {
-          en: 'Set by the server when the claim was stored but no confirmation mail went out: a send cap was reached (per IP + address, or per address) or the mail provider failed, or the same address submitted again over a cap after a mail had gone out (then the new data replaced the old and the earlier link was switched off). A flagged claim has no usable link. The entrant saw the normal success view with the “no mail? contact contact@rinsly.com” line. The claim is not lost, and it is not purged after 7 days: it is kept until the contest closes, after which the normal purge rules apply. A mailCapped claim may be confirmed by hand only when a mail to contact@rinsly.com arrives from the exact entered address (check the website and contact name with them too). The other allowed path is the entrant using a re-sent link, which is not a manual confirmation. Never confirm by hand otherwise. Alternatively, ask the entrant to resubmit after 24 hours, when the send caps have reset.',
-          nl: 'Door de server gezet als de claim is opgeslagen maar er geen bevestigingsmail is verstuurd: een verzendlimiet is bereikt (per IP + adres, of per adres) of de mailprovider faalde, of hetzelfde adres opnieuw indiende over een limiet nadat er al een mail was verstuurd (dan zijn de nieuwe gegevens opgeslagen en is de eerdere link uitgezet). Een gemarkeerde claim heeft geen bruikbare link. De deelnemer zag de gewone succesweergave met de regel “geen mail? mail contact@rinsly.com”. De claim gaat niet verloren en wordt niet na 7 dagen verwijderd: hij blijft bewaard tot de actie sluit, daarna gelden de gewone verwijderregels. Een inzending waarvan de mail door een verzendlimiet is tegengehouden mag alleen handmatig worden bevestigd als er een mail aan contact@rinsly.com binnenkomt vanaf precies het ingevulde adres (controleer ook website en contactpersoon). De andere toegestane weg is dat de deelnemer zelf een opnieuw verzonden link gebruikt; dat is geen handmatige bevestiging. Bevestig verder nooit met de hand. U kunt de deelnemer ook vragen na 24 uur opnieuw te verzenden, wanneer de verzendlimieten zijn hersteld.',
+          en: 'Set by the server when the claim was stored but no confirmation mail went out: a send cap was reached (per IP + address, or per address) or the mail provider failed, or the same address submitted again over a cap after a mail had gone out (then the new data replaced the old and the earlier link was switched off). A flagged claim has no usable link. The entrant saw the normal success view with the “no mail? contact contact@rinsly.com” line. The claim is not lost, and it is not purged after 7 days: it is kept until the contest closes, after which the normal purge rules apply. A mailCapped claim may be confirmed by hand only when a mail to contact@rinsly.com arrives from the exact entered address (check the website and KvK number with them too). The other allowed path is the entrant using a re-sent link, which is not a manual confirmation. Never confirm by hand otherwise. Alternatively, ask the entrant to resubmit after 24 hours, when the send caps have reset.',
+          nl: 'Door de server gezet als de claim is opgeslagen maar er geen bevestigingsmail is verstuurd: een verzendlimiet is bereikt (per IP + adres, of per adres) of de mailprovider faalde, of hetzelfde adres opnieuw indiende over een limiet nadat er al een mail was verstuurd (dan zijn de nieuwe gegevens opgeslagen en is de eerdere link uitgezet). Een gemarkeerde claim heeft geen bruikbare link. De deelnemer zag de gewone succesweergave met de regel “geen mail? mail contact@rinsly.com”. De claim gaat niet verloren en wordt niet na 7 dagen verwijderd: hij blijft bewaard tot de actie sluit, daarna gelden de gewone verwijderregels. Een inzending waarvan de mail door een verzendlimiet is tegengehouden mag alleen handmatig worden bevestigd als er een mail aan contact@rinsly.com binnenkomt vanaf precies het ingevulde adres (controleer ook website en KvK-nummer). De andere toegestane weg is dat de deelnemer zelf een opnieuw verzonden link gebruikt; dat is geen handmatige bevestiging. Bevestig verder nooit met de hand. U kunt de deelnemer ook vragen na 24 uur opnieuw te verzenden, wanneer de verzendlimieten zijn hersteld.',
         },
       },
     },
@@ -322,8 +320,8 @@ export const ActieInzendingen: CollectionConfig = {
       admin: {
         readOnly: true,
         description: {
-          en: 'Set by the server when the same e-mail address submitted this KvK again while the claim was still unconfirmed: the data (website, contact name, …) may have been replaced by whoever submitted last. Check the website and contact name against the KvK register.',
-          nl: 'Door de server gezet als hetzelfde e-mailadres dit KvK-nummer opnieuw indiende terwijl de claim nog niet bevestigd was: de gegevens (website, contactpersoon, …) kunnen zijn vervangen door wie het laatst indiende. Controleer website en contactpersoon in het KvK-register.',
+          en: 'Set by the server when the same e-mail address submitted this KvK again while the claim was still unconfirmed: the website may have been replaced by whoever submitted last. Check the website against the KvK register.',
+          nl: 'Door de server gezet als hetzelfde e-mailadres dit KvK-nummer opnieuw indiende terwijl de claim nog niet bevestigd was: de website kan zijn vervangen door wie het laatst indiende. Controleer de website in het KvK-register.',
         },
       },
     },
@@ -340,8 +338,8 @@ export const ActieInzendingen: CollectionConfig = {
           access: { create: () => false, update: adminFieldOnly },
           admin: {
             description: {
-              en: 'Admins only. Manually confirm a send-limit-held (mailCapped) claim only when a mail to contact@rinsly.com has arrived from the exact entered address. Tick this and save after that check. First also check the website and the contact name with the entrant: the data may have been replaced by someone else after a mail went out (see “Refreshed before confirmation”), and confirming by hand makes that data count. The other allowed path is the entrant using a re-sent link, which is not a manual confirmation. Never confirm by hand otherwise. This control only operates on claims with “No confirmation mail sent” or whose link has expired; it sets “Verified at”, records who did it, and sends the same contact@ notices as a link confirm (including the notice for a second claim on the same KvK). It does not tick itself again.',
-              nl: 'Alleen beheerders. Bevestig een inzending die door een verzendlimiet is tegengehouden (mailCapped) alleen handmatig wanneer er een mail aan contact@rinsly.com is binnengekomen vanaf precies het ingevulde adres. Vink dit daarna aan en sla op. Controleer eerst ook website en contactpersoon met de deelnemer: de gegevens kunnen door een ander zijn vervangen nadat er een mail was verstuurd (zie “Vernieuwd vóór bevestiging”), en handmatig bevestigen laat die gegevens meetellen. De andere toegestane weg is dat de deelnemer zelf een opnieuw verzonden link gebruikt; dat is geen handmatige bevestiging. Bevestig verder nooit met de hand. Dit veld werkt alleen bij claims met “Geen bevestigingsmail verstuurd” of waarvan de link is verlopen; het zet “Bevestigd op”, legt vast wie het deed en stuurt dezelfde meldingen aan contact@ als een bevestiging via de link (ook de melding bij een tweede claim op hetzelfde KvK). Het vinkje wordt niet bewaard.',
+              en: 'Admins only. Manually confirm a send-limit-held (mailCapped) claim only when a mail to contact@rinsly.com has arrived from the exact entered address. Tick this and save after that check. First also check the website and the KvK number with the entrant: the data may have been replaced by someone else after a mail went out (see “Refreshed before confirmation”), and confirming by hand makes that data count. The other allowed path is the entrant using a re-sent link, which is not a manual confirmation. Never confirm by hand otherwise. This control only operates on claims with “No confirmation mail sent” or whose link has expired; it sets “Verified at”, records who did it, and sends the same contact@ notices as a link confirm (including the notice for a second claim on the same KvK). It does not tick itself again.',
+              nl: 'Alleen beheerders. Bevestig een inzending die door een verzendlimiet is tegengehouden (mailCapped) alleen handmatig wanneer er een mail aan contact@rinsly.com is binnengekomen vanaf precies het ingevulde adres. Vink dit daarna aan en sla op. Controleer eerst ook website en KvK-nummer met de deelnemer: de gegevens kunnen door een ander zijn vervangen nadat er een mail was verstuurd (zie “Vernieuwd vóór bevestiging”), en handmatig bevestigen laat die gegevens meetellen. De andere toegestane weg is dat de deelnemer zelf een opnieuw verzonden link gebruikt; dat is geen handmatige bevestiging. Bevestig verder nooit met de hand. Dit veld werkt alleen bij claims met “Geen bevestigingsmail verstuurd” of waarvan de link is verlopen; het zet “Bevestigd op”, legt vast wie het deed en stuurt dezelfde meldingen aan contact@ als een bevestiging via de link (ook de melding bij een tweede claim op hetzelfde KvK). Het vinkje wordt niet bewaard.',
             },
           },
         },

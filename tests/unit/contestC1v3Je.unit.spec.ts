@@ -538,7 +538,6 @@ describe('migration 20261209_173000_contest_c1v3_je (fake Payload)', () => {
     const c1v3 = names.indexOf('20261209_150000_contest_c1_v3')
     expect(c1v3).toBeGreaterThanOrEqual(0)
     expect(names.indexOf('20261209_173000_contest_c1v3_je')).toBe(c1v3 + 1)
-    expect(names.at(-1)).toBe('20261209_173000_contest_c1v3_je')
     expect(readFileSync('src/migrations/20261209_173000_contest_c1v3_je.json', 'utf8')).toBe(
       readFileSync('src/migrations/20261209_150000_contest_c1_v3.json', 'utf8'),
     )

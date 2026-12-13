@@ -26,6 +26,17 @@ describe('local dev TOTP', () => {
     ])
   })
 
+  it('turns the admin TOTP UI on for importMap generation outside production', () => {
+    expect(totpOptionForEnv('development', 'admin')).toEqual({ require: 'admin' })
+    expect(totpOptionForEnv(undefined, 'admin')).toEqual({ require: 'admin' })
+  })
+
+  it('never turns TOTP off through the importMap flag', () => {
+    expect(totpOptionForEnv('development', 'off')).toBe(false)
+    expect(totpOptionForEnv('development', '')).toBe(false)
+    expect(totpOptionForEnv('production', 'off')).toEqual({ require: 'admin' })
+  })
+
   it('drops the login check and the enrolment push in development', () => {
     expect(totpOptionForEnv('development')).toBe(false)
     const config = configWithTotpHook()

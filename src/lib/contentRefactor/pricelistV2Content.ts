@@ -39,7 +39,7 @@ import {
 const plansId = (l: Locale) => `v5-20261127-${l}-prijzen-plans`
 const planId = (l: Locale, n: number) => `v5-20261127-${l}-prijzen-plan-${n}`
 const featureId = (l: Locale, n: number, f: number) => `${planId(l, n)}-f${f}`
-const FAQ_BLOCK: Record<Locale, string> = {
+export const FAQ_BLOCK: Record<Locale, string> = {
   nl: '6b087164bb5dd40a0f68b089',
   en: '6b087167bb5dd40a0f68b0b4',
 }
@@ -47,7 +47,7 @@ const FAQ_SUPPORT: Record<Locale, string> = {
   nl: '6b087164bb5dd40a0f68b088',
   en: '6b087167bb5dd40a0f68b0b3',
 }
-const FAQ_CHANGES: Record<Locale, string> = {
+export const FAQ_CHANGES: Record<Locale, string> = {
   nl: '6b087164bb5dd40a0f68b086',
   en: '6b087167bb5dd40a0f68b0b1',
 }
@@ -476,4 +476,23 @@ export function runPricelistV2Content(args: {
   direction: Direction
 }) {
   return runGuardedPageEdits({ ...args, tag: 'pricelist-v2-content', plans: PRICELIST_V2_PLANS })
+}
+
+/**
+ * Re-creates the pricelist v2 drafts that the 9 Dec migration wrote and that were
+ * discarded afterwards (12 Dec 2026: "revert to published" on /prijzen in the accp CMS).
+ * Same plans, same guards, but meant to run on top of whatever is published by now:
+ * every edit is convergent (a row that is gone, or a field that already holds the new
+ * text, is left alone; a value that is neither the old nor the new text is a conflict and
+ * skips that page, locale and all, with a warning). So a page whose draft still exists and
+ * matches reads as "unchanged", a page without a draft gets a new draft, and a page edited
+ * by hand is skipped. Drafts only, never publishes.
+ */
+export function runPricelistV2Redraft(args: { payload: Payload; req?: PayloadRequest }) {
+  return runGuardedPageEdits({
+    ...args,
+    direction: 'up',
+    tag: 'pricelist-v2-redraft',
+    plans: PRICELIST_V2_PLANS,
+  })
 }

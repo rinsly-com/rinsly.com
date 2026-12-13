@@ -30,22 +30,24 @@ export type ContestFormFixture = {
   eyebrow?: string
   title: string
   intro?: string
-  labels: Record<
-    'bedrijfsnaam' | 'kvkNummer' | 'website' | 'contactNaam' | 'email' | 'motivatie',
-    string
-  > & {
-    motivatieHint?: string
-  }
-  boxes: {
-    bevoegd: string
-    voorwaarden: string
-    voorwaardenLinkLabel: string
-    privacy: string
-    privacyLinkLabel: string
-  }
-  privacyNotice: string
+  labels: Record<'email' | 'kvkNummer' | 'website', string> &
+    Partial<Record<'emailPlaceholder' | 'kvkNummerPlaceholder' | 'kvkNummerHelper' | 'websitePlaceholder', string>>
+  boxes: { terms: string; termsLinkLabel: string; publicity: string; publicityLinkLabel: string }
+  privacyLine: string
+  privacyLineLinkLabel: string
   declineNote?: string
   submitLabel: string
+  errors: Record<
+    | 'emailRequired'
+    | 'emailInvalid'
+    | 'kvkRequired'
+    | 'kvkFormat'
+    | 'websiteRequired'
+    | 'websiteInvalid'
+    | 'termsRequired'
+    | 'publicityRequired',
+    string
+  >
   messages: Record<
     'missing' | 'successTitle' | 'successText' | 'error' | 'notYetOpen' | 'closed' | 'rateLimited',
     string
@@ -56,7 +58,14 @@ export type ContestFormFixture = {
     verifyConfirm?: { title: string; text: string; confirmLabel: string }
   }
   verifyEmail?: { subject: string; body: string; outro?: string }
-  share?: { title?: string; text?: string; copyLabel?: string; copiedLabel?: string }
+  share?: {
+    title?: string
+    text?: string
+    buttonLabel?: string
+    shareText?: string
+    copyLabel?: string
+    copiedLabel?: string
+  }
   organiser: string
 }
 
@@ -115,24 +124,30 @@ const placeholderLocale = (locale: Locale): NonNullable<ContestFixture['landing'
     title: `${P} formuliertitel`,
     intro: `${P} formulierintro`,
     labels: {
-      bedrijfsnaam: `${P} bedrijfsnaam`,
-      kvkNummer: `${P} KvK-nummer`,
-      website: `${P} website`,
-      contactNaam: `${P} contactpersoon`,
       email: `${P} e-mail`,
-      motivatie: `${P} motivatie (optioneel)`,
-      motivatieHint: `${P} hint`,
+      kvkNummer: `${P} KvK-nummer`,
+      website: `${P} deelnemende website`,
     },
     boxes: {
-      bevoegd: `${P} vakje 1`,
-      voorwaarden: `${P} vakje 2 {link}`,
-      voorwaardenLinkLabel: `${P} actievoorwaarden`,
-      privacy: `${P} vakje 3 {link}`,
-      privacyLinkLabel: `${P} privacyverklaring`,
+      terms: `${P} vakje 1 eigenaar + {link}`,
+      termsLinkLabel: `${P} actievoorwaarden`,
+      publicity: `${P} vakje 2 winnaars openbaar (zie de {link})`,
+      publicityLinkLabel: `${P} actievoorwaarden`,
     },
-    privacyNotice: `${P} korte privacymelding`,
+    privacyLine: `${P} privacyregel {link}`,
+    privacyLineLinkLabel: `${P} privacyverklaring`,
     declineNote: `${P} inzending kan worden geweigerd`,
-    submitLabel: `${P} verzenden`,
+    submitLabel: `${P} doe mee`,
+    errors: {
+      emailRequired: `${P} e-mail leeg`,
+      emailInvalid: `${P} e-mail ongeldig`,
+      kvkRequired: `${P} KvK leeg`,
+      kvkFormat: `${P} KvK 8 cijfers`,
+      websiteRequired: `${P} website leeg`,
+      websiteInvalid: `${P} website ongeldig`,
+      termsRequired: `${P} vakje 1`,
+      publicityRequired: `${P} vakje 2`,
+    },
     messages: {
       missing: `${P} vul alle velden in`,
       successTitle: `${P} ontvangen`,
@@ -167,8 +182,10 @@ const placeholderLocale = (locale: Locale): NonNullable<ContestFixture['landing'
       outro: `${P} niet jij? negeer deze mail`,
     },
     share: {
-      title: `${P} bedrijf aanraden`,
-      text: `${P} stuur zelf de link`,
+      title: `${P} tip een bedrijf`,
+      text: `${P} deel de link`,
+      buttonLabel: `${P} tip een bedrijf`,
+      shareText: `${P} deeltekst`,
       copyLabel: `${P} kopieer link`,
       copiedLabel: `${P} gekopieerd`,
     },
@@ -375,17 +392,13 @@ for (const locale of ['nl', 'en'] as const) {
       title: form.title,
       intro: form.intro,
       labels: form.labels,
-      boxes: {
-        bevoegd: form.boxes.bevoegd,
-        voorwaarden: form.boxes.voorwaarden,
-        voorwaardenLinkLabel: form.boxes.voorwaardenLinkLabel,
-        privacy: form.boxes.privacy,
-        privacyLinkLabel: form.boxes.privacyLinkLabel,
-      },
-      privacyNotice: form.privacyNotice,
+      boxes: form.boxes,
+      privacyLine: form.privacyLine,
+      privacyLineLinkLabel: form.privacyLineLinkLabel,
       declineNote: form.declineNote,
       submitLabel: form.submitLabel,
       messages: form.messages,
+      errors: form.errors,
       verifyEmail: form.verifyEmail,
       share: form.share,
       organiser: form.organiser,

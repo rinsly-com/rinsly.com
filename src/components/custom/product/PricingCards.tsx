@@ -17,6 +17,10 @@ type Props = Omit<PricingCardsBlock, 'blockType'> & { locale: Locale }
  */
 export function PricingCards({ eyebrow, title, plans, sharedLine, limitsNote, locale }: Props) {
   const rows = plans ?? []
+  // Plan titles sit one level under the nearest heading above them: h3 under the
+  // block's own section title (h2), otherwise h2 directly under the page h1, so
+  // no heading level is skipped (axe heading-order).
+  const PlanHeading = title ? 'h3' : 'h2'
   const featured = rows.findIndex((plan) => plan.featured)
   const [selected, setSelected] = useState(featured >= 0 ? featured : 0)
   if (!rows.length) return null
@@ -45,13 +49,15 @@ export function PricingCards({ eyebrow, title, plans, sharedLine, limitsNote, lo
               <button
                 type="button"
                 aria-pressed={on}
-                onClick={() => setSelected(i)}
+                onClick={() => {
+                  setSelected(i)
+                }}
                 className="text-left motion-reduce:transition-none"
               >
                 {plan.tag && (
                   <p className="mb-2 text-[11px] font-bold tracking-[0.08em] text-accent uppercase">{plan.tag}</p>
                 )}
-                <h3 className="text-[17px] font-bold tracking-[-0.01em] text-ink">{plan.title}</h3>
+                <PlanHeading className="text-[17px] font-bold tracking-[-0.01em] text-ink">{plan.title}</PlanHeading>
                 {plan.tagline && <p className="mt-0.5 text-[13px] leading-snug text-muted">{plan.tagline}</p>}
                 {/* Op maat has no price (pricelist v2): no empty price slot, no stray period. */}
                 {plan.price ? (

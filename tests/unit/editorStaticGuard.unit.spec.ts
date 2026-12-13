@@ -18,13 +18,32 @@ describe('assertNoEditorStaticOutput: the static export must not ship the editor
     return { dir, cleanup: () => { rmSync(dir, { recursive: true, force: true }); } }
   }
 
-  it('passes on a clean out/ and when _next does not exist', () => {
+  it('passes on a clean out/', () => {
     const { dir, cleanup } = makeOut()
     try {
       writeFileSync(join(dir, '_next/static/chunks/app.js'), 'console.log("hello")')
       expect(editorMarkersInNext(dir)).toEqual([])
       expect(() => { assertNoEditorStaticOutput(dir); }).not.toThrow()
-      expect(() => { assertNoEditorStaticOutput(join(dir, 'missing')); }).not.toThrow()
+    } finally {
+      cleanup()
+    }
+  })
+
+  it('fails when out/_next is missing', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'out-editor-guard-'))
+    try {
+      writeFileSync(join(dir, 'index.html'), '<html></html>')
+      expect(() => { assertNoEditorStaticOutput(dir); }).toThrow(/no out\/_next directory/)
+    } finally {
+      rmSync(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('fails when out/_next exists but contains no .js files', () => {
+    const { dir, cleanup } = makeOut()
+    try {
+      writeFileSync(join(dir, '_next/static/chunks/app.css'), 'body{}')
+      expect(() => { assertNoEditorStaticOutput(dir); }).toThrow(/no \.js files under out\/_next/)
     } finally {
       cleanup()
     }
@@ -46,6 +65,7 @@ describe('assertNoEditorStaticOutput: the static export must not ship the editor
     const { dir, cleanup } = makeOut()
     try {
       writeFileSync(join(dir, 'notes.txt'), '/api/editor/ is fine outside _next')
+      writeFileSync(join(dir, '_next/static/chunks/app.js'), 'console.log("ok")')
       expect(() => { assertNoEditorStaticOutput(dir); }).not.toThrow()
       writeFileSync(join(dir, '_next/static/chunks/editor.js'), 'fetch("/api/editor/session")')
       expect(editorMarkersInNext(dir)).toEqual(['_next/static/chunks/editor.js: /api/editor/'])

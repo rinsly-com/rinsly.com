@@ -1,5 +1,6 @@
 import type { Block } from 'payload'
 
+import { contestBarBlock } from '@/blocks/ContestBar'
 import { contestEntryBlock } from '@/blocks/ContestEntry'
 import { diagramBlock } from '@/blocks/Diagram'
 import { productBlocks } from '@/blocks/product'
@@ -19,6 +20,7 @@ export const editorExtraBlocks: Block[] = [
   diagramBlock,
   ...productBlocks,
   contestEntryBlock,
+  contestBarBlock,
 ]
 
 /**

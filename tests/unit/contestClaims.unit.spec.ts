@@ -37,15 +37,11 @@ vi.mock('../../src/lib/bindings', () => ({
 
 const NOW = new Date('2027-02-01T10:00:00.000Z')
 const body = {
-  bedrijfsnaam: 'Bakkerij Voorbeeld',
   kvkNummer: '12345678',
   website: 'https://www.bakkerij-voorbeeld.nl',
-  contactNaam: 'Echte Eigenaar',
   email: 'eigenaar@bakkerij-voorbeeld.nl',
-  motivatie: '',
-  bevoegd: true,
-  voorwaarden: true,
-  privacy: true,
+  terms: true,
+  publicityAcknowledged: true,
   locale: 'nl',
 }
 const OK = { status: 200, text: '{"ok":true}' }
@@ -87,7 +83,6 @@ describe('M3: every claim for a KvK is its own row', () => {
     const first = { ...fake.entries()[0] }
     const second = await submit(fake, {
       ...body,
-      contactNaam: 'Andere Persoon',
       email: 'andere@gmail.com',
     })
     expect(second).toEqual(OK)
@@ -120,9 +115,9 @@ describe('M3: every claim for a KvK is its own row', () => {
     await submit(fake, body)
     const oldToken = tokenFromMail(fake.mails[0]!)
     const id = fake.entries()[0]!['id']
-    await submit(fake, { ...body, contactNaam: 'Naam Gecorrigeerd' })
+    await submit(fake, { ...body, website: 'https://www.bakkerij-voorbeeld.nl/naam-gecorrigeerd' })
     expect(fake.entries()).toHaveLength(1)
-    expect(fake.entries()[0]).toMatchObject({ id, contactNaam: 'Naam Gecorrigeerd' })
+    expect(fake.entries()[0]).toMatchObject({ id, website: 'https://www.bakkerij-voorbeeld.nl/naam-gecorrigeerd' })
     expect(fake.mails).toHaveLength(2)
     expect((await verify(fake, oldToken)).json.result).toBe('invalid')
     expect((await verify(fake, tokenFromMail(fake.mails[1]!))).json.result).toBe('ok')
@@ -135,7 +130,7 @@ describe('M3: every claim for a KvK is its own row', () => {
     const mails = fake.mails.length
     fake.payload.update.mockClear()
     fake.payload.create.mockClear()
-    expect(await submit(fake, { ...body, contactNaam: 'Nieuwe Naam' })).toEqual(OK)
+    expect(await submit(fake, { ...body, website: 'https://www.bakkerij-voorbeeld.nl/nieuwe-naam' })).toEqual(OK)
     expect(fake.mails).toHaveLength(mails)
     expect(fake.payload.update).not.toHaveBeenCalledWith(
       expect.objectContaining({ collection: 'actie-inzendingen' }),
@@ -143,7 +138,7 @@ describe('M3: every claim for a KvK is its own row', () => {
     expect(fake.payload.create).not.toHaveBeenCalledWith(
       expect.objectContaining({ collection: 'actie-inzendingen' }),
     )
-    expect(fake.entries()[0]).toMatchObject({ contactNaam: 'Echte Eigenaar' })
+    expect(String(fake.entries()[0]!['website'])).not.toContain('nieuwe-naam')
   })
 
   it('the entrant gets the identical 200 {ok:true} in every case', async () => {
@@ -275,7 +270,7 @@ describe('M3: internal notice when a SECOND claim for the same KvK is verified',
   it('verifying a second claim while another one is verified sends a conflict notice to contact@rinsly.com', async () => {
     const fake = createFakePayload()
     await submit(fake, body)
-    await submit(fake, { ...body, contactNaam: 'Squatter Geheim', email: 'squat@gmail.com' })
+    await submit(fake, { ...body, website: 'https://www.bakkerij-voorbeeld.nl/squatter-geheim', email: 'squat@gmail.com' })
     await verify(fake, tokenFromMail(fake.mails[0]!))
     await verify(fake, tokenFromMail(fake.mails[1]!))
     const all = notices(fake)
@@ -399,12 +394,11 @@ describe('M-A / M-1 / M-2: caps are reserve-first, keyed on the sender, and neve
     const ip = '203.0.113.9'
     for (let i = 0; i < CONTEST_MAIL_CAP_PER_IP_RECIPIENT; i++) await submit(fake, body, ip)
     const lastToken = tokenFromMail(fake.mails.at(-1)!)
-    expect(await submit(fake, { ...body, contactNaam: 'Nieuwe Naam' }, ip)).toEqual(OK)
+    expect(await submit(fake, { ...body, website: 'https://www.bakkerij-voorbeeld.nl/nieuwe-naam' }, ip)).toEqual(OK)
     expect(fake.mails).toHaveLength(CONTEST_MAIL_CAP_PER_IP_RECIPIENT)
     expect(fake.entries()).toHaveLength(1)
     expect(fake.entries()[0]).toMatchObject({
       mailCapped: true,
-      contactNaam: 'Nieuwe Naam',
       replacedBeforeConfirm: true,
       verifyTokenHash: null,
     })
@@ -535,12 +529,12 @@ describe('Code Review: verify is a conditional update (race)', () => {
     const original = fake.payload.find.getMockImplementation()!
     fake.payload.find.mockImplementationOnce(async (arg) => {
       const found = await original(arg)
-      await submit(fake, { ...body, contactNaam: 'Vervangen' }) // same address refreshes its row now
+      await submit(fake, { ...body, website: 'https://www.bakkerij-voorbeeld.nl/vervangen' }) // same address refreshes its row now
       return found
     })
     expect((await verify(fake, oldToken)).json).toEqual({ ok: true, result: 'invalid' })
     expect(fake.entries()[0]!['verifiedAt']).toBeNull()
-    expect(fake.entries()[0]!['contactNaam']).toBe('Vervangen')
+    expect(fake.entries()[0]!['website']).toBe('https://www.bakkerij-voorbeeld.nl/vervangen')
     // The fresh token still works.
     expect((await verify(fake, tokenFromMail(fake.mails.at(-1)!))).json.result).toBe('ok')
   })

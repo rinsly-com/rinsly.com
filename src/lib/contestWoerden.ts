@@ -1,10 +1,15 @@
-import { normalizeKvk } from './b2bConfirmation'
-
-export { normalizeKvk }
-import { CONTEST_MOTIVATION_MAX } from './contestForm'
+import {
+  CONTEST_ENTRY_FIELDS,
+  PAYLOAD_EMAIL_RE,
+  contestFieldErrors,
+  normalizeContestKvk,
+  normalizeEntryUrl,
+  type ContestEntryField,
+  type ContestFieldErrorKey,
+} from './contestForm'
 import { isContestWoerdenSlug } from './contestSlugs'
 import { parseFlag } from './siteFlags'
-import { SHORT_TEXT_MAX, FREE_TEXT_MAX, stripControlChars } from './submissionLimits'
+import { stripControlChars } from './submissionLimits'
 
 /**
  * 'Ouderwetste website van Woerden' prijsvraag (Marketeer plan
@@ -21,16 +26,22 @@ export * from './contestSlugs'
 export const CONTEST_WOERDEN_KEY = 'ouderwetste-website-woerden'
 
 /**
- * Version label of the actievoorwaarden + privacy notice the entrant agreed to.
- * PENDING: bump to the published terms version when Lawyer/Yaron sign off the
- * text. Stored per row, like offertes.consent_version.
+ * Version label of the actievoorwaarden the entrant agreed to with box 1, stored
+ * per row (spec §2), like offertes.consent_version. '2026-12-13' = the text
+ * Lawyer gave GO on 13 Dec 2026 (owners only, the winners' announcement as a
+ * condition of entry). Bump it whenever the published actievoorwaarden change.
  */
-export const CONTEST_WOERDEN_TERMS_VERSION = 'concept-pending'
+export const CONTEST_WOERDEN_TERMS_VERSION = '2026-12-13'
+
+/**
+ * Version label of the box 2 wording (Lawyer F1: an acknowledgement, not consent;
+ * scope: only the three winners, Yaron 13 Dec 00:34). Stored per row (spec §2).
+ * Bump it whenever boxes.publicity changes.
+ */
+export const CONTEST_WOERDEN_PUBLICITY_TEXT_VERSION = 'publicity-2026-12-13'
 
 /** D7 (Yaron 1 Dec 2026, 19:00): non-winning entries are deleted 3 months after the announcement. */
 export const CONTEST_WOERDEN_RETENTION_MONTHS = 3
-
-export { CONTEST_MOTIVATION_MAX }
 
 /**
  * Caps count rows of the submit log `actie-inzending-pogingen` (HMACs only),
@@ -80,142 +91,103 @@ export function contestRobotsOverride(
   return { robots: { index: false, follow: false } }
 }
 
-/**
- * Payload 3.90.2 `fields/validations.js` email rule, copied so we reject
- * unsavable addresses before the KvK dedupe (Security M1). Keep in sync
- * when Payload's rule changes.
- */
-export const PAYLOAD_EMAIL_RE =
-  /^(?!.*\.\.)[\w!#$%&'*+/=?^`{|}~-](?:[\w!#$%&'*+/=?^`{|}~.-]*[\w!#$%&'*+/=?^`{|}~-])?@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}$/i
+export { PAYLOAD_EMAIL_RE, normalizeEntryUrl }
 
-/** Bare domains and full http(s) URLs; returns the normalized href or null. */
-export function normalizeEntryUrl(value: string): string | null {
-  if (value === '' || value.length > FREE_TEXT_MAX || /\s/.test(value)) return null
-  const candidate = /^https?:\/\//i.test(value) ? value : `https://${value}`
-  try {
-    const url = new URL(candidate)
-    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null
-    if (!url.hostname.includes('.') || url.username || url.password) return null
-    return url.href
-  } catch {
-    return null
-  }
-}
-
-export type ContestEntryField =
-  | 'bedrijfsnaam'
-  | 'kvkNummer'
-  | 'website'
-  | 'contactNaam'
-  | 'email'
-  | 'motivatie'
-  | 'bevoegd'
-  | 'voorwaarden'
-  | 'privacy'
+export type { ContestEntryField, ContestFieldErrorKey }
 
 export type ValidContestEntry = {
-  bedrijfsnaam: string
   kvkNummer: string
+  /** Normalised href (https:// added when the entrant typed none). */
   website: string
-  contactNaam: string
+  /** Lower-cased, so one address is one claim key whatever its spelling. */
   email: string
-  motivatie: string
   locale: 'nl' | 'en'
-  /** Server clock, ISO-8601, one per required checkbox. Never client-supplied. */
-  bevoegdAt: string
-  voorwaardenAt: string
-  privacyAt: string
+  /** Box 1 (owner + actievoorwaarden). Always true on a valid entry. */
+  termsAccepted: true
+  /** Server clock, ISO-8601. Never client-supplied. */
+  termsAcceptedAt: string
   termsVersion: string
+  /** Box 2 (acknowledgement of the winners' announcement, Lawyer F1). Always true on a valid entry. */
+  publicityAcknowledged: true
+  /** Server clock, ISO-8601. Never client-supplied. */
+  publicityAcknowledgedAt: string
+  publicityTextVersion: string
 }
 
 export type ContestEntryResult =
-  { ok: true; entry: ValidContestEntry } | { ok: false; fields: ContestEntryField[] }
-
-const INVISIBLE_CHARS = /[\p{Cf}\u061C\u180E]/u
+  | { ok: true; entry: ValidContestEntry }
+  | {
+      ok: false
+      fields: ContestEntryField[]
+      errors: Partial<Record<ContestEntryField, ContestFieldErrorKey>>
+    }
 
 function str(value: unknown): string {
   return typeof value === 'string' ? stripControlChars(value).trim() : ''
 }
 
-/** Free text keeps line breaks (CR/LF → LF); every other control character goes. */
-function freeText(value: unknown): string {
-  if (typeof value !== 'string') return ''
-  return value.replace(/\r\n?/gu, '\n').split('\n').map(stripControlChars).join('\n').trim()
-}
-
-/** Only a literal JSON `true` counts as a ticked box (never "on", 1 or "true"). */
-const ticked = (value: unknown): boolean => value === true
-
 /**
- * Server-side validation of a self-entry (plan §4.1, §12.3 Option A; Marketeer
- * spec 2 Dec 2026; Yaron 2 Dec 14:41: no location requirement). Required:
- * bedrijfsnaam, Dutch KvK (exactly 8 digits after spaces/dots/hyphens are
- * stripped; there is no official checksum — Yaron 2 Dec 15:06, Q16), website,
- * contact name, e-mail, and the three unticked-by-default boxes. No vestigingsplaats.
- * Optional: motivatie, at most {@link CONTEST_MOTIVATION_MAX} characters.
- * No phone, no publicity box, no newsletter opt-in, and nothing about any
- * other (nominated) business.
+ * Server-side validation of a self-entry (form spec 13 Dec 2026 §1-§2; the same
+ * rules as the client, see `contestFieldErrors`). Required: e-mail, KvK
+ * (exactly 8 digits after spaces/dots/hyphens are stripped; no checksum, no
+ * KvK lookup: the KvK API stays off), the participating website, and the two
+ * boxes, which only a literal JSON `true` ticks. Owners only, no nominations:
+ * nothing about any other business is accepted. Unknown body keys (the
+ * pre-13-Dec bedrijfsnaam, contactNaam, motivatie, ...) are ignored and never
+ * stored. Timestamps come from the server clock.
  */
 export function validateContestEntry(raw: Record<string, unknown>, now: Date): ContestEntryResult {
-  const fields: ContestEntryField[] = []
-  const bedrijfsnaam = str(raw['bedrijfsnaam'])
-  const contactNaam = str(raw['contactNaam'])
-  // An address with an invisible format character in it (zero-width space,
-  // bidi mark, ...) is refused, not quietly cleaned: the cleaned address would
-  // be a different one from the one that was typed.
-  const email = typeof raw['email'] === 'string' && INVISIBLE_CHARS.test(raw['email']) ? '' : str(raw['email'])
-  const motivatie = freeText(raw['motivatie'])
-  const kvkNummer = normalizeKvk(raw['kvkNummer'])
-  const website = normalizeEntryUrl(str(raw['website']))
-
-  if (!bedrijfsnaam || bedrijfsnaam.length > SHORT_TEXT_MAX) fields.push('bedrijfsnaam')
-  if (!kvkNummer) fields.push('kvkNummer')
-  if (!website) fields.push('website')
-  if (!contactNaam || contactNaam.length > SHORT_TEXT_MAX) fields.push('contactNaam')
-  if (email.length > SHORT_TEXT_MAX || !PAYLOAD_EMAIL_RE.test(email)) fields.push('email')
-  if (motivatie.length > CONTEST_MOTIVATION_MAX) fields.push('motivatie')
-  if (!ticked(raw['bevoegd'])) fields.push('bevoegd')
-  if (!ticked(raw['voorwaarden'])) fields.push('voorwaarden')
-  if (!ticked(raw['privacy'])) fields.push('privacy')
-
-  if (fields.length > 0 || !kvkNummer || !website) return { ok: false, fields }
+  // An address with an invisible format character in it is refused, not quietly
+  // cleaned: the cleaned address would be a different one from the one typed.
+  const emailRaw = typeof raw['email'] === 'string' ? raw['email'] : ''
+  const input = {
+    email: /[\p{Cf}\u061C\u180E]/u.test(emailRaw) ? emailRaw : str(emailRaw),
+    kvkNummer: typeof raw['kvkNummer'] === 'string' ? raw['kvkNummer'] : '',
+    website: str(raw['website']),
+    terms: raw['terms'],
+    publicityAcknowledged: raw['publicityAcknowledged'],
+  }
+  const errors = contestFieldErrors(input)
+  const fields = CONTEST_ENTRY_FIELDS.filter((key) => errors[key] !== undefined)
+  const kvkNummer = normalizeContestKvk(input.kvkNummer)
+  const website = normalizeEntryUrl(input.website)
+  if (fields.length > 0 || !kvkNummer || !website) return { ok: false, fields, errors }
 
   const at = now.toISOString()
   return {
     ok: true,
     entry: {
-      bedrijfsnaam,
       kvkNummer,
       website,
-      contactNaam,
-      email: email.toLowerCase(),
-      motivatie,
+      email: input.email.toLowerCase(),
       locale: raw['locale'] === 'en' ? 'en' : 'nl',
-      bevoegdAt: at,
-      voorwaardenAt: at,
-      privacyAt: at,
+      termsAccepted: true,
+      termsAcceptedAt: at,
       termsVersion: CONTEST_WOERDEN_TERMS_VERSION,
+      publicityAcknowledged: true,
+      publicityAcknowledgedAt: at,
+      publicityTextVersion: CONTEST_WOERDEN_PUBLICITY_TEXT_VERSION,
     },
   }
 }
 
 /**
- * Internal notification to contact@rinsly.com. Business name only plus a
- * pointer to the admin: no contact person, e-mail or motivation in the mail.
- * Nothing is ever sent to the entrant's address (the form must not become a
- * way to make Rinsly mail a third party; plan §12.3, Tw 11.7).
+ * Internal notification to contact@rinsly.com. KvK number (a public business
+ * identifier) plus a pointer to the admin: no e-mail address or website in the
+ * mail. Nothing is ever sent to a third party's address from here (plan §12.3,
+ * Tw 11.7). Since 13 Dec no business name is collected (spec §5).
  */
-export function contestMailSubject(bedrijfsnaam: string): string {
-  return `Nieuwe inzending Ouderwetste website van Woerden: ${stripControlChars(bedrijfsnaam)}`
+export function contestMailSubject(kvkNummer: string | null | undefined): string {
+  return `Nieuwe inzending Ouderwetste website van Woerden: KvK ${stripControlChars(kvkNummer ?? '')}`
 }
 
-export function contestNotificationText(input: { bedrijfsnaam: string }): string {
+export function contestNotificationText(input: { kvkNummer: string | null | undefined }): string {
   return [
-    'Er is een nieuwe inzending binnengekomen voor de prijsvraag "Ouderwetste website van Woerden".',
+    'Er is een nieuwe bevestigde inzending binnengekomen voor de prijsvraag "Ouderwetste website van Woerden".',
     '',
-    `Bedrijf: ${stripControlChars(input.bedrijfsnaam)}`,
+    `KvK-nummer: ${stripControlChars(input.kvkNummer ?? '')}`,
     '',
-    'De gegevens staan in het admin-panel onder Actie-inzendingen. Niet doorsturen.',
+    'De gegevens staan in het admin-panel onder Actie-inzendingen. Controleer voor een winnaar met de hand dat de inzender eigenaar is (Handelsregister). Niet doorsturen.',
   ].join('\n')
 }
 
