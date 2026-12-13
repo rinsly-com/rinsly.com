@@ -16,7 +16,18 @@ export function ProductShowcase({ eyebrow, title, sub, bullets, layout, frame, i
       <div data-reveal className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
         <div className={copyRight ? 'lg:order-2' : undefined}>
           {eyebrow && <p className="text-xs font-bold tracking-[0.14em] text-accent uppercase">{eyebrow}</p>}
-          {title && <h2 className="mt-2 text-2xl font-extrabold tracking-[-0.02em] text-ink sm:text-[30px]">{title}</h2>}
+          {title && (
+            <h2
+              className={[
+                eyebrow ? 'mt-2' : '',
+                'text-2xl font-extrabold tracking-[-0.02em] text-ink sm:text-[30px]',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+            >
+              {title}
+            </h2>
+          )}
           {sub && <p className="mt-3 text-[15px] leading-relaxed text-muted">{sub}</p>}
           {bullets?.length ? (
             <ul className="mt-4 flex flex-col gap-2">

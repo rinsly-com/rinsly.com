@@ -81,7 +81,12 @@ export function ContestHero({ block, locale }: { block: HeroBlock; locale: Local
             {header?.title && (
               <h1
                 data-hero-title
-                className="mt-3 text-[clamp(36px,5vw,56px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-ink"
+                className={[
+                  header.eyebrow ? 'mt-3' : '',
+                  'text-[clamp(36px,5vw,56px)] font-extrabold leading-[1.02] tracking-[-0.03em] text-ink',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
               >
                 {header.title}
               </h1>

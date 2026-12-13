@@ -67,7 +67,7 @@ export function StepRail({ steps }: { steps: Step[] }) {
                 {step.label && (
                   <span className="text-[11px] font-bold tracking-[0.14em] text-accent uppercase">{step.label}</span>
                 )}
-                <span className={['mt-1 block text-[15px] font-bold', selected ? 'text-ink' : 'text-muted'].join(' ')}>
+                <span className={[step.label ? 'mt-1' : '', 'block text-[15px] font-bold', selected ? 'text-ink' : 'text-muted'].filter(Boolean).join(' ')}>
                   {step.title}
                 </span>
                 {step.text && <span className="mt-1.5 block text-sm leading-relaxed text-muted">{step.text}</span>}

@@ -27,6 +27,7 @@ import * as migration_20261209_150000_contest_c1_v3 from './20261209_150000_cont
 import * as migration_20261209_173000_contest_c1v3_je from './20261209_173000_contest_c1v3_je';
 import * as migration_20261212_190000_pricelist_v2_redraft from './20261212_190000_pricelist_v2_redraft';
 import * as migration_20261212_235000_prijzen_managed_faq from './20261212_235000_prijzen_managed_faq';
+import * as migration_20261213_020000_remove_eyebrows from './20261213_020000_remove_eyebrows';
 
 export const migrations = [
   {
@@ -173,5 +174,10 @@ export const migrations = [
     up: migration_20261212_235000_prijzen_managed_faq.up,
     down: migration_20261212_235000_prijzen_managed_faq.down,
     name: '20261212_235000_prijzen_managed_faq',
+  },
+  {
+    up: migration_20261213_020000_remove_eyebrows.up,
+    down: migration_20261213_020000_remove_eyebrows.down,
+    name: '20261213_020000_remove_eyebrows',
   },
 ];
