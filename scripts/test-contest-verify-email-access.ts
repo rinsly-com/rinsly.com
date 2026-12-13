@@ -32,9 +32,14 @@ const slug = `zz-access-test-${stamp}`
 const block = (verifyEmail: Record<string, unknown> | undefined) => ({
   blockType: 'contestEntry',
   title: 'Access test',
-  labels: { bedrijfsnaam: 'a', kvkNummer: 'b', website: 'c', contactNaam: 'd', email: 'e', motivatie: 'f' },
-  boxes: { bevoegd: 'a', voorwaarden: 'b', voorwaardenLinkLabel: 'c', privacy: 'd', privacyLinkLabel: 'e' },
-  privacyNotice: 'p',
+  labels: { kvkNummer: 'b', website: 'c', email: 'e' },
+  boxes: { terms: 'a', termsLinkLabel: 'b', publicity: 'c', publicityLinkLabel: 'd' },
+  privacyLine: 'p',
+  privacyLineLinkLabel: 'l',
+  errors: {
+    emailRequired: 'e', emailInvalid: 'e', kvkRequired: 'k', kvkFormat: 'k',
+    websiteRequired: 'w', websiteInvalid: 'w', termsRequired: 't', publicityRequired: 'p',
+  },
   declineNote: 'd',
   submitLabel: 's',
   messages: {

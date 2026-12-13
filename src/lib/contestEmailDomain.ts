@@ -114,12 +114,23 @@ export function emailDomain(email: string): string | null {
   return cleanHost(email.slice(at + 1)) || null
 }
 
+/**
+ * Free-mail check: the list above, plus every Yahoo country domain (spec §4
+ * "yahoo.*": yahoo.de, yahoo.co.uk, ...). String compare only, no DNS/MX/WHOIS
+ * or third-party lookup (Lawyer F6).
+ */
+export function isFreeMailDomain(domain: string): boolean {
+  const clean = cleanHost(domain)
+  if (FREE_MAIL_DOMAINS.has(clean)) return true
+  return registrableDomain(clean).split('.')[0] === 'yahoo'
+}
+
 /** True when the e-mail does not belong to the company's website domain. */
 export function emailDomainMismatch(email: string, website: string): boolean {
   const domain = emailDomain(email)
   const host = websiteHost(website)
   if (!domain || !host) return true
   const mailDomain = registrableDomain(domain)
-  if (FREE_MAIL_DOMAINS.has(domain) || FREE_MAIL_DOMAINS.has(mailDomain)) return true
+  if (isFreeMailDomain(domain) || isFreeMailDomain(mailDomain)) return true
   return mailDomain !== registrableDomain(host)
 }

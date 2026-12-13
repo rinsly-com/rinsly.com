@@ -64,6 +64,13 @@ describe('StoryHero: the picture does not depend on the eyebrow', () => {
     expect(storyOf({ id: 'seed-2', header: { eyebrow: 'About Rinsly' } })).toBe('about')
   })
 
+  it('prototype keys as block id do not match the block-id table', () => {
+    for (const id of ['constructor', 'toString', 'hasOwnProperty', '__proto__', 'valueOf']) {
+      expect(storyOf(hero(id, '', 'quiet'))).toBeNull()
+      expect(storyOf(hero(id, 'Contact', 'quiet'))).toBeNull()
+    }
+  })
+
   it('a blank eyebrow on /platform still draws the engine picture and renders no eyebrow and no gap above the H1', () => {
     for (const [id, locale] of [[PLATFORM_NL, 'nl'], [PLATFORM_EN, 'en']] as const) {
       const html = render(hero(id, '', 'default'), locale)
@@ -130,18 +137,19 @@ const doors = (d: Record<string, unknown>) =>
   renderToStaticMarkup(<DoorCards locale="nl" doors={[door(d)]} />)
 
 describe('doorCards: empty label and howLine leave nothing behind', () => {
-  it('no label: no label line and no gap above the h3; no howLine: no line and the bullets keep their air', () => {
+  it('no label: no label line and no gap above the door title; no howLine: no line and the bullets keep their air', () => {
     const html = doors({ label: '', howLine: '' })
     expect(html).not.toContain('tracking-[0.14em]')
     expect(html).not.toContain('Hoe het werkt')
-    expect(html).not.toMatch(/<h3[^>]*class="mt-2/)
+    // #179 renders the door title as h2 when the block has no section title, h3 under one.
+    expect(html).not.toMatch(/<h[23][^>]*class="mt-2/)
     expect(html).toMatch(/<ul class="mt-6 /)
     expect(html).toContain('Jullie ontwerpen')
   })
-  it('with both it keeps the label, the h3 gap and the tight bullets', () => {
+  it('with both it keeps the label, the door title gap and the tight bullets', () => {
     const html = doors({})
     expect(html).toContain('Deur 1')
-    expect(html).toMatch(/<h3[^>]*class="mt-2 /)
+    expect(html).toMatch(/<h[23][^>]*class="mt-2 /)
     expect(html).toContain('Hoe het werkt')
     expect(html).toMatch(/<ul class="mt-2 /)
   })

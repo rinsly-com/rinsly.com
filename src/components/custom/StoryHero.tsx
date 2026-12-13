@@ -62,7 +62,8 @@ function legacyStoryOf(eyebrow: string | null | undefined): Story | null {
  */
 export function storyOf(block: HeroBlock): Story | null {
   if (block.variant === 'offset') return 'website'
-  const byId = block.id ? STORY_BY_BLOCK_ID[block.id] : undefined
+  // Object.hasOwn: a block id like "constructor" or "toString" must not match Object.prototype.
+  const byId = block.id && Object.hasOwn(STORY_BY_BLOCK_ID, block.id) ? STORY_BY_BLOCK_ID[block.id] : undefined
   return byId ?? legacyStoryOf(block.header?.eyebrow)
 }
 

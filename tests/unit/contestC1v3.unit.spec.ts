@@ -16,6 +16,7 @@ import {
 } from '../../src/lib/contentRefactor/contestC1v3'
 import { CONTEST_C1V3_EDITS, type C1Slug } from '../../src/lib/contentRefactor/contestC1v3Edits'
 import { CONTEST_C1V3_JE_SWAPS } from '../../src/lib/contentRefactor/contestC1v3JeEdits'
+import { CONTEST_PRIVACY_ALIGN_SWAPS } from '../../src/lib/contentRefactor/contestPrivacyAlignEdits'
 import { EditLog, must, sameValue } from '../../src/lib/contentRefactor/edit'
 import type { Locale, PageDoc } from '../../src/lib/contentRefactor/pages'
 import { proseNodesToLexical } from '../../src/lib/contentRefactor/proseLexical'
@@ -44,6 +45,12 @@ const plan = (slug: string, l: Locale) =>
 const text = (value: unknown): string => JSON.stringify(value)
 const seedText = JSON.stringify(CONTEST_SEED_COPY)
 const escaped = (s: string) => JSON.stringify(s).slice(1, -1)
+/** The form's privacyNotice text on the live page (a field removed by contest_form_v1213). */
+const droppedInV1213 = (slug: string, l: Locale): string => {
+  const layout = fixture(slug, l).layout as unknown as Array<Record<string, unknown>>
+  const block = layout.find((b) => b['blockType'] === 'contestEntry')
+  return typeof block?.['privacyNotice'] === 'string' ? block['privacyNotice'] : ''
+}
 
 const META = {
   prijsvraag: {
@@ -292,8 +299,12 @@ describe('seed copy (scripts/seed-contest-copy.ts) matches the migrated pages', 
         const e = CONTEST_C1V3_EDITS[slug][l]
         // The seed is the je end state (C1 v3 je-redo): the published c1_v3 texts with the
         // je swaps applied. The replaced old texts are checked as they are.
+        // ...and then contest-privacy-align (13 Dec 2026: privacy text + "from publication" start).
         const je = (s: string) =>
-          CONTEST_C1V3_JE_SWAPS[slug][l].reduce((acc, sw) => acc.split(sw.from).join(sw.to), s)
+          [...CONTEST_C1V3_JE_SWAPS[slug][l], ...CONTEST_PRIVACY_ALIGN_SWAPS[slug][l]].reduce(
+            (acc, sw) => acc.split(sw.from).join(sw.to),
+            s,
+          )
         const keepNew = new Set(
           e.runs.flatMap((r) => r.new.flatMap((n) => Object.values(n).flat() as string[])),
         )
@@ -305,7 +316,12 @@ describe('seed copy (scripts/seed-contest-copy.ts) matches the migrated pages', 
             for (const s of Object.values(n).flat() as string[])
               if (![...keepNew].some((k) => k.includes(s))) expect(seedText.includes(escaped(s)), s.slice(0, 60)).toBe(false)
         }
+        // The form spec of 13 Dec 2026 (contest_form_v1213) dropped the form's privacyNotice
+        // field (replaced by the one-line privacyLine); swaps that only lived in it are gone
+        // from the seed with it. The full notice stays on the privacy page.
+        const dropped = droppedInV1213(slug, l)
         for (const s of e.swaps) {
+          if (dropped.includes(s.from)) continue
           expect(seedText.includes(escaped(je(s.to))), s.to.slice(0, 60)).toBe(true)
           expect(seedText.includes(escaped(s.from)), s.from.slice(0, 60)).toBe(false)
         }

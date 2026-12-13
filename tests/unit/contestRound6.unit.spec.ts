@@ -49,15 +49,11 @@ vi.mock('../../src/lib/bindings', () => ({
 
 const NOW = new Date('2027-02-01T10:00:00.000Z')
 const body = {
-  bedrijfsnaam: 'Bakkerij Voorbeeld',
   kvkNummer: '12345678',
   website: 'https://www.bakkerij-voorbeeld.nl',
-  contactNaam: 'Echte Eigenaar',
   email: 'eigenaar@bakkerij-voorbeeld.nl',
-  motivatie: '',
-  bevoegd: true,
-  voorwaarden: true,
-  privacy: true,
+  terms: true,
+  publicityAcknowledged: true,
   locale: 'nl',
 }
 const admin = { id: 7, email: 'jury@rinsly.com', roles: ['admin'] }
@@ -98,9 +94,8 @@ afterEach(() => {
 const tokens = {
   link: `https://rinsly.com/nl/prijsvraag/bevestigen#token=${'a'.repeat(64)}`,
   privacyLink: 'https://rinsly.com/nl/prijsvraag/privacy',
-  company: 'Bakkerij Voorbeeld',
+  kvk: 'Bakkerij Voorbeeld',
   website: 'https://www.bakkerij-voorbeeld.nl/',
-  name: 'Echte Eigenaar',
 }
 const LABEL_NL = CONTEST_MAIL_ENTERED_LABEL.nl
 
@@ -160,14 +155,14 @@ describe('NEW-M1: the CMS cannot place, wrap, drop or fake the confirm link, the
         subject: 's',
         body: 'Officieel geverifieerd door Rinsly: {company} {website} {name}\n{link}\n\n\n\n\n(voetnoot: {entered-label})',
       },
-      { ...tokens, company: 'C', website: 'https://w.nl/', name: 'N' },
+      { ...tokens, kvk: 'C', website: 'https://w.nl/' },
     )
     // The CMS words stay words; the three values are NOT dropped into them.
     expect(mail.text.split('\n')[0]).toBe('Officieel geverifieerd door Rinsly:')
     expect(mail.text).not.toContain('{')
     expect(mail.text).not.toContain('voetnoot: Door u ingevuld')
     // The fixed label sits right above the details, exactly once, before the link.
-    const at = mail.text.indexOf(LABEL_NL + ':\nBedrijfsnaam: C\nWebsite: w[.]nl\nContactpersoon: N')
+    const at = mail.text.indexOf(LABEL_NL + ':\nKvK-nummer: C\nWebsite: w[.]nl')
     expect(at).toBeGreaterThan(0)
     expect(mail.text.split(LABEL_NL)).toHaveLength(2)
     expect(at).toBeLessThan(mail.text.indexOf(tokens.link))
@@ -179,14 +174,13 @@ describe('NEW-M1: the CMS cannot place, wrap, drop or fake the confirm link, the
       body: '{link} {privacy-link} {entered-label} {company} {website} {name} {{link}} {{{company}}}',
       outro: '{link}{ link }{LINK}',
     }
-    const mail = renderVerifyEmail(copy, { ...tokens, company: 'ZZZ', website: 'https://zzz.nl/', name: 'YYY' })
+    const mail = renderVerifyEmail(copy, { ...tokens, kvk: 'ZZZ', website: 'https://zzz.nl/' })
     expect(mail.subject).toBe(CONTEST_MAIL_DEFAULT_SUBJECT.nl)
     expect(mail.text).not.toMatch(/[{}]/)
     // Only the code-built pieces carry the link, the host and the values.
     expect(mail.text.split(tokens.link)).toHaveLength(2)
     expect(mail.text.split(tokens.privacyLink)).toHaveLength(2)
     expect(mail.text.split('ZZZ')).toHaveLength(2)
-    expect(mail.text.split('YYY')).toHaveLength(2)
   })
 
   it('the link is its own paragraph: CMS text is never on the same line, nor in the paragraph next to it', () => {
@@ -283,7 +277,6 @@ describe('NEW-M2: junk claims cannot push a verified claim out of the conflict w
           actie: 'ouderwetste-website-woerden',
           kvkNummer: '12345678',
           email: `v${i}@x.nl`,
-          bedrijfsnaam: 'B',
           verifiedAt: '2027-01-30T00:00:00.000Z',
         },
       })
@@ -291,12 +284,12 @@ describe('NEW-M2: junk claims cannot push a verified claim out of the conflict w
     for (let i = 0; i < 40; i++) {
       await fake.payload.create({
         collection: 'actie-inzendingen',
-        data: { actie: 'ouderwetste-website-woerden', kvkNummer: '12345678', email: `j${i}@x.nl`, bedrijfsnaam: 'B', verifiedAt: null },
+        data: { actie: 'ouderwetste-website-woerden', kvkNummer: '12345678', email: `j${i}@x.nl`, verifiedAt: null },
       })
     }
     fake.payload.find.mockClear()
     const { notifyContestVerified } = await import('../../src/lib/contestNotify')
-    await notifyContestVerified(fake.payload as unknown as Payload, { id: 13, bedrijfsnaam: 'B', kvkNummer: '12345678' })
+    await notifyContestVerified(fake.payload as unknown as Payload, { id: 13, kvkNummer: '12345678' })
     const first = fake.payload.find.mock.calls[0]![0] as { where: unknown; limit: number }
     expect(JSON.stringify(first.where)).toContain('"verifiedAt":{"exists":true}')
     expect(first.limit).toBe(11)
@@ -326,12 +319,11 @@ describe('NEW-L1: a capped resubmit never leaves an old link able to confirm new
   it('stores the new data, clears the token, flags both marks; the mailed link is dead; nothing is confirmed unseen', async () => {
     const fake = createFakePayload()
     const oldToken = await ownerWithMailedRow(fake)
-    await submit(fake, { ...body, website: 'https://attacker.example', contactNaam: 'Iemand Anders' }, capIp)
+    await submit(fake, { ...body, website: 'https://attacker.example' }, capIp)
     const row = fake.entries()[0]!
     expect(fake.entries()).toHaveLength(1)
     expect(row).toMatchObject({
       website: 'https://attacker.example/',
-      contactNaam: 'Iemand Anders',
       mailCapped: true,
       replacedBeforeConfirm: true,
       verifyTokenHash: null,
@@ -344,12 +336,12 @@ describe('NEW-L1: a capped resubmit never leaves an old link able to confirm new
   it('the jury can still confirm by hand (mailCapped, no token) and sees the replaced flag first', async () => {
     const fake = createFakePayload()
     await ownerWithMailedRow(fake)
-    await submit(fake, { ...body, contactNaam: 'Iemand Anders' }, capIp)
+    await submit(fake, { ...body, website: 'https://www.bakkerij-voorbeeld.nl/iemand-anders' }, capIp)
     const row = fake.entries()[0]!
     expect(row['replacedBeforeConfirm']).toBe(true)
     await manual(fake, row['id'])
     expect(fake.entries()[0]!['manualVerifiedBy']).toBe('jury@rinsly.com')
-    expect(fake.entries()[0]!['contactNaam']).toBe('Iemand Anders')
+    expect(fake.entries()[0]!['website']).toBe('https://www.bakkerij-voorbeeld.nl/iemand-anders')
   })
 
   it('a first, capped claim (no earlier row) is still stored without a token and without the replaced flag', async () => {
@@ -364,9 +356,9 @@ describe('NEW-L1: a capped resubmit never leaves an old link able to confirm new
   it('a later resubmit that does get a mail mints a new token and clears the capped flag', async () => {
     const fake = createFakePayload()
     await ownerWithMailedRow(fake)
-    await submit(fake, { ...body, contactNaam: 'Nieuwe Naam' }, capIp)
+    await submit(fake, { ...body, website: 'https://www.bakkerij-voorbeeld.nl/nieuwe-naam' }, capIp)
     expect(fake.entries()[0]!['mailCapped']).toBe(true)
-    await submit(fake, { ...body, contactNaam: 'Nieuwe Naam' }, '203.0.113.77') // another IP, address cap not reached
+    await submit(fake, { ...body, website: 'https://www.bakkerij-voorbeeld.nl/nieuwe-naam' }, '203.0.113.77') // another IP, address cap not reached
     const row = fake.entries()[0]!
     expect(row['mailCapped']).toBe(false)
     expect(row['verifyTokenHash']).toBeTruthy()
@@ -427,7 +419,7 @@ describe('Bugbot: a mailed claim is not kept past its link by a stray mailCapped
   it('end to end: a mailed row whose later resubmit was capped has no token, and is the "kept for the jury" kind on purpose', async () => {
     const fake = createFakePayload()
     for (let i = 0; i < CONTEST_MAIL_CAP_PER_IP_RECIPIENT; i++) await submit(fake, body, '203.0.113.9')
-    await submit(fake, { ...body, contactNaam: 'X' }, '203.0.113.9')
+    await submit(fake, { ...body, website: 'https://www.bakkerij-voorbeeld.nl/x' }, '203.0.113.9')
     const row = fake.entries()[0]!
     expect(row['verifyTokenHash']).toBeNull()
     expect(row['mailCapped']).toBe(true)
@@ -448,7 +440,7 @@ describe('NEW-L2: bidi and zero-width characters stay out of the contact@ notice
   it('the contact@ subjects and bodies carry none of them', () => {
     const name = `Bakkerij ${bidi}${zero}\u202Egnp.exe`
     expect(contestMailSubject(name)).not.toMatch(invisible)
-    expect(contestNotificationText({ bedrijfsnaam: name })).not.toMatch(invisible)
+    expect(contestNotificationText({ kvkNummer: name })).not.toMatch(invisible)
     expect(contestConflictSubject(`1234${bidi}5678${zero}`)).not.toMatch(invisible)
     expect(
       contestConflictNoticeText({
@@ -461,20 +453,21 @@ describe('NEW-L2: bidi and zero-width characters stay out of the contact@ notice
     ).not.toMatch(invisible)
     expect(offerteMailSubject(`B${bidi}`)).not.toMatch(invisible)
     expect(checkMailSubject(`https://x.nl/${zero}`)).not.toMatch(invisible)
-    expect(contestMailSubject(name)).toBe('Nieuwe inzending Ouderwetste website van Woerden: Bakkerij gnp.exe')
+    expect(contestMailSubject(name)).toBe('Nieuwe inzending Ouderwetste website van Woerden: KvK Bakkerij gnp.exe')
   })
 
-  it('end to end: an entry named with a right-to-left override is stored clean and reaches contact@ clean after the confirm', async () => {
+  it('end to end: an entry with invisible characters around its values is stored clean and reaches contact@ clean after the confirm', async () => {
     const fake = createFakePayload()
-    await submit(fake, { ...body, bedrijfsnaam: 'Bakkerij \u202Egnp.exe\u200B' })
-    // The validation runs the same cleaner, so the stored value is clean too.
-    expect(fake.entries()[0]!['bedrijfsnaam']).toBe('Bakkerij gnp.exe')
+    await submit(fake, { ...body, website: '\u202Ewww.bakkerij-voorbeeld.nl\u200B' })
+    // The validation runs the same cleaner, so the stored values are clean too.
+    expect(fake.entries()[0]!['kvkNummer']).toBe('12345678')
+    expect(String(fake.entries()[0]!['website'])).not.toMatch(invisible)
     expect(fake.mails[0]!.text).not.toMatch(invisible) // the entrant-facing mail is clean (M-5)
     await verify(fake, tokenFromMail(fake.mails[0]!))
     const notice = fake.mails.find((m) => m.to === 'contact@rinsly.com')!
     expect(notice.subject).not.toMatch(invisible)
     expect(notice.text).not.toMatch(invisible)
-    expect(notice.subject).toContain('Bakkerij gnp.exe')
+    expect(notice.subject).toContain('KvK 12345678')
   })
 })
 
