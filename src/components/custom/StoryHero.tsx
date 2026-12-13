@@ -36,7 +36,7 @@ const ABOUT: Record<Locale, [string, string][]> = {
  * never rewrites a row id), so the picture no longer depends on any copy: blanking or rewording
  * the eyebrow, title or intro, in the admin or through the content endpoint, keeps it.
  */
-const STORY_BY_BLOCK_ID: Record<string, Story> = {
+const STORY_BY_BLOCK_ID: Partial<Record<string, Story>> = {
   '6b087159bb5dd40a0f68b032': 'platform', // /platform NL
   '6b08715bbb5dd40a0f68b049': 'platform', // /platform EN
   '6b087189bb5dd40a0f68b0f0': 'about', // /over NL
@@ -261,7 +261,7 @@ function PlatformHero({ block, locale }: { block: HeroBlock; locale: Locale }) {
 }
 
 function AboutHero({ block, locale }: { block: HeroBlock; locale: Locale }) {
-  const rows = ABOUT[locale] ?? ABOUT.nl
+  const rows = ABOUT[locale]
   return (
     <div data-hero className="relative">
       <Section className="pt-12 pb-8 sm:pt-16">

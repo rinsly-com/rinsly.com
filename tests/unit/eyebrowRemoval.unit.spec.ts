@@ -18,6 +18,14 @@ import { down } from '../../src/migrations/20261213_020000_remove_eyebrows'
 import { type FakePage, pagesFakePayload } from './helpers/pagesFakePayload'
 
 type Any = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
+type Header = { eyebrow?: string | null; title?: string | null }
+type Block = { id: string; header?: Header; doors?: { id: string }[] }
+/** The layout block with this id; throws when the fixture does not have it. */
+function blockOf(page: { layout: unknown[] }, id: string): Block {
+  const found = (page.layout as Block[]).find((b) => b.id === id)
+  if (!found) throw new Error(`no block ${id}`)
+  return found
+}
 type Snap = { id: number; slug: string; layout: Any[]; meta: Obj }
 const load = (locale: string): Snap[] =>
   JSON.parse(readFileSync(`tests/unit/fixtures/eyebrows/accp-pages-2026-12-13-${locale}.json`, 'utf8')) as Snap[]
@@ -26,6 +34,11 @@ const doc = (slug: string, locale: 'nl' | 'en'): PageDoc => {
   const page = SNAP[locale].find((p) => p.slug === slug)
   if (!page) throw new Error(`no ${slug} in the fixture`)
   return JSON.parse(JSON.stringify({ layout: page.layout, meta: page.meta })) as PageDoc
+}
+const pageOf = (pages: FakePage[], slug: string): FakePage => {
+  const page = pages.find((p) => p.slug === slug)
+  if (!page) throw new Error(`no page ${slug}`)
+  return page
 }
 const fakePages = (): FakePage[] =>
   SNAP.nl.map((nl) => {
@@ -143,7 +156,7 @@ describe('eyebrow removal: the edit', () => {
   it('/partnerprogramma FAQ heading becomes "Veelgestelde vragen" / "FAQ" (its eyebrow was the only FAQ cue)', () => {
     const nl = runPlan('partnerprogramma', 'nl', doc('partnerprogramma', 'nl')).out
     const en = runPlan('partnerprogramma', 'en', doc('partnerprogramma', 'en')).out
-    const header = (d: PageDoc, id: string) => (d.layout as Any[]).find((b) => b.id === id)?.header as Any
+    const header = (d: PageDoc, id: string) => blockOf(d, id).header
     expect(header(nl, '6b087147bb5dd40a0f68aff6')).toMatchObject({ eyebrow: '', title: 'Veelgestelde vragen' })
     expect(header(en, '6b08714bbb5dd40a0f68b030')).toMatchObject({ eyebrow: '', title: 'FAQ' })
   })
@@ -162,8 +175,9 @@ describe('eyebrow removal: the edit', () => {
 
   it('a field that is already empty or null is done, with no conflict', () => {
     const base = doc('platform', 'nl')
-    const hero = (base.layout as Any[]).find((b) => b.id === '6b087159bb5dd40a0f68b032')
-    hero.header.eyebrow = null
+    const hero = blockOf(base, '6b087159bb5dd40a0f68b032')
+    expect(hero.header).toBeDefined()
+    if (hero.header) hero.header.eyebrow = null
     const { out, log } = runPlan('platform', 'nl', base)
     expect(log.conflicts).toEqual([])
     expect(log.applied).toHaveLength(4)
@@ -172,8 +186,8 @@ describe('eyebrow removal: the edit', () => {
 
   it('a block or row that is gone is skipped, not a conflict', () => {
     const base = doc('home', 'nl')
-    const doors = (base.layout as Any[]).find((b) => b.id === 'v5-20261127-nl-home-doors')
-    doors.doors = doors.doors.filter((d: Any) => d.id !== 'v5-20261127-nl-home-door-1')
+    const doors = blockOf(base, 'v5-20261127-nl-home-doors')
+    doors.doors = (doors.doors ?? []).filter((d) => d.id !== 'v5-20261127-nl-home-door-1')
     base.layout = (base.layout as Any[]).filter((b) => b.id !== 'v5-20261127-nl-home-steps')
     const { log } = runPlan('home', 'nl', base)
     expect(log.conflicts).toEqual([])
@@ -182,8 +196,8 @@ describe('eyebrow removal: the edit', () => {
 
   it('a field reworded since the snapshot is a conflict: the page is not touched by the runner', () => {
     const base = doc('website', 'en')
-    const hero = (base.layout as Any[]).find((b) => b.id === '6b087175bb5dd40a0f68b0c8')
-    hero.header.eyebrow = 'Something Marketing wrote on 13 Dec'
+    const hero = blockOf(base, '6b087175bb5dd40a0f68b0c8')
+    if (hero.header) hero.header.eyebrow = 'Something Marketing wrote on 13 Dec'
     const log = new EditLog()
     removeEyebrows(base, 'up', log, EYEBROW_FIELDS.filter((f) => f.slug === 'website' && f.locale === 'en'))
     expect(log.conflicts).toHaveLength(1)
@@ -212,7 +226,7 @@ describe('eyebrow removal: the runner (drafts only)', () => {
     expect(update).toHaveBeenCalledTimes(14)
     for (const [call] of update.mock.calls) {
       expect((call as Any).draft).toBe(true)
-      expect((call as Any).data._status).toBe('draft')
+      expect(((call as Any).data as { _status?: string })._status).toBe('draft')
       expect((call as Any).collection).toBe('pages')
     }
     expect(JSON.stringify(pages.map((p) => p.published))).toBe(published)
@@ -236,23 +250,23 @@ describe('eyebrow removal: the runner (drafts only)', () => {
 
   it('composes with an existing draft: a draft that already changed other text keeps that change', async () => {
     const pages = fakePages()
-    const prijzen = pages.find((p) => p.slug === 'prijzen')!
-    const draft = JSON.parse(JSON.stringify(prijzen.published.nl)) as { layout: Any[]; meta: Obj }
-    const faq = draft.layout.find((b) => b.id === '6b087164bb5dd40a0f68b089')
-    faq.header.title = 'Veelgestelde vragen over prijs'
+    const prijzen = pageOf(pages, 'prijzen')
+    const draft = JSON.parse(JSON.stringify(prijzen.published.nl)) as { layout: unknown[]; meta: Obj }
+    const faq = blockOf(draft, '6b087164bb5dd40a0f68b089')
+    if (faq.header) faq.header.title = 'Veelgestelde vragen over prijs'
     prijzen.draft.nl = draft
     const { payload } = pagesFakePayload(pages)
     await runEyebrowRemoval({ payload })
-    const after = (prijzen.draft.nl.layout as Any[]).find((b) => b.id === '6b087164bb5dd40a0f68b089')
-    expect(after.header.title).toBe('Veelgestelde vragen over prijs')
-    expect(after.header.eyebrow).toBe('')
+    const after = blockOf(prijzen.draft.nl, '6b087164bb5dd40a0f68b089')
+    expect(after.header?.title).toBe('Veelgestelde vragen over prijs')
+    expect(after.header?.eyebrow).toBe('')
   })
 
   it('skips a page + locale with a warning when a field was reworded, and still does the others', async () => {
     const pages = fakePages()
-    const over = pages.find((p) => p.slug === 'over')!
-    const hero = (over.published.nl.layout as Any[]).find((b) => b.id === '6b087189bb5dd40a0f68b0f1')
-    hero.header.eyebrow = 'Korte lijnen, harde cijfers!'
+    const over = pageOf(pages, 'over')
+    const hero = blockOf(over.published.nl, '6b087189bb5dd40a0f68b0f1')
+    if (hero.header) hero.header.eyebrow = 'Korte lijnen, harde cijfers!'
     const { payload } = pagesFakePayload(pages)
     const report = await runEyebrowRemoval({ payload })
     expect(report.skipped).toHaveLength(1)
@@ -276,7 +290,7 @@ describe('eyebrow removal: registration', () => {
     const index = readFileSync('src/migrations/index.ts', 'utf8')
     const names = [...index.matchAll(/name: '([^']+)'/g)].map((m) => m[1])
     expect(names.at(-1)).toBe('20261213_020000_remove_eyebrows')
-    expect(names.at(-2)! < names.at(-1)!).toBe(true)
+    expect([...names].sort()).toEqual(names)
     const snap = readFileSync('src/migrations/20261213_020000_remove_eyebrows.json', 'utf8')
     const prev = readFileSync('src/migrations/20261212_235000_prijzen_managed_faq.json', 'utf8')
     expect(snap).toBe(prev)

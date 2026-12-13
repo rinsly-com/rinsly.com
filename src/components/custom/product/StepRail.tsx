@@ -44,7 +44,9 @@ export function StepRail({ steps }: { steps: Step[] }) {
             <button
               type="button"
               aria-pressed={selected}
-              onClick={() => setActive(i)}
+              onClick={() => {
+                setActive(i)
+              }}
               className="flex flex-col text-left"
             >
               <span

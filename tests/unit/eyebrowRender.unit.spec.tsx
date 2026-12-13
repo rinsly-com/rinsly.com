@@ -34,7 +34,7 @@ const hero = (id: string, eyebrow: string | null, variant = 'default'): HeroBloc
   buttons: [],
 })
 const render = (block: HeroBlock, locale: 'nl' | 'en' = 'nl') =>
-  renderToStaticMarkup(<>{storyRenderers.hero(block as never, locale)}</>)
+  renderToStaticMarkup(<>{storyRenderers.hero(block, locale)}</>)
 
 describe('StoryHero: the picture does not depend on the eyebrow', () => {
   it('picks platform and about by block id, with or without an eyebrow', () => {
@@ -127,7 +127,7 @@ const door = (over: Record<string, unknown> = {}) => ({
   ...over,
 })
 const doors = (d: Record<string, unknown>) =>
-  renderToStaticMarkup(<DoorCards locale="nl" doors={[door(d) as never]} />)
+  renderToStaticMarkup(<DoorCards locale="nl" doors={[door(d)]} />)
 
 describe('doorCards: empty label and howLine leave nothing behind', () => {
   it('no label: no label line and no gap above the h3; no howLine: no line and the bullets keep their air', () => {
