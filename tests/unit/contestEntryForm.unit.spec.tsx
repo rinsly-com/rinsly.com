@@ -361,16 +361,16 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     expect(screen.getByTestId('contest-closed').textContent).toContain(P + ' gesloten')
     expect(screen.queryByTestId('contest-form')).toBeNull()
     // The closed state gets its own heading, not the step-3 "Bijna klaar." (Code Review 6317338509).
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Prijsvraag gesloten')
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Inschrijven kan nu niet')
     expect(screen.queryByRole('heading', { name: 'Bijna klaar.' })).toBeNull()
   })
 
-  it('after the window: the EN dialog is headed "Contest closed", not "Almost there."', () => {
+  it("after the window: the EN dialog is headed 'Entries aren't open right now', not 'Almost there.'", () => {
     vi.setSystemTime(new Date('2027-04-12T15:00:00.000Z'))
     hydrate(<ContestEntryForm {...block} locale="en" />)
     openDialog()
     expect(screen.getByTestId('contest-closed')).toBeTruthy()
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Contest closed')
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe("Entries aren't open right now")
     expect(screen.queryByRole('heading', { name: 'Almost there.' })).toBeNull()
   })
 
@@ -444,5 +444,72 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     await waitFor(() => {
       expect(screen.getByText(P + ' gesloten')).toBeTruthy()
     })
+    // Same gate when entries are switched off (404 'closed') while the window is open:
+    // a heading that fits both states (Security B2 / Bugbot).
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe('Inschrijven kan nu niet')
+  })
+
+  it('EN: when the server says the entries are closed (switched off), the heading is "Entries aren\'t open right now"', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() =>
+        Promise.resolve(new Response(JSON.stringify({ ok: false, error: 'closed' }), { status: 404 })),
+      ),
+    )
+    hydrate(<ContestEntryForm {...block} locale="en" />)
+    toLastStep('en')
+    finishLastStep()
+    await waitFor(() => {
+      expect(screen.getByTestId('contest-closed')).toBeTruthy()
+    })
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe("Entries aren't open right now")
+  })
+
+  it('no second POST while the first is in flight: Terug is disabled, and going back and forward keeps the submitting guard (Security B1 / Bugbot)', async () => {
+    let release: (r: Response) => void = () => {}
+    const fetchMock = vi.fn(
+      (_url: string, _init: RequestInit) =>
+        new Promise<Response>((resolve) => {
+          release = resolve
+        }),
+    )
+    vi.stubGlobal('fetch', fetchMock)
+    hydrate(<ContestEntryForm {...block} locale="nl" />)
+    toLastStep('nl')
+    finishLastStep()
+    await waitFor(() => {
+      expect(fetchMock).toHaveBeenCalledTimes(1)
+    })
+    const back = screen.getByRole('button', { name: 'Terug' })
+    expect(back.hasAttribute('disabled')).toBe(true)
+    fireEvent.click(back)
+    expect(screen.getByRole('heading', { name: 'Bijna klaar.' })).toBeTruthy()
+
+    // Defence in depth: even if Terug were enabled, Terug + Volgende must not clear 'submitting'.
+    // React drops clicks on a button whose `disabled` prop is set, so call its handler directly.
+    const propsKey = Object.keys(back).find((k) => k.startsWith('__reactProps'))
+    if (!propsKey) throw new Error('no react props on Terug')
+    act(() => {
+      ;(back as unknown as Record<string, { onClick: () => void }>)[propsKey].onClick()
+    })
+    fireEvent.click(back)
+    expect(screen.getByRole('heading', { name: 'Wat is je KvK-nummer?' })).toBeTruthy()
+    const nextButton = screen.getByRole('button', { name: 'Volgende' })
+    expect(nextButton.hasAttribute('disabled')).toBe(true)
+    // Volgende is the form's submit button; Enter in a field submits the form even when it is disabled.
+    fireEvent.submit(screen.getByTestId('contest-form'))
+    expect(screen.getByRole('heading', { name: 'Bijna klaar.' })).toBeTruthy()
+    // Still 'submitting': the final button shows '…' and stays disabled.
+    const submit = document.querySelector('.contest-wizard-form button[type=submit]')
+    expect(submit?.textContent).toBe('…')
+    expect(submit.hasAttribute('disabled')).toBe(true)
+    fireEvent.submit(screen.getByTestId('contest-form'))
+    await Promise.resolve()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    release(new Response(JSON.stringify({ ok: true }), { status: 200 }))
+    await waitFor(() => {
+      expect(screen.getByText('Je bent klaar.')).toBeTruthy()
+    })
+    expect(fetchMock).toHaveBeenCalledTimes(1)
   })
 })

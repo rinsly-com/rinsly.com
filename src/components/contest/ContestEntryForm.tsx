@@ -74,7 +74,7 @@ const WIZARD: Record<
     share: 'Tip een bedrijf',
     copied: 'Link gekopieerd',
     done: 'Je bent klaar.',
-    closed: 'Prijsvraag gesloten',
+    closed: 'Inschrijven kan nu niet',
     close: 'Sluiten',
     stepOf: (n) => `Stap ${n} van 3`,
   },
@@ -85,7 +85,7 @@ const WIZARD: Record<
     share: 'Tip a business',
     copied: 'Link copied',
     done: "You're all set.",
-    closed: 'Contest closed',
+    closed: "Entries aren't open right now",
     close: 'Close',
     stepOf: (n) => `Step ${n} of 3`,
   },
@@ -308,8 +308,12 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
     setTried(false)
     // A 422 on an earlier step leaves status 'invalid' (or 'error' /
     // 'rateLimited'). Once the visitor fixes it and moves on, that alert is
-    // stale, so clear it (Code Review 6317338509).
-    setStatus('idle')
+    // stale, so clear it (Code Review 6317338509). Only error states are
+    // cleared: never 'submitting', so Terug + Volgende while a POST is in
+    // flight cannot drop the in-flight guard (Security B1 / Bugbot).
+    setStatus((current) =>
+      current === 'invalid' || current === 'error' || current === 'rateLimited' ? 'idle' : current,
+    )
     setStep((current) => (current < 2 ? ((current + 1) as ContestWizardStep) : current))
   }
 
@@ -568,12 +572,21 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
             ) : null}
             <div className="contest-wizard-actions">
               {step > 0 ? (
-                <button type="button" className="contest-wizard-back" onClick={goBack}>
+                <button
+                  type="button"
+                  className="contest-wizard-back"
+                  onClick={goBack}
+                  disabled={status === 'submitting'}
+                >
                   {copy.back}
                 </button>
               ) : null}
               {step < 2 ? (
-                <button type="submit" className="contest-wizard-next">
+                <button
+                  type="submit"
+                  className="contest-wizard-next"
+                  disabled={status === 'submitting'}
+                >
                   {copy.next}
                 </button>
               ) : (
