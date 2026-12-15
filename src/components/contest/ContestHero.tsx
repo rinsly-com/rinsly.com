@@ -2,7 +2,6 @@ import type { Locale } from '@rinsly-com/site-core'
 import { Eyebrow, Section } from '@rinsly-com/site-core/ui'
 
 import { contestWindowState } from '@/lib/contestSlugs'
-import { contestEntriesOpen } from '@/lib/contestWoerden'
 
 import { ContestEnterButton } from './ContestEnterButton'
 import { ContestJump } from './ContestJump'
@@ -104,7 +103,6 @@ export function ContestHero({ block, locale }: { block: HeroBlock; locale: Local
             <ThenAndNow />
           </div>
           <ContestEnterButton
-            entriesOpen={contestEntriesOpen()}
             labels={{ open: enter, soon, closed }}
             serverClosed={contestWindowState(new Date()) === 'closed'}
           />

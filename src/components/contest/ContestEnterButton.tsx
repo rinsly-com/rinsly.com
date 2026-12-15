@@ -4,6 +4,7 @@ import { useSyncExternalStore } from 'react'
 
 import { type ContestEntryGate, contestEntryGate, contestWindowState } from '@/lib/contestSlugs'
 
+import { useContestEntriesOpen } from './ContestEntriesFlag'
 import { openContestEntry } from './contestEntryOpen'
 
 const noSubscribe = () => () => undefined
@@ -18,14 +19,19 @@ const noSubscribe = () => () => undefined
  * reading, used for the server HTML and for hydration.
  */
 export function ContestEnterButton({
-  entriesOpen,
+  entriesOpen: entriesOpenProp,
   labels,
   serverClosed,
 }: {
-  entriesOpen: boolean
+  /** Overrides the provider value (tests). Normally absent: the flag comes from ContestEntriesFlagProvider. */
+  entriesOpen?: boolean
   labels: Record<ContestEntryGate, string>
   serverClosed: boolean
 }) {
+  // The server resolved the flag (template.tsx); this component also runs in the admin live preview
+  // (client, no env), so it never reads the env itself. No provider = closed.
+  const entriesFlag = useContestEntriesOpen()
+  const entriesOpen = entriesOpenProp ?? entriesFlag
   const closed = useSyncExternalStore(
     noSubscribe,
     () => contestWindowState(new Date()) === 'closed',

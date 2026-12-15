@@ -9,6 +9,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { contestEntryBlock } from '../../src/blocks/ContestEntry'
 import { ContestClosedView } from '../../src/components/contest/ContestClosedView'
+import { ContestEntriesFlagProvider } from '../../src/components/contest/ContestEntriesFlag'
 import { ContestEnterButton } from '../../src/components/contest/ContestEnterButton'
 import { ContestHero } from '../../src/components/contest/ContestHero'
 import { CONTEST_WINDOW, contestEntryGate, contestWindowState } from '../../src/lib/contestSlugs'
@@ -34,8 +35,24 @@ function setFlag(value: string | undefined) {
 const heroBlock = {
   header: { eyebrow: 'E', title: 'Ouderwetste bedrijfswebsite', intro: 'Vraag? Rest.' },
 }
+/** Like template.tsx: the server resolves the flag and the provider hands the boolean to the client tree. */
 const hero = (locale: 'nl' | 'en') =>
-  renderToStaticMarkup(<ContestHero locale={locale} block={heroBlock} />)
+  renderToStaticMarkup(
+    <ContestEntriesFlagProvider open={contestEntriesOpen()}>
+      <ContestHero locale={locale} block={heroBlock} />
+    </ContestEntriesFlagProvider>,
+  )
+/** The admin live preview: the hero renders on the client with whatever the provider holds. */
+const previewHero = (locale: 'nl' | 'en', open?: boolean) => {
+  const node = <ContestHero locale={locale} block={heroBlock} />
+  return renderToStaticMarkup(
+    open === undefined ? (
+      node
+    ) : (
+      <ContestEntriesFlagProvider open={open}>{node}</ContestEntriesFlagProvider>
+    ),
+  )
+}
 const heroLabel = (html: string) => /<button[^>]*contest-cta[^>]*>([^<]*)<\/button>/.exec(html)?.[1]
 
 describe('the flag: unset is closed', () => {
@@ -86,11 +103,14 @@ describe('hero, dialog and API agree (one flag)', () => {
     const api = readFileSync('src/endpoints/actieInzending.ts', 'utf8')
     expect(api).toContain('if (!contestEntriesOpen(env))')
     expect(api).not.toContain('CONTEST_WOERDEN_ENTRIES_FLAG')
-    for (const file of [
-      'src/components/contest/ContestHero.tsx',
-      'src/app/(frontend)/[locale]/template.tsx',
-    ])
-      expect(readFileSync(file, 'utf8')).toContain('contestEntriesOpen()')
+    expect(readFileSync('src/app/(frontend)/[locale]/template.tsx', 'utf8')).toContain(
+      'contestEntriesOpen()',
+    )
+    // the hero and the button also render on the client (live preview): no env reader there
+    for (const file of ['ContestHero.tsx', 'ContestEnterButton.tsx', 'ContestEntriesFlag.tsx'])
+      expect(readFileSync(`src/components/contest/${file}`, 'utf8')).not.toMatch(
+        /contestEntriesOpen|contestWoerden|process\.env/,
+      )
   })
 
   it('closed hero shows only "Opent binnenkort": no second label, no CSS switch, no marker', () => {
@@ -177,6 +197,43 @@ describe('the dialog body while closed', () => {
     expect(html).toContain('data-gate="closed"')
     expect(html).toContain('De inschrijving is gesloten.')
     expect(html).not.toMatch(/<form|<input|<button|contest-share-button/)
+  })
+})
+
+describe('admin live preview hero takes the flag from the provider (Bugbot 4933704959)', () => {
+  it.each([
+    [true, 'Doe mee', 'Enter'],
+    [false, 'Opent binnenkort', 'Opens soon'],
+    [undefined, 'Opent binnenkort', 'Opens soon'],
+  ] as const)('provider %s: NL "%s", EN "%s"', (open, nl, en) => {
+    expect(heroLabel(previewHero('nl', open))).toBe(nl)
+    expect(heroLabel(previewHero('en', open))).toBe(en)
+  })
+
+  it('the client ignores process.env: env true, no provider = still "Opent binnenkort"', () => {
+    setFlag('true')
+    expect(heroLabel(previewHero('nl'))).toBe('Opent binnenkort')
+    expect(heroLabel(previewHero('en'))).toBe('Opens soon')
+  })
+
+  it('after closesAt the preview hero shows Gesloten / Closed whatever the provider holds', () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2027-04-12T15:00:00Z'))
+    try {
+      for (const open of [true, false, undefined]) {
+        expect(heroLabel(previewHero('nl', open))).toBe('Gesloten')
+        expect(heroLabel(previewHero('en', open))).toBe('Closed')
+      }
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('hero button and dialog both take the provider value (same hook)', () => {
+    for (const file of ['ContestEntryForm.tsx', 'ContestEnterButton.tsx'])
+      expect(readFileSync(`src/components/contest/${file}`, 'utf8')).toContain(
+        'useContestEntriesOpen()',
+      )
   })
 })
 
