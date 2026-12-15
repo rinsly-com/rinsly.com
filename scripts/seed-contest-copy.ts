@@ -98,7 +98,7 @@ export const CONTEST_SEED_COPY = {
           "prose": [
             {
               "ul": [
-                "Inzendingen open: vanaf de publicatie van deze pagina",
+                "Inzendingen open: vanaf het moment dat wij de inschrijving op deze pagina openen",
                 "Inzendingen dicht: maandag 12 april 2027, 17:00 (Europe/Amsterdam)",
                 "Beoordeling door de jury: 13 tot en met 23 april 2027",
                 "Bericht aan de winnaars: in de week van 26 april 2027 (Koningsdag is dinsdag 27 april 2027)",
@@ -161,7 +161,7 @@ export const CONTEST_SEED_COPY = {
           }
         ]
       },
-      "formLead": "Vul het [formulier](#inzending) in als je de eigenaar bent van het bedrijf dat je inschrijft. Lees de [actievoorwaarden](/nl/prijsvraag/actievoorwaarden) en de [privacyverklaring bij deze prijsvraag](/nl/prijsvraag/privacy) voordat je verzendt. Na het verzenden vragen wij je om je inzending te bevestigen via de link in de e-mail.",
+      "formLead": "De inschrijving opent binnenkort. Wij maken de opening op deze pagina bekend. Lees alvast de [actievoorwaarden](/nl/prijsvraag/actievoorwaarden) en de [privacyverklaring bij deze prijsvraag](/nl/prijsvraag/privacy).",
       "form": {
         "title": "Doe mee",
         "intro": "Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Een stichting of vereniging mag alleen meedoen als zij een onderneming drijft. De campagne in en rond Woerden is geen voorwaarde voor deelname. Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die bij de start van de inschrijving klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden. Per bedrijf is één inzending mogelijk. Deelname is gratis.",
@@ -172,7 +172,7 @@ export const CONTEST_SEED_COPY = {
           "successTitle": "Controleer je e-mail om te bevestigen",
           "successText": "Dank je. Wij sturen een e-mail naar het opgegeven adres. Je inzending telt pas mee als je die via de link in de e-mail bevestigt. De link is 7 dagen geldig, en uiterlijk tot de sluiting.",
           "error": "Het verzenden is niet gelukt. Probeer het later opnieuw. Lukt het dan nog niet, dan kun je mailen naar contact@rinsly.com.",
-          "notYetOpen": "Inzenden kan vanaf de publicatie van deze pagina.",
+          "notYetOpen": "De inschrijving opent binnenkort. Wij maken de opening op deze pagina bekend. Lees ondertussen de actievoorwaarden.",
           "closed": "De inschrijving is gesloten. Nieuwe inzendingen worden niet meer in behandeling genomen.",
           "rateLimited": "Dit is nu even niet gelukt. Probeer het later opnieuw, of mail naar contact@rinsly.com.",
           "verifySent": {
@@ -284,7 +284,7 @@ export const CONTEST_SEED_COPY = {
           "prose": [
             {
               "ul": [
-                "Entries open: from the publication of this page",
+                "Entries open: from the moment we open entries on this page",
                 "Entries close: Monday 12 April 2027, 17:00 (Europe/Amsterdam)",
                 "Judging: 13 to 23 April 2027",
                 "Winners informed: week of 26 April 2027 (King’s Day is Tuesday 27 April 2027)",
@@ -347,7 +347,7 @@ export const CONTEST_SEED_COPY = {
           }
         ]
       },
-      "formLead": "Fill in the [form](#inzending) if you are the owner of the business you are entering. Please read the [contest terms](/en/contest/terms) and the [privacy notice for this contest](/en/contest/privacy) before you send. After you send, we will ask you to confirm your entry via the link in the e-mail.",
+      "formLead": "Entries open soon. We will announce the opening on this page. Please read the [contest terms](/en/contest/terms) and the [privacy notice for this contest](/en/contest/privacy) in the meantime.",
       "form": {
         "title": "Enter",
         "intro": "Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. A foundation or association may enter only if it runs a business. The campaign in and around Woerden is not a condition of entry. The following may not enter: consumers, hobby sites, web agencies and freelance site builders; Rinsly, the jury members and their direct blood or in-law relatives; Up2Brand and Buro J.A.Z.Z., and their employees and owners; businesses that, when entries open, are clients of Rinsly or Up2Brand; and profiles on third-party platforms. One entry per business. Entry is free.",
@@ -358,7 +358,7 @@ export const CONTEST_SEED_COPY = {
           "successTitle": "Check your e-mail to confirm",
           "successText": "Thank you. We are sending an e-mail to the address you gave. Your entry counts only after you confirm it via the link in the e-mail. The link is valid for 7 days, and at the latest until the close.",
           "error": "Sending was not successful. Please try again later. If it still does not work, you can write to contact@rinsly.com.",
-          "notYetOpen": "You can enter from the publication of this page.",
+          "notYetOpen": "Entries open soon. We will announce the opening on this page. Read the contest terms in the meantime.",
           "closed": "Entries are closed. New entries are no longer accepted.",
           "rateLimited": "This could not be completed just now. Please try again later, or mail contact@rinsly.com.",
           "verifySent": {
@@ -412,7 +412,7 @@ export const CONTEST_SEED_COPY = {
             },
             {
               "ul": [
-                "Inzendingen open: vanaf de publicatie van de pagina van deze prijsvraag",
+                "Inzendingen open: vanaf het moment dat wij de inschrijving op de pagina van deze prijsvraag openen",
                 "Inzendingen dicht: maandag 12 april 2027, 17:00 (Europe/Amsterdam)",
                 "Beoordeling door de jury: 13 tot en met 23 april 2027",
                 "Bericht aan de winnaars: in de week van 26 april 2027 (Koningsdag is dinsdag 27 april 2027)",
@@ -571,7 +571,7 @@ export const CONTEST_SEED_COPY = {
               "h": "Wijzigen of stoppen"
             },
             {
-              "p": "Rinsly kan de prijsvraag wijzigen of stoppen bij misbruik, te weinig geldige inzendingen, gebrek aan capaciteit of overmacht. De termijn van inzendingen kan Rinsly alleen verlengen of eerder beëindigen om gewichtige redenen, en maakt dat bekend op de pagina van deze prijsvraag. Wijzigingen na de opening zijn niet nadelig voor deelnemers. Stopt Rinsly de actie, dan laten wij het deelnemers weten via het e-mailadres dat zij hebben opgegeven en op de pagina van deze prijsvraag."
+              "p": "Rinsly kan de prijsvraag wijzigen of stoppen bij misbruik, te weinig geldige inzendingen, gebrek aan capaciteit of overmacht. De termijn van inzendingen kan Rinsly alleen verlengen of eerder beëindigen om gewichtige redenen, en maakt dat bekend op de pagina van deze prijsvraag. Wijzigingen na de start van de inschrijving zijn niet nadelig voor deelnemers. Stopt Rinsly de actie, dan laten wij het deelnemers weten via het e-mailadres dat zij hebben opgegeven en op de pagina van deze prijsvraag."
             },
             {
               "h": "Uitsluiting en diskwalificatie"
@@ -612,7 +612,7 @@ export const CONTEST_SEED_COPY = {
             },
             {
               "ul": [
-                "Entries open: from the publication of this contest’s page",
+                "Entries open: from the moment we open entries on this contest’s page",
                 "Entries close: Monday 12 April 2027, 17:00 (Europe/Amsterdam)",
                 "Judging: 13 to 23 April 2027",
                 "Winners informed: week of 26 April 2027 (King’s Day is Tuesday 27 April 2027)",
@@ -771,7 +771,7 @@ export const CONTEST_SEED_COPY = {
               "h": "Changes or stopping"
             },
             {
-              "p": "Rinsly may change or stop the contest in case of misuse, too few valid entries, lack of capacity or force majeure. Rinsly may extend or end the entry period early only for serious reasons (gewichtige redenen), and will announce that on the action page. Changes after opening are not to the disadvantage of entrants. If Rinsly stops the action, we will tell entrants via the e-mail address they gave and on the action page."
+              "p": "Rinsly may change or stop the contest in case of misuse, too few valid entries, lack of capacity or force majeure. Rinsly may extend or end the entry period early only for serious reasons (gewichtige redenen), and will announce that on the action page. Changes after entries open are not to the disadvantage of entrants. If Rinsly stops the action, we will tell entrants via the e-mail address they gave and on the action page."
             },
             {
               "h": "Exclusion and disqualification"
