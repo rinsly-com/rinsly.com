@@ -19,6 +19,7 @@ import type { Locale, PageDoc } from '../../src/lib/contentRefactor/pages'
 import { countText } from '../../src/lib/contentRefactor/textSwaps'
 import { CONTEST_SEED_COPY } from '../../scripts/seed-contest-copy'
 import { down, up } from '../../src/migrations/20261213_010100_contest_form_v1213_copy'
+import { GOLIVE_SWAPS } from './helpers/contestGoLiveCopy'
 import { type FakePage, pagesFakePayload } from './helpers/pagesFakePayload'
 
 const SLUGS = ['prijsvraag', 'prijsvraag-actievoorwaarden', 'prijsvraag-privacy'] as const satisfies readonly AlignSlug[]
@@ -109,6 +110,8 @@ describe('seed copy (scripts/seed-contest-copy.ts) is in step', () => {
     for (const slug of SLUGS)
       for (const l of LOCALES)
         for (const s of CONTEST_PRIVACY_ALIGN_SWAPS[slug][l]) {
+          // The date lines were reworded for the closed state (Lawyer K7/K8, 15 Dec 2026): the seed holds the newer text.
+          if (GOLIVE_SWAPS.some((g) => g.from === s.to)) continue
           expect(inSeed(s.to), s.to.slice(0, 60)).toBe(true)
           if (!s.to.includes(s.from)) expect(inSeed(s.from), s.from.slice(0, 60)).toBe(false)
         }

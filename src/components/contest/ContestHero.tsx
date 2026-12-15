@@ -1,6 +1,8 @@
 import type { Locale } from '@rinsly-com/site-core'
 import { Eyebrow, Section } from '@rinsly-com/site-core/ui'
 
+import { contestWindowState } from '@/lib/contestSlugs'
+
 import { ContestEnterButton } from './ContestEnterButton'
 import { ContestJump } from './ContestJump'
 import { ContestLens } from './ContestLens'
@@ -72,6 +74,9 @@ export function ContestHero({ block, locale }: { block: HeroBlock; locale: Local
   const header = block.header
   const { ask, rest } = splitAsk(header?.intro)
   const enter = locale === 'en' ? 'Enter' : 'Doe mee'
+  // While the entries flag is off (the same flag as the API and the dialog): K3, Lawyer closed-state list.
+  const soon = locale === 'en' ? 'Opens soon' : 'Opent binnenkort'
+  const closed = locale === 'en' ? 'Closed' : 'Gesloten'
   return (
     <div data-hero className="contest-dated">
       <ContestLens />
@@ -97,7 +102,10 @@ export function ContestHero({ block, locale }: { block: HeroBlock; locale: Local
           <div className="lg:col-start-2 lg:row-start-1">
             <ThenAndNow />
           </div>
-          <ContestEnterButton label={enter} />
+          <ContestEnterButton
+            labels={{ open: enter, soon, closed }}
+            serverClosed={contestWindowState(new Date()) === 'closed'}
+          />
           {rest && (
             <p className="text-[15px] leading-relaxed text-muted lg:col-span-2 lg:row-start-3">{rest}</p>
           )}

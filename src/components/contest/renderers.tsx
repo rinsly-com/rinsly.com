@@ -15,6 +15,8 @@ const as = <T,>(block: unknown): T => block as T
  * same pattern as the product-led blocks.
  */
 export const contestRenderers: Record<string, BlockRenderer> = {
+  // No env here: this map also runs in PreviewShell (client). The entries flag comes from
+  // ContestEntriesFlagProvider (template.tsx), a boolean the server resolved.
   contestEntry: (block, locale) => (
     <ContestEntryForm {...as<ContestEntryBlock>(block)} locale={locale} />
   ),

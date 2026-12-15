@@ -19,6 +19,33 @@ import {
 
 const root = join(import.meta.dirname, '../..')
 
+/** A literal on-value of the entries flag in a workflow, with parseFlag semantics (trim, any case). */
+const ENTRIES_LITERAL_ON =
+  /RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED:[ \t]*(['"]?)[ \t]*(true|1|yes)[ \t]*\1[ \t]*(#.*)?$/im
+
+describe('the entries-flag workflow check matches parseFlag semantics', () => {
+  it.each([
+    "RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: true",
+    "RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: 'true'",
+    "RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: ' true'",
+    "RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: 'TRUE'",
+    'RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: " Yes "',
+    "RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: 1",
+    "  RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: '1' # go",
+  ])('catches %s', (line) => {
+    expect(ENTRIES_LITERAL_ON.test(line)).toBe(true)
+  })
+
+  it.each([
+    "          RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: ${{ vars.RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED }}",
+    "RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: 'false'",
+    "RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: ''",
+    "RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED: 0",
+  ])('allows %s', (line) => {
+    expect(ENTRIES_LITERAL_ON.test(line)).toBe(false)
+  })
+})
+
 describe('contest static export (prod out/) stays empty while the page flag is off', () => {
   it('covers every public contest URL and both route folders', () => {
     expect(CONTEST_STATIC_PUBLIC_PATHS).toEqual([
@@ -67,8 +94,12 @@ describe('contest static export (prod out/) stays empty while the page flag is o
     expect(build).toContain('assertNoContestStaticOutput')
     const prod = readFileSync(join(root, '.github/workflows/deploy-prod.yml'), 'utf8')
     expect(prod).toMatch(/^\s+RINSLY_FLAG_CONTEST_WOERDEN_PAGE: 'true'\s*$/m)
-    // Entries are the accp Worker's switch, never a build-time variable of the static export.
-    expect(prod).not.toMatch(/RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED:/)
+    // Entries: one flag. On the prod static export it is a build variable read from the repo
+    // Actions variable (unset = closed); it must never be a literal on-value in the workflow.
+    // (Yaron adds the `${{ vars.RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED }}` line himself, see PR #193.)
+    // Same semantics as parseFlag: trimmed, case-insensitive 1 / true / yes, so `' true'` and
+    // `TRUE` are caught too. The `${{ vars.… }}` line stays allowed.
+    expect(prod).not.toMatch(ENTRIES_LITERAL_ON)
   })
 })
 

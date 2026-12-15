@@ -289,10 +289,11 @@ describe('eyebrow removal: registration', () => {
   it('is registered last in index.ts and its snapshot is the unchanged schema', () => {
     const index = readFileSync('src/migrations/index.ts', 'utf8')
     const names = [...index.matchAll(/name: '([^']+)'/g)].map((m) => m[1])
-    expect(names.at(-1)).toBe('20261213_020000_remove_eyebrows')
+    // Later migrations may follow (20261215_*): this one stays in its place in the filename order.
+    expect(names).toContain('20261213_020000_remove_eyebrows')
     expect([...names].sort()).toEqual(names)
     const snap = readFileSync('src/migrations/20261213_020000_remove_eyebrows.json', 'utf8')
-    const previousName = names.at(-2)
+    const previousName = names[names.indexOf('20261213_020000_remove_eyebrows') - 1]
     if (!previousName) throw new Error('no migration before this one')
     // The snapshot must be the schema of the migration just before this one in index.ts, whichever that is
     // after #183 and #180 merge in (compare against the entry before this one, not a hard-coded name).

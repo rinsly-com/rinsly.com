@@ -117,7 +117,7 @@ describe('P1 mass assignment (adapted)', () => {
       actie: 'ouderwetste-website-woerden',
       winner: false,
       locale: 'nl',
-      termsVersion: '2026-12-13',
+      termsVersion: '2026-12-15',
       termsAccepted: true,
       termsAcceptedAt: NOW.toISOString(),
       publicityAcknowledged: true,

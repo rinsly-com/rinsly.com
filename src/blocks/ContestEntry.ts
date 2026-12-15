@@ -120,8 +120,8 @@ export const contestEntryBlock: Block = {
         textarea('error', 'Send failed', 'Verzenden mislukt', { required: true }),
         textarea(
           'notYetOpen',
-          'Before the window opens (no longer shown: entries open right away, 13 Dec 2026)',
-          'Vóór de opening (wordt niet meer getoond: inzenden kan meteen, 13 dec 2026)',
+          'Shown while entries are not open (before the opening)',
+          'Getoond zolang de inschrijving nog niet open is',
           { required: true },
         ),
         textarea(

@@ -33,7 +33,7 @@ export const CONTEST_SEED_COPY = {
                 "Na het verzenden sturen wij een e-mail naar het opgegeven adres. Een inzending telt pas mee na bevestiging via de link in die e-mail. Is de inzending niet binnen 7 dagen, en uiterlijk bij sluiting, bevestigd, dan is zij niet geldig en verwijderen wij de gegevens. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij je alsnog een bevestigingslink kunnen sturen of je kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd.",
                 "Ken je een bedrijf waarvan de website in aanmerking komt? Stuur zelf de link naar deze pagina door. Rinsly bewaart je tip niet en neemt zelf geen contact op.",
                 "Een jury beoordeelt de live website aan de hand van gepubliceerde criteria. Er wordt niet geloot. De drie hoogste scores winnen.",
-                "Alleen de drie winnaars worden bekendgemaakt, en alleen met akkoord op de exacte tekst. **Medewerking aan publiciteit is vrijwillig.**",
+                "Alleen de drie winnaars worden bekendgemaakt, met bedrijfsnaam en website. Dat hoort bij meedoen. De tekst publiceren wij niet zonder je akkoord.",
                 "Los van de prijs kan iedereen met een bevestigde inzending 30% korting krijgen op het abonnement van alle pakketten, voor het eerste contractjaar van het abonnement (geen prijs), bij een bestelling uiterlijk 31 mei 2027."
               ]
             }
@@ -98,11 +98,11 @@ export const CONTEST_SEED_COPY = {
           "prose": [
             {
               "ul": [
-                "Inzendingen open: vanaf de publicatie van deze pagina",
+                "Inzendingen open: vanaf het moment dat wij de inschrijving op deze pagina openen",
                 "Inzendingen dicht: maandag 12 april 2027, 17:00 (Europe/Amsterdam)",
                 "Beoordeling door de jury: 13 tot en met 23 april 2027",
                 "Bericht aan de winnaars: in de week van 26 april 2027 (Koningsdag is dinsdag 27 april 2027)",
-                "Bekendmaking, alleen met akkoord op de exacte tekst: uiterlijk vrijdag 7 mei 2027",
+                "Bekendmaking van de winnaars: uiterlijk vrijdag 7 mei 2027, tenzij een winnaar de tekst nog moet goedkeuren",
                 "Deelnemerskorting: bestellen uiterlijk 31 mei 2027"
               ]
             },
@@ -117,7 +117,7 @@ export const CONTEST_SEED_COPY = {
         "items": [
           {
             "q": "Wie mag meedoen?",
-            "a": "Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Een stichting of vereniging mag alleen meedoen als zij een onderneming drijft. De campagne in en rond Woerden is geen voorwaarde voor deelname. Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die op de openingsdatum van de actie klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden."
+            "a": "Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Een stichting of vereniging mag alleen meedoen als zij een onderneming drijft. De campagne in en rond Woerden is geen voorwaarde voor deelname. Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die bij de start van de inschrijving klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden."
           },
           {
             "q": "Is meedoen gratis?",
@@ -132,12 +132,12 @@ export const CONTEST_SEED_COPY = {
             "a": "Er zijn drie winnaars. Elke winnaar krijgt dezelfde prijs. De prijs is het eerste contractjaar van het pakket Care (jaarabonnement) gratis, bij een overeenkomst voor 36 maanden. Een deelnemer die niet wint en uiterlijk 31 mei 2027 bestelt, betaalt voor dat jaar met de deelnemerskorting 70% van de lijstprijs van het jaarabonnement Care; de winnaar betaalt voor dat jaar niets. Jaar 2 en 3 betaal je de dan geldende prijs van Care. De bouw van de website is gratis, zoals voor elke klant die voor 36 maanden afneemt; die bouw hoort niet bij de prijs. Je bent niet verplicht de prijs aan te nemen. Meerwerk buiten het pakket en verbruik boven de limieten worden berekend tegen de dan geldende normale tarieven. De actievoorwaarden beschrijven de prijs."
           },
           {
-            "q": "Moeten de winnaars meewerken aan publiciteit?",
-            "a": "Nee. Medewerking aan publiciteit is vrijwillig. De prijs hangt daar niet van af."
+            "q": "Wat betekent de bekendmaking voor winnaars?",
+            "a": "De bekendmaking van de drie winnaars, met bedrijfsnaam en website, hoort bij meedoen; dat bevestig je bij het inschrijven. De tekst publiceren wij niet zonder je akkoord. Een interview, foto, testimonial of case is vrijwillig: daarvoor vragen wij apart toestemming. De prijs hangt daar niet van af."
           },
           {
             "q": "Wordt er een lijst van deelnemers gepubliceerd?",
-            "a": "Nee. Alleen de drie winnaars, en alleen met akkoord op de exacte tekst."
+            "a": "Nee. Alleen de drie winnaars, met bedrijfsnaam en website. De tekst laten wij je vooraf zien en publiceren wij niet zonder je akkoord. Komen we er samen niet uit, dan noemen we alleen je bedrijfsnaam en website."
           },
           {
             "q": "Hoe worden de drie winnaars gekozen?",
@@ -161,10 +161,10 @@ export const CONTEST_SEED_COPY = {
           }
         ]
       },
-      "formLead": "Vul het [formulier](#inzending) in als je bevoegd bent namens je bedrijf. Lees de [actievoorwaarden](/nl/prijsvraag/actievoorwaarden) en de [privacyverklaring bij deze prijsvraag](/nl/prijsvraag/privacy) voordat je verzendt. Na het verzenden vragen wij je om je inzending te bevestigen via de link in de e-mail.",
+      "formLead": "De inschrijving opent binnenkort. Wij maken de opening op deze pagina bekend. Lees alvast de [actievoorwaarden](/nl/prijsvraag/actievoorwaarden) en de [privacyverklaring bij deze prijsvraag](/nl/prijsvraag/privacy).",
       "form": {
         "title": "Doe mee",
-        "intro": "Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Een stichting of vereniging mag alleen meedoen als zij een onderneming drijft. De campagne in en rond Woerden is geen voorwaarde voor deelname. Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die op de openingsdatum van de actie klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden. Per bedrijf is één inzending mogelijk. Deelname is gratis.",
+        "intro": "Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Een stichting of vereniging mag alleen meedoen als zij een onderneming drijft. De campagne in en rond Woerden is geen voorwaarde voor deelname. Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die bij de start van de inschrijving klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden. Per bedrijf is één inzending mogelijk. Deelname is gratis.",
         "declineNote": "Wij kunnen een inzending weigeren als die niet aan de voorwaarden voldoet.",
         "organiser": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com",
         "messages": {
@@ -172,7 +172,7 @@ export const CONTEST_SEED_COPY = {
           "successTitle": "Controleer je e-mail om te bevestigen",
           "successText": "Dank je. Wij sturen een e-mail naar het opgegeven adres. Je inzending telt pas mee als je die via de link in de e-mail bevestigt. De link is 7 dagen geldig, en uiterlijk tot de sluiting.",
           "error": "Het verzenden is niet gelukt. Probeer het later opnieuw. Lukt het dan nog niet, dan kun je mailen naar contact@rinsly.com.",
-          "notYetOpen": "Inzenden kan vanaf de publicatie van deze pagina.",
+          "notYetOpen": "De inschrijving opent binnenkort. Wij maken de opening op deze pagina bekend. Lees ondertussen de actievoorwaarden.",
           "closed": "De inschrijving is gesloten. Nieuwe inzendingen worden niet meer in behandeling genomen.",
           "rateLimited": "Dit is nu even niet gelukt. Probeer het later opnieuw, of mail naar contact@rinsly.com.",
           "verifySent": {
@@ -219,7 +219,7 @@ export const CONTEST_SEED_COPY = {
                 "After you send the form, we e-mail the address you gave. An entry counts only after you confirm it via the link in that e-mail. If the entry is not confirmed within 7 days, and at the latest by the close, it is not valid and we delete the data. If the confirmation e-mail could not be sent because of send limits, the entry stays unconfirmed until the close, Monday 12 April 2027, 17:00 (Europe/Amsterdam), so that we can still send you a confirmation link, or you can confirm by e-mailing contact@rinsly.com from the address you gave. After that we delete the data if the entry is still unconfirmed.",
                 "Know a business whose website may qualify? Send the link to this page yourself. Rinsly does not store your tip and will not make contact.",
                 "A jury scores the live website against published criteria. There is no draw. The three highest scores win.",
-                "Only the three winners are announced, and only with approval of the exact wording. **Cooperation with publicity is voluntary.**",
+                "Only the three winners are announced, with business name and website. That is part of taking part. We do not publish the text without your approval.",
                 "Separately from the prize, everyone with a confirmed entry can receive a 30% discount on the subscription of all plans, for the first contract year of the subscription (not a prize), for an order by 31 May 2027."
               ]
             }
@@ -284,11 +284,11 @@ export const CONTEST_SEED_COPY = {
           "prose": [
             {
               "ul": [
-                "Entries open: from the publication of this page",
+                "Entries open: from the moment we open entries on this page",
                 "Entries close: Monday 12 April 2027, 17:00 (Europe/Amsterdam)",
                 "Judging: 13 to 23 April 2027",
                 "Winners informed: week of 26 April 2027 (King’s Day is Tuesday 27 April 2027)",
-                "Public announcement, only with approval of the exact wording: by Friday 7 May 2027",
+                "Announcement of the winners: by Friday 7 May 2027, unless a winner still has to approve the text",
                 "Participant discount: order by 31 May 2027 at the latest"
               ]
             },
@@ -303,7 +303,7 @@ export const CONTEST_SEED_COPY = {
         "items": [
           {
             "q": "Who may enter?",
-            "a": "Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. A foundation or association may enter only if it runs a business. The campaign in and around Woerden is not a condition of entry. The following may not enter: consumers, hobby sites, web agencies and freelance site builders; Rinsly, the jury members and their direct blood or in-law relatives; Up2Brand and Buro J.A.Z.Z., and their employees and owners; businesses that, on the opening date of the action, are clients of Rinsly or Up2Brand; and profiles on third-party platforms."
+            "a": "Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. A foundation or association may enter only if it runs a business. The campaign in and around Woerden is not a condition of entry. The following may not enter: consumers, hobby sites, web agencies and freelance site builders; Rinsly, the jury members and their direct blood or in-law relatives; Up2Brand and Buro J.A.Z.Z., and their employees and owners; businesses that, when entries open, are clients of Rinsly or Up2Brand; and profiles on third-party platforms."
           },
           {
             "q": "Is entry free?",
@@ -318,12 +318,12 @@ export const CONTEST_SEED_COPY = {
             "a": "There are three winners. Each winner receives the same prize. The prize is the first contract year of the Care plan (yearly subscription) free, under an agreement for 36 months. A participant who does not win and orders by 31 May 2027 pays, for that year, 70% of the list price of the yearly Care subscription with the participant discount; the winner pays nothing for that year. In years 2 and 3 you pay the then-current price of Care. Building the website is free, as it is for every client who signs up for 36 months; that build is not part of the prize. You are not obliged to accept the prize. Additional work outside the plan and usage above the limits are charged at the then-current normal rates. The contest terms describe the prize."
           },
           {
-            "q": "Do the winners have to take part in publicity?",
-            "a": "No. Cooperation with publicity is voluntary. The prize does not depend on it."
+            "q": "What does the announcement mean for winners?",
+            "a": "The announcement of the three winners, with business name and website, is part of taking part; you confirm that when you enter. We do not publish the text without your approval. An interview, photo, testimonial or case study is voluntary: we ask for separate permission for that. The prize does not depend on it."
           },
           {
             "q": "Will you publish a list of entrants?",
-            "a": "No. Only the three winners, and only with approval of the exact wording."
+            "a": "No. Only the three winners, with business name and website. We show you the text in advance and do not publish it without your approval. If we cannot agree, we only name your business and website."
           },
           {
             "q": "How are the three winners chosen?",
@@ -347,10 +347,10 @@ export const CONTEST_SEED_COPY = {
           }
         ]
       },
-      "formLead": "Fill in the [form](#inzending) if you are authorised to act for your business. Please read the [contest terms](/en/contest/terms) and the [privacy notice for this contest](/en/contest/privacy) before you send. After you send, we will ask you to confirm your entry via the link in the e-mail.",
+      "formLead": "Entries open soon. We will announce the opening on this page. Please read the [contest terms](/en/contest/terms) and the [privacy notice for this contest](/en/contest/privacy) in the meantime.",
       "form": {
         "title": "Enter",
-        "intro": "Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. A foundation or association may enter only if it runs a business. The campaign in and around Woerden is not a condition of entry. The following may not enter: consumers, hobby sites, web agencies and freelance site builders; Rinsly, the jury members and their direct blood or in-law relatives; Up2Brand and Buro J.A.Z.Z., and their employees and owners; businesses that, on the opening date of the action, are clients of Rinsly or Up2Brand; and profiles on third-party platforms. One entry per business. Entry is free.",
+        "intro": "Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. A foundation or association may enter only if it runs a business. The campaign in and around Woerden is not a condition of entry. The following may not enter: consumers, hobby sites, web agencies and freelance site builders; Rinsly, the jury members and their direct blood or in-law relatives; Up2Brand and Buro J.A.Z.Z., and their employees and owners; businesses that, when entries open, are clients of Rinsly or Up2Brand; and profiles on third-party platforms. One entry per business. Entry is free.",
         "declineNote": "We may decline an entry that does not meet the terms.",
         "organiser": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com",
         "messages": {
@@ -358,7 +358,7 @@ export const CONTEST_SEED_COPY = {
           "successTitle": "Check your e-mail to confirm",
           "successText": "Thank you. We are sending an e-mail to the address you gave. Your entry counts only after you confirm it via the link in the e-mail. The link is valid for 7 days, and at the latest until the close.",
           "error": "Sending was not successful. Please try again later. If it still does not work, you can write to contact@rinsly.com.",
-          "notYetOpen": "You can enter from the publication of this page.",
+          "notYetOpen": "Entries open soon. We will announce the opening on this page. Read the contest terms in the meantime.",
           "closed": "Entries are closed. New entries are no longer accepted.",
           "rateLimited": "This could not be completed just now. Please try again later, or mail contact@rinsly.com.",
           "verifySent": {
@@ -412,11 +412,11 @@ export const CONTEST_SEED_COPY = {
             },
             {
               "ul": [
-                "Inzendingen open: vanaf de publicatie van de pagina van deze prijsvraag",
+                "Inzendingen open: vanaf het moment dat wij de inschrijving op de pagina van deze prijsvraag openen",
                 "Inzendingen dicht: maandag 12 april 2027, 17:00 (Europe/Amsterdam)",
                 "Beoordeling door de jury: 13 tot en met 23 april 2027",
                 "Bericht aan de winnaars: in de week van 26 april 2027 (Koningsdag is dinsdag 27 april 2027)",
-                "Bekendmaking, alleen met akkoord op de exacte tekst: uiterlijk vrijdag 7 mei 2027",
+                "Bekendmaking van de winnaars: uiterlijk vrijdag 7 mei 2027, tenzij een winnaar de tekst nog moet goedkeuren",
                 "Deelnemerskorting: bestellen uiterlijk 31 mei 2027 (je schriftelijke aanvaarding moet dan binnen zijn)"
               ]
             },
@@ -430,7 +430,7 @@ export const CONTEST_SEED_COPY = {
               "p": "Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Een stichting of vereniging mag alleen meedoen als zij een onderneming drijft. De campagne in en rond Woerden is geen voorwaarde voor deelname."
             },
             {
-              "p": "Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die op de openingsdatum van de actie klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden. Per bedrijf is één inzending mogelijk."
+              "p": "Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die bij de start van de inschrijving klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden. Per bedrijf is één inzending mogelijk."
             },
             {
               "p": "Elke winnaar sluit de overeenkomst van 36 maanden met Rinsly als zakelijke opdrachtgever, onder de algemene voorwaarden van Rinsly en een verwerkersovereenkomst waar Rinsly persoonsgegevens voor de winnaar verwerkt."
@@ -439,10 +439,13 @@ export const CONTEST_SEED_COPY = {
               "h": "Hoe meedoen"
             },
             {
-              "p": "Je maakt zelf een inzending via het formulier op de pagina van deze prijsvraag. Een ander mag jou alleen de link naar die pagina sturen. Rinsly bewaart zo’n tip niet en neemt zelf geen contact op met een bedrijf dat niet zelf heeft ingezonden. Je bent pas deelnemer als je zelf inzendt."
+              "p": "Je maakt zelf een inzending via het formulier op de pagina van deze prijsvraag. Je vult je e-mailadres, het KvK-nummer van je eigen bedrijf en het adres van de deelnemende website in. Een ander kan een bedrijf niet aanmelden of voordragen; nomineren is niet mogelijk. Een ander kan alleen via de knop “Tip een bedrijf” de link naar deze pagina delen. Daarbij slaat Rinsly niets op en neemt Rinsly zelf geen contact op met een bedrijf dat niet zelf heeft ingezonden. Je bent pas deelnemer als je zelf inzendt."
             },
             {
               "p": "Een inzending telt pas mee na bevestiging via de link die wij naar het opgegeven e-mailadres sturen. Is de inzending niet binnen 7 dagen, en uiterlijk bij sluiting, bevestigd, dan is zij niet geldig en verwijderen wij de gegevens. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij je alsnog een bevestigingslink kunnen sturen of je kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. De bevestigingsmail is een servicebericht, geen marketing."
+            },
+            {
+              "p": "Rinsly vergelijkt het domein van het opgegeven e-mailadres met het domein van de deelnemende website. Wijkt het domein af, of gebruik je een algemeen e-mailadres zoals Gmail of Outlook, dan is dat een signaal voor een handmatige controle door Rinsly. Je inzending wordt daardoor niet automatisch geweigerd. Rinsly controleert het KvK-nummer en de gegevens van het bedrijf handmatig, uiterlijk bij de winnaars voordat wij iets bekendmaken. Van deze vergelijking bewaren wij alleen de uitkomst (afwijking of geen afwijking)."
             },
             {
               "h": "Deelname is gratis"
@@ -541,10 +544,13 @@ export const CONTEST_SEED_COPY = {
               "p": "Wij stellen elke winnaar per e-mail op de hoogte, op het adres van het inzendformulier. Wij vragen elke winnaar binnen 14 dagen te laten weten of de prijs wordt aanvaard."
             },
             {
-              "p": "Alleen de drie winnaars worden bekendgemaakt, met bedrijfsnaam en website. Wij sturen elke winnaar de tekst vooraf; zonder je akkoord op die tekst publiceren wij niets. Andere deelnemers worden niet genoemd, niet getoond en niet gerangschikt. Tot de uitslag bekend is, kun je je zonder opgave van reden terugtrekken."
+              "p": "Als je een van de drie winnaars bent, tonen wij de bedrijfsnaam en de website van je inschrijving openbaar in de bekendmaking van de uitslag, op de pagina van deze prijsvraag. Dat is een voorwaarde voor deelname; met het tweede vinkje bij het inschrijven bevestig je dat je dit begrijpt. Andere deelnemers worden niet genoemd, niet getoond en niet gerangschikt. Je bedrijfsnaam vragen wij niet in het formulier; wij nemen die over van je website of uit het Handelsregister en laten je de tekst vooraf zien. Tot de uitslag bekend is, kun je je zonder opgave van reden terugtrekken; dan tonen wij niets."
             },
             {
-              "p": "**Medewerking aan publiciteit is vrijwillig.** De prijs hangt niet af van bekendmaking, een testimonial, een case, logo-gebruik of een review. Weigert een winnaar bekendmaking, dan blijft de prijs gewoon staan en maakt Rinsly die winnaar niet bekend."
+              "p": "Wij sturen elke winnaar de tekst van de bekendmaking vooraf. Feitelijke fouten passen wij aan en wij publiceren de tekst niet zonder je akkoord. Komen wij binnen 14 dagen niet tot een tekst waar je akkoord mee gaat, dan gebruiken wij alleen de standaardzin: \"Winnaar van de prijsvraag 'Ouderwetste bedrijfswebsite': [bedrijfsnaam], [website].\" Wil je helemaal niet genoemd worden, dan kun je de prijs weigeren; je bent niet verplicht de prijs aan te nemen. Wil je na de bekendmaking niet meer genoemd worden, mail dan naar contact@rinsly.com. Wij reageren binnen 14 dagen en halen de vermelding weg, tenzij wij een zwaarwegende reden hebben om haar te laten staan."
+            },
+            {
+              "p": "**Medewerking aan extra publiciteit is vrijwillig.** Voor meer dan de bekendmaking hierboven, zoals een interview, foto, quote, testimonial, case, logo-gebruik, review of een bericht waarin een persoon wordt genoemd of getoond, vragen wij je apart en vooraf om toestemming. Je kunt dat weigeren of later intrekken. De prijs hangt daar niet van af."
             },
             {
               "p": "Naast de prijs voor de drie winnaars en de deelnemerskorting zijn er geen andere prijzen, ook niet via “like and win”, “deel en win” of “tag een vriend.”"
@@ -565,13 +571,13 @@ export const CONTEST_SEED_COPY = {
               "h": "Wijzigen of stoppen"
             },
             {
-              "p": "Rinsly kan de prijsvraag wijzigen of stoppen bij misbruik, te weinig geldige inzendingen, gebrek aan capaciteit of overmacht. De termijn van inzendingen kan Rinsly alleen verlengen of eerder beëindigen om gewichtige redenen, en maakt dat bekend op de pagina van deze prijsvraag. Wijzigingen na de opening zijn niet nadelig voor deelnemers. Stopt Rinsly de actie, dan laten wij het deelnemers weten via het e-mailadres dat zij hebben opgegeven en op de pagina van deze prijsvraag."
+              "p": "Rinsly kan de prijsvraag wijzigen of stoppen bij misbruik, te weinig geldige inzendingen, gebrek aan capaciteit of overmacht. De termijn van inzendingen kan Rinsly alleen verlengen of eerder beëindigen om gewichtige redenen, en maakt dat bekend op de pagina van deze prijsvraag. Wijzigingen na de start van de inschrijving zijn niet nadelig voor deelnemers. Stopt Rinsly de actie, dan laten wij het deelnemers weten via het e-mailadres dat zij hebben opgegeven en op de pagina van deze prijsvraag."
             },
             {
               "h": "Uitsluiting en diskwalificatie"
             },
             {
-              "p": "Rinsly kan een inzending uitsluiten of een winnaar diskwalificeren bij onjuiste gegevens, als je niet bevoegd was de website in te zenden, bij manipulatie, of als de inzending niet aan deze voorwaarden voldoet."
+              "p": "Rinsly kan een inzending uitsluiten of een winnaar diskwalificeren bij onjuiste gegevens, als je niet de eigenaar was van het ingeschreven bedrijf, bij manipulatie, of als de inzending niet aan deze voorwaarden voldoet."
             },
             {
               "h": "Toepasselijk recht"
@@ -606,11 +612,11 @@ export const CONTEST_SEED_COPY = {
             },
             {
               "ul": [
-                "Entries open: from the publication of this contest’s page",
+                "Entries open: from the moment we open entries on this contest’s page",
                 "Entries close: Monday 12 April 2027, 17:00 (Europe/Amsterdam)",
                 "Judging: 13 to 23 April 2027",
                 "Winners informed: week of 26 April 2027 (King’s Day is Tuesday 27 April 2027)",
-                "Public announcement, only with approval of the exact wording: by Friday 7 May 2027",
+                "Announcement of the winners: by Friday 7 May 2027, unless a winner still has to approve the text",
                 "Participant discount: order by 31 May 2027 at the latest (your written acceptance must have reached us)"
               ]
             },
@@ -624,7 +630,7 @@ export const CONTEST_SEED_COPY = {
               "p": "Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. A foundation or association may enter only if it runs a business. The campaign in and around Woerden is not a condition of entry."
             },
             {
-              "p": "The following may not enter: consumers, hobby sites, web agencies and freelance site builders; Rinsly, the jury members and their direct blood or in-law relatives; Up2Brand and Buro J.A.Z.Z., and their employees and owners; businesses that, on the opening date of the action, are clients of Rinsly or Up2Brand; and profiles on third-party platforms. One entry per business."
+              "p": "The following may not enter: consumers, hobby sites, web agencies and freelance site builders; Rinsly, the jury members and their direct blood or in-law relatives; Up2Brand and Buro J.A.Z.Z., and their employees and owners; businesses that, when entries open, are clients of Rinsly or Up2Brand; and profiles on third-party platforms. One entry per business."
             },
             {
               "p": "Each winner enters into the 36-month agreement with Rinsly as a business client, under Rinsly’s general terms and a data-processing agreement where Rinsly processes personal data for the winner."
@@ -633,10 +639,13 @@ export const CONTEST_SEED_COPY = {
               "h": "How to enter"
             },
             {
-              "p": "You submit an entry yourself through the form on this contest’s page. Someone else may only send you the link to that page. Rinsly does not store such a tip and will not itself contact a business that has not entered. You are a participant only when you enter yourself."
+              "p": "You submit an entry yourself through the form on this contest’s page. You enter your e-mail address, the KvK number of your own business and the address of the participating website. Someone else cannot sign up or nominate a business; nominations are not possible. Someone else can only share the link to this page with the “Tip a business” button. Rinsly stores nothing when the link is shared and will not itself contact a business that has not entered. You are a participant only when you enter yourself."
             },
             {
               "p": "An entry counts only after confirmation via the link we send to the e-mail address given. If the entry is not confirmed within 7 days, and at the latest by the close, it is not valid and we delete the data. If the confirmation e-mail could not be sent because of send limits, the entry stays unconfirmed until the close, Monday 12 April 2027, 17:00 (Europe/Amsterdam), so that we can still send you a confirmation link, or you can confirm by e-mailing contact@rinsly.com from the address you gave. After that we delete the data if the entry is still unconfirmed. The confirmation e-mail is a service message, not marketing."
+            },
+            {
+              "p": "Rinsly compares the domain of the e-mail address given with the domain of the participating website. If the domain differs, or if you use a general e-mail address such as Gmail or Outlook, that is a signal for a manual check by Rinsly. Your entry is not refused automatically because of it. Rinsly checks the KvK number and the business details manually, at the latest for the winners before we announce anything. Of this comparison we keep only the outcome (difference or no difference)."
             },
             {
               "h": "Entry is free"
@@ -735,10 +744,13 @@ export const CONTEST_SEED_COPY = {
               "p": "We inform each winner by e-mail, at the address on the entry form. We ask each winner to say within 14 days whether the prize is accepted."
             },
             {
-              "p": "Only the three winners are announced, with business name and website. We send each winner the wording in advance; we publish nothing without your approval of that wording. Other entrants are not named, shown or ranked. Until the result is announced, you may withdraw without giving a reason."
+              "p": "If you are one of the three winners, we show the business name and the website of your entry publicly in the announcement of the result, on this contest's page. This is a condition of taking part; with the second tick box when you enter, you confirm that you understand this. Other entrants are not named, shown or ranked. We do not ask for your business name in the form; we take it from your website or the Commercial Register (Handelsregister) and show you the text in advance. Until the result is announced, you may withdraw without giving a reason; we then show nothing."
             },
             {
-              "p": "**Cooperation with publicity is voluntary.** The prize does not depend on an announcement, a testimonial, a case study, logo use or a review. If a winner declines to be announced, the prize still stands and Rinsly does not announce that winner."
+              "p": "We send each winner the text of the announcement in advance. We correct factual errors and do not publish the text without your approval. If we do not agree on a text within 14 days, we use only the standard sentence: \"Winner of the contest 'Most old-fashioned business website': [business name], [website].\" If you do not want to be named at all, you may decline the prize; you are not obliged to accept it. If after the announcement you no longer want to be named, e-mail contact@rinsly.com. We reply within 14 days and remove the mention, unless we have a compelling reason to keep it."
+            },
+            {
+              "p": "**Cooperation with extra publicity is voluntary.** For more than the announcement above, such as an interview, photo, quote, testimonial, case study, logo use, review or a post that names or shows a person, we ask you separately and in advance for permission. You may refuse or withdraw it later. The prize does not depend on it."
             },
             {
               "p": "Apart from the prize for the three winners and the participant discount, there are no other prizes, including through “like and win”, “share and win” or “tag a friend.”"
@@ -759,13 +771,13 @@ export const CONTEST_SEED_COPY = {
               "h": "Changes or stopping"
             },
             {
-              "p": "Rinsly may change or stop the contest in case of misuse, too few valid entries, lack of capacity or force majeure. Rinsly may extend or end the entry period early only for serious reasons (gewichtige redenen), and will announce that on the action page. Changes after opening are not to the disadvantage of entrants. If Rinsly stops the action, we will tell entrants via the e-mail address they gave and on the action page."
+              "p": "Rinsly may change or stop the contest in case of misuse, too few valid entries, lack of capacity or force majeure. Rinsly may extend or end the entry period early only for serious reasons (gewichtige redenen), and will announce that on the action page. Changes after entries open are not to the disadvantage of entrants. If Rinsly stops the action, we will tell entrants via the e-mail address they gave and on the action page."
             },
             {
               "h": "Exclusion and disqualification"
             },
             {
-              "p": "Rinsly may exclude an entry or disqualify a winner in case of incorrect data, if you were not authorised to enter the website, in case of manipulation, or if the entry does not meet these terms."
+              "p": "Rinsly may exclude an entry or disqualify a winner in case of incorrect data, if you were not the owner of the business entered, in case of manipulation, or if the entry does not meet these terms."
             },
             {
               "h": "Applicable law"
