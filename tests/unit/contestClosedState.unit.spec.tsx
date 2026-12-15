@@ -187,6 +187,34 @@ describe('the dialog body while closed', () => {
   })
 })
 
+describe('hero label, three states, NL and EN (Bugbot on #193)', () => {
+  const NOW_BEFORE_CLOSE = new Date('2027-04-12T14:59:59Z') // 16:59:59 Amsterdam
+  const AT_CLOSE = new Date('2027-04-12T15:00:00Z') // closesAt, 17:00 Amsterdam
+  it.each([
+    ['flag unset, before the close -> soon', undefined, BEFORE, 'Opent binnenkort', 'Opens soon'],
+    ['flag on, before the close -> open', 'true', BEFORE, 'Doe mee', 'Enter'],
+    [
+      'flag on, one second before closesAt -> still open',
+      'true',
+      NOW_BEFORE_CLOSE,
+      'Doe mee',
+      'Enter',
+    ],
+    ['flag unset, after closesAt -> closed', undefined, AT_CLOSE, 'Gesloten', 'Closed'],
+    ['flag on, after closesAt -> closed', 'true', AT_CLOSE, 'Gesloten', 'Closed'],
+  ] as const)('%s', (_name, flag, now, nl, en) => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(now)
+    try {
+      setFlag(flag)
+      expect(heroLabel(hero('nl'))).toBe(nl)
+      expect(heroLabel(hero('en'))).toBe(en)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+})
+
 describe('hero enter button follows the same states as the dialog (Bugbot on #193)', () => {
   const labels = { open: 'Doe mee', soon: 'Opent binnenkort', closed: 'Gesloten' }
   const button = (entriesOpen: boolean, serverClosed: boolean) =>

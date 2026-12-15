@@ -8,10 +8,7 @@ import { ContestEnterButton } from './ContestEnterButton'
 import { ContestJump } from './ContestJump'
 import { ContestLens } from './ContestLens'
 
-const CONTEST_TITLES = new Set([
-  'Ouderwetste bedrijfswebsite',
-  'Most old-fashioned business website',
-])
+const CONTEST_TITLES = new Set(['Ouderwetste bedrijfswebsite', 'Most old-fashioned business website'])
 
 type HeroBlock = {
   header?: { eyebrow?: string | null; title?: string | null; intro?: string | null } | null
@@ -112,9 +109,7 @@ export function ContestHero({ block, locale }: { block: HeroBlock; locale: Local
             serverClosed={contestWindowState(new Date()) === 'closed'}
           />
           {rest && (
-            <p className="text-[15px] leading-relaxed text-muted lg:col-span-2 lg:row-start-3">
-              {rest}
-            </p>
+            <p className="text-[15px] leading-relaxed text-muted lg:col-span-2 lg:row-start-3">{rest}</p>
           )}
         </div>
         {/* Phones: ContestLens puts the style switch and its label here, in the
