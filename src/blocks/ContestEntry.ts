@@ -39,18 +39,6 @@ export const contestEntryBlock: Block = {
     plural: t('Contest entry forms', 'Inschrijfformulieren actie'),
   },
   fields: [
-    {
-      name: 'entriesOpen',
-      label: t('Entries open (show the entry form)', 'Inschrijving open (toon het inschrijfformulier)'),
-      type: 'checkbox',
-      defaultValue: false,
-      admin: {
-        description: t(
-          'Off (default, and when never set): the hero button says “Opens soon” and the dialog shows only the “not yet open” notice, no form. Tick it, publish, and set RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED on the accp Worker to open entries. Forgetting this box keeps the page closed; forgetting the Worker setting keeps the API closed (Lawyer closed-state list, 15 Dec 2026).',
-          'Uit (standaard, en als het nooit is gezet): de herobutton zegt “Opent binnenkort” en het venster toont alleen de melding “nog niet open”, zonder formulier. Vink aan, publiceer en zet RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED op de accp-Worker om de inschrijving te openen. Vergeet je dit vakje, dan blijft de pagina dicht; vergeet je de Worker-instelling, dan blijft de API dicht (lijst gesloten staat Lawyer, 15 dec 2026).',
-        ),
-      },
-    },
     text('eyebrow', 'Eyebrow', 'Bovenlabel'),
     text('title', 'Title', 'Titel', { required: true }),
     textarea('intro', 'Intro', 'Intro'),

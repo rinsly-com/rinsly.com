@@ -10,6 +10,7 @@ import { fireEvent, screen, waitFor } from '@testing-library/react'
 
 import type { ContestEntryBlock } from '@/payload-types'
 import { ContestEntryForm } from '@/components/contest/ContestEntryForm'
+import { ContestEnterButton } from '@/components/contest/ContestEnterButton'
 import { CONTEST_ENTRY_EVENT } from '@/components/contest/contestEntryOpen'
 
 const turnstile = vi.hoisted(() => ({
@@ -86,7 +87,7 @@ const block = {
     copiedLabel: `${P} gekopieerd`,
   },
   organiser: `${P} organisator`,
-} as unknown as ContestEntryBlock
+} as unknown as ContestEntryBlock & { entriesOpen?: boolean }
 
 const roots: Root[] = []
 function hydrate(ui: ReactElement) {
@@ -393,10 +394,10 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     expect(document.body.textContent).not.toContain(P + ' opent op [datum uit CMS]')
   })
 
-  describe('entries not open (the CMS box entriesOpen is off or was never set; Lawyer K4)', () => {
+  describe('entries not open (the entries flag is off or unset, the server passes entriesOpen false or nothing; Lawyer K4)', () => {
     const closedBlocks = [
-      ['unticked', { ...block, entriesOpen: false }],
-      ['never set', (({ entriesOpen: _omit, ...rest }) => rest)(block)],
+      ['flag off', { ...block, entriesOpen: false }],
+      ['flag unset', (({ entriesOpen: _omit, ...rest }) => rest)(block)],
     ] as const
 
     it.each(closedBlocks)(
@@ -436,22 +437,34 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
       expect(screen.queryByTestId('contest-form')).toBeNull()
     })
 
-    it('renders a "closed" marker on the page, "open" only when the box is ticked', () => {
-      const marker = () =>
-        document.querySelector('[data-contest-entries]')?.getAttribute('data-contest-entries')
-      hydrate(
-        <ContestEntryForm
-          {...({ ...block, entriesOpen: false } as unknown as ContestEntryBlock)}
-          locale="nl"
-        />,
+    it('the page itself renders nothing, closed or open: the form lives in the dialog only', () => {
+      const closed = hydrate(
+        <ContestEntryForm {...({ ...block, entriesOpen: false } as typeof block)} locale="nl" />,
       )
-      expect(marker()).toBe('closed')
-      document.body.innerHTML = ''
-      hydrate(<ContestEntryForm {...block} locale="nl" />)
-      expect(marker()).toBe('open')
+      expect(closed.innerHTML).toBe('')
+      const open = hydrate(<ContestEntryForm {...block} locale="nl" />)
+      expect(open.innerHTML).toBe('')
     })
 
-    it('the window close wins: after 12 Apr 17:00 even a ticked box shows messages.closed', () => {
+    it('the hero button turns to "Closed" on the visitor clock after the close, whatever the server rendered (Bugbot on #193)', () => {
+      vi.setSystemTime(new Date('2027-04-12T15:00:00.000Z'))
+      const labels = { open: 'Doe mee', soon: 'Opent binnenkort', closed: 'Gesloten' }
+      for (const entriesOpen of [false, true]) {
+        document.body.innerHTML = ''
+        const container = hydrate(
+          <ContestEnterButton entriesOpen={entriesOpen} labels={labels} serverClosed={false} />,
+        )
+        expect(container.textContent).toBe('Gesloten')
+      }
+      vi.setSystemTime(new Date('2027-02-01T10:00:00.000Z'))
+      document.body.innerHTML = ''
+      expect(
+        hydrate(<ContestEnterButton entriesOpen={false} labels={labels} serverClosed={false} />)
+          .textContent,
+      ).toBe('Opent binnenkort')
+    })
+
+    it('the window close wins: after 12 Apr 17:00 even with the flag on the dialog shows messages.closed', () => {
       vi.setSystemTime(new Date('2027-04-12T15:00:00.000Z'))
       hydrate(<ContestEntryForm {...block} locale="nl" />)
       openDialog()

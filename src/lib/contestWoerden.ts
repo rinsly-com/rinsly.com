@@ -80,6 +80,21 @@ export function contestFlagOn(name: string, env?: unknown): boolean {
 }
 
 /**
+ * THE one switch for the contest entries (Yaron 15 Dec 2026 17:37: an env var, not a CMS box).
+ * Unset, empty or anything but a true value = CLOSED. Three readers, one answer:
+ * - the API (POST /api/actie-inzending: 404 `closed` when off), with the Worker env;
+ * - the hero button label ("Opent binnenkort" / "Opens soon" while off);
+ * - the entry dialog (the "not yet open" notice, no form, while off).
+ * The page readers run on the server and have no Worker env, so they read process.env: at request
+ * time on the accp Worker (nodejs_compat fills process.env from the Worker vars and secrets),
+ * at build time for the prod static export (a build variable, like the page flag). The result is
+ * handed to the client component as a prop; no NEXT_PUBLIC_ mirror exists or is needed.
+ */
+export function contestEntriesOpen(env?: unknown): boolean {
+  return contestFlagOn(CONTEST_WOERDEN_ENTRIES_FLAG, env)
+}
+
+/**
  * Robots override for the contest pages: noindex,nofollow while the page flag
  * is off, whatever meta.noindex says in the CMS (belt and braces: an editor
  * unticking noindex does not make the page indexable before go-live).

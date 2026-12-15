@@ -1,24 +1,114 @@
 /**
  * Closed vs open rendering of the contest page (Lawyer closed-state list K3/K4/K5, 15 Dec 2026).
- * Entries are closed until the CMS box contestEntry.entriesOpen is ticked; a never-set box is closed.
+ * One switch: RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED (Yaron 15 Dec 17:37). Unset = closed. The API,
+ * the hero label and the dialog all follow it (contestEntriesOpen).
  */
 import { readFileSync } from 'node:fs'
+import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 
+import { contestEntryBlock } from '../../src/blocks/ContestEntry'
 import { ContestClosedView } from '../../src/components/contest/ContestClosedView'
 import { ContestEnterButton } from '../../src/components/contest/ContestEnterButton'
 import { ContestHero } from '../../src/components/contest/ContestHero'
-import { ContestEntryForm } from '../../src/components/contest/ContestEntryForm'
-import { contestEntryBlock } from '../../src/blocks/ContestEntry'
+import { contestRenderers } from '../../src/components/contest/renderers'
 import { CONTEST_WINDOW, contestEntryGate, contestWindowState } from '../../src/lib/contestSlugs'
 import {
-  CONTEST_WOERDEN_TERMS_VERSION,
   CONTEST_WOERDEN_ENTRIES_FLAG,
+  CONTEST_WOERDEN_TERMS_VERSION,
+  contestEntriesOpen,
 } from '../../src/lib/contestWoerden'
 
 const BEFORE = new Date('2026-12-16T10:00:00Z')
 const AFTER = new Date('2027-04-12T15:00:00Z')
+
+afterEach(() => {
+  vi.unstubAllEnvs()
+})
+
+/** Make the server-side reading of the flag (process.env) say `value`; undefined = unset. */
+function setFlag(value: string | undefined) {
+  if (value === undefined) vi.stubEnv(CONTEST_WOERDEN_ENTRIES_FLAG, undefined)
+  else vi.stubEnv(CONTEST_WOERDEN_ENTRIES_FLAG, value)
+}
+
+const heroBlock = {
+  header: { eyebrow: 'E', title: 'Ouderwetste bedrijfswebsite', intro: 'Vraag? Rest.' },
+}
+const hero = (locale: 'nl' | 'en') =>
+  renderToStaticMarkup(<ContestHero locale={locale} block={heroBlock} />)
+const heroLabel = (html: string) => /<button[^>]*contest-cta[^>]*>([^<]*)<\/button>/.exec(html)?.[1]
+const entryProps = () =>
+  (
+    contestRenderers['contestEntry']({ blockType: 'contestEntry' }, 'nl') as ReactElement<{
+      entriesOpen?: boolean
+    }>
+  ).props
+
+describe('the flag: unset is closed', () => {
+  it.each([
+    [undefined, false],
+    ['', false],
+    ['false', false],
+    ['0', false],
+    ['no', false],
+    ['nope', false],
+    ['true', true],
+    ['TRUE', true],
+    ['1', true],
+    ['yes', true],
+  ] as const)('process env %s -> open %s', (value, open) => {
+    setFlag(value)
+    expect(contestEntriesOpen()).toBe(open)
+  })
+
+  it('the Worker env wins over process env, like the API read it before', () => {
+    setFlag('true')
+    expect(contestEntriesOpen({ [CONTEST_WOERDEN_ENTRIES_FLAG]: 'false' })).toBe(false)
+    setFlag(undefined)
+    expect(contestEntriesOpen({ [CONTEST_WOERDEN_ENTRIES_FLAG]: 'true' })).toBe(true)
+    expect(contestEntriesOpen({})).toBe(false)
+  })
+})
+
+describe('hero, dialog and API agree (one flag)', () => {
+  it.each([
+    [undefined, false],
+    ['', false],
+    ['false', false],
+    ['true', true],
+  ] as const)('flag %s: hero says %s, dialog prop %s, API %s', (value, open) => {
+    setFlag(value)
+    // hero
+    expect(heroLabel(hero('nl'))).toBe(open ? 'Doe mee' : 'Opent binnenkort')
+    expect(heroLabel(hero('en'))).toBe(open ? 'Enter' : 'Opens soon')
+    // dialog: the block renderer hands the server's reading to the client component
+    expect(entryProps().entriesOpen).toBe(open)
+    // API: the same function with the Worker env carrying the same value
+    const workerEnv = value === undefined ? {} : { [CONTEST_WOERDEN_ENTRIES_FLAG]: value }
+    expect(contestEntriesOpen(workerEnv)).toBe(open)
+  })
+
+  it('the API handler decides with the same function (no second reading of the flag)', () => {
+    const api = readFileSync('src/endpoints/actieInzending.ts', 'utf8')
+    expect(api).toContain('if (!contestEntriesOpen(env))')
+    expect(api).not.toContain('CONTEST_WOERDEN_ENTRIES_FLAG')
+    for (const file of ['ContestHero.tsx', 'renderers.tsx'])
+      expect(readFileSync(`src/components/contest/${file}`, 'utf8')).toContain(
+        'contestEntriesOpen()',
+      )
+  })
+
+  it('closed hero shows only "Opent binnenkort": no second label, no CSS switch, no marker', () => {
+    setFlag(undefined)
+    const html = hero('nl')
+    expect(html).toContain('Opent binnenkort')
+    expect(html).not.toContain('Doe mee')
+    expect(html).not.toMatch(/data-contest-entries|contest-enter-/)
+    expect(readFileSync('src/app/(frontend)/globals.css', 'utf8')).not.toContain('contest-enter-')
+  })
+})
 
 describe('contestEntryGate', () => {
   it.each([
@@ -32,7 +122,7 @@ describe('contestEntryGate', () => {
     ).toBe(gate)
   })
 
-  it('is closed after the close, whatever the box says, and when the API answered closed/ended', () => {
+  it('is closed after the close, whatever the flag says, and when the API answered closed/ended', () => {
     expect(
       contestEntryGate({
         entriesOpen: true,
@@ -97,89 +187,72 @@ describe('the dialog body while closed', () => {
   })
 })
 
-describe('ContestEntryForm on the server', () => {
-  const props = (entriesOpen?: boolean) =>
-    ({
-      blockType: 'contestEntry',
-      locale: 'nl',
-      ...(entriesOpen === undefined ? {} : { entriesOpen }),
-    }) as unknown as Parameters<typeof ContestEntryForm>[0]
+describe('hero enter button follows the same states as the dialog (Bugbot on #193)', () => {
+  const labels = { open: 'Doe mee', soon: 'Opent binnenkort', closed: 'Gesloten' }
+  const button = (entriesOpen: boolean, serverClosed: boolean) =>
+    renderToStaticMarkup(
+      <ContestEnterButton entriesOpen={entriesOpen} labels={labels} serverClosed={serverClosed} />,
+    )
 
-  it('renders only a hidden marker, closed unless the box is ticked (no fields on the page)', () => {
-    for (const [value, marker] of [
-      [undefined, 'closed'],
-      [false, 'closed'],
-      [true, 'open'],
-    ] as const) {
-      const html = renderToStaticMarkup(<ContestEntryForm {...props(value)} />)
-      expect(html).toBe(`<span hidden="" data-contest-entries="${marker}"></span>`)
+  it.each([
+    [false, false, 'Opent binnenkort'],
+    [true, false, 'Doe mee'],
+    [false, true, 'Gesloten'],
+    [true, true, 'Gesloten'],
+  ] as const)(
+    'flag %s, after the close %s: "%s" (the close wins, like the dialog)',
+    (open, closed, label) => {
+      const html = button(open, closed)
+      expect(html).toContain(`>${label}</button>`)
+      expect(html).toContain('contest-cta')
+    },
+  )
+
+  it('the hero says Gesloten / Closed after closesAt, never "Opent binnenkort" / "Opens soon"', () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(AFTER)
+    try {
+      for (const value of [undefined, 'true']) {
+        setFlag(value)
+        expect(heroLabel(hero('nl'))).toBe('Gesloten')
+        expect(heroLabel(hero('en'))).toBe('Closed')
+      }
+    } finally {
+      vi.useRealTimers()
     }
   })
 })
 
-describe('hero enter button', () => {
-  it('has both labels, the closed one first, and opens the same dialog', () => {
-    const html = renderToStaticMarkup(
-      <ContestEnterButton label="Doe mee" closedLabel="Opent binnenkort" />,
-    )
-    expect(html).toContain(
-      '<span class="contest-enter-closed">Opent binnenkort</span><span class="contest-enter-open">Doe mee</span>',
-    )
-    expect(html).toContain('contest-cta')
-  })
-
-  it('the hero says "Opent binnenkort" / "Opens soon" as the closed label and keeps "Doe mee" / "Enter" for open', () => {
-    for (const [locale, soon, open] of [
-      ['nl', 'Opent binnenkort', 'Doe mee'],
-      ['en', 'Opens soon', 'Enter'],
-    ] as const) {
-      const html = renderToStaticMarkup(
-        <ContestHero
-          locale={locale}
-          block={{ blockType: 'hero', variant: 'contest', header: { title: 'T' } } as never}
-        />,
-      )
-      expect(html).toContain(`<span class="contest-enter-closed">${soon}</span>`)
-      expect(html).toContain(`<span class="contest-enter-open">${open}</span>`)
-    }
-  })
-
-  it('CSS: closed label unless the marker says open; open label hidden by default', () => {
-    const css = readFileSync('src/app/(frontend)/globals.css', 'utf8')
-    expect(css).toMatch(/\.contest-enter-open \{\s*display: none;/)
-    expect(css).toContain("body:has([data-contest-entries='open']) .contest-enter-open")
-    expect(css).toContain("body:has([data-contest-entries='open']) .contest-enter-closed")
-  })
-})
-
-describe('switch fields and defaults', () => {
-  const find = (name: string): Record<string, unknown> | undefined =>
-    (contestEntryBlock.fields as unknown as Record<string, unknown>[]).find(
-      (f) => f['name'] === name,
-    )
-
-  it('entriesOpen is a checkbox, default false', () => {
-    expect(find('entriesOpen')).toMatchObject({ type: 'checkbox', defaultValue: false })
+describe('no CMS box and no public mirror', () => {
+  it('there is no entriesOpen field on the contestEntry block', () => {
+    const names = (contestEntryBlock.fields as unknown as { name?: string }[]).map((f) => f.name)
+    expect(names).not.toContain('entriesOpen')
   })
 
   it('the notYetOpen admin label says when it is shown (K5)', () => {
-    const messages = find('messages') as {
-      fields: { name: string; label: { en: string; nl: string } }[]
-    }
-    const label = messages.fields.find((f) => f.name === 'notYetOpen')?.label
-    expect(label).toEqual({
+    const messages = (contestEntryBlock.fields as unknown as Record<string, unknown>[]).find(
+      (f) => f['name'] === 'messages',
+    ) as { fields: { name: string; label: { en: string; nl: string } }[] }
+    expect(messages.fields.find((f) => f.name === 'notYetOpen')?.label).toEqual({
       en: 'Shown while entries are not open (before the opening)',
       nl: 'Getoond zolang de inschrijving nog niet open is',
     })
   })
 
-  it('the entries flag name is unchanged and the terms version is bumped (K10)', () => {
-    expect(CONTEST_WOERDEN_ENTRIES_FLAG).toBe('RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED')
-    expect(CONTEST_WOERDEN_TERMS_VERSION).toBe('2026-12-15')
+  it('no NEXT_PUBLIC_ copy of the flag exists in the source', () => {
+    for (const file of [
+      'src/lib/env.ts',
+      'src/lib/contestWoerden.ts',
+      'src/components/contest/ContestEntryForm.tsx',
+      'src/components/contest/ContestHero.tsx',
+    ])
+      expect(readFileSync(file, 'utf8')).not.toMatch(/NEXT_PUBLIC_[A-Z_]*CONTEST/)
   })
 
-  it('the flag stays off by default: nothing in this change sets it', () => {
+  it('the flag name is unchanged, nothing in the repo config turns it on, and the terms version is bumped (K10)', () => {
+    expect(CONTEST_WOERDEN_ENTRIES_FLAG).toBe('RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED')
     for (const file of ['wrangler.jsonc', 'wrangler.static.jsonc'])
       expect(readFileSync(file, 'utf8')).not.toContain('RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED')
+    expect(CONTEST_WOERDEN_TERMS_VERSION).toBe('2026-12-15')
   })
 })

@@ -969,10 +969,6 @@ export interface LadderStepsBlock {
  * via the `definition` "ContestEntryBlock".
  */
 export interface ContestEntryBlock {
-  /**
-   * Off (default, and when never set): the hero button says “Opens soon” and the dialog shows only the “not yet open” notice, no form. Tick it, publish, and set RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED on the accp Worker to open entries. Forgetting this box keeps the page closed; forgetting the Worker setting keeps the API closed (Lawyer closed-state list, 15 Dec 2026).
-   */
-  entriesOpen?: boolean | null;
   eyebrow?: string | null;
   title: string;
   intro?: string | null;
@@ -2019,7 +2015,6 @@ export interface LadderStepsBlockSelect<T extends boolean = true> {
  * via the `definition` "ContestEntryBlock_select".
  */
 export interface ContestEntryBlockSelect<T extends boolean = true> {
-  entriesOpen?: T;
   eyebrow?: T;
   title?: T;
   intro?: T;

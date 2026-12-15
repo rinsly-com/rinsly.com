@@ -5551,14 +5551,6 @@
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
-        },
-        "entries_open": {
-          "name": "entries_open",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false,
-          "default": false
         }
       },
       "indexes": {
@@ -11132,14 +11124,6 @@
           "primaryKey": false,
           "notNull": false,
           "autoincrement": false
-        },
-        "entries_open": {
-          "name": "entries_open",
-          "type": "integer",
-          "primaryKey": false,
-          "notNull": false,
-          "autoincrement": false,
-          "default": false
         }
       },
       "indexes": {
@@ -14717,6 +14701,6 @@
   "internal": {
     "indexes": {}
   },
-  "id": "92f69d68-4c37-4ac3-90df-4852a1a01c4f",
-  "prevId": "d5a154e5-e694-4845-bd2f-1584ece4ba41"
+  "id": "d5a154e5-e694-4845-bd2f-1584ece4ba41",
+  "prevId": "39874acd-0d32-4d19-ac70-14b31ad239f1"
 }

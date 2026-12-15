@@ -70,24 +70,23 @@ function currentDoc(slug: GoLiveSlug, l: Locale): PageDoc {
 const plan = (slug: string, l: Locale) =>
   must(CONTEST_GOLIVE_PLANS.find((p) => p.slug === slug && p.locale === l))
 /** The home page: the NL one has a contest bar (stored as rendered on accp 15 Dec), the EN one has none. */
-const homeDoc = (l: Locale, bar?: Record<string, unknown>): PageDoc =>
-  ({
-    layout: [
-      { id: 'h1', blockType: 'hero', title: 'Home' },
-      ...(l === 'nl'
-        ? [
-            {
-              id: 'b1',
-              blockType: 'contestBar',
-              detail:
-                'Meld je bedrijf gratis aan en maak kans op een nieuwe website. Meedoen duurt een minuut.',
-              ...bar,
-            },
-          ]
-        : []),
-    ],
-    meta: {},
-  })
+const homeDoc = (l: Locale, bar?: Record<string, unknown>): PageDoc => ({
+  layout: [
+    { id: 'h1', blockType: 'hero', title: 'Home' },
+    ...(l === 'nl'
+      ? [
+          {
+            id: 'b1',
+            blockType: 'contestBar',
+            detail:
+              'Meld je bedrijf gratis aan en maak kans op een nieuwe website. Meedoen duurt een minuut.',
+            ...bar,
+          },
+        ]
+      : []),
+  ],
+  meta: {},
+})
 const pages = (): FakePage[] => [
   ...SLUGS.map((slug, i) => ({
     id: 100 + i,
@@ -323,13 +322,14 @@ describe('migration 20261215_170000_contest_golive_copy', () => {
     const at = names.indexOf('20261215_170000_contest_golive_copy')
     expect(at).toBeGreaterThanOrEqual(0)
     expect(names.indexOf('20261213_020000_remove_eyebrows')).toBeGreaterThanOrEqual(0)
-    expect(at).toBeGreaterThan(names.indexOf('20261215_160738_contest_entries_open'))
-    expect(names.indexOf('20261215_160738_contest_entries_open')).toBeGreaterThan(
-      names.indexOf('20261213_020000_remove_eyebrows'),
-    )
+    expect(at).toBeGreaterThan(names.indexOf('20261213_020000_remove_eyebrows'))
+    // The opening is an env flag now: no schema migration came with it (the entriesOpen column is gone).
+    expect(names.filter((n) => n.startsWith('20261215'))).toEqual([
+      '20261215_170000_contest_golive_copy',
+    ])
     expect(index).toContain("from './20261215_170000_contest_golive_copy'")
     expect(readFileSync('src/migrations/20261215_170000_contest_golive_copy.json', 'utf8')).toBe(
-      readFileSync('src/migrations/20261215_160738_contest_entries_open.json', 'utf8'),
+      readFileSync('src/migrations/20261213_020000_remove_eyebrows.json', 'utf8'),
     )
     const src = readFileSync('src/migrations/20261215_170000_contest_golive_copy.ts', 'utf8')
     expect(src).toContain('DO NOT PUBLISH')

@@ -96,14 +96,12 @@ const WIZARD: Record<
 
 const ART = ['mail', 'kvk', 'site'] as const
 
-const TEXT_FIELDS: Record<
-  TextKey,
-  { type: string; autoComplete: string; inputMode?: 'numeric' }
-> = {
-  email: { type: 'email', autoComplete: 'email' },
-  kvkNummer: { type: 'text', autoComplete: 'off', inputMode: 'numeric' },
-  website: { type: 'url', autoComplete: 'url' },
-}
+const TEXT_FIELDS: Record<TextKey, { type: string; autoComplete: string; inputMode?: 'numeric' }> =
+  {
+    email: { type: 'email', autoComplete: 'email' },
+    kvkNummer: { type: 'text', autoComplete: 'off', inputMode: 'numeric' },
+    website: { type: 'url', autoComplete: 'url' },
+  }
 
 const BOX_TO_CMS: Record<BoxKey, 'terms' | 'publicity'> = {
   terms: 'terms',
@@ -122,12 +120,7 @@ function LinkedText({ text, href, label }: { text: string; href: string; label: 
     return (
       <>
         {parts.before}
-        {link ? (
-          <>
-            {' '}
-            ({link})
-          </>
-        ) : null}
+        {link ? <> ({link})</> : null}
       </>
     )
   }
@@ -161,16 +154,23 @@ function stepOf(fields: ContestEntryField[]): ContestWizardStep | null {
  * rule set (contestFieldErrors), CMS words with editorial markers stripped
  * (Lawyer A9), body { email, kvkNummer, website, terms, publicityAcknowledged,
  * homepage, locale }, Turnstile token in the cf-turnstile-response header.
- * Entries are closed until the CMS box entriesOpen is ticked (a never-set box is closed): the dialog
- * then shows messages.notYetOpen only. After the close it shows messages.closed.
+ * Entries are closed until the one flag RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED is on (the server
+ * hands it in as `entriesOpen`; unset = closed): the dialog then shows messages.notYetOpen only.
+ * After the close it shows messages.closed.
  */
-export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { locale: Locale }) {
+export function ContestEntryForm({
+  locale,
+  entriesOpen = false,
+  ...block
+}: ContestEntryBlock & { locale: Locale; entriesOpen?: boolean }) {
   const formLocale: Lang = locale === 'en' ? 'en' : 'nl'
   const copy = WIZARD[formLocale]
   // A new CMS column can still hold its own name until the v1213 copy is
   // published. That string is not visitor copy.
-  const cms = (path: readonly [string] | readonly [string, string], value: string | null | undefined) =>
-    contestCmsText(formLocale, path, value)
+  const cms = (
+    path: readonly [string] | readonly [string, string],
+    value: string | null | undefined,
+  ) => contestCmsText(formLocale, path, value)
   // A #inzending link opens the dialog on arrival. Nothing renders before
   // hydration (mounted is false on the server and during hydration), so the
   // lazy client-only initial value cannot cause a hydration mismatch.
@@ -186,7 +186,9 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
   const [data, setData] = useState<ContestFormData>(EMPTY_CONTEST_FORM)
   const [status, setStatus] = useState<ContestFormStatus>('idle')
   const [tried, setTried] = useState(false)
-  const [serverErrors, setServerErrors] = useState<Partial<Record<ContestEntryField, ContestFieldErrorKey>>>({})
+  const [serverErrors, setServerErrors] = useState<
+    Partial<Record<ContestEntryField, ContestFieldErrorKey>>
+  >({})
   const [copied, setCopied] = useState(false)
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   const turnstileRef = useRef<TurnstileHandle | null>(null)
@@ -200,10 +202,10 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
     () => contestWindowState(new Date()),
     () => contestWindowState(new Date()),
   )
-  // Closed until the CMS box entriesOpen is ticked (a never-set box counts as closed): the dialog
-  // then shows the notice only, no form (Lawyer closed-state list K4). The API is a second, separate lock.
+  // Closed until the entries flag is on (the prop is the server's reading of the same flag the API
+  // checks; absent = closed): the dialog then shows the notice only, no form (Lawyer K4).
   const entryGate = contestEntryGate({
-    entriesOpen: block.entriesOpen,
+    entriesOpen,
     windowState: windowState ?? 'open',
     apiClosed: status === 'closed',
   })
@@ -382,7 +384,8 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
       return
     }
     setTried(true)
-    if (hasStepErrors || status === 'submitting' || windowState !== 'open' || entryGate !== 'open') return
+    if (hasStepErrors || status === 'submitting' || windowState !== 'open' || entryGate !== 'open')
+      return
     setStatus('submitting')
     const tokenToSend = turnstileToken
     setTurnstileToken(null)
@@ -436,10 +439,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
     }
   }
 
-  // Server-rendered marker: the hero button picks its label from it (K3), in CSS, so the
-  // static page needs no script. Absent or closed = "Opens soon".
-  const marker = <span hidden data-contest-entries={entryGate === 'open' ? 'open' : 'closed'} />
-  if (!open || !mounted) return marker
+  if (!open || !mounted) return null
 
   const termsHref = contestTermsHref(formLocale)
   const termsLabel = cms(['boxes', 'termsLinkLabel'], block.boxes.termsLinkLabel)
@@ -468,7 +468,8 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
     const spec = TEXT_FIELDS[key]
     const error = errorText(key)
     const placeholder = cms(['labels', `${key}Placeholder`], block.labels[`${key}Placeholder`])
-    const helper = key === 'kvkNummer' ? cms(['labels', 'kvkNummerHelper'], block.labels.kvkNummerHelper) : ''
+    const helper =
+      key === 'kvkNummer' ? cms(['labels', 'kvkNummerHelper'], block.labels.kvkNummerHelper) : ''
     const describedBy = [helper ? `contest-${key}-help` : '', error ? `contest-${key}-error` : '']
       .filter(Boolean)
       .join(' ')
@@ -495,7 +496,11 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
           </span>
         ) : null}
         {error ? (
-          <span id={`contest-${key}-error`} className="contest-wizard-error" data-testid={`contest-${key}-error`}>
+          <span
+            id={`contest-${key}-error`}
+            className="contest-wizard-error"
+            data-testid={`contest-${key}-error`}
+          >
             {error}
           </span>
         ) : null}
@@ -549,7 +554,12 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
         className="contest-wizard"
         data-testid="contest-wizard"
       >
-        <button type="button" className="contest-wizard-close" onClick={close} aria-label={copy.close}>
+        <button
+          type="button"
+          className="contest-wizard-close"
+          onClick={close}
+          aria-label={copy.close}
+        >
           ×
         </button>
         <ContestWizardArt kind={art} />
@@ -680,12 +690,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
     </div>
   )
 
-  return (
-    <>
-      {marker}
-      {createPortal(panel, document.body)}
-    </>
-  )
+  return createPortal(panel, document.body)
 }
 
 const FOCUSABLE =
@@ -742,7 +747,11 @@ function Box({
 }) {
   return (
     <div className="flex flex-col gap-1">
-      <div className={['contest-wizard-box', checked ? 'is-on' : '', invalid ? 'is-invalid' : ''].join(' ')}>
+      <div
+        className={['contest-wizard-box', checked ? 'is-on' : '', invalid ? 'is-invalid' : ''].join(
+          ' ',
+        )}
+      >
         <Checkbox.Root
           id={id}
           name={name}
@@ -792,7 +801,9 @@ function readServerErrors(body: unknown): Partial<Record<ContestEntryField, Cont
     terms: ['termsRequired'],
     publicityAcknowledged: ['publicityRequired'],
   }
-  for (const [field, keys] of Object.entries(allowed) as Array<[ContestEntryField, readonly ContestFieldErrorKey[]]>) {
+  for (const [field, keys] of Object.entries(allowed) as Array<
+    [ContestEntryField, readonly ContestFieldErrorKey[]]
+  >) {
     const value: unknown = (errors as Record<string, unknown>)[field]
     const match = keys.find((key) => key === value)
     if (match) out[field] = match

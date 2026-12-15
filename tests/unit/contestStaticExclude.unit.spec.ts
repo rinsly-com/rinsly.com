@@ -67,8 +67,10 @@ describe('contest static export (prod out/) stays empty while the page flag is o
     expect(build).toContain('assertNoContestStaticOutput')
     const prod = readFileSync(join(root, '.github/workflows/deploy-prod.yml'), 'utf8')
     expect(prod).toMatch(/^\s+RINSLY_FLAG_CONTEST_WOERDEN_PAGE: 'true'\s*$/m)
-    // Entries are the accp Worker's switch, never a build-time variable of the static export.
-    expect(prod).not.toMatch(/RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED:/)
+    // Entries: one flag. On the prod static export it is a build variable read from the repo
+    // Actions variable (unset = closed); it must never be a literal on-value in the workflow.
+    // (Yaron adds the `${{ vars.RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED }}` line himself, see PR #193.)
+    expect(prod).not.toMatch(/RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED:\s*['"]?(true|1|yes)\b/i)
   })
 })
 

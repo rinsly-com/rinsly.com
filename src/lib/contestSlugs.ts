@@ -124,8 +124,8 @@ export function hasOwnLocaleLayout(localized: LocalePage, dutch: LocalePage): bo
  * closes Mon 12 Apr 2027 17:00 CEST (Europe/Amsterdam). Explicit offsets, so the
  * instants do not depend on the server or browser time zone. No opening date is
  * announced: since Yaron's go-live answers of 15 Dec 2026 (G13, wait for Johan's KSB
- * opinion) opening is a switch, not a date: the CMS box entriesOpen on the contestEntry
- * block plus the server flag RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED. opensAt (12 Jan 2027,
+ * opinion) opening is a switch, not a date: the one flag RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED
+ * (contestEntriesOpen in contestWoerden.ts: API, hero label and dialog all follow it). opensAt (12 Jan 2027,
  * the old plan) gates nothing and must never be shown on the site; only closesAt is read.
  * The server enforces the close (POST /api/actie-inzending answers 403 `ended`);
  * the form only mirrors it. Visible date texts come from the CMS, not from here.
@@ -147,8 +147,8 @@ export type ContestWindowState = 'open' | 'closed'
 /**
  * What the entry dialog shows (Lawyer closed-state list K3/K4, 15 Dec 2026):
  * - 'closed': after closesAt, or the API answered closed/ended (messages.closed)
- * - 'soon': entries are not open yet, the CMS box entriesOpen is off or was never set
- *   (messages.notYetOpen); a never-set box counts as closed on purpose
+ * - 'soon': entries are not open yet, the flag RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED is off or
+ *   unset (messages.notYetOpen); unset counts as closed on purpose
  * - 'open': the form
  * Closed wins over soon: after the close the text must say closed, whatever the box says.
  */
@@ -163,7 +163,7 @@ export function contestEntryGate(input: {
   return input.entriesOpen === true ? 'open' : 'soon'
 }
 
-/** Open until closesAt; the dialog itself stays shut until the CMS box entriesOpen is ticked (see above). */
+/** Open until closesAt; the dialog itself shows the form only while the entries flag is on (see above). */
 export function contestWindowState(
   now: Date,
   window: { closesAt: string } = CONTEST_WINDOW,

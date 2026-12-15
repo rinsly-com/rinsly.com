@@ -3,8 +3,7 @@ import type { MigrateDownArgs, MigrateUpArgs } from '@payloadcms/db-d1-sqlite'
 import { runContestGoLive } from '../lib/contentRefactor/contestGoLive'
 
 /**
- * Content-only migration (no schema change; the snapshot is a copy of 20261215_160738's, the migration
- * before it, which adds the contestEntry entriesOpen column this config needs).
+ * Content-only migration (no schema change; the snapshot is a copy of 20261213_020000's).
  * Contest go-live copy (Lawyer · Legal fix list of 15 Dec 2026, G5 to G12; Yaron 15 Dec 16:58
  * "Builder preps them as drafts, I review and publish"): writes the new Bekendmaking / publicity
  * wording, the announcement date line, the start-of-entries wording, "owner" instead of "bevoegd"

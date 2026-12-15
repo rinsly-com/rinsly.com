@@ -1,23 +1,49 @@
 'use client'
 
+import { useSyncExternalStore } from 'react'
+
+import { type ContestEntryGate, contestEntryGate, contestWindowState } from '@/lib/contestSlugs'
+
 import { openContestEntry } from './contestEntryOpen'
+
+const noSubscribe = () => () => undefined
 
 /**
  * Hero "Doe mee". Same class the lens parks on. Opens the wizard, it does not scroll.
- * Two labels, one visible: "Opens soon" until the contestEntry block on the same page is
- * ticked open (K3). The block renders a [data-contest-entries="open"] marker; the CSS in
- * globals.css swaps the labels from it, so the static page needs no script and a page without
- * the marker stays closed.
+ * One label per state, the same states as the dialog (contestEntryGate): "Opens soon" while the
+ * entries flag is off (K3), "Enter" while it is on, "Closed" from closesAt on, whatever the flag
+ * says (Bugbot on #193: the hero must not say "opens soon" after the close). The flag arrives from
+ * the server; the close is read from the visitor's clock after mount, so a static page that was
+ * built before 12 Apr 17:00 still turns to "Closed" on time. `serverClosed` is the server's
+ * reading, used for the server HTML and for hydration.
  */
-export function ContestEnterButton({ label, closedLabel }: { label: string; closedLabel: string }) {
+export function ContestEnterButton({
+  entriesOpen,
+  labels,
+  serverClosed,
+}: {
+  entriesOpen: boolean
+  labels: Record<ContestEntryGate, string>
+  serverClosed: boolean
+}) {
+  const closed = useSyncExternalStore(
+    noSubscribe,
+    () => contestWindowState(new Date()) === 'closed',
+    () => serverClosed,
+  )
+  const gate = contestEntryGate({
+    entriesOpen,
+    windowState: closed ? 'closed' : 'open',
+    apiClosed: false,
+  })
+  const label = labels[gate]
   return (
     <button
       type="button"
       className="contest-cta inline-flex w-full items-center justify-center border-[3px] border-accent bg-accent px-6 py-5 text-center text-[clamp(28px,8vw,52px)] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap text-accent-ink lg:col-span-2 lg:row-start-2"
       onClick={openContestEntry}
     >
-      <span className="contest-enter-closed">{closedLabel}</span>
-      <span className="contest-enter-open">{label}</span>
+      {label}
     </button>
   )
 }
