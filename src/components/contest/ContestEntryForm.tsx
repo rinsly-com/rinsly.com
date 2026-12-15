@@ -25,6 +25,7 @@ import {
   type ContestWizardStep,
 } from '@/lib/contestForm'
 import {
+  contestEntryGate,
   contestPrivacyHref,
   contestTermsHref,
   contestWindowState,
@@ -36,6 +37,7 @@ import { logCaught } from '@/lib/logCaught'
 import { turnstileHeaderRecord } from '@/lib/turnstileHeaders'
 
 import { CONTEST_ENTRY_EVENT, CONTEST_LENS_GRAB_EVENT } from './contestEntryOpen'
+import { ContestClosedView } from './ContestClosedView'
 import { ContestWizardArt } from './ContestWizardArt'
 
 // Empty on accp (same origin). The static rinsly.com build inlines the accp API
@@ -197,7 +199,14 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
     () => contestWindowState(new Date()),
     () => contestWindowState(new Date()),
   )
-  const gate: 'closed' | null = status === 'closed' || windowState === 'closed' ? 'closed' : null
+  // Closed until the CMS box entriesOpen is ticked (a never-set box counts as closed): the dialog
+  // then shows the notice only, no form (Lawyer closed-state list K4). The API is a second, separate lock.
+  const entryGate = contestEntryGate({
+    entriesOpen: block.entriesOpen,
+    windowState: windowState ?? 'open',
+    apiClosed: status === 'closed',
+  })
+  const gate: 'soon' | 'closed' | null = entryGate === 'open' ? null : entryGate
 
   useEffect(() => {
     const show = () => {
@@ -372,7 +381,7 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
       return
     }
     setTried(true)
-    if (hasStepErrors || status === 'submitting' || windowState !== 'open') return
+    if (hasStepErrors || status === 'submitting' || windowState !== 'open' || entryGate !== 'open') return
     setStatus('submitting')
     const tokenToSend = turnstileToken
     setTurnstileToken(null)
@@ -426,7 +435,10 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
     }
   }
 
-  if (!open || !mounted) return null
+  // Server-rendered marker: the hero button picks its label from it (K3), in CSS, so the
+  // static page needs no script. Absent or closed = "Opens soon".
+  const marker = <span hidden data-contest-entries={entryGate === 'open' ? 'open' : 'closed'} />
+  if (!open || !mounted) return marker
 
   const termsHref = contestTermsHref(formLocale)
   const termsLabel = cms(['boxes', 'termsLinkLabel'], block.boxes.termsLinkLabel)
@@ -553,17 +565,13 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
             {shareButton}
           </div>
         ) : gate ? (
-          <div role="status" data-testid="contest-closed">
-            <h2 id="contest-wizard-title">{copy.closed}</h2>
-            <p className="whitespace-pre-line">{clean(block.messages.closed)}</p>
-            {termsLabel ? (
-              <p>
-                <a href={termsHref} className="font-semibold underline">
-                  {termsLabel}
-                </a>
-              </p>
-            ) : null}
-          </div>
+          <ContestClosedView
+            gate={gate}
+            title={copy.closed}
+            message={clean(gate === 'soon' ? block.messages.notYetOpen : block.messages.closed)}
+            termsHref={termsHref}
+            termsLabel={termsLabel}
+          />
         ) : (
           <form
             onSubmit={(event) => void submit(event)}
@@ -671,7 +679,12 @@ export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { loc
     </div>
   )
 
-  return createPortal(panel, document.body)
+  return (
+    <>
+      {marker}
+      {createPortal(panel, document.body)}
+    </>
+  )
 }
 
 const FOCUSABLE =

@@ -27,11 +27,13 @@ export const CONTEST_WOERDEN_KEY = 'ouderwetste-website-woerden'
 
 /**
  * Version label of the actievoorwaarden the entrant agreed to with box 1, stored
- * per row (spec §2), like offertes.consent_version. '2026-12-13' = the text
- * Lawyer gave GO on 13 Dec 2026 (owners only, the winners' announcement as a
- * condition of entry). Bump it whenever the published actievoorwaarden change.
+ * per row (spec §2), like offertes.consent_version. '2026-12-15' = the terms after
+ * Lawyer's go-live fix list of 15 Dec 2026 (G5 to G12 and K8/K9: the announcement
+ * as a condition of entry with the standard sentence, "start van de inschrijving",
+ * owners only, the e-mail domain comparison); the 13 Dec text was owners only plus the
+ * announcement as a condition of entry. Bump it whenever the published actievoorwaarden change.
  */
-export const CONTEST_WOERDEN_TERMS_VERSION = '2026-12-13'
+export const CONTEST_WOERDEN_TERMS_VERSION = '2026-12-15'
 
 /**
  * Version label of the box 2 wording (Lawyer F1: an acknowledgement, not consent;

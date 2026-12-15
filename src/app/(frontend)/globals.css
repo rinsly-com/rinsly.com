@@ -1257,3 +1257,15 @@ body.contest-inverted .contest-lens-switch-new {
     transform: none;
   }
 }
+
+/* Hero enter button of the contest page: "Opens soon" until the contestEntry block on the
+   page is ticked open (it renders [data-contest-entries="open"]). No marker = closed. */
+.contest-enter-open {
+  display: none;
+}
+body:has([data-contest-entries='open']) .contest-enter-open {
+  display: inline;
+}
+body:has([data-contest-entries='open']) .contest-enter-closed {
+  display: none;
+}

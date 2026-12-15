@@ -121,14 +121,14 @@ export function hasOwnLocaleLayout(localized: LocalePage, dutch: LocalePage): bo
 
 /**
  * Entry window (Yaron, 2 Dec 2026, 14:13; exact times from Marketeer):
- * opens Tue 12 Jan 2027 09:00 CET, closes Mon 12 Apr 2027 17:00 CEST
- * (Europe/Amsterdam). Explicit offsets, so the instants do not depend on the
- * server or browser time zone. Since Yaron 13 Dec 2026 01:49 ("Accept signups
- * right away, before 12 Jan") the opening instant no longer gates anything:
- * entries are open from now until closesAt. opensAt stays as the campaign's
- * announced opening date only. The server enforces the close (POST
- * /api/actie-inzending answers 403 `ended`); the form only mirrors it.
- * Visible date texts come from the CMS, not from here.
+ * closes Mon 12 Apr 2027 17:00 CEST (Europe/Amsterdam). Explicit offsets, so the
+ * instants do not depend on the server or browser time zone. No opening date is
+ * announced: since Yaron's go-live answers of 15 Dec 2026 (G13, wait for Johan's KSB
+ * opinion) opening is a switch, not a date: the CMS box entriesOpen on the contestEntry
+ * block plus the server flag RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED. opensAt (12 Jan 2027,
+ * the old plan) gates nothing and must never be shown on the site; only closesAt is read.
+ * The server enforces the close (POST /api/actie-inzending answers 403 `ended`);
+ * the form only mirrors it. Visible date texts come from the CMS, not from here.
  */
 /**
  * Announcement date (Yaron 2 Dec 14:48, "dates a, firm"): Friday 7 May 2027.
@@ -144,7 +144,26 @@ export const CONTEST_WINDOW = {
 
 export type ContestWindowState = 'open' | 'closed'
 
-/** Open until closesAt; there is no "not yet open" state (Yaron 13 Dec 01:49). */
+/**
+ * What the entry dialog shows (Lawyer closed-state list K3/K4, 15 Dec 2026):
+ * - 'closed': after closesAt, or the API answered closed/ended (messages.closed)
+ * - 'soon': entries are not open yet, the CMS box entriesOpen is off or was never set
+ *   (messages.notYetOpen); a never-set box counts as closed on purpose
+ * - 'open': the form
+ * Closed wins over soon: after the close the text must say closed, whatever the box says.
+ */
+export type ContestEntryGate = 'open' | 'soon' | 'closed'
+
+export function contestEntryGate(input: {
+  entriesOpen: boolean | null | undefined
+  windowState: ContestWindowState
+  apiClosed: boolean
+}): ContestEntryGate {
+  if (input.apiClosed || input.windowState === 'closed') return 'closed'
+  return input.entriesOpen === true ? 'open' : 'soon'
+}
+
+/** Open until closesAt; the dialog itself stays shut until the CMS box entriesOpen is ticked (see above). */
 export function contestWindowState(
   now: Date,
   window: { closesAt: string } = CONTEST_WINDOW,

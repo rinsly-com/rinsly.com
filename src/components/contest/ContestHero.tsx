@@ -72,6 +72,8 @@ export function ContestHero({ block, locale }: { block: HeroBlock; locale: Local
   const header = block.header
   const { ask, rest } = splitAsk(header?.intro)
   const enter = locale === 'en' ? 'Enter' : 'Doe mee'
+  // While entries are not open (the contestEntry box is not ticked): K3, Lawyer closed-state list.
+  const soon = locale === 'en' ? 'Opens soon' : 'Opent binnenkort'
   return (
     <div data-hero className="contest-dated">
       <ContestLens />
@@ -97,7 +99,7 @@ export function ContestHero({ block, locale }: { block: HeroBlock; locale: Local
           <div className="lg:col-start-2 lg:row-start-1">
             <ThenAndNow />
           </div>
-          <ContestEnterButton label={enter} />
+          <ContestEnterButton label={enter} closedLabel={soon} />
           {rest && (
             <p className="text-[15px] leading-relaxed text-muted lg:col-span-2 lg:row-start-3">{rest}</p>
           )}
