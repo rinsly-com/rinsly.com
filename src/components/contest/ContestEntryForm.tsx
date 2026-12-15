@@ -161,7 +161,8 @@ function stepOf(fields: ContestEntryField[]): ContestWizardStep | null {
  * rule set (contestFieldErrors), CMS words with editorial markers stripped
  * (Lawyer A9), body { email, kvkNummer, website, terms, publicityAcknowledged,
  * homepage, locale }, Turnstile token in the cf-turnstile-response header.
- * Entries are open right away; only after the close does it show the closed text.
+ * Entries are closed until the CMS box entriesOpen is ticked (a never-set box is closed): the dialog
+ * then shows messages.notYetOpen only. After the close it shows messages.closed.
  */
 export function ContestEntryForm({ locale, ...block }: ContestEntryBlock & { locale: Locale }) {
   const formLocale: Lang = locale === 'en' ? 'en' : 'nl'

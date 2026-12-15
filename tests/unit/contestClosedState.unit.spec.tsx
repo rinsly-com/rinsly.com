@@ -12,7 +12,10 @@ import { ContestHero } from '../../src/components/contest/ContestHero'
 import { ContestEntryForm } from '../../src/components/contest/ContestEntryForm'
 import { contestEntryBlock } from '../../src/blocks/ContestEntry'
 import { CONTEST_WINDOW, contestEntryGate, contestWindowState } from '../../src/lib/contestSlugs'
-import { CONTEST_WOERDEN_TERMS_VERSION, CONTEST_WOERDEN_ENTRIES_FLAG } from '../../src/lib/contestWoerden'
+import {
+  CONTEST_WOERDEN_TERMS_VERSION,
+  CONTEST_WOERDEN_ENTRIES_FLAG,
+} from '../../src/lib/contestWoerden'
 
 const BEFORE = new Date('2026-12-16T10:00:00Z')
 const AFTER = new Date('2027-04-12T15:00:00Z')
@@ -24,14 +27,32 @@ describe('contestEntryGate', () => {
     [false, 'soon'],
     [true, 'open'],
   ] as const)('entriesOpen %s before the close is %s', (entriesOpen, gate) => {
-    expect(contestEntryGate({ entriesOpen, windowState: contestWindowState(BEFORE), apiClosed: false })).toBe(gate)
+    expect(
+      contestEntryGate({ entriesOpen, windowState: contestWindowState(BEFORE), apiClosed: false }),
+    ).toBe(gate)
   })
 
   it('is closed after the close, whatever the box says, and when the API answered closed/ended', () => {
-    expect(contestEntryGate({ entriesOpen: true, windowState: contestWindowState(AFTER), apiClosed: false })).toBe('closed')
-    expect(contestEntryGate({ entriesOpen: false, windowState: contestWindowState(AFTER), apiClosed: false })).toBe('closed')
-    expect(contestEntryGate({ entriesOpen: true, windowState: 'open', apiClosed: true })).toBe('closed')
-    expect(contestEntryGate({ entriesOpen: undefined, windowState: 'open', apiClosed: true })).toBe('closed')
+    expect(
+      contestEntryGate({
+        entriesOpen: true,
+        windowState: contestWindowState(AFTER),
+        apiClosed: false,
+      }),
+    ).toBe('closed')
+    expect(
+      contestEntryGate({
+        entriesOpen: false,
+        windowState: contestWindowState(AFTER),
+        apiClosed: false,
+      }),
+    ).toBe('closed')
+    expect(contestEntryGate({ entriesOpen: true, windowState: 'open', apiClosed: true })).toBe(
+      'closed',
+    )
+    expect(contestEntryGate({ entriesOpen: undefined, windowState: 'open', apiClosed: true })).toBe(
+      'closed',
+    )
   })
 
   it('closes exactly at closesAt (Mon 12 Apr 2027 17:00 Amsterdam)', () => {
@@ -53,7 +74,10 @@ describe('the dialog body while closed', () => {
     )
 
   it('soon: the notice and the terms link only, no form, no input, no share button', () => {
-    const html = view('soon', 'De inschrijving opent binnenkort. Wij maken de opening op deze pagina bekend. Lees ondertussen de actievoorwaarden.')
+    const html = view(
+      'soon',
+      'De inschrijving opent binnenkort. Wij maken de opening op deze pagina bekend. Lees ondertussen de actievoorwaarden.',
+    )
     expect(html).toContain('data-testid="contest-closed"')
     expect(html).toContain('data-gate="soon"')
     expect(html).toContain('Inschrijven kan nu niet')
@@ -63,7 +87,10 @@ describe('the dialog body while closed', () => {
   })
 
   it('closed (after the close or an API closed/ended): the same view with messages.closed', () => {
-    const html = view('closed', 'De inschrijving is gesloten. Nieuwe inzendingen worden niet meer in behandeling genomen.')
+    const html = view(
+      'closed',
+      'De inschrijving is gesloten. Nieuwe inzendingen worden niet meer in behandeling genomen.',
+    )
     expect(html).toContain('data-gate="closed"')
     expect(html).toContain('De inschrijving is gesloten.')
     expect(html).not.toMatch(/<form|<input|<button|contest-share-button/)
@@ -92,8 +119,12 @@ describe('ContestEntryForm on the server', () => {
 
 describe('hero enter button', () => {
   it('has both labels, the closed one first, and opens the same dialog', () => {
-    const html = renderToStaticMarkup(<ContestEnterButton label="Doe mee" closedLabel="Opent binnenkort" />)
-    expect(html).toContain('<span class="contest-enter-closed">Opent binnenkort</span><span class="contest-enter-open">Doe mee</span>')
+    const html = renderToStaticMarkup(
+      <ContestEnterButton label="Doe mee" closedLabel="Opent binnenkort" />,
+    )
+    expect(html).toContain(
+      '<span class="contest-enter-closed">Opent binnenkort</span><span class="contest-enter-open">Doe mee</span>',
+    )
     expect(html).toContain('contest-cta')
   })
 
@@ -103,7 +134,10 @@ describe('hero enter button', () => {
       ['en', 'Opens soon', 'Enter'],
     ] as const) {
       const html = renderToStaticMarkup(
-        <ContestHero locale={locale} block={{ blockType: 'hero', variant: 'contest', header: { title: 'T' } } as never} />,
+        <ContestHero
+          locale={locale}
+          block={{ blockType: 'hero', variant: 'contest', header: { title: 'T' } } as never}
+        />,
       )
       expect(html).toContain(`<span class="contest-enter-closed">${soon}</span>`)
       expect(html).toContain(`<span class="contest-enter-open">${open}</span>`)
@@ -120,14 +154,18 @@ describe('hero enter button', () => {
 
 describe('switch fields and defaults', () => {
   const find = (name: string): Record<string, unknown> | undefined =>
-    (contestEntryBlock.fields as unknown as Record<string, unknown>[]).find((f) => f['name'] === name)
+    (contestEntryBlock.fields as unknown as Record<string, unknown>[]).find(
+      (f) => f['name'] === name,
+    )
 
   it('entriesOpen is a checkbox, default false', () => {
     expect(find('entriesOpen')).toMatchObject({ type: 'checkbox', defaultValue: false })
   })
 
   it('the notYetOpen admin label says when it is shown (K5)', () => {
-    const messages = find('messages') as { fields: { name: string; label: { en: string; nl: string } }[] }
+    const messages = find('messages') as {
+      fields: { name: string; label: { en: string; nl: string } }[]
+    }
     const label = messages.fields.find((f) => f.name === 'notYetOpen')?.label
     expect(label).toEqual({
       en: 'Shown while entries are not open (before the opening)',
