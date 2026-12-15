@@ -4,7 +4,6 @@
  * the hero label and the dialog all follow it (contestEntriesOpen).
  */
 import { readFileSync } from 'node:fs'
-import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -12,7 +11,6 @@ import { contestEntryBlock } from '../../src/blocks/ContestEntry'
 import { ContestClosedView } from '../../src/components/contest/ContestClosedView'
 import { ContestEnterButton } from '../../src/components/contest/ContestEnterButton'
 import { ContestHero } from '../../src/components/contest/ContestHero'
-import { contestRenderers } from '../../src/components/contest/renderers'
 import { CONTEST_WINDOW, contestEntryGate, contestWindowState } from '../../src/lib/contestSlugs'
 import {
   CONTEST_WOERDEN_ENTRIES_FLAG,
@@ -39,12 +37,6 @@ const heroBlock = {
 const hero = (locale: 'nl' | 'en') =>
   renderToStaticMarkup(<ContestHero locale={locale} block={heroBlock} />)
 const heroLabel = (html: string) => /<button[^>]*contest-cta[^>]*>([^<]*)<\/button>/.exec(html)?.[1]
-const entryProps = () =>
-  (
-    contestRenderers['contestEntry']({ blockType: 'contestEntry' }, 'nl') as ReactElement<{
-      entriesOpen?: boolean
-    }>
-  ).props
 
 describe('the flag: unset is closed', () => {
   it.each([
@@ -83,8 +75,8 @@ describe('hero, dialog and API agree (one flag)', () => {
     // hero
     expect(heroLabel(hero('nl'))).toBe(open ? 'Doe mee' : 'Opent binnenkort')
     expect(heroLabel(hero('en'))).toBe(open ? 'Enter' : 'Opens soon')
-    // dialog: the block renderer hands the server's reading to the client component
-    expect(entryProps().entriesOpen).toBe(open)
+    // dialog: template.tsx hands this same reading to the client tree (ContestEntriesFlagProvider);
+    // the open/closed dialog itself is covered in contestEntryForm.unit.spec.tsx
     // API: the same function with the Worker env carrying the same value
     const workerEnv = value === undefined ? {} : { [CONTEST_WOERDEN_ENTRIES_FLAG]: value }
     expect(contestEntriesOpen(workerEnv)).toBe(open)
@@ -94,10 +86,11 @@ describe('hero, dialog and API agree (one flag)', () => {
     const api = readFileSync('src/endpoints/actieInzending.ts', 'utf8')
     expect(api).toContain('if (!contestEntriesOpen(env))')
     expect(api).not.toContain('CONTEST_WOERDEN_ENTRIES_FLAG')
-    for (const file of ['ContestHero.tsx', 'renderers.tsx'])
-      expect(readFileSync(`src/components/contest/${file}`, 'utf8')).toContain(
-        'contestEntriesOpen()',
-      )
+    for (const file of [
+      'src/components/contest/ContestHero.tsx',
+      'src/app/(frontend)/[locale]/template.tsx',
+    ])
+      expect(readFileSync(file, 'utf8')).toContain('contestEntriesOpen()')
   })
 
   it('closed hero shows only "Opent binnenkort": no second label, no CSS switch, no marker', () => {

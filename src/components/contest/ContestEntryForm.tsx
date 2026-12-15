@@ -38,6 +38,7 @@ import { turnstileHeaderRecord } from '@/lib/turnstileHeaders'
 
 import { CONTEST_ENTRY_EVENT, CONTEST_LENS_GRAB_EVENT } from './contestEntryOpen'
 import { ContestClosedView } from './ContestClosedView'
+import { useContestEntriesOpen } from './ContestEntriesFlag'
 import { ContestWizardArt } from './ContestWizardArt'
 
 // Empty on accp (same origin). The static rinsly.com build inlines the accp API
@@ -155,14 +156,18 @@ function stepOf(fields: ContestEntryField[]): ContestWizardStep | null {
  * (Lawyer A9), body { email, kvkNummer, website, terms, publicityAcknowledged,
  * homepage, locale }, Turnstile token in the cf-turnstile-response header.
  * Entries are closed until the one flag RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED is on (the server
- * hands it in as `entriesOpen`; unset = closed): the dialog then shows messages.notYetOpen only.
+ * resolves it and hands a boolean over through ContestEntriesFlagProvider in template.tsx, also
+ * for the admin live preview; `entriesOpen` overrides it; unset = closed): the dialog then shows
+ * messages.notYetOpen only.
  * After the close it shows messages.closed.
  */
 export function ContestEntryForm({
   locale,
-  entriesOpen = false,
+  entriesOpen: entriesOpenProp,
   ...block
 }: ContestEntryBlock & { locale: Locale; entriesOpen?: boolean }) {
+  const entriesFlag = useContestEntriesOpen()
+  const entriesOpen = entriesOpenProp ?? entriesFlag
   const formLocale: Lang = locale === 'en' ? 'en' : 'nl'
   const copy = WIZARD[formLocale]
   // A new CMS column can still hold its own name until the v1213 copy is

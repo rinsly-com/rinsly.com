@@ -2,6 +2,7 @@
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
+import { readFileSync } from 'node:fs'
 import { act, type ReactElement } from 'react'
 import { hydrateRoot, type Root } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
@@ -11,6 +12,8 @@ import { fireEvent, screen, waitFor } from '@testing-library/react'
 import type { ContestEntryBlock } from '@/payload-types'
 import { ContestEntryForm } from '@/components/contest/ContestEntryForm'
 import { ContestEnterButton } from '@/components/contest/ContestEnterButton'
+import { ContestEntriesFlagProvider } from '@/components/contest/ContestEntriesFlag'
+import { contestRenderers } from '@/components/contest/renderers'
 import { CONTEST_ENTRY_EVENT } from '@/components/contest/contestEntryOpen'
 
 const turnstile = vi.hoisted(() => ({
@@ -145,6 +148,56 @@ const finishLastStep = () => {
   for (const box of screen.getAllByRole('checkbox')) fireEvent.click(box)
   fireEvent.click(screen.getByRole('button', { name: P + ' doe mee' }))
 }
+
+describe('admin live preview gets the entries flag as a boolean from the server (Bugbot 4933247118)', () => {
+  // PreviewShell is a client module and spreads the same contestRenderers: no env there, so the
+  // flag arrives through ContestEntriesFlagProvider (template.tsx), like the KvK flag.
+  const preview = (open: boolean | undefined) => {
+    const { entriesOpen: _fromBlock, ...cmsBlock } = block
+    const node = contestRenderers['contestEntry'](cmsBlock, 'nl')
+    return open === undefined ? (
+      <>{node}</>
+    ) : (
+      <ContestEntriesFlagProvider open={open}>{node}</ContestEntriesFlagProvider>
+    )
+  }
+
+  it('server value true: the preview dialog is open for entries (the wizard, not the closed view)', () => {
+    hydrate(preview(true))
+    openDialog()
+    expect(screen.getByRole('heading', { name: 'Wat is je e-mailadres?' })).toBeTruthy()
+    expect(screen.queryByTestId('contest-closed')).toBeNull()
+  })
+
+  it.each([
+    ['server value false', false],
+    ['no provider (unset)', undefined],
+  ])('%s: the preview dialog shows the closed view, no fields', (_name, open) => {
+    hydrate(preview(open))
+    openDialog()
+    expect(screen.getByTestId('contest-closed').getAttribute('data-gate')).toBe('soon')
+    expect(document.getElementById('contest-email')).toBeNull()
+  })
+
+  it('the client ignores process.env: the env says true, there is no provider, it stays closed', () => {
+    vi.stubEnv('RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED', 'true')
+    hydrate(preview(undefined))
+    openDialog()
+    expect(screen.getByTestId('contest-closed')).toBeTruthy()
+    vi.unstubAllEnvs()
+  })
+
+  it('wiring: the renderer reads no env, template.tsx hands the boolean down, PreviewShell uses the shared renderers', () => {
+    const renderers = readFileSync('src/components/contest/renderers.tsx', 'utf8')
+    expect(renderers).not.toMatch(/contestWoerden|process\.env|contestEntriesOpen/)
+    const template = readFileSync('src/app/(frontend)/[locale]/template.tsx', 'utf8')
+    expect(template).toContain('<ContestEntriesFlagProvider open={contestEntriesOpen()}>')
+    expect(readFileSync('src/components/PreviewShell.tsx', 'utf8')).toContain('...contestRenderers')
+    expect(readFileSync('src/components/contest/ContestEntriesFlag.tsx', 'utf8')).not.toMatch(
+      /process\.env|NEXT_PUBLIC/,
+    )
+  })
+})
 
 describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
   it('stays closed on the page, then walks e-mail, KvK, and the website with two unticked boxes', () => {
