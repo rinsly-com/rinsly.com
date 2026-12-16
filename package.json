@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "pnpm run generate:types:cloudflare && cross-env NODE_OPTIONS=\"--no-deprecation --max-old-space-size=8000\" next build",
-    "build:static": "pnpm run generate:types:cloudflare && cross-env NEXT_PUBLIC_RINSLY_EDITOR_CHUNK=false node scripts/build-static.mjs",
+    "build:static": "pnpm run generate:types:cloudflare && cross-env NEXT_PUBLIC_RINSLY_EDITOR_CHUNK=false RINSLY_FLAG_CONTEST_WOERDEN_PAGE=true node scripts/build-static.mjs",
     "deploy": "pnpm run deploy:database && pnpm run deploy:app",
     "deploy:app": "opennextjs-cloudflare build ${CLOUDFLARE_ENV:+--env=$CLOUDFLARE_ENV} && opennextjs-cloudflare deploy ${CLOUDFLARE_ENV:+--env=$CLOUDFLARE_ENV}",
     "deploy:static": "pnpm run build:static && node scripts/deploy-static.mjs",
