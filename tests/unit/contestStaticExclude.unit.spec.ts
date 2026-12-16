@@ -86,14 +86,23 @@ describe('contest static export (prod out/) stays empty while the page flag is o
     }
   })
 
-  it('build-static.mjs stashes those folders (and deploy-prod.yml turns the page flag on for go-live)', () => {
+  it('build-static.mjs stashes those folders (and package.json build:static turns the page flag on for go-live)', () => {
     const build = readFileSync(join(root, 'scripts/build-static.mjs'), 'utf8')
     expect(build).toMatch(/contestStaticExcludeDirs/)
     expect(build).toContain('...contestStaticExcludeDirs()')
     expect(build).toContain('restoreStaticBackup(root, backupDir)')
     expect(build).toContain('assertNoContestStaticOutput')
     const prod = readFileSync(join(root, '.github/workflows/deploy-prod.yml'), 'utf8')
-    expect(prod).toMatch(/^\s+RINSLY_FLAG_CONTEST_WOERDEN_PAGE: 'true'\s*$/m)
+    // The prod static export is built by pnpm run deploy:static, which runs build:static, so the
+    // page flag lives on that script line (no .github/workflows edit needed). Take the value that
+    // build-static.mjs actually receives and apply the same rule as contestPageFlagOn.
+    const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
+      scripts: Record<string, string>
+    }
+    const staticScript = pkg.scripts['build:static'] ?? ''
+    const pageFlag = /(?:^|\s)RINSLY_FLAG_CONTEST_WOERDEN_PAGE=(\S*)/.exec(staticScript)?.[1]
+    expect(staticScript).toContain('scripts/build-static.mjs')
+    expect(contestPageFlagOn({ RINSLY_FLAG_CONTEST_WOERDEN_PAGE: pageFlag }), String(pageFlag)).toBe(true)
     // Entries: one flag. On the prod static export it is a build variable read from the repo
     // Actions variable (unset = closed); it must never be a literal on-value in the workflow.
     // (Yaron adds the `${{ vars.RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED }}` line himself, see PR #193.)
