@@ -452,3 +452,64 @@ describe('CheckAanvraagForm error paths', () => {
     expect(alert.querySelector('a')?.getAttribute('href')).toBe('mailto:contact@rinsly.com')
   })
 })
+
+describe('CheckRunner works without AbortSignal.any and AbortSignal.timeout (Bugbot 4945982619)', () => {
+  it('completes a check and redirects when those static methods are missing', async () => {
+    const anyDesc = Object.getOwnPropertyDescriptor(AbortSignal, 'any')
+    const timeoutDesc = Object.getOwnPropertyDescriptor(AbortSignal, 'timeout')
+    Reflect.deleteProperty(AbortSignal, 'any')
+    Reflect.deleteProperty(AbortSignal, 'timeout')
+    try {
+      expect('any' in AbortSignal).toBe(false)
+      expect('timeout' in AbortSignal).toBe(false)
+
+      const fetchMock: FetchMock = vi.fn()
+      fetchMock.mockResolvedValueOnce(startOk())
+      fetchMock.mockResolvedValueOnce(poll('running', 'psi'))
+      fetchMock.mockResolvedValueOnce(poll('done', 'compose'))
+      vi.stubGlobal('fetch', fetchMock)
+
+      mount(createElement(CheckRunner))
+      await startCheck()
+      await tick(2500)
+      await tick(2500)
+
+      expect(statusCalls(fetchMock)).toHaveLength(2)
+      expect(assign).toHaveBeenCalledWith(`/check/${TOKEN}`)
+      expect(screen.queryByRole('alert')).toBeNull()
+      // The per-request deadline timers were cleared when each request finished.
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      if (anyDesc) Object.defineProperty(AbortSignal, 'any', anyDesc)
+      if (timeoutDesc) Object.defineProperty(AbortSignal, 'timeout', timeoutDesc)
+    }
+  })
+
+  it('still gives a hanging status request a 10 s deadline and polls again without those methods', async () => {
+    const anyDesc = Object.getOwnPropertyDescriptor(AbortSignal, 'any')
+    const timeoutDesc = Object.getOwnPropertyDescriptor(AbortSignal, 'timeout')
+    Reflect.deleteProperty(AbortSignal, 'any')
+    Reflect.deleteProperty(AbortSignal, 'timeout')
+    try {
+      const never = deferred<Response>()
+      const fetchMock: FetchMock = vi.fn()
+      fetchMock.mockResolvedValueOnce(startOk())
+      fetchMock.mockImplementationOnce((_input, init) => withAbort(init, never.promise))
+      fetchMock.mockImplementation((_input, init) => withAbort(init, Promise.resolve(poll('done'))))
+      vi.stubGlobal('fetch', fetchMock)
+
+      mount(createElement(CheckRunner))
+      await startCheck()
+      await tick(2500)
+      await tick(10_000)
+      expect(statusCalls(fetchMock)[0][1]?.signal?.aborted).toBe(true)
+
+      await tick(2500)
+      expect(statusCalls(fetchMock)).toHaveLength(2)
+      expect(assign).toHaveBeenCalledWith(`/check/${TOKEN}`)
+    } finally {
+      if (anyDesc) Object.defineProperty(AbortSignal, 'any', anyDesc)
+      if (timeoutDesc) Object.defineProperty(AbortSignal, 'timeout', timeoutDesc)
+    }
+  })
+})

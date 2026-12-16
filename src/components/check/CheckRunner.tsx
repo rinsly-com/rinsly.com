@@ -33,9 +33,6 @@ const REQUEST_TIMEOUT_MS = 10_000
 const START_FAILED =
   'De check kon niet worden gestart. Probeer het nog eens, of gebruik het formulier hieronder.'
 
-/** The run signal plus a per-request deadline, so neither request can hang forever. */
-const requestSignal = (run: AbortSignal) => AbortSignal.any([run, AbortSignal.timeout(REQUEST_TIMEOUT_MS)])
-
 /**
  * Reads `signal.aborted` afresh. The flag changes while the code awaits a request,
  * which control-flow analysis cannot see, so a plain read looks constant to lint.
@@ -59,6 +56,55 @@ function wait(ms: number, signal: AbortSignal): Promise<void> {
     }, ms)
     signal.addEventListener('abort', onAbort, { once: true })
   })
+}
+
+/** One request's signal and the cleanup that ends its deadline. */
+type RequestDeadline = {
+  signal: AbortSignal
+  /** Clears the deadline timer and detaches from the run signal. Does not abort anything. */
+  dispose: () => void
+}
+
+/**
+ * A signal for one request (start or status) that aborts when the run aborts or
+ * when the request passes REQUEST_TIMEOUT_MS. Built by hand from AbortController
+ * and setTimeout, because AbortSignal.any and AbortSignal.timeout are missing in
+ * browsers inside Next 16.5's default support floor (Safari 16.4, Chrome 111,
+ * Firefox 111). The deadline aborts only this request, never the run signal, so
+ * the caller can tell a deadline apart from the visitor leaving. Call `dispose`
+ * once the request has finished.
+ */
+function requestDeadline(run: AbortSignal): RequestDeadline {
+  const controller = new AbortController()
+  let timer: ReturnType<typeof setTimeout> | undefined
+
+  const dispose = () => {
+    if (timer !== undefined) {
+      clearTimeout(timer)
+      timer = undefined
+    }
+    run.removeEventListener('abort', onRunAbort)
+  }
+
+  function onRunAbort() {
+    dispose()
+    if (!controller.signal.aborted) controller.abort(run.reason)
+  }
+
+  if (isAborted(run)) {
+    controller.abort(run.reason)
+  } else {
+    timer = setTimeout(() => {
+      timer = undefined
+      run.removeEventListener('abort', onRunAbort)
+      if (!controller.signal.aborted) {
+        controller.abort(new DOMException('The operation timed out.', 'TimeoutError'))
+      }
+    }, REQUEST_TIMEOUT_MS)
+    run.addEventListener('abort', onRunAbort, { once: true })
+  }
+
+  return { signal: controller.signal, dispose }
 }
 
 /** Progress steps, in pipeline order (matches CheckRunStatus.step). */
@@ -107,17 +153,24 @@ export function CheckRunner() {
     const signal = controller.signal
 
     try {
-      const res = await fetch(`${API_BASE}/api/check-run`, {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          ...turnstileHeaderRecord(tokenToSend),
-        },
-        body: JSON.stringify({ url, bedrijfsnaam: honeypot }),
-        signal: requestSignal(signal),
-      })
-      if (isAborted(signal)) return
-      const parsed = checkStartSchema.safeParse(await readJsonResponse(res, '[check-run] start response was not JSON'))
+      const startDeadline = requestDeadline(signal)
+      let res: Response
+      let parsed: ReturnType<typeof checkStartSchema.safeParse>
+      try {
+        res = await fetch(`${API_BASE}/api/check-run`, {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            ...turnstileHeaderRecord(tokenToSend),
+          },
+          body: JSON.stringify({ url, bedrijfsnaam: honeypot }),
+          signal: startDeadline.signal,
+        })
+        if (isAborted(signal)) return
+        parsed = checkStartSchema.safeParse(await readJsonResponse(res, '[check-run] start response was not JSON'))
+      } finally {
+        startDeadline.dispose()
+      }
       if (isAborted(signal)) return
       if (!parsed.success) logCaught('[check-run] start response failed validation', parsed.error)
       const body = parsed.success ? parsed.data : {}
@@ -150,9 +203,10 @@ export function CheckRunner() {
           showPhase({ kind: 'error', message: 'De check duurt langer dan verwacht. Laat uw gegevens achter via het formulier hieronder, dan kijken wij er persoonlijk naar.' })
           return
         }
+        const statusDeadline = requestDeadline(signal)
         try {
           const s = await fetch(`${API_BASE}/api/check-run/status?token=${token}`, {
-            signal: requestSignal(signal),
+            signal: statusDeadline.signal,
           })
           if (isAborted(signal)) return
           if (s.status === 404) continue // status.json not written yet — keep waiting
@@ -177,6 +231,8 @@ export function CheckRunner() {
           if (isAborted(signal)) return
           // transient network hiccup or request deadline — the next poll retries
           logCaught('[check-run] status poll failed', err)
+        } finally {
+          statusDeadline.dispose()
         }
       }
     } catch (err) {
