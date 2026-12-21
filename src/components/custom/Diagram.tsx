@@ -200,9 +200,92 @@ function OneEngineFleet({ t }: { t: FleetLabels }) {
   )
 }
 
+function DownArrow({ x, y1, y2, label }: { x: number; y1: number; y2: number; label: string }) {
+  return (
+    <g>
+      <line x1={x} y1={y1} x2={x} y2={y2 - 7} className="stroke-hair" strokeWidth={1.5} />
+      <path
+        d={`M${x - 4},${y2 - 7} L${x},${y2} L${x + 4},${y2 - 7}`}
+        className="fill-none stroke-hair"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <text x={x + 12} y={(y1 + y2) / 2 + 4} textAnchor="start" className="fill-muted text-[10.5px]">
+        {label}
+      </text>
+    </g>
+  )
+}
+
+function InvoicingRoutesMobile({ t }: { t: RouteLabels }) {
+  return (
+    <svg viewBox="0 0 300 490" role="img" aria-hidden="true" className="block w-full sm:hidden">
+      <text x={0} y={14} className="fill-ink text-[11.5px] font-bold">
+        A · {t.a}
+      </text>
+      <Node x={82} y={26} w={136} h={44} label={t.rinsly} accent />
+      <path d="M112,70 C112,86 70,84 70,98" className="fill-none stroke-hair" strokeWidth={1.5} />
+      <text x={70} y={111} textAnchor="middle" className="fill-muted text-[10.5px]">
+        {t.list}
+      </text>
+      <line x1={70} y1={117} x2={70} y2={127} className="stroke-hair" strokeWidth={1.5} />
+      <path
+        d="M66,127 L70,134 L74,127"
+        className="fill-none stroke-hair"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Node x={4} y={136} w={132} h={44} label={t.client} />
+      <path
+        d="M188,70 C188,86 230,84 230,98"
+        className="fill-none stroke-hair"
+        strokeWidth={1.5}
+        strokeDasharray="4 3"
+      />
+      <text x={230} y={111} textAnchor="middle" className="fill-muted text-[10.5px]">
+        {t.share}
+      </text>
+      <line
+        x1={230}
+        y1={117}
+        x2={230}
+        y2={127}
+        className="stroke-hair"
+        strokeWidth={1.5}
+        strokeDasharray="4 3"
+      />
+      <path
+        d="M226,127 L230,134 L234,127"
+        className="fill-none stroke-hair"
+        strokeWidth={1.5}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <Node x={164} y={136} w={132} h={44} label={t.partner} />
+
+      <text x={0} y={216} className="fill-ink text-[11.5px] font-bold">
+        B · {t.b}
+      </text>
+      <Node x={75} y={228} w={150} h={44} label={t.rinsly} accent />
+      <DownArrow x={150} y1={274} y2={314} label={t.net} />
+      <Node x={75} y={316} w={150} h={44} label={t.partner} />
+      <DownArrow x={150} y1={362} y2={402} label={t.own} />
+      <Node x={75} y={404} w={150} h={44} label={t.client} />
+
+      <text x={0} y={478} className="fill-muted text-[10.5px] italic">
+        {t.agreement}
+      </text>
+    </svg>
+  )
+}
+
 function InvoicingRoutes({ t }: { t: RouteLabels }) {
   return (
-    <svg viewBox="0 0 660 250" role="img" aria-hidden="true" className="w-full min-w-[580px]">
+    <>
+      <InvoicingRoutesMobile t={t} />
+      <svg viewBox="0 0 660 250" role="img" aria-hidden="true" className="hidden w-full min-w-[580px] sm:block">
       {/* Route A */}
       <text x={0} y={12} className="fill-ink text-[11.5px] font-bold">
         A · {t.a}
@@ -243,6 +326,7 @@ function InvoicingRoutes({ t }: { t: RouteLabels }) {
         {t.agreement}
       </text>
     </svg>
+    </>
   )
 }
 
