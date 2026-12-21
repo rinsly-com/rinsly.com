@@ -11,342 +11,361 @@ import type { ContentAllowlist } from '@rinsly-com/site-core/content'
 export const contentAllowlist = {
   collections: {
     pages: [
-      // SEO title and description, localized. Applies to every page: a top-level
-      // path cannot be scoped to one page.
       'meta.title',
       'meta.description',
-      // Pinned to one block row by its Payload row id (per locale).
-      'layout.6b087172bb5dd40a0f68b0b7.header.title', // nl /website H1
-      'layout.6b087175bb5dd40a0f68b0c8.header.title', // en /website H1
-      'layout.6b087194bb5dd40a0f68b10a.header.title', // nl /contact form section heading
-      'layout.6b087195bb5dd40a0f68b10f.header.title', // en /contact form section heading
-      'layout.6b08719cbb5dd40a0f68b111.header.eyebrow', // nl /woerden hero eyebrow
-      'layout.6b08719fbb5dd40a0f68b11c.header.eyebrow', // en /woerden hero eyebrow
-      'layout.6b08719cbb5dd40a0f68b111.header.title', // nl /woerden hero title
-      'layout.6b08719fbb5dd40a0f68b11c.header.title', // en /woerden hero title
-      'layout.6b08719cbb5dd40a0f68b111.header.intro', // nl /woerden hero intro
-      'layout.6b08719fbb5dd40a0f68b11c.header.intro', // en /woerden hero intro
-      'layout.6b08719cbb5dd40a0f68b115.header.eyebrow', // nl /woerden services eyebrow
-      'layout.6b08719fbb5dd40a0f68b120.header.eyebrow', // en /woerden services eyebrow
-      'layout.6b08719cbb5dd40a0f68b115.header.title', // nl /woerden services title
-      'layout.6b08719fbb5dd40a0f68b120.header.title', // en /woerden services title
-      'layout.6b08719cbb5dd40a0f68b115.header.intro', // nl /woerden services intro
-      'layout.6b08719fbb5dd40a0f68b120.header.intro', // en /woerden services intro
-      'layout.6b08719cbb5dd40a0f68b115.cards.6b08719cbb5dd40a0f68b112.title', // nl /woerden services card title 1
-      'layout.6b08719cbb5dd40a0f68b115.cards.6b08719cbb5dd40a0f68b113.title', // nl /woerden services card title 2
-      'layout.6b08719cbb5dd40a0f68b115.cards.6b08719cbb5dd40a0f68b114.title', // nl /woerden services card title 3
-      'layout.6b08719fbb5dd40a0f68b120.cards.6b08719fbb5dd40a0f68b11d.title', // en /woerden services card title 1
-      'layout.6b08719fbb5dd40a0f68b120.cards.6b08719fbb5dd40a0f68b11e.title', // en /woerden services card title 2
-      'layout.6b08719fbb5dd40a0f68b120.cards.6b08719fbb5dd40a0f68b11f.title', // en /woerden services card title 3
-      'layout.6b08719cbb5dd40a0f68b115.cards.6b08719cbb5dd40a0f68b112.description', // nl /woerden services card text 1
-      'layout.6b08719cbb5dd40a0f68b115.cards.6b08719cbb5dd40a0f68b113.description', // nl /woerden services card text 2
-      'layout.6b08719cbb5dd40a0f68b115.cards.6b08719cbb5dd40a0f68b114.description', // nl /woerden services card text 3
-      'layout.6b08719fbb5dd40a0f68b120.cards.6b08719fbb5dd40a0f68b11d.description', // en /woerden services card text 1
-      'layout.6b08719fbb5dd40a0f68b120.cards.6b08719fbb5dd40a0f68b11e.description', // en /woerden services card text 2
-      'layout.6b08719fbb5dd40a0f68b120.cards.6b08719fbb5dd40a0f68b11f.description', // en /woerden services card text 3
-      'layout.6b08719cbb5dd40a0f68b119.header.eyebrow', // nl /woerden FAQ eyebrow
-      'layout.6b08719fbb5dd40a0f68b124.header.eyebrow', // en /woerden FAQ eyebrow
-      'layout.6b08719cbb5dd40a0f68b119.header.title', // nl /woerden FAQ title
-      'layout.6b08719fbb5dd40a0f68b124.header.title', // en /woerden FAQ title
-      'layout.6b08719cbb5dd40a0f68b119.items.6b08719cbb5dd40a0f68b117.title', // nl /woerden FAQ question 1
-      'layout.6b08719cbb5dd40a0f68b119.items.6b08719cbb5dd40a0f68b118.title', // nl /woerden FAQ question 2
-      'layout.6b08719fbb5dd40a0f68b124.items.6b08719fbb5dd40a0f68b122.title', // en /woerden FAQ question 1
-      'layout.6b08719fbb5dd40a0f68b124.items.6b08719fbb5dd40a0f68b123.title', // en /woerden FAQ question 2
-      'layout.6b08719cbb5dd40a0f68b116.header.eyebrow', // nl /woerden regio eyebrow
-      'layout.6b08719fbb5dd40a0f68b121.header.eyebrow', // en /woerden regio eyebrow
-      'layout.6b08719cbb5dd40a0f68b116.header.title', // nl /woerden regio title
-      'layout.6b08719fbb5dd40a0f68b121.header.title', // en /woerden regio title
-      'layout.6b08719cbb5dd40a0f68b11a.eyebrow', // nl /woerden page CTA eyebrow
-      'layout.6b08719fbb5dd40a0f68b125.eyebrow', // en /woerden page CTA eyebrow
-      'layout.6b08719cbb5dd40a0f68b11a.title', // nl /woerden page CTA title
-      'layout.6b08719fbb5dd40a0f68b125.title', // en /woerden page CTA title
-      'layout.6b08719cbb5dd40a0f68b11a.text', // nl /woerden page CTA text
-      'layout.6b08719fbb5dd40a0f68b125.text', // en /woerden page CTA text
-      'layout.6b087164bb5dd40a0f68b089.items.6b087164bb5dd40a0f68b088.title', // nl P2-02 /prijzen FAQ question 6
-      'layout.6b087167bb5dd40a0f68b0b4.items.6b087167bb5dd40a0f68b0b3.title', // en P2-02 /prijzen FAQ question 6
-      'layout.6b087164bb5dd40a0f68b08a.title', // nl P2-02 /prijzen CTA title
-      'layout.6b087167bb5dd40a0f68b0b5.title', // en P2-02 /prijzen CTA title
-      'layout.6b087164bb5dd40a0f68b08a.text', // nl P2-02 /prijzen CTA text
-      'layout.6b087167bb5dd40a0f68b0b5.text', // en P2-02 /prijzen CTA text
-      'layout.6b087172bb5dd40a0f68b0c6.text', // nl P2-02 /website CTA text
-      'layout.6b087175bb5dd40a0f68b0d7.text', // en P2-02 /website CTA text
-      'layout.6b087172bb5dd40a0f68b0b7.header.intro', // nl P2-04 /website hero intro
-      'layout.6b087175bb5dd40a0f68b0c8.header.intro', // en P2-04 /website hero intro
-      'layout.6b087147bb5dd40a0f68afed.title', // nl P2-16 /partnerprogramma calculator title
-      'layout.6b08714bbb5dd40a0f68b027.title', // en P2-16 /partnerprogramma calculator title
-      'layout.6b087189bb5dd40a0f68b0fa.header.title', // nl P2-10 /over data title
-      'layout.6b08718bbb5dd40a0f68b105.header.title', // en P2-10 /over data title
-      'layout.6b087189bb5dd40a0f68b0fa.header.intro', // nl P2-10 /over data intro
-      'layout.6b08718bbb5dd40a0f68b105.header.intro', // en P2-10 /over data intro
-      'layout.6b087159bb5dd40a0f68b047.items.6b087159bb5dd40a0f68b045.title', // nl P2-11 /platform FAQ question 5
-      'layout.6b08715bbb5dd40a0f68b05e.items.6b08715bbb5dd40a0f68b05c.title', // en P2-11 /platform FAQ question 5
-      'layout.6b087159bb5dd40a0f68b040.title', // nl P2-14 /platform diagram title
-      'layout.6b08715bbb5dd40a0f68b057.title', // en P2-14 /platform diagram title
-      'layout.v5-20261127-nl-prijzen-hero.title', // nl v2 /prijzen hero title
-      'layout.v5-20261127-en-prijzen-hero.title', // en v2 /prijzen hero title
-      'layout.v5-20261127-nl-prijzen-hero.showcase.badge', // nl v2 /prijzen hero badge
-      'layout.v5-20261127-en-prijzen-hero.showcase.badge', // en v2 /prijzen hero badge
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.title', // nl v2 /prijzen plan 1 title
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.title', // en v2 /prijzen plan 1 title
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.title', // nl v2 /prijzen plan 2 title
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.title', // en v2 /prijzen plan 2 title
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.title', // nl v2 /prijzen plan 3 title
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.title', // en v2 /prijzen plan 3 title
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.title', // nl v2 /prijzen plan 4 title
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.title', // en v2 /prijzen plan 4 title
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.tag', // nl v2 /prijzen plan 2 tag
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.tag', // en v2 /prijzen plan 2 tag
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.tagline', // nl v2 /prijzen plan 1 tagline
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.tagline', // en v2 /prijzen plan 1 tagline
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.tagline', // nl v2 /prijzen plan 2 tagline
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.tagline', // en v2 /prijzen plan 2 tagline
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.tagline', // nl v2 /prijzen plan 3 tagline
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.tagline', // en v2 /prijzen plan 3 tagline
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.tagline', // nl v2 /prijzen plan 4 tagline
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.tagline', // en v2 /prijzen plan 4 tagline
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.price', // nl v2 /prijzen plan 1 price
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.price', // en v2 /prijzen plan 1 price
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.price', // nl v2 /prijzen plan 2 price
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.price', // en v2 /prijzen plan 2 price
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.price', // nl v2 /prijzen plan 3 price
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.price', // en v2 /prijzen plan 3 price
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.period', // nl v2 /prijzen plan 1 period
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.period', // en v2 /prijzen plan 1 period
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.period', // nl v2 /prijzen plan 2 period
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.period', // en v2 /prijzen plan 2 period
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.period', // nl v2 /prijzen plan 3 period
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.period', // en v2 /prijzen plan 3 period
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.priceNote', // nl v2 /prijzen plan 1 price note
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.priceNote', // en v2 /prijzen plan 1 price note
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.priceNote', // nl v2 /prijzen plan 2 price note
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.priceNote', // en v2 /prijzen plan 2 price note
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.priceNote', // nl v2 /prijzen plan 3 price note
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.priceNote', // en v2 /prijzen plan 3 price note
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.priceNote', // nl v2 /prijzen plan 4 price note
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.priceNote', // en v2 /prijzen plan 4 price note
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f1.text', // nl v2 /prijzen plan 1 feature 1
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f2.text', // nl v2 /prijzen plan 1 feature 2
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f3.text', // nl v2 /prijzen plan 1 feature 3
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f4.text', // nl v2 /prijzen plan 1 feature 4
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f5.text', // nl v2 /prijzen plan 1 feature 5
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f6.text', // nl v2 /prijzen plan 1 feature 6
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f7.text', // nl v2 /prijzen plan 1 feature 7
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f8.text', // nl v2 /prijzen plan 1 feature 8
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f9.text', // nl v2 /prijzen plan 1 feature 9
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f1.text', // en v2 /prijzen plan 1 feature 1
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f2.text', // en v2 /prijzen plan 1 feature 2
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f3.text', // en v2 /prijzen plan 1 feature 3
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f4.text', // en v2 /prijzen plan 1 feature 4
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f5.text', // en v2 /prijzen plan 1 feature 5
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f6.text', // en v2 /prijzen plan 1 feature 6
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f7.text', // en v2 /prijzen plan 1 feature 7
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f8.text', // en v2 /prijzen plan 1 feature 8
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f9.text', // en v2 /prijzen plan 1 feature 9
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.features.v5-20261127-nl-prijzen-plan-2-f1.text', // nl v2 /prijzen plan 2 feature 1
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.features.v5-20261127-nl-prijzen-plan-2-f2.text', // nl v2 /prijzen plan 2 feature 2
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.features.v5-20261127-nl-prijzen-plan-2-f3.text', // nl v2 /prijzen plan 2 feature 3
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.features.v5-20261127-nl-prijzen-plan-2-f4.text', // nl v2 /prijzen plan 2 feature 4
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.features.v5-20261127-nl-prijzen-plan-2-f5.text', // nl v2 /prijzen plan 2 feature 5
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.features.v5-20261127-nl-prijzen-plan-2-f6.text', // nl v2 /prijzen plan 2 feature 6
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.features.v5-20261127-en-prijzen-plan-2-f1.text', // en v2 /prijzen plan 2 feature 1
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.features.v5-20261127-en-prijzen-plan-2-f2.text', // en v2 /prijzen plan 2 feature 2
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.features.v5-20261127-en-prijzen-plan-2-f3.text', // en v2 /prijzen plan 2 feature 3
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.features.v5-20261127-en-prijzen-plan-2-f4.text', // en v2 /prijzen plan 2 feature 4
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.features.v5-20261127-en-prijzen-plan-2-f5.text', // en v2 /prijzen plan 2 feature 5
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.features.v5-20261127-en-prijzen-plan-2-f6.text', // en v2 /prijzen plan 2 feature 6
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.features.v5-20261127-nl-prijzen-plan-3-f1.text', // nl v2 /prijzen plan 3 feature 1
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.features.v5-20261127-nl-prijzen-plan-3-f2.text', // nl v2 /prijzen plan 3 feature 2
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.features.v5-20261127-nl-prijzen-plan-3-f3.text', // nl v2 /prijzen plan 3 feature 3
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.features.v5-20261127-nl-prijzen-plan-3-f4.text', // nl v2 /prijzen plan 3 feature 4
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.features.v5-20261127-nl-prijzen-plan-3-f5.text', // nl v2 /prijzen plan 3 feature 5
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.features.v5-20261127-nl-prijzen-plan-3-f6.text', // nl v2 /prijzen plan 3 feature 6
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.features.v5-20261127-nl-prijzen-plan-3-f7.text', // nl v2 /prijzen plan 3 feature 7
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.features.v5-20261127-en-prijzen-plan-3-f1.text', // en v2 /prijzen plan 3 feature 1
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.features.v5-20261127-en-prijzen-plan-3-f2.text', // en v2 /prijzen plan 3 feature 2
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.features.v5-20261127-en-prijzen-plan-3-f3.text', // en v2 /prijzen plan 3 feature 3
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.features.v5-20261127-en-prijzen-plan-3-f4.text', // en v2 /prijzen plan 3 feature 4
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.features.v5-20261127-en-prijzen-plan-3-f5.text', // en v2 /prijzen plan 3 feature 5
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.features.v5-20261127-en-prijzen-plan-3-f6.text', // en v2 /prijzen plan 3 feature 6
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.features.v5-20261127-en-prijzen-plan-3-f7.text', // en v2 /prijzen plan 3 feature 7
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.features.v5-20261127-nl-prijzen-plan-4-f1.text', // nl v2 /prijzen plan 4 feature 1
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.features.v5-20261127-nl-prijzen-plan-4-f2.text', // nl v2 /prijzen plan 4 feature 2
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.features.v5-20261127-nl-prijzen-plan-4-f3.text', // nl v2 /prijzen plan 4 feature 3
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.features.v5-20261127-en-prijzen-plan-4-f1.text', // en v2 /prijzen plan 4 feature 1
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.features.v5-20261127-en-prijzen-plan-4-f2.text', // en v2 /prijzen plan 4 feature 2
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.features.v5-20261127-en-prijzen-plan-4-f3.text', // en v2 /prijzen plan 4 feature 3
-      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-1.label', // nl v2 /prijzen invoice row label 1
-      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-2.label', // nl v2 /prijzen invoice row label 2
-      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-3.label', // nl v2 /prijzen invoice row label 3
-      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-4.label', // nl v2 /prijzen invoice row label 4
-      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-1.label', // en v2 /prijzen invoice row label 1
-      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-2.label', // en v2 /prijzen invoice row label 2
-      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-3.label', // en v2 /prijzen invoice row label 3
-      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-4.label', // en v2 /prijzen invoice row label 4
-      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-1.amount', // nl v2 /prijzen invoice row amount 1
-      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-2.amount', // nl v2 /prijzen invoice row amount 2
-      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-3.amount', // nl v2 /prijzen invoice row amount 3
-      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-4.amount', // nl v2 /prijzen invoice row amount 4
-      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-1.amount', // en v2 /prijzen invoice row amount 1
-      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-2.amount', // en v2 /prijzen invoice row amount 2
-      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-3.amount', // en v2 /prijzen invoice row amount 3
-      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-4.amount', // en v2 /prijzen invoice row amount 4
-      'layout.v5-20261127-nl-home-hero.priceChip.amount', // nl v2 / hero price chip
-      'layout.v5-20261127-en-home-hero.priceChip.amount', // en v2 / hero price chip
-      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-2.price', // nl v2 / door 2 price
-      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-2.price', // en v2 / door 2 price
-      'layout.v5-20261127-nl-prijzen-hero.eyebrow', // nl BD-31 /prijzen hero eyebrow
-      'layout.v5-20261127-en-prijzen-hero.eyebrow', // en BD-31 /prijzen hero eyebrow
-      'layout.6b087189bb5dd40a0f68b0fa.header.eyebrow', // nl BD-31 /over data eyebrow
-      'layout.6b08718bbb5dd40a0f68b105.header.eyebrow', // en BD-31 /over data eyebrow
-      'layout.v1-20261212-nl-cultuur-hero.header.eyebrow', // nl niche /website-voor-cultuur hero eyebrow
-      'layout.v1-20261212-nl-cultuur-hero.header.title', // nl niche /website-voor-cultuur hero title
-      'layout.v1-20261212-nl-cultuur-hero.header.intro', // nl niche /website-voor-cultuur hero intro
-      'layout.v1-20261212-nl-cultuur-hero.buttons.v1-20261212-nl-cultuur-hero-btn-1.label', // nl niche /website-voor-cultuur hero button 1 label
-      'layout.v1-20261212-nl-cultuur-hero.buttons.v1-20261212-nl-cultuur-hero-btn-2.label', // nl niche /website-voor-cultuur hero button 2 label
-      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-1.title', // nl niche /website-voor-cultuur card 1 title
-      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-2.title', // nl niche /website-voor-cultuur card 2 title
-      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-3.title', // nl niche /website-voor-cultuur card 3 title
-      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-4.title', // nl niche /website-voor-cultuur card 4 title
-      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-5.title', // nl niche /website-voor-cultuur card 5 title
-      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-1.description', // nl niche /website-voor-cultuur card 1 description
-      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-2.description', // nl niche /website-voor-cultuur card 2 description
-      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-3.description', // nl niche /website-voor-cultuur card 3 description
-      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-4.description', // nl niche /website-voor-cultuur card 4 description
-      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-5.description', // nl niche /website-voor-cultuur card 5 description
-      'layout.v1-20261212-nl-cultuur-note.text', // nl niche /website-voor-cultuur footnote
-      'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-1.title', // nl niche /website-voor-cultuur FAQ question 1
-      'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-2.title', // nl niche /website-voor-cultuur FAQ question 2
-      'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-3.title', // nl niche /website-voor-cultuur FAQ question 3
-      'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-4.title', // nl niche /website-voor-cultuur FAQ question 4
-      'layout.v1-20261212-nl-cultuur-cta.eyebrow', // nl niche /website-voor-cultuur CTA eyebrow
-      'layout.v1-20261212-nl-cultuur-cta.title', // nl niche /website-voor-cultuur CTA title
-      'layout.v1-20261212-nl-cultuur-cta.text', // nl niche /website-voor-cultuur CTA text
-      'layout.v1-20261212-nl-cultuur-cta.button.label', // nl niche /website-voor-cultuur CTA button label
-      'layout.v1-20261212-en-cultuur-hero.header.eyebrow', // en niche /website-voor-cultuur hero eyebrow
-      'layout.v1-20261212-en-cultuur-hero.header.title', // en niche /website-voor-cultuur hero title
-      'layout.v1-20261212-en-cultuur-hero.header.intro', // en niche /website-voor-cultuur hero intro
-      'layout.v1-20261212-en-cultuur-hero.buttons.v1-20261212-en-cultuur-hero-btn-1.label', // en niche /website-voor-cultuur hero button 1 label
-      'layout.v1-20261212-en-cultuur-hero.buttons.v1-20261212-en-cultuur-hero-btn-2.label', // en niche /website-voor-cultuur hero button 2 label
-      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-1.title', // en niche /website-voor-cultuur card 1 title
-      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-2.title', // en niche /website-voor-cultuur card 2 title
-      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-3.title', // en niche /website-voor-cultuur card 3 title
-      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-4.title', // en niche /website-voor-cultuur card 4 title
-      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-5.title', // en niche /website-voor-cultuur card 5 title
-      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-1.description', // en niche /website-voor-cultuur card 1 description
-      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-2.description', // en niche /website-voor-cultuur card 2 description
-      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-3.description', // en niche /website-voor-cultuur card 3 description
-      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-4.description', // en niche /website-voor-cultuur card 4 description
-      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-5.description', // en niche /website-voor-cultuur card 5 description
-      'layout.v1-20261212-en-cultuur-note.text', // en niche /website-voor-cultuur footnote
-      'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-1.title', // en niche /website-voor-cultuur FAQ question 1
-      'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-2.title', // en niche /website-voor-cultuur FAQ question 2
-      'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-3.title', // en niche /website-voor-cultuur FAQ question 3
-      'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-4.title', // en niche /website-voor-cultuur FAQ question 4
-      'layout.v1-20261212-en-cultuur-cta.eyebrow', // en niche /website-voor-cultuur CTA eyebrow
-      'layout.v1-20261212-en-cultuur-cta.title', // en niche /website-voor-cultuur CTA title
-      'layout.v1-20261212-en-cultuur-cta.text', // en niche /website-voor-cultuur CTA text
-      'layout.v1-20261212-en-cultuur-cta.button.label', // en niche /website-voor-cultuur CTA button label
-      'layout.v1-20261212-nl-praktijken-hero.header.eyebrow', // nl niche /website-voor-praktijken hero eyebrow
-      'layout.v1-20261212-nl-praktijken-hero.header.title', // nl niche /website-voor-praktijken hero title
-      'layout.v1-20261212-nl-praktijken-hero.header.intro', // nl niche /website-voor-praktijken hero intro
-      'layout.v1-20261212-nl-praktijken-hero.buttons.v1-20261212-nl-praktijken-hero-btn-1.label', // nl niche /website-voor-praktijken hero button 1 label
-      'layout.v1-20261212-nl-praktijken-hero.buttons.v1-20261212-nl-praktijken-hero-btn-2.label', // nl niche /website-voor-praktijken hero button 2 label
-      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-1.title', // nl niche /website-voor-praktijken card 1 title
-      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-2.title', // nl niche /website-voor-praktijken card 2 title
-      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-3.title', // nl niche /website-voor-praktijken card 3 title
-      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-4.title', // nl niche /website-voor-praktijken card 4 title
-      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-5.title', // nl niche /website-voor-praktijken card 5 title
-      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-1.description', // nl niche /website-voor-praktijken card 1 description
-      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-2.description', // nl niche /website-voor-praktijken card 2 description
-      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-3.description', // nl niche /website-voor-praktijken card 3 description
-      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-4.description', // nl niche /website-voor-praktijken card 4 description
-      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-5.description', // nl niche /website-voor-praktijken card 5 description
-      'layout.v1-20261212-nl-praktijken-note.text', // nl niche /website-voor-praktijken footnote
-      'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-1.title', // nl niche /website-voor-praktijken FAQ question 1
-      'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-2.title', // nl niche /website-voor-praktijken FAQ question 2
-      'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-3.title', // nl niche /website-voor-praktijken FAQ question 3
-      'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-4.title', // nl niche /website-voor-praktijken FAQ question 4
-      'layout.v1-20261212-nl-praktijken-cta.eyebrow', // nl niche /website-voor-praktijken CTA eyebrow
-      'layout.v1-20261212-nl-praktijken-cta.title', // nl niche /website-voor-praktijken CTA title
-      'layout.v1-20261212-nl-praktijken-cta.text', // nl niche /website-voor-praktijken CTA text
-      'layout.v1-20261212-nl-praktijken-cta.button.label', // nl niche /website-voor-praktijken CTA button label
-      'layout.v1-20261212-en-praktijken-hero.header.eyebrow', // en niche /website-voor-praktijken hero eyebrow
-      'layout.v1-20261212-en-praktijken-hero.header.title', // en niche /website-voor-praktijken hero title
-      'layout.v1-20261212-en-praktijken-hero.header.intro', // en niche /website-voor-praktijken hero intro
-      'layout.v1-20261212-en-praktijken-hero.buttons.v1-20261212-en-praktijken-hero-btn-1.label', // en niche /website-voor-praktijken hero button 1 label
-      'layout.v1-20261212-en-praktijken-hero.buttons.v1-20261212-en-praktijken-hero-btn-2.label', // en niche /website-voor-praktijken hero button 2 label
-      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-1.title', // en niche /website-voor-praktijken card 1 title
-      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-2.title', // en niche /website-voor-praktijken card 2 title
-      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-3.title', // en niche /website-voor-praktijken card 3 title
-      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-4.title', // en niche /website-voor-praktijken card 4 title
-      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-5.title', // en niche /website-voor-praktijken card 5 title
-      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-1.description', // en niche /website-voor-praktijken card 1 description
-      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-2.description', // en niche /website-voor-praktijken card 2 description
-      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-3.description', // en niche /website-voor-praktijken card 3 description
-      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-4.description', // en niche /website-voor-praktijken card 4 description
-      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-5.description', // en niche /website-voor-praktijken card 5 description
-      'layout.v1-20261212-en-praktijken-note.text', // en niche /website-voor-praktijken footnote
-      'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-1.title', // en niche /website-voor-praktijken FAQ question 1
-      'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-2.title', // en niche /website-voor-praktijken FAQ question 2
-      'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-3.title', // en niche /website-voor-praktijken FAQ question 3
-      'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-4.title', // en niche /website-voor-praktijken FAQ question 4
-      'layout.v1-20261212-en-praktijken-cta.eyebrow', // en niche /website-voor-praktijken CTA eyebrow
-      'layout.v1-20261212-en-praktijken-cta.title', // en niche /website-voor-praktijken CTA title
-      'layout.v1-20261212-en-praktijken-cta.text', // en niche /website-voor-praktijken CTA text
-      'layout.v1-20261212-en-praktijken-cta.button.label', // en niche /website-voor-praktijken CTA button label
-      'layout.v1-20261212-nl-kantoren-hero.header.eyebrow', // nl niche /website-voor-kantoren hero eyebrow
-      'layout.v1-20261212-nl-kantoren-hero.header.title', // nl niche /website-voor-kantoren hero title
-      'layout.v1-20261212-nl-kantoren-hero.header.intro', // nl niche /website-voor-kantoren hero intro
-      'layout.v1-20261212-nl-kantoren-hero.buttons.v1-20261212-nl-kantoren-hero-btn-1.label', // nl niche /website-voor-kantoren hero button 1 label
-      'layout.v1-20261212-nl-kantoren-hero.buttons.v1-20261212-nl-kantoren-hero-btn-2.label', // nl niche /website-voor-kantoren hero button 2 label
-      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-1.title', // nl niche /website-voor-kantoren card 1 title
-      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-2.title', // nl niche /website-voor-kantoren card 2 title
-      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-3.title', // nl niche /website-voor-kantoren card 3 title
-      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-4.title', // nl niche /website-voor-kantoren card 4 title
-      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-5.title', // nl niche /website-voor-kantoren card 5 title
-      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-1.description', // nl niche /website-voor-kantoren card 1 description
-      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-2.description', // nl niche /website-voor-kantoren card 2 description
-      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-3.description', // nl niche /website-voor-kantoren card 3 description
-      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-4.description', // nl niche /website-voor-kantoren card 4 description
-      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-5.description', // nl niche /website-voor-kantoren card 5 description
-      'layout.v1-20261212-nl-kantoren-note.text', // nl niche /website-voor-kantoren footnote
-      'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-1.title', // nl niche /website-voor-kantoren FAQ question 1
-      'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-2.title', // nl niche /website-voor-kantoren FAQ question 2
-      'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-3.title', // nl niche /website-voor-kantoren FAQ question 3
-      'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-4.title', // nl niche /website-voor-kantoren FAQ question 4
-      'layout.v1-20261212-nl-kantoren-cta.eyebrow', // nl niche /website-voor-kantoren CTA eyebrow
-      'layout.v1-20261212-nl-kantoren-cta.title', // nl niche /website-voor-kantoren CTA title
-      'layout.v1-20261212-nl-kantoren-cta.text', // nl niche /website-voor-kantoren CTA text
-      'layout.v1-20261212-nl-kantoren-cta.button.label', // nl niche /website-voor-kantoren CTA button label
-      'layout.v1-20261212-en-kantoren-hero.header.eyebrow', // en niche /website-voor-kantoren hero eyebrow
-      'layout.v1-20261212-en-kantoren-hero.header.title', // en niche /website-voor-kantoren hero title
-      'layout.v1-20261212-en-kantoren-hero.header.intro', // en niche /website-voor-kantoren hero intro
-      'layout.v1-20261212-en-kantoren-hero.buttons.v1-20261212-en-kantoren-hero-btn-1.label', // en niche /website-voor-kantoren hero button 1 label
-      'layout.v1-20261212-en-kantoren-hero.buttons.v1-20261212-en-kantoren-hero-btn-2.label', // en niche /website-voor-kantoren hero button 2 label
-      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-1.title', // en niche /website-voor-kantoren card 1 title
-      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-2.title', // en niche /website-voor-kantoren card 2 title
-      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-3.title', // en niche /website-voor-kantoren card 3 title
-      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-4.title', // en niche /website-voor-kantoren card 4 title
-      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-5.title', // en niche /website-voor-kantoren card 5 title
-      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-1.description', // en niche /website-voor-kantoren card 1 description
-      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-2.description', // en niche /website-voor-kantoren card 2 description
-      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-3.description', // en niche /website-voor-kantoren card 3 description
-      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-4.description', // en niche /website-voor-kantoren card 4 description
-      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-5.description', // en niche /website-voor-kantoren card 5 description
-      'layout.v1-20261212-en-kantoren-note.text', // en niche /website-voor-kantoren footnote
-      'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-1.title', // en niche /website-voor-kantoren FAQ question 1
-      'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-2.title', // en niche /website-voor-kantoren FAQ question 2
-      'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-3.title', // en niche /website-voor-kantoren FAQ question 3
-      'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-4.title', // en niche /website-voor-kantoren FAQ question 4
-      'layout.v1-20261212-en-kantoren-cta.eyebrow', // en niche /website-voor-kantoren CTA eyebrow
-      'layout.v1-20261212-en-kantoren-cta.title', // en niche /website-voor-kantoren CTA title
-      'layout.v1-20261212-en-kantoren-cta.text', // en niche /website-voor-kantoren CTA text
-      'layout.v1-20261212-en-kantoren-cta.button.label', // en niche /website-voor-kantoren CTA button label
+      'layout.6b087194bb5dd40a0f68b106.header.eyebrow', // nl /contact hero header.eyebrow
+      'layout.6b087194bb5dd40a0f68b106.header.title', // nl /contact hero header.title
+      'layout.6b087194bb5dd40a0f68b106.header.intro', // nl /contact hero header.intro
+      'layout.6b087194bb5dd40a0f68b10a.header.eyebrow', // nl /contact contact header.eyebrow
+      'layout.6b087194bb5dd40a0f68b10a.header.title', // nl /contact contact header.title
+      'layout.6b087194bb5dd40a0f68b10a.header.intro', // nl /contact contact header.intro
+      'layout.6b087194bb5dd40a0f68b10a.items.6b087194bb5dd40a0f68b107.label', // nl /contact contact items.*.label
+      'layout.6b087194bb5dd40a0f68b10a.items.6b087194bb5dd40a0f68b108.label', // nl /contact contact items.*.label
+      'layout.6b087194bb5dd40a0f68b10a.items.6b087194bb5dd40a0f68b107.value', // nl /contact contact items.*.value
+      'layout.6b087194bb5dd40a0f68b10a.items.6b087194bb5dd40a0f68b108.value', // nl /contact contact items.*.value
+      'layout.6b087194bb5dd40a0f68b10a.buttons.6b087194bb5dd40a0f68b109.label', // nl /contact contact buttons.*.label
+      'layout.6b1ea02629477c41d6b31fce.eyebrow', // nl /home contestBar eyebrow
+      'layout.6b1ea02629477c41d6b31fce.title', // nl /home contestBar title
+      'layout.6b1ea02629477c41d6b31fce.detail', // nl /home contestBar detail
+      'layout.6b1ea02629477c41d6b31fce.buttonLabel', // nl /home contestBar buttonLabel
+      'layout.v5-20261127-nl-home-cta.eyebrow', // nl /home cta eyebrow
+      'layout.v5-20261127-nl-home-cta.title', // nl /home cta title
+      'layout.v5-20261127-nl-home-cta.text', // nl /home cta text
+      'layout.v5-20261127-nl-home-cta.button.label', // nl /home cta button.label
+      'layout.v5-20261127-nl-home-doors.eyebrow', // nl /home doorCards eyebrow
+      'layout.v5-20261127-nl-home-doors.title', // nl /home doorCards title
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-1.label', // nl /home doorCards doors.*.label
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-2.label', // nl /home doorCards doors.*.label
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-1.title', // nl /home doorCards doors.*.title
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-2.title', // nl /home doorCards doors.*.title
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-1.price', // nl /home doorCards doors.*.price
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-2.price', // nl /home doorCards doors.*.price
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-1.priceNote', // nl /home doorCards doors.*.priceNote
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-2.priceNote', // nl /home doorCards doors.*.priceNote
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-1.howLine', // nl /home doorCards doors.*.howLine
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-2.howLine', // nl /home doorCards doors.*.howLine
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-1.bullets.v5-20261127-nl-home-door-1-b-1.text', // nl /home doorCards doors.*.bullets.*.text
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-1.bullets.v5-20261127-nl-home-door-1-b-2.text', // nl /home doorCards doors.*.bullets.*.text
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-1.bullets.v5-20261127-nl-home-door-1-b-3.text', // nl /home doorCards doors.*.bullets.*.text
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-2.bullets.v8-20261127-nl-home-door-2-b-1.text', // nl /home doorCards doors.*.bullets.*.text
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-2.bullets.v8-20261127-nl-home-door-2-b-2.text', // nl /home doorCards doors.*.bullets.*.text
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-1.finePrint', // nl /home doorCards doors.*.finePrint
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-2.finePrint', // nl /home doorCards doors.*.finePrint
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-1.button.label', // nl /home doorCards doors.*.button.label
+      'layout.v5-20261127-nl-home-doors.doors.v5-20261127-nl-home-door-2.button.label', // nl /home doorCards doors.*.button.label
+      'layout.v5-20261127-nl-home-faq.header.eyebrow', // nl /home accordion header.eyebrow
+      'layout.v5-20261127-nl-home-faq.header.title', // nl /home accordion header.title
+      'layout.v5-20261127-nl-home-faq.header.subtitle', // nl /home accordion header.subtitle
+      'layout.v5-20261127-nl-home-faq.header.intro', // nl /home accordion header.intro
+      'layout.v5-20261127-nl-home-faq.items.v5-20261127-nl-home-faq-dpa.title', // nl /home accordion items.*.title
+      'layout.v5-20261127-nl-home-hero.eyebrow', // nl /home productHero eyebrow
+      'layout.v5-20261127-nl-home-hero.title', // nl /home productHero title
+      'layout.v5-20261127-nl-home-hero.sub', // nl /home productHero sub
+      'layout.v5-20261127-nl-home-hero.priceChip.amount', // nl /home productHero priceChip.amount
+      'layout.v5-20261127-nl-home-hero.priceChip.suffix', // nl /home productHero priceChip.suffix
+      'layout.v5-20261127-nl-home-hero.buttons.v5-20261127-nl-home-hero-b1.label', // nl /home productHero buttons.*.label
+      'layout.v5-20261127-nl-home-hero.buttons.v5-20261127-nl-home-hero-b2.label', // nl /home productHero buttons.*.label
+      'layout.v5-20261127-nl-home-hero.showcase.badge', // nl /home productHero showcase.badge
+      'layout.v5-20261127-nl-home-hero.showcase.caption', // nl /home productHero showcase.caption
+      'layout.v5-20261127-nl-home-hero.showcase.saveLabel', // nl /home productHero showcase.saveLabel
+      'layout.v5-20261127-nl-home-hero.showcase.liveLabel', // nl /home productHero showcase.liveLabel
+      'layout.v5-20261127-nl-home-hero.showcase.stagingLabel', // nl /home productHero showcase.stagingLabel
+      'layout.v5-20261127-nl-home-steps.eyebrow', // nl /home stepsShowcase eyebrow
+      'layout.v5-20261127-nl-home-steps.title', // nl /home stepsShowcase title
+      'layout.v5-20261127-nl-home-steps.intro', // nl /home stepsShowcase intro
+      'layout.v5-20261127-nl-home-steps.steps.v5-20261127-nl-home-step-1.label', // nl /home stepsShowcase steps.*.label
+      'layout.v5-20261127-nl-home-steps.steps.v5-20261127-nl-home-step-2.label', // nl /home stepsShowcase steps.*.label
+      'layout.v5-20261127-nl-home-steps.steps.v5-20261127-nl-home-step-3.label', // nl /home stepsShowcase steps.*.label
+      'layout.v5-20261127-nl-home-steps.steps.v5-20261127-nl-home-step-1.title', // nl /home stepsShowcase steps.*.title
+      'layout.v5-20261127-nl-home-steps.steps.v5-20261127-nl-home-step-2.title', // nl /home stepsShowcase steps.*.title
+      'layout.v5-20261127-nl-home-steps.steps.v5-20261127-nl-home-step-3.title', // nl /home stepsShowcase steps.*.title
+      'layout.v5-20261127-nl-home-steps.steps.v5-20261127-nl-home-step-1.text', // nl /home stepsShowcase steps.*.text
+      'layout.v5-20261127-nl-home-steps.steps.v5-20261127-nl-home-step-2.text', // nl /home stepsShowcase steps.*.text
+      'layout.v5-20261127-nl-home-steps.steps.v5-20261127-nl-home-step-3.text', // nl /home stepsShowcase steps.*.text
+      'layout.v5-20261127-nl-home-trust.items.v5-20261127-nl-home-trust-1.text', // nl /home trustBar items.*.text
+      'layout.v5-20261127-nl-home-trust.items.v5-20261127-nl-home-trust-2.text', // nl /home trustBar items.*.text
+      'layout.v5-20261127-nl-home-trust.items.v5-20261127-nl-home-trust-3.text', // nl /home trustBar items.*.text
+      'layout.v5-20261127-nl-home-trust.items.v5-20261127-nl-home-trust-4.text', // nl /home trustBar items.*.text
+      'layout.6b087189bb5dd40a0f68b0f0.header.eyebrow', // nl /over hero header.eyebrow
+      'layout.6b087189bb5dd40a0f68b0f0.header.title', // nl /over hero header.title
+      'layout.6b087189bb5dd40a0f68b0f0.header.intro', // nl /over hero header.intro
+      'layout.6b087189bb5dd40a0f68b0f1.header.eyebrow', // nl /over richText header.eyebrow
+      'layout.6b087189bb5dd40a0f68b0f1.header.title', // nl /over richText header.title
+      'layout.6b087189bb5dd40a0f68b0f1.header.intro', // nl /over richText header.intro
+      'layout.6b087189bb5dd40a0f68b0f4.buttons.6b087189bb5dd40a0f68b0f2.label', // nl /over buttonRow buttons.*.label
+      'layout.6b087189bb5dd40a0f68b0f4.buttons.6b087189bb5dd40a0f68b0f3.label', // nl /over buttonRow buttons.*.label
+      'layout.6b087189bb5dd40a0f68b0fa.header.eyebrow', // nl /over contact header.eyebrow
+      'layout.6b087189bb5dd40a0f68b0fa.header.title', // nl /over contact header.title
+      'layout.6b087189bb5dd40a0f68b0fa.header.intro', // nl /over contact header.intro
+      'layout.6b087189bb5dd40a0f68b0fa.items.6b087189bb5dd40a0f68b0f5.label', // nl /over contact items.*.label
+      'layout.6b087189bb5dd40a0f68b0fa.items.6b087189bb5dd40a0f68b0f6.label', // nl /over contact items.*.label
+      'layout.6b087189bb5dd40a0f68b0fa.items.6b087189bb5dd40a0f68b0f7.label', // nl /over contact items.*.label
+      'layout.6b087189bb5dd40a0f68b0fa.items.6b087189bb5dd40a0f68b0f8.label', // nl /over contact items.*.label
+      'layout.6b087189bb5dd40a0f68b0fa.items.6b087189bb5dd40a0f68b0f5.value', // nl /over contact items.*.value
+      'layout.6b087189bb5dd40a0f68b0fa.items.6b087189bb5dd40a0f68b0f6.value', // nl /over contact items.*.value
+      'layout.6b087189bb5dd40a0f68b0fa.items.6b087189bb5dd40a0f68b0f7.value', // nl /over contact items.*.value
+      'layout.6b087189bb5dd40a0f68b0fa.items.6b087189bb5dd40a0f68b0f8.value', // nl /over contact items.*.value
+      'layout.6b087189bb5dd40a0f68b0fa.buttons.6b087189bb5dd40a0f68b0f9.label', // nl /over contact buttons.*.label
+      'layout.6b087147bb5dd40a0f68afed.eyebrow', // nl /partnerprogramma revenueCalculator eyebrow
+      'layout.6b087147bb5dd40a0f68afed.title', // nl /partnerprogramma revenueCalculator title
+      'layout.6b087147bb5dd40a0f68afed.intro', // nl /partnerprogramma revenueCalculator intro
+      'layout.6b087147bb5dd40a0f68afed.footnote', // nl /partnerprogramma revenueCalculator footnote
+      'layout.6b087147bb5dd40a0f68afef.eyebrow', // nl /partnerprogramma diagram eyebrow
+      'layout.6b087147bb5dd40a0f68afef.title', // nl /partnerprogramma diagram title
+      'layout.6b087147bb5dd40a0f68afef.caption', // nl /partnerprogramma diagram caption
+      'layout.6b087147bb5dd40a0f68aff6.header.eyebrow', // nl /partnerprogramma accordion header.eyebrow
+      'layout.6b087147bb5dd40a0f68aff6.header.title', // nl /partnerprogramma accordion header.title
+      'layout.6b087147bb5dd40a0f68aff6.header.subtitle', // nl /partnerprogramma accordion header.subtitle
+      'layout.6b087147bb5dd40a0f68aff6.header.intro', // nl /partnerprogramma accordion header.intro
+      'layout.6b087147bb5dd40a0f68aff6.items.6b087147bb5dd40a0f68aff1.title', // nl /partnerprogramma accordion items.*.title
+      'layout.6b087147bb5dd40a0f68aff6.items.6b087147bb5dd40a0f68aff2.title', // nl /partnerprogramma accordion items.*.title
+      'layout.6b087147bb5dd40a0f68aff6.items.6b087147bb5dd40a0f68aff3.title', // nl /partnerprogramma accordion items.*.title
+      'layout.6b087147bb5dd40a0f68aff6.items.6b087147bb5dd40a0f68aff4.title', // nl /partnerprogramma accordion items.*.title
+      'layout.6b087147bb5dd40a0f68aff6.items.6b087147bb5dd40a0f68aff5.title', // nl /partnerprogramma accordion items.*.title
+      'layout.6b087147bb5dd40a0f68aff6.items.v5-20261127-nl-partner-faq-basis.title', // nl /partnerprogramma accordion items.*.title
+      'layout.6b087147bb5dd40a0f68aff7.eyebrow', // nl /partnerprogramma cta eyebrow
+      'layout.6b087147bb5dd40a0f68aff7.title', // nl /partnerprogramma cta title
+      'layout.6b087147bb5dd40a0f68aff7.text', // nl /partnerprogramma cta text
+      'layout.6b087147bb5dd40a0f68aff7.button.label', // nl /partnerprogramma cta button.label
+      'layout.v5-20261127-nl-partner-hero.eyebrow', // nl /partnerprogramma productHero eyebrow
+      'layout.v5-20261127-nl-partner-hero.title', // nl /partnerprogramma productHero title
+      'layout.v5-20261127-nl-partner-hero.sub', // nl /partnerprogramma productHero sub
+      'layout.v5-20261127-nl-partner-hero.priceChip.amount', // nl /partnerprogramma productHero priceChip.amount
+      'layout.v5-20261127-nl-partner-hero.priceChip.suffix', // nl /partnerprogramma productHero priceChip.suffix
+      'layout.v5-20261127-nl-partner-hero.buttons.v5-20261127-nl-partner-hero-b1.label', // nl /partnerprogramma productHero buttons.*.label
+      'layout.v5-20261127-nl-partner-hero.buttons.v5-20261127-nl-partner-hero-b2.label', // nl /partnerprogramma productHero buttons.*.label
+      'layout.v5-20261127-nl-partner-hero.showcase.badge', // nl /partnerprogramma productHero showcase.badge
+      'layout.v5-20261127-nl-partner-hero.showcase.caption', // nl /partnerprogramma productHero showcase.caption
+      'layout.v5-20261127-nl-partner-hero.showcase.saveLabel', // nl /partnerprogramma productHero showcase.saveLabel
+      'layout.v5-20261127-nl-partner-hero.showcase.liveLabel', // nl /partnerprogramma productHero showcase.liveLabel
+      'layout.v5-20261127-nl-partner-hero.showcase.stagingLabel', // nl /partnerprogramma productHero showcase.stagingLabel
+      'layout.v5-20261127-nl-partner-ladder.eyebrow', // nl /partnerprogramma ladderSteps eyebrow
+      'layout.v5-20261127-nl-partner-ladder.title', // nl /partnerprogramma ladderSteps title
+      'layout.v5-20261127-nl-partner-ladder.intro', // nl /partnerprogramma ladderSteps intro
+      'layout.v5-20261127-nl-partner-ladder.rungs.v5-20261127-nl-partner-rung-1.name', // nl /partnerprogramma ladderSteps rungs.*.name
+      'layout.v5-20261127-nl-partner-ladder.rungs.v5-20261127-nl-partner-rung-2.name', // nl /partnerprogramma ladderSteps rungs.*.name
+      'layout.v5-20261127-nl-partner-ladder.rungs.v5-20261127-nl-partner-rung-3.name', // nl /partnerprogramma ladderSteps rungs.*.name
+      'layout.v5-20261127-nl-partner-ladder.rungs.v5-20261127-nl-partner-rung-4.name', // nl /partnerprogramma ladderSteps rungs.*.name
+      'layout.v5-20261127-nl-partner-ladder.rungs.v5-20261127-nl-partner-rung-1.percent', // nl /partnerprogramma ladderSteps rungs.*.percent
+      'layout.v5-20261127-nl-partner-ladder.rungs.v5-20261127-nl-partner-rung-2.percent', // nl /partnerprogramma ladderSteps rungs.*.percent
+      'layout.v5-20261127-nl-partner-ladder.rungs.v5-20261127-nl-partner-rung-3.percent', // nl /partnerprogramma ladderSteps rungs.*.percent
+      'layout.v5-20261127-nl-partner-ladder.rungs.v5-20261127-nl-partner-rung-4.percent', // nl /partnerprogramma ladderSteps rungs.*.percent
+      'layout.v5-20261127-nl-partner-ladder.rungs.v5-20261127-nl-partner-rung-1.text', // nl /partnerprogramma ladderSteps rungs.*.text
+      'layout.v5-20261127-nl-partner-ladder.rungs.v5-20261127-nl-partner-rung-2.text', // nl /partnerprogramma ladderSteps rungs.*.text
+      'layout.v5-20261127-nl-partner-ladder.rungs.v5-20261127-nl-partner-rung-3.text', // nl /partnerprogramma ladderSteps rungs.*.text
+      'layout.v5-20261127-nl-partner-ladder.rungs.v5-20261127-nl-partner-rung-4.text', // nl /partnerprogramma ladderSteps rungs.*.text
+      'layout.v5-20261127-nl-partner-ladder.footnote', // nl /partnerprogramma ladderSteps footnote
+      'layout.v5-20261127-nl-partner-steps.eyebrow', // nl /partnerprogramma stepsShowcase eyebrow
+      'layout.v5-20261127-nl-partner-steps.title', // nl /partnerprogramma stepsShowcase title
+      'layout.v5-20261127-nl-partner-steps.intro', // nl /partnerprogramma stepsShowcase intro
+      'layout.v5-20261127-nl-partner-steps.steps.v5-20261127-nl-partner-step-1.label', // nl /partnerprogramma stepsShowcase steps.*.label
+      'layout.v5-20261127-nl-partner-steps.steps.v5-20261127-nl-partner-step-2.label', // nl /partnerprogramma stepsShowcase steps.*.label
+      'layout.v5-20261127-nl-partner-steps.steps.v5-20261127-nl-partner-step-3.label', // nl /partnerprogramma stepsShowcase steps.*.label
+      'layout.v5-20261127-nl-partner-steps.steps.v5-20261127-nl-partner-step-1.title', // nl /partnerprogramma stepsShowcase steps.*.title
+      'layout.v5-20261127-nl-partner-steps.steps.v5-20261127-nl-partner-step-2.title', // nl /partnerprogramma stepsShowcase steps.*.title
+      'layout.v5-20261127-nl-partner-steps.steps.v5-20261127-nl-partner-step-3.title', // nl /partnerprogramma stepsShowcase steps.*.title
+      'layout.v5-20261127-nl-partner-steps.steps.v5-20261127-nl-partner-step-1.text', // nl /partnerprogramma stepsShowcase steps.*.text
+      'layout.v5-20261127-nl-partner-steps.steps.v5-20261127-nl-partner-step-2.text', // nl /partnerprogramma stepsShowcase steps.*.text
+      'layout.v5-20261127-nl-partner-steps.steps.v5-20261127-nl-partner-step-3.text', // nl /partnerprogramma stepsShowcase steps.*.text
+      'layout.6b087159bb5dd40a0f68b032.header.eyebrow', // nl /platform hero header.eyebrow
+      'layout.6b087159bb5dd40a0f68b032.header.title', // nl /platform hero header.title
+      'layout.6b087159bb5dd40a0f68b032.header.intro', // nl /platform hero header.intro
+      'layout.6b087159bb5dd40a0f68b03f.header.eyebrow', // nl /platform services header.eyebrow
+      'layout.6b087159bb5dd40a0f68b03f.header.title', // nl /platform services header.title
+      'layout.6b087159bb5dd40a0f68b03f.header.intro', // nl /platform services header.intro
+      'layout.6b087159bb5dd40a0f68b03f.cards.6b087159bb5dd40a0f68b036.title', // nl /platform services cards.*.title
+      'layout.6b087159bb5dd40a0f68b03f.cards.6b087159bb5dd40a0f68b03a.title', // nl /platform services cards.*.title
+      'layout.6b087159bb5dd40a0f68b03f.cards.6b087159bb5dd40a0f68b03e.title', // nl /platform services cards.*.title
+      'layout.6b087159bb5dd40a0f68b03f.cards.6b087159bb5dd40a0f68b036.description', // nl /platform services cards.*.description
+      'layout.6b087159bb5dd40a0f68b03f.cards.6b087159bb5dd40a0f68b03a.description', // nl /platform services cards.*.description
+      'layout.6b087159bb5dd40a0f68b03f.cards.6b087159bb5dd40a0f68b03e.description', // nl /platform services cards.*.description
+      'layout.6b087159bb5dd40a0f68b03f.cards.6b087159bb5dd40a0f68b036.features.6b087159bb5dd40a0f68b033.text', // nl /platform services cards.*.features.*.text
+      'layout.6b087159bb5dd40a0f68b03f.cards.6b087159bb5dd40a0f68b036.features.6b087159bb5dd40a0f68b034.text', // nl /platform services cards.*.features.*.text
+      'layout.6b087159bb5dd40a0f68b03f.cards.6b087159bb5dd40a0f68b036.features.6b087159bb5dd40a0f68b035.text', // nl /platform services cards.*.features.*.text
+      'layout.6b087159bb5dd40a0f68b03f.cards.6b087159bb5dd40a0f68b03a.features.6b087159bb5dd40a0f68b037.text', // nl /platform services cards.*.features.*.text
+      'layout.6b087159bb5dd40a0f68b03f.cards.6b087159bb5dd40a0f68b03a.features.6b087159bb5dd40a0f68b038.text', // nl /platform services cards.*.features.*.text
+      'layout.6b087159bb5dd40a0f68b03f.cards.6b087159bb5dd40a0f68b03a.features.6b087159bb5dd40a0f68b039.text', // nl /platform services cards.*.features.*.text
+      'layout.6b087159bb5dd40a0f68b03f.cards.6b087159bb5dd40a0f68b03e.features.6b087159bb5dd40a0f68b03b.text', // nl /platform services cards.*.features.*.text
+      'layout.6b087159bb5dd40a0f68b03f.cards.6b087159bb5dd40a0f68b03e.features.6b087159bb5dd40a0f68b03c.text', // nl /platform services cards.*.features.*.text
+      'layout.6b087159bb5dd40a0f68b03f.cards.6b087159bb5dd40a0f68b03e.features.6b087159bb5dd40a0f68b03d.text', // nl /platform services cards.*.features.*.text
+      'layout.6b087159bb5dd40a0f68b040.eyebrow', // nl /platform diagram eyebrow
+      'layout.6b087159bb5dd40a0f68b040.title', // nl /platform diagram title
+      'layout.6b087159bb5dd40a0f68b040.caption', // nl /platform diagram caption
+      'layout.6b087159bb5dd40a0f68b047.header.eyebrow', // nl /platform accordion header.eyebrow
+      'layout.6b087159bb5dd40a0f68b047.header.title', // nl /platform accordion header.title
+      'layout.6b087159bb5dd40a0f68b047.header.subtitle', // nl /platform accordion header.subtitle
+      'layout.6b087159bb5dd40a0f68b047.header.intro', // nl /platform accordion header.intro
+      'layout.6b087159bb5dd40a0f68b047.items.6b087159bb5dd40a0f68b041.title', // nl /platform accordion items.*.title
+      'layout.6b087159bb5dd40a0f68b047.items.6b087159bb5dd40a0f68b042.title', // nl /platform accordion items.*.title
+      'layout.6b087159bb5dd40a0f68b047.items.6b087159bb5dd40a0f68b043.title', // nl /platform accordion items.*.title
+      'layout.6b087159bb5dd40a0f68b047.items.6b087159bb5dd40a0f68b044.title', // nl /platform accordion items.*.title
+      'layout.6b087159bb5dd40a0f68b047.items.6b087159bb5dd40a0f68b045.title', // nl /platform accordion items.*.title
+      'layout.6b087159bb5dd40a0f68b047.items.6b087159bb5dd40a0f68b046.title', // nl /platform accordion items.*.title
+      'layout.6b087159bb5dd40a0f68b048.eyebrow', // nl /platform cta eyebrow
+      'layout.6b087159bb5dd40a0f68b048.title', // nl /platform cta title
+      'layout.6b087159bb5dd40a0f68b048.text', // nl /platform cta text
+      'layout.6b087159bb5dd40a0f68b048.button.label', // nl /platform cta button.label
+      'layout.6b1123a535427b093bc4e8b9.header.eyebrow', // nl /prijsvraag hero header.eyebrow
+      'layout.6b1123a535427b093bc4e8b9.header.title', // nl /prijsvraag hero header.title
+      'layout.6b1123a535427b093bc4e8b9.header.intro', // nl /prijsvraag hero header.intro
+      'layout.6b1123a535427b093bc4e8ba.header.eyebrow', // nl /prijsvraag richText header.eyebrow
+      'layout.6b1123a535427b093bc4e8ba.header.title', // nl /prijsvraag richText header.title
+      'layout.6b1123a535427b093bc4e8ba.header.intro', // nl /prijsvraag richText header.intro
+      'layout.6b1123a535427b093bc4e8bb.header.eyebrow', // nl /prijsvraag richText header.eyebrow
+      'layout.6b1123a535427b093bc4e8bb.header.title', // nl /prijsvraag richText header.title
+      'layout.6b1123a535427b093bc4e8bb.header.intro', // nl /prijsvraag richText header.intro
+      'layout.6b1123a535427b093bc4e8bc.header.eyebrow', // nl /prijsvraag richText header.eyebrow
+      'layout.6b1123a535427b093bc4e8bc.header.title', // nl /prijsvraag richText header.title
+      'layout.6b1123a535427b093bc4e8bc.header.intro', // nl /prijsvraag richText header.intro
+      'layout.6b1123a535427b093bc4e8bd.header.eyebrow', // nl /prijsvraag richText header.eyebrow
+      'layout.6b1123a535427b093bc4e8bd.header.title', // nl /prijsvraag richText header.title
+      'layout.6b1123a535427b093bc4e8bd.header.intro', // nl /prijsvraag richText header.intro
+      'layout.6b1123a535427b093bc4e8be.header.eyebrow', // nl /prijsvraag richText header.eyebrow
+      'layout.6b1123a535427b093bc4e8be.header.title', // nl /prijsvraag richText header.title
+      'layout.6b1123a535427b093bc4e8be.header.intro', // nl /prijsvraag richText header.intro
+      'layout.6b1123a535427b093bc4e8bf.header.eyebrow', // nl /prijsvraag richText header.eyebrow
+      'layout.6b1123a535427b093bc4e8bf.header.title', // nl /prijsvraag richText header.title
+      'layout.6b1123a535427b093bc4e8bf.header.intro', // nl /prijsvraag richText header.intro
+      'layout.6b1123a535427b093bc4e8ca.header.eyebrow', // nl /prijsvraag accordion header.eyebrow
+      'layout.6b1123a535427b093bc4e8ca.header.title', // nl /prijsvraag accordion header.title
+      'layout.6b1123a535427b093bc4e8ca.header.subtitle', // nl /prijsvraag accordion header.subtitle
+      'layout.6b1123a535427b093bc4e8ca.header.intro', // nl /prijsvraag accordion header.intro
+      'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c0.title', // nl /prijsvraag accordion items.*.title
+      'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c1.title', // nl /prijsvraag accordion items.*.title
+      'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c2.title', // nl /prijsvraag accordion items.*.title
+      'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c3.title', // nl /prijsvraag accordion items.*.title
+      'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c4.title', // nl /prijsvraag accordion items.*.title
+      'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c5.title', // nl /prijsvraag accordion items.*.title
+      'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c6.title', // nl /prijsvraag accordion items.*.title
+      'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c7.title', // nl /prijsvraag accordion items.*.title
+      'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c8.title', // nl /prijsvraag accordion items.*.title
+      'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c9.title', // nl /prijsvraag accordion items.*.title
+      'layout.6b1123a535427b093bc4e8ca.items.bd56c832b1045fb0b6c59eb7.title', // nl /prijsvraag accordion items.*.title
+      'layout.6b1123a535427b093bc4e8cb.eyebrow', // nl /prijsvraag contestEntry eyebrow
+      'layout.6b1123a535427b093bc4e8cb.title', // nl /prijsvraag contestEntry title
+      'layout.6b1123a535427b093bc4e8cb.intro', // nl /prijsvraag contestEntry intro
+      'layout.6b1123a535427b093bc4e8cb.submitLabel', // nl /prijsvraag contestEntry submitLabel
+      'layout.6b1123a535427b093bc4e8cb.declineNote', // nl /prijsvraag contestEntry declineNote
+      'layout.6b1123a535427b093bc4e8cb.share.title', // nl /prijsvraag contestEntry share.title
+      'layout.6b1123a535427b093bc4e8cb.share.text', // nl /prijsvraag contestEntry share.text
+      'layout.6b1123a535427b093bc4e8cb.share.buttonLabel', // nl /prijsvraag contestEntry share.buttonLabel
+      'layout.6b1123a535427b093bc4e8cb.share.shareText', // nl /prijsvraag contestEntry share.shareText
+      'layout.6b1123a535427b093bc4e8cb.share.copyLabel', // nl /prijsvraag contestEntry share.copyLabel
+      'layout.6b1123a535427b093bc4e8cb.share.copiedLabel', // nl /prijsvraag contestEntry share.copiedLabel
+      'layout.6b087164bb5dd40a0f68b062.text', // nl /prijzen note text
+      'layout.6b087164bb5dd40a0f68b089.header.eyebrow', // nl /prijzen accordion header.eyebrow
+      'layout.6b087164bb5dd40a0f68b089.header.title', // nl /prijzen accordion header.title
+      'layout.6b087164bb5dd40a0f68b089.header.subtitle', // nl /prijzen accordion header.subtitle
+      'layout.6b087164bb5dd40a0f68b089.header.intro', // nl /prijzen accordion header.intro
+      'layout.6b087164bb5dd40a0f68b089.items.6b087164bb5dd40a0f68b085.title', // nl /prijzen accordion items.*.title
+      'layout.6b087164bb5dd40a0f68b089.items.6b087164bb5dd40a0f68b086.title', // nl /prijzen accordion items.*.title
+      'layout.6b087164bb5dd40a0f68b089.items.6b087164bb5dd40a0f68b087.title', // nl /prijzen accordion items.*.title
+      'layout.6b087164bb5dd40a0f68b089.items.6b087164bb5dd40a0f68b088.title', // nl /prijzen accordion items.*.title
+      'layout.6b087164bb5dd40a0f68b089.items.refactor-20261127-nl-prijzen-faq-dpa.title', // nl /prijzen accordion items.*.title
+      'layout.6b087164bb5dd40a0f68b089.items.v5-20261127-nl-prijzen-faq-indexation.title', // nl /prijzen accordion items.*.title
+      'layout.6b087164bb5dd40a0f68b08a.eyebrow', // nl /prijzen cta eyebrow
+      'layout.6b087164bb5dd40a0f68b08a.title', // nl /prijzen cta title
+      'layout.6b087164bb5dd40a0f68b08a.text', // nl /prijzen cta text
+      'layout.6b087164bb5dd40a0f68b08a.button.label', // nl /prijzen cta button.label
+      'layout.v5-20261127-nl-prijzen-hero.eyebrow', // nl /prijzen productHero eyebrow
+      'layout.v5-20261127-nl-prijzen-hero.title', // nl /prijzen productHero title
+      'layout.v5-20261127-nl-prijzen-hero.sub', // nl /prijzen productHero sub
+      'layout.v5-20261127-nl-prijzen-hero.priceChip.amount', // nl /prijzen productHero priceChip.amount
+      'layout.v5-20261127-nl-prijzen-hero.priceChip.suffix', // nl /prijzen productHero priceChip.suffix
+      'layout.v5-20261127-nl-prijzen-hero.buttons.v5-20261127-nl-prijzen-hero-b1.label', // nl /prijzen productHero buttons.*.label
+      'layout.v5-20261127-nl-prijzen-hero.showcase.badge', // nl /prijzen productHero showcase.badge
+      'layout.v5-20261127-nl-prijzen-hero.showcase.caption', // nl /prijzen productHero showcase.caption
+      'layout.v5-20261127-nl-prijzen-hero.showcase.saveLabel', // nl /prijzen productHero showcase.saveLabel
+      'layout.v5-20261127-nl-prijzen-hero.showcase.liveLabel', // nl /prijzen productHero showcase.liveLabel
+      'layout.v5-20261127-nl-prijzen-hero.showcase.stagingLabel', // nl /prijzen productHero showcase.stagingLabel
+      'layout.v5-20261127-nl-prijzen-plans.eyebrow', // nl /prijzen pricingCards eyebrow
+      'layout.v5-20261127-nl-prijzen-plans.title', // nl /prijzen pricingCards title
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.title', // nl /prijzen pricingCards plans.*.title
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.title', // nl /prijzen pricingCards plans.*.title
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.title', // nl /prijzen pricingCards plans.*.title
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.title', // nl /prijzen pricingCards plans.*.title
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.tag', // nl /prijzen pricingCards plans.*.tag
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.tag', // nl /prijzen pricingCards plans.*.tag
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.tag', // nl /prijzen pricingCards plans.*.tag
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.tag', // nl /prijzen pricingCards plans.*.tag
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.tagline', // nl /prijzen pricingCards plans.*.tagline
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.tagline', // nl /prijzen pricingCards plans.*.tagline
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.tagline', // nl /prijzen pricingCards plans.*.tagline
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.tagline', // nl /prijzen pricingCards plans.*.tagline
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.price', // nl /prijzen pricingCards plans.*.price
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.price', // nl /prijzen pricingCards plans.*.price
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.price', // nl /prijzen pricingCards plans.*.price
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.price', // nl /prijzen pricingCards plans.*.price
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.period', // nl /prijzen pricingCards plans.*.period
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.period', // nl /prijzen pricingCards plans.*.period
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.period', // nl /prijzen pricingCards plans.*.period
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.period', // nl /prijzen pricingCards plans.*.period
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.priceNote', // nl /prijzen pricingCards plans.*.priceNote
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.priceNote', // nl /prijzen pricingCards plans.*.priceNote
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.priceNote', // nl /prijzen pricingCards plans.*.priceNote
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.priceNote', // nl /prijzen pricingCards plans.*.priceNote
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f1.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f2.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f3.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f4.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f5.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f6.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.features.v5-20261127-nl-prijzen-plan-1-f7.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.features.v5-20261127-nl-prijzen-plan-2-f1.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.features.v5-20261127-nl-prijzen-plan-2-f2.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.features.v5-20261127-nl-prijzen-plan-2-f3.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.features.v5-20261127-nl-prijzen-plan-2-f4.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.features.v5-20261127-nl-prijzen-plan-2-f5.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.features.v5-20261127-nl-prijzen-plan-2-f6.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.features.v5-20261127-nl-prijzen-plan-3-f1.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.features.v5-20261127-nl-prijzen-plan-3-f2.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.features.v5-20261127-nl-prijzen-plan-3-f3.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.features.v5-20261127-nl-prijzen-plan-3-f4.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.features.v5-20261127-nl-prijzen-plan-3-f5.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.features.v5-20261127-nl-prijzen-plan-3-f6.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.features.v5-20261127-nl-prijzen-plan-4-f1.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.features.v5-20261127-nl-prijzen-plan-4-f2.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.features.v5-20261127-nl-prijzen-plan-4-f3.text', // nl /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.button.label', // nl /prijzen pricingCards plans.*.button.label
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.button.label', // nl /prijzen pricingCards plans.*.button.label
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.button.label', // nl /prijzen pricingCards plans.*.button.label
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.button.label', // nl /prijzen pricingCards plans.*.button.label
+      'layout.v5-20261127-nl-prijzen-plans.sharedLine', // nl /prijzen pricingCards sharedLine
+      'layout.v5-20261127-nl-prijzen-plans.limitsNote', // nl /prijzen pricingCards limitsNote
+      'layout.v5-20261127-nl-prijzen-showcase.eyebrow', // nl /prijzen productShowcase eyebrow
+      'layout.v5-20261127-nl-prijzen-showcase.title', // nl /prijzen productShowcase title
+      'layout.v5-20261127-nl-prijzen-showcase.sub', // nl /prijzen productShowcase sub
+      'layout.v5-20261127-nl-prijzen-showcase.frame.title', // nl /prijzen productShowcase frame.title
+      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-1.label', // nl /prijzen productShowcase invoiceRows.*.label
+      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-2.label', // nl /prijzen productShowcase invoiceRows.*.label
+      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-3.label', // nl /prijzen productShowcase invoiceRows.*.label
+      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-4.label', // nl /prijzen productShowcase invoiceRows.*.label
+      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-1.amount', // nl /prijzen productShowcase invoiceRows.*.amount
+      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-2.amount', // nl /prijzen productShowcase invoiceRows.*.amount
+      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-3.amount', // nl /prijzen productShowcase invoiceRows.*.amount
+      'layout.v5-20261127-nl-prijzen-showcase.invoiceRows.v5-20261127-nl-prijzen-row-4.amount', // nl /prijzen productShowcase invoiceRows.*.amount
+      'layout.v5-20261127-nl-prijzen-showcase.button.label', // nl /prijzen productShowcase button.label
+      'layout.v1-20261212-nl-ontwerpstudios-cta.eyebrow', // nl niche /voor-ontwerpstudios CTA eyebrow
+      'layout.v1-20261212-nl-ontwerpstudios-cta.title', // nl niche /voor-ontwerpstudios CTA title
+      'layout.v1-20261212-nl-ontwerpstudios-cta.text', // nl niche /voor-ontwerpstudios CTA text
+      'layout.v1-20261212-nl-ontwerpstudios-cta.button.label', // nl niche /voor-ontwerpstudios CTA button label
+      'layout.v1-20261212-nl-ontwerpstudios-faq.header.eyebrow', // nl /voor-ontwerpstudios accordion header.eyebrow
+      'layout.v1-20261212-nl-ontwerpstudios-faq.header.title', // nl /voor-ontwerpstudios accordion header.title
+      'layout.v1-20261212-nl-ontwerpstudios-faq.header.subtitle', // nl /voor-ontwerpstudios accordion header.subtitle
+      'layout.v1-20261212-nl-ontwerpstudios-faq.header.intro', // nl /voor-ontwerpstudios accordion header.intro
+      'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-1.title', // nl niche /voor-ontwerpstudios FAQ question 1
+      'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-2.title', // nl niche /voor-ontwerpstudios FAQ question 2
+      'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-3.title', // nl niche /voor-ontwerpstudios FAQ question 3
+      'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-4.title', // nl niche /voor-ontwerpstudios FAQ question 4
       'layout.v1-20261212-nl-ontwerpstudios-hero.header.eyebrow', // nl niche /voor-ontwerpstudios hero eyebrow
       'layout.v1-20261212-nl-ontwerpstudios-hero.header.title', // nl niche /voor-ontwerpstudios hero title
       'layout.v1-20261212-nl-ontwerpstudios-hero.header.intro', // nl niche /voor-ontwerpstudios hero intro
       'layout.v1-20261212-nl-ontwerpstudios-hero.buttons.v1-20261212-nl-ontwerpstudios-hero-btn-1.label', // nl niche /voor-ontwerpstudios hero button 1 label
       'layout.v1-20261212-nl-ontwerpstudios-hero.buttons.v1-20261212-nl-ontwerpstudios-hero-btn-2.label', // nl niche /voor-ontwerpstudios hero button 2 label
+      'layout.v1-20261212-nl-ontwerpstudios-note.text', // nl niche /voor-ontwerpstudios footnote
+      'layout.v1-20261212-nl-ontwerpstudios-services.header.eyebrow', // nl /voor-ontwerpstudios services header.eyebrow
+      'layout.v1-20261212-nl-ontwerpstudios-services.header.title', // nl /voor-ontwerpstudios services header.title
+      'layout.v1-20261212-nl-ontwerpstudios-services.header.intro', // nl /voor-ontwerpstudios services header.intro
       'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-1.title', // nl niche /voor-ontwerpstudios card 1 title
       'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-2.title', // nl niche /voor-ontwerpstudios card 2 title
       'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-3.title', // nl niche /voor-ontwerpstudios card 3 title
@@ -357,20 +376,502 @@ export const contentAllowlist = {
       'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-3.description', // nl niche /voor-ontwerpstudios card 3 description
       'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-4.description', // nl niche /voor-ontwerpstudios card 4 description
       'layout.v1-20261212-nl-ontwerpstudios-services.cards.v1-20261212-nl-ontwerpstudios-card-5.description', // nl niche /voor-ontwerpstudios card 5 description
-      'layout.v1-20261212-nl-ontwerpstudios-note.text', // nl niche /voor-ontwerpstudios footnote
-      'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-1.title', // nl niche /voor-ontwerpstudios FAQ question 1
-      'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-2.title', // nl niche /voor-ontwerpstudios FAQ question 2
-      'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-3.title', // nl niche /voor-ontwerpstudios FAQ question 3
-      'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-4.title', // nl niche /voor-ontwerpstudios FAQ question 4
-      'layout.v1-20261212-nl-ontwerpstudios-cta.eyebrow', // nl niche /voor-ontwerpstudios CTA eyebrow
-      'layout.v1-20261212-nl-ontwerpstudios-cta.title', // nl niche /voor-ontwerpstudios CTA title
-      'layout.v1-20261212-nl-ontwerpstudios-cta.text', // nl niche /voor-ontwerpstudios CTA text
-      'layout.v1-20261212-nl-ontwerpstudios-cta.button.label', // nl niche /voor-ontwerpstudios CTA button label
+      'layout.6b087172bb5dd40a0f68b0b7.header.eyebrow', // nl /website hero header.eyebrow
+      'layout.6b087172bb5dd40a0f68b0b7.header.title', // nl /website hero header.title
+      'layout.6b087172bb5dd40a0f68b0b7.header.intro', // nl /website hero header.intro
+      'layout.6b087172bb5dd40a0f68b0b7.buttons.6b087172bb5dd40a0f68b0b6.label', // nl /website hero buttons.*.label
+      'layout.6b087172bb5dd40a0f68b0c1.header.eyebrow', // nl /website services header.eyebrow
+      'layout.6b087172bb5dd40a0f68b0c1.header.title', // nl /website services header.title
+      'layout.6b087172bb5dd40a0f68b0c1.header.intro', // nl /website services header.intro
+      'layout.6b087172bb5dd40a0f68b0c1.cards.6b087172bb5dd40a0f68b0ba.title', // nl /website services cards.*.title
+      'layout.6b087172bb5dd40a0f68b0c1.cards.6b087172bb5dd40a0f68b0bd.title', // nl /website services cards.*.title
+      'layout.6b087172bb5dd40a0f68b0c1.cards.6b087172bb5dd40a0f68b0c0.title', // nl /website services cards.*.title
+      'layout.6b087172bb5dd40a0f68b0c1.cards.6b087172bb5dd40a0f68b0ba.description', // nl /website services cards.*.description
+      'layout.6b087172bb5dd40a0f68b0c1.cards.6b087172bb5dd40a0f68b0bd.description', // nl /website services cards.*.description
+      'layout.6b087172bb5dd40a0f68b0c1.cards.6b087172bb5dd40a0f68b0c0.description', // nl /website services cards.*.description
+      'layout.6b087172bb5dd40a0f68b0c1.cards.6b087172bb5dd40a0f68b0ba.features.6b087172bb5dd40a0f68b0b8.text', // nl /website services cards.*.features.*.text
+      'layout.6b087172bb5dd40a0f68b0c1.cards.6b087172bb5dd40a0f68b0ba.features.6b087172bb5dd40a0f68b0b9.text', // nl /website services cards.*.features.*.text
+      'layout.6b087172bb5dd40a0f68b0c1.cards.6b087172bb5dd40a0f68b0bd.features.6b087172bb5dd40a0f68b0bb.text', // nl /website services cards.*.features.*.text
+      'layout.6b087172bb5dd40a0f68b0c1.cards.6b087172bb5dd40a0f68b0bd.features.6b087172bb5dd40a0f68b0bc.text', // nl /website services cards.*.features.*.text
+      'layout.6b087172bb5dd40a0f68b0c1.cards.6b087172bb5dd40a0f68b0c0.features.6b087172bb5dd40a0f68b0be.text', // nl /website services cards.*.features.*.text
+      'layout.6b087172bb5dd40a0f68b0c1.cards.6b087172bb5dd40a0f68b0c0.features.6b087172bb5dd40a0f68b0bf.text', // nl /website services cards.*.features.*.text
+      'layout.6b087172bb5dd40a0f68b0c2.header.eyebrow', // nl /website richText header.eyebrow
+      'layout.6b087172bb5dd40a0f68b0c2.header.title', // nl /website richText header.title
+      'layout.6b087172bb5dd40a0f68b0c2.header.intro', // nl /website richText header.intro
+      'layout.6b087172bb5dd40a0f68b0c5.buttons.6b087172bb5dd40a0f68b0c3.label', // nl /website buttonRow buttons.*.label
+      'layout.6b087172bb5dd40a0f68b0c5.buttons.6b087172bb5dd40a0f68b0c4.label', // nl /website buttonRow buttons.*.label
+      'layout.6b087172bb5dd40a0f68b0c6.eyebrow', // nl /website cta eyebrow
+      'layout.6b087172bb5dd40a0f68b0c6.title', // nl /website cta title
+      'layout.6b087172bb5dd40a0f68b0c6.text', // nl /website cta text
+      'layout.6b087172bb5dd40a0f68b0c6.button.label', // nl /website cta button.label
+      'layout.6b08719cbb5dd40a0f68b111.header.eyebrow', // nl /website-laten-maken-woerden hero header.eyebrow
+      'layout.6b08719cbb5dd40a0f68b111.header.title', // nl /website-laten-maken-woerden hero header.title
+      'layout.6b08719cbb5dd40a0f68b111.header.intro', // nl /website-laten-maken-woerden hero header.intro
+      'layout.6b08719cbb5dd40a0f68b111.buttons.6b08719cbb5dd40a0f68b110.label', // nl /website-laten-maken-woerden hero buttons.*.label
+      'layout.6b08719cbb5dd40a0f68b115.header.eyebrow', // nl /website-laten-maken-woerden services header.eyebrow
+      'layout.6b08719cbb5dd40a0f68b115.header.title', // nl /website-laten-maken-woerden services header.title
+      'layout.6b08719cbb5dd40a0f68b115.header.intro', // nl /website-laten-maken-woerden services header.intro
+      'layout.6b08719cbb5dd40a0f68b115.cards.6b08719cbb5dd40a0f68b112.title', // nl /website-laten-maken-woerden services cards.*.title
+      'layout.6b08719cbb5dd40a0f68b115.cards.6b08719cbb5dd40a0f68b113.title', // nl /website-laten-maken-woerden services cards.*.title
+      'layout.6b08719cbb5dd40a0f68b115.cards.6b08719cbb5dd40a0f68b114.title', // nl /website-laten-maken-woerden services cards.*.title
+      'layout.6b08719cbb5dd40a0f68b115.cards.6b08719cbb5dd40a0f68b112.description', // nl /website-laten-maken-woerden services cards.*.description
+      'layout.6b08719cbb5dd40a0f68b115.cards.6b08719cbb5dd40a0f68b113.description', // nl /website-laten-maken-woerden services cards.*.description
+      'layout.6b08719cbb5dd40a0f68b115.cards.6b08719cbb5dd40a0f68b114.description', // nl /website-laten-maken-woerden services cards.*.description
+      'layout.6b08719cbb5dd40a0f68b116.header.eyebrow', // nl /website-laten-maken-woerden richText header.eyebrow
+      'layout.6b08719cbb5dd40a0f68b116.header.title', // nl /website-laten-maken-woerden richText header.title
+      'layout.6b08719cbb5dd40a0f68b116.header.intro', // nl /website-laten-maken-woerden richText header.intro
+      'layout.6b08719cbb5dd40a0f68b119.header.eyebrow', // nl /website-laten-maken-woerden accordion header.eyebrow
+      'layout.6b08719cbb5dd40a0f68b119.header.title', // nl /website-laten-maken-woerden accordion header.title
+      'layout.6b08719cbb5dd40a0f68b119.header.subtitle', // nl /website-laten-maken-woerden accordion header.subtitle
+      'layout.6b08719cbb5dd40a0f68b119.header.intro', // nl /website-laten-maken-woerden accordion header.intro
+      'layout.6b08719cbb5dd40a0f68b119.items.6b08719cbb5dd40a0f68b117.title', // nl /website-laten-maken-woerden accordion items.*.title
+      'layout.6b08719cbb5dd40a0f68b119.items.6b08719cbb5dd40a0f68b118.title', // nl /website-laten-maken-woerden accordion items.*.title
+      'layout.6b08719cbb5dd40a0f68b11a.eyebrow', // nl /website-laten-maken-woerden cta eyebrow
+      'layout.6b08719cbb5dd40a0f68b11a.title', // nl /website-laten-maken-woerden cta title
+      'layout.6b08719cbb5dd40a0f68b11a.text', // nl /website-laten-maken-woerden cta text
+      'layout.6b08719cbb5dd40a0f68b11a.button.label', // nl /website-laten-maken-woerden cta button.label
+      'layout.v1-20261212-nl-cultuur-cta.eyebrow', // nl niche /website-voor-cultuur CTA eyebrow
+      'layout.v1-20261212-nl-cultuur-cta.title', // nl niche /website-voor-cultuur CTA title
+      'layout.v1-20261212-nl-cultuur-cta.text', // nl niche /website-voor-cultuur CTA text
+      'layout.v1-20261212-nl-cultuur-cta.button.label', // nl niche /website-voor-cultuur CTA button label
+      'layout.v1-20261212-nl-cultuur-faq.header.eyebrow', // nl /website-voor-cultuur accordion header.eyebrow
+      'layout.v1-20261212-nl-cultuur-faq.header.title', // nl /website-voor-cultuur accordion header.title
+      'layout.v1-20261212-nl-cultuur-faq.header.subtitle', // nl /website-voor-cultuur accordion header.subtitle
+      'layout.v1-20261212-nl-cultuur-faq.header.intro', // nl /website-voor-cultuur accordion header.intro
+      'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-1.title', // nl niche /website-voor-cultuur FAQ question 1
+      'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-2.title', // nl niche /website-voor-cultuur FAQ question 2
+      'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-3.title', // nl niche /website-voor-cultuur FAQ question 3
+      'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-4.title', // nl niche /website-voor-cultuur FAQ question 4
+      'layout.v1-20261212-nl-cultuur-hero.header.eyebrow', // nl niche /website-voor-cultuur hero eyebrow
+      'layout.v1-20261212-nl-cultuur-hero.header.title', // nl niche /website-voor-cultuur hero title
+      'layout.v1-20261212-nl-cultuur-hero.header.intro', // nl niche /website-voor-cultuur hero intro
+      'layout.v1-20261212-nl-cultuur-hero.buttons.v1-20261212-nl-cultuur-hero-btn-1.label', // nl niche /website-voor-cultuur hero button 1 label
+      'layout.v1-20261212-nl-cultuur-hero.buttons.v1-20261212-nl-cultuur-hero-btn-2.label', // nl niche /website-voor-cultuur hero button 2 label
+      'layout.v1-20261212-nl-cultuur-note.text', // nl niche /website-voor-cultuur footnote
+      'layout.v1-20261212-nl-cultuur-services.header.eyebrow', // nl /website-voor-cultuur services header.eyebrow
+      'layout.v1-20261212-nl-cultuur-services.header.title', // nl /website-voor-cultuur services header.title
+      'layout.v1-20261212-nl-cultuur-services.header.intro', // nl /website-voor-cultuur services header.intro
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-1.title', // nl niche /website-voor-cultuur card 1 title
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-2.title', // nl niche /website-voor-cultuur card 2 title
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-3.title', // nl niche /website-voor-cultuur card 3 title
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-4.title', // nl niche /website-voor-cultuur card 4 title
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-5.title', // nl niche /website-voor-cultuur card 5 title
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-1.description', // nl niche /website-voor-cultuur card 1 description
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-2.description', // nl niche /website-voor-cultuur card 2 description
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-3.description', // nl niche /website-voor-cultuur card 3 description
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-4.description', // nl niche /website-voor-cultuur card 4 description
+      'layout.v1-20261212-nl-cultuur-services.cards.v1-20261212-nl-cultuur-card-5.description', // nl niche /website-voor-cultuur card 5 description
+      'layout.v1-20261212-nl-kantoren-cta.eyebrow', // nl niche /website-voor-kantoren CTA eyebrow
+      'layout.v1-20261212-nl-kantoren-cta.title', // nl niche /website-voor-kantoren CTA title
+      'layout.v1-20261212-nl-kantoren-cta.text', // nl niche /website-voor-kantoren CTA text
+      'layout.v1-20261212-nl-kantoren-cta.button.label', // nl niche /website-voor-kantoren CTA button label
+      'layout.v1-20261212-nl-kantoren-faq.header.eyebrow', // nl /website-voor-kantoren accordion header.eyebrow
+      'layout.v1-20261212-nl-kantoren-faq.header.title', // nl /website-voor-kantoren accordion header.title
+      'layout.v1-20261212-nl-kantoren-faq.header.subtitle', // nl /website-voor-kantoren accordion header.subtitle
+      'layout.v1-20261212-nl-kantoren-faq.header.intro', // nl /website-voor-kantoren accordion header.intro
+      'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-1.title', // nl niche /website-voor-kantoren FAQ question 1
+      'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-2.title', // nl niche /website-voor-kantoren FAQ question 2
+      'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-3.title', // nl niche /website-voor-kantoren FAQ question 3
+      'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-4.title', // nl niche /website-voor-kantoren FAQ question 4
+      'layout.v1-20261212-nl-kantoren-hero.header.eyebrow', // nl niche /website-voor-kantoren hero eyebrow
+      'layout.v1-20261212-nl-kantoren-hero.header.title', // nl niche /website-voor-kantoren hero title
+      'layout.v1-20261212-nl-kantoren-hero.header.intro', // nl niche /website-voor-kantoren hero intro
+      'layout.v1-20261212-nl-kantoren-hero.buttons.v1-20261212-nl-kantoren-hero-btn-1.label', // nl niche /website-voor-kantoren hero button 1 label
+      'layout.v1-20261212-nl-kantoren-hero.buttons.v1-20261212-nl-kantoren-hero-btn-2.label', // nl niche /website-voor-kantoren hero button 2 label
+      'layout.v1-20261212-nl-kantoren-note.text', // nl niche /website-voor-kantoren footnote
+      'layout.v1-20261212-nl-kantoren-services.header.eyebrow', // nl /website-voor-kantoren services header.eyebrow
+      'layout.v1-20261212-nl-kantoren-services.header.title', // nl /website-voor-kantoren services header.title
+      'layout.v1-20261212-nl-kantoren-services.header.intro', // nl /website-voor-kantoren services header.intro
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-1.title', // nl niche /website-voor-kantoren card 1 title
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-2.title', // nl niche /website-voor-kantoren card 2 title
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-3.title', // nl niche /website-voor-kantoren card 3 title
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-4.title', // nl niche /website-voor-kantoren card 4 title
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-5.title', // nl niche /website-voor-kantoren card 5 title
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-1.description', // nl niche /website-voor-kantoren card 1 description
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-2.description', // nl niche /website-voor-kantoren card 2 description
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-3.description', // nl niche /website-voor-kantoren card 3 description
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-4.description', // nl niche /website-voor-kantoren card 4 description
+      'layout.v1-20261212-nl-kantoren-services.cards.v1-20261212-nl-kantoren-card-5.description', // nl niche /website-voor-kantoren card 5 description
+      'layout.v1-20261212-nl-praktijken-cta.eyebrow', // nl niche /website-voor-praktijken CTA eyebrow
+      'layout.v1-20261212-nl-praktijken-cta.title', // nl niche /website-voor-praktijken CTA title
+      'layout.v1-20261212-nl-praktijken-cta.text', // nl niche /website-voor-praktijken CTA text
+      'layout.v1-20261212-nl-praktijken-cta.button.label', // nl niche /website-voor-praktijken CTA button label
+      'layout.v1-20261212-nl-praktijken-faq.header.eyebrow', // nl /website-voor-praktijken accordion header.eyebrow
+      'layout.v1-20261212-nl-praktijken-faq.header.title', // nl /website-voor-praktijken accordion header.title
+      'layout.v1-20261212-nl-praktijken-faq.header.subtitle', // nl /website-voor-praktijken accordion header.subtitle
+      'layout.v1-20261212-nl-praktijken-faq.header.intro', // nl /website-voor-praktijken accordion header.intro
+      'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-1.title', // nl niche /website-voor-praktijken FAQ question 1
+      'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-2.title', // nl niche /website-voor-praktijken FAQ question 2
+      'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-3.title', // nl niche /website-voor-praktijken FAQ question 3
+      'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-4.title', // nl niche /website-voor-praktijken FAQ question 4
+      'layout.v1-20261212-nl-praktijken-hero.header.eyebrow', // nl niche /website-voor-praktijken hero eyebrow
+      'layout.v1-20261212-nl-praktijken-hero.header.title', // nl niche /website-voor-praktijken hero title
+      'layout.v1-20261212-nl-praktijken-hero.header.intro', // nl niche /website-voor-praktijken hero intro
+      'layout.v1-20261212-nl-praktijken-hero.buttons.v1-20261212-nl-praktijken-hero-btn-1.label', // nl niche /website-voor-praktijken hero button 1 label
+      'layout.v1-20261212-nl-praktijken-hero.buttons.v1-20261212-nl-praktijken-hero-btn-2.label', // nl niche /website-voor-praktijken hero button 2 label
+      'layout.v1-20261212-nl-praktijken-note.text', // nl niche /website-voor-praktijken footnote
+      'layout.v1-20261212-nl-praktijken-services.header.eyebrow', // nl /website-voor-praktijken services header.eyebrow
+      'layout.v1-20261212-nl-praktijken-services.header.title', // nl /website-voor-praktijken services header.title
+      'layout.v1-20261212-nl-praktijken-services.header.intro', // nl /website-voor-praktijken services header.intro
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-1.title', // nl niche /website-voor-praktijken card 1 title
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-2.title', // nl niche /website-voor-praktijken card 2 title
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-3.title', // nl niche /website-voor-praktijken card 3 title
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-4.title', // nl niche /website-voor-praktijken card 4 title
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-5.title', // nl niche /website-voor-praktijken card 5 title
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-1.description', // nl niche /website-voor-praktijken card 1 description
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-2.description', // nl niche /website-voor-praktijken card 2 description
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-3.description', // nl niche /website-voor-praktijken card 3 description
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-4.description', // nl niche /website-voor-praktijken card 4 description
+      'layout.v1-20261212-nl-praktijken-services.cards.v1-20261212-nl-praktijken-card-5.description', // nl niche /website-voor-praktijken card 5 description
+      'layout.6b087195bb5dd40a0f68b10b.header.eyebrow', // en /contact hero header.eyebrow
+      'layout.6b087195bb5dd40a0f68b10b.header.title', // en /contact hero header.title
+      'layout.6b087195bb5dd40a0f68b10b.header.intro', // en /contact hero header.intro
+      'layout.6b087195bb5dd40a0f68b10f.header.eyebrow', // en /contact contact header.eyebrow
+      'layout.6b087195bb5dd40a0f68b10f.header.title', // en /contact contact header.title
+      'layout.6b087195bb5dd40a0f68b10f.header.intro', // en /contact contact header.intro
+      'layout.6b087195bb5dd40a0f68b10f.items.6b087195bb5dd40a0f68b10c.label', // en /contact contact items.*.label
+      'layout.6b087195bb5dd40a0f68b10f.items.6b087195bb5dd40a0f68b10d.label', // en /contact contact items.*.label
+      'layout.6b087195bb5dd40a0f68b10f.items.6b087195bb5dd40a0f68b10c.value', // en /contact contact items.*.value
+      'layout.6b087195bb5dd40a0f68b10f.items.6b087195bb5dd40a0f68b10d.value', // en /contact contact items.*.value
+      'layout.6b087195bb5dd40a0f68b10f.buttons.6b087195bb5dd40a0f68b10e.label', // en /contact contact buttons.*.label
+      'layout.v5-20261127-en-home-cta.eyebrow', // en /home cta eyebrow
+      'layout.v5-20261127-en-home-cta.title', // en /home cta title
+      'layout.v5-20261127-en-home-cta.text', // en /home cta text
+      'layout.v5-20261127-en-home-cta.button.label', // en /home cta button.label
+      'layout.v5-20261127-en-home-doors.eyebrow', // en /home doorCards eyebrow
+      'layout.v5-20261127-en-home-doors.title', // en /home doorCards title
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-1.label', // en /home doorCards doors.*.label
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-2.label', // en /home doorCards doors.*.label
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-1.title', // en /home doorCards doors.*.title
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-2.title', // en /home doorCards doors.*.title
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-1.price', // en /home doorCards doors.*.price
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-2.price', // en /home doorCards doors.*.price
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-1.priceNote', // en /home doorCards doors.*.priceNote
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-2.priceNote', // en /home doorCards doors.*.priceNote
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-1.howLine', // en /home doorCards doors.*.howLine
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-2.howLine', // en /home doorCards doors.*.howLine
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-1.bullets.v5-20261127-en-home-door-1-b-1.text', // en /home doorCards doors.*.bullets.*.text
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-1.bullets.v5-20261127-en-home-door-1-b-2.text', // en /home doorCards doors.*.bullets.*.text
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-1.bullets.v5-20261127-en-home-door-1-b-3.text', // en /home doorCards doors.*.bullets.*.text
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-2.bullets.v8-20261127-en-home-door-2-b-1.text', // en /home doorCards doors.*.bullets.*.text
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-2.bullets.v8-20261127-en-home-door-2-b-2.text', // en /home doorCards doors.*.bullets.*.text
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-1.finePrint', // en /home doorCards doors.*.finePrint
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-2.finePrint', // en /home doorCards doors.*.finePrint
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-1.button.label', // en /home doorCards doors.*.button.label
+      'layout.v5-20261127-en-home-doors.doors.v5-20261127-en-home-door-2.button.label', // en /home doorCards doors.*.button.label
+      'layout.v5-20261127-en-home-faq.header.eyebrow', // en /home accordion header.eyebrow
+      'layout.v5-20261127-en-home-faq.header.title', // en /home accordion header.title
+      'layout.v5-20261127-en-home-faq.header.subtitle', // en /home accordion header.subtitle
+      'layout.v5-20261127-en-home-faq.header.intro', // en /home accordion header.intro
+      'layout.v5-20261127-en-home-faq.items.v5-20261127-en-home-faq-dpa.title', // en /home accordion items.*.title
+      'layout.v5-20261127-en-home-hero.eyebrow', // en /home productHero eyebrow
+      'layout.v5-20261127-en-home-hero.title', // en /home productHero title
+      'layout.v5-20261127-en-home-hero.sub', // en /home productHero sub
+      'layout.v5-20261127-en-home-hero.priceChip.amount', // en /home productHero priceChip.amount
+      'layout.v5-20261127-en-home-hero.priceChip.suffix', // en /home productHero priceChip.suffix
+      'layout.v5-20261127-en-home-hero.buttons.v5-20261127-en-home-hero-b1.label', // en /home productHero buttons.*.label
+      'layout.v5-20261127-en-home-hero.buttons.v5-20261127-en-home-hero-b2.label', // en /home productHero buttons.*.label
+      'layout.v5-20261127-en-home-hero.showcase.badge', // en /home productHero showcase.badge
+      'layout.v5-20261127-en-home-hero.showcase.caption', // en /home productHero showcase.caption
+      'layout.v5-20261127-en-home-hero.showcase.saveLabel', // en /home productHero showcase.saveLabel
+      'layout.v5-20261127-en-home-hero.showcase.liveLabel', // en /home productHero showcase.liveLabel
+      'layout.v5-20261127-en-home-hero.showcase.stagingLabel', // en /home productHero showcase.stagingLabel
+      'layout.v5-20261127-en-home-steps.eyebrow', // en /home stepsShowcase eyebrow
+      'layout.v5-20261127-en-home-steps.title', // en /home stepsShowcase title
+      'layout.v5-20261127-en-home-steps.intro', // en /home stepsShowcase intro
+      'layout.v5-20261127-en-home-steps.steps.v5-20261127-en-home-step-1.label', // en /home stepsShowcase steps.*.label
+      'layout.v5-20261127-en-home-steps.steps.v5-20261127-en-home-step-2.label', // en /home stepsShowcase steps.*.label
+      'layout.v5-20261127-en-home-steps.steps.v5-20261127-en-home-step-3.label', // en /home stepsShowcase steps.*.label
+      'layout.v5-20261127-en-home-steps.steps.v5-20261127-en-home-step-1.title', // en /home stepsShowcase steps.*.title
+      'layout.v5-20261127-en-home-steps.steps.v5-20261127-en-home-step-2.title', // en /home stepsShowcase steps.*.title
+      'layout.v5-20261127-en-home-steps.steps.v5-20261127-en-home-step-3.title', // en /home stepsShowcase steps.*.title
+      'layout.v5-20261127-en-home-steps.steps.v5-20261127-en-home-step-1.text', // en /home stepsShowcase steps.*.text
+      'layout.v5-20261127-en-home-steps.steps.v5-20261127-en-home-step-2.text', // en /home stepsShowcase steps.*.text
+      'layout.v5-20261127-en-home-steps.steps.v5-20261127-en-home-step-3.text', // en /home stepsShowcase steps.*.text
+      'layout.v5-20261127-en-home-trust.items.v5-20261127-en-home-trust-1.text', // en /home trustBar items.*.text
+      'layout.v5-20261127-en-home-trust.items.v5-20261127-en-home-trust-2.text', // en /home trustBar items.*.text
+      'layout.v5-20261127-en-home-trust.items.v5-20261127-en-home-trust-3.text', // en /home trustBar items.*.text
+      'layout.v5-20261127-en-home-trust.items.v5-20261127-en-home-trust-4.text', // en /home trustBar items.*.text
+      'layout.6b08718bbb5dd40a0f68b0fb.header.eyebrow', // en /over hero header.eyebrow
+      'layout.6b08718bbb5dd40a0f68b0fb.header.title', // en /over hero header.title
+      'layout.6b08718bbb5dd40a0f68b0fb.header.intro', // en /over hero header.intro
+      'layout.6b08718bbb5dd40a0f68b0fc.header.eyebrow', // en /over richText header.eyebrow
+      'layout.6b08718bbb5dd40a0f68b0fc.header.title', // en /over richText header.title
+      'layout.6b08718bbb5dd40a0f68b0fc.header.intro', // en /over richText header.intro
+      'layout.6b08718bbb5dd40a0f68b0ff.buttons.6b08718bbb5dd40a0f68b0fd.label', // en /over buttonRow buttons.*.label
+      'layout.6b08718bbb5dd40a0f68b0ff.buttons.6b08718bbb5dd40a0f68b0fe.label', // en /over buttonRow buttons.*.label
+      'layout.6b08718bbb5dd40a0f68b105.header.eyebrow', // en /over contact header.eyebrow
+      'layout.6b08718bbb5dd40a0f68b105.header.title', // en /over contact header.title
+      'layout.6b08718bbb5dd40a0f68b105.header.intro', // en /over contact header.intro
+      'layout.6b08718bbb5dd40a0f68b105.items.6b08718bbb5dd40a0f68b100.label', // en /over contact items.*.label
+      'layout.6b08718bbb5dd40a0f68b105.items.6b08718bbb5dd40a0f68b101.label', // en /over contact items.*.label
+      'layout.6b08718bbb5dd40a0f68b105.items.6b08718bbb5dd40a0f68b102.label', // en /over contact items.*.label
+      'layout.6b08718bbb5dd40a0f68b105.items.6b08718bbb5dd40a0f68b103.label', // en /over contact items.*.label
+      'layout.6b08718bbb5dd40a0f68b105.items.6b08718bbb5dd40a0f68b100.value', // en /over contact items.*.value
+      'layout.6b08718bbb5dd40a0f68b105.items.6b08718bbb5dd40a0f68b101.value', // en /over contact items.*.value
+      'layout.6b08718bbb5dd40a0f68b105.items.6b08718bbb5dd40a0f68b102.value', // en /over contact items.*.value
+      'layout.6b08718bbb5dd40a0f68b105.items.6b08718bbb5dd40a0f68b103.value', // en /over contact items.*.value
+      'layout.6b08718bbb5dd40a0f68b105.buttons.6b08718bbb5dd40a0f68b104.label', // en /over contact buttons.*.label
+      'layout.6b08714bbb5dd40a0f68b027.eyebrow', // en /partnerprogramma revenueCalculator eyebrow
+      'layout.6b08714bbb5dd40a0f68b027.title', // en /partnerprogramma revenueCalculator title
+      'layout.6b08714bbb5dd40a0f68b027.intro', // en /partnerprogramma revenueCalculator intro
+      'layout.6b08714bbb5dd40a0f68b027.footnote', // en /partnerprogramma revenueCalculator footnote
+      'layout.6b08714bbb5dd40a0f68b029.eyebrow', // en /partnerprogramma diagram eyebrow
+      'layout.6b08714bbb5dd40a0f68b029.title', // en /partnerprogramma diagram title
+      'layout.6b08714bbb5dd40a0f68b029.caption', // en /partnerprogramma diagram caption
+      'layout.6b08714bbb5dd40a0f68b030.header.eyebrow', // en /partnerprogramma accordion header.eyebrow
+      'layout.6b08714bbb5dd40a0f68b030.header.title', // en /partnerprogramma accordion header.title
+      'layout.6b08714bbb5dd40a0f68b030.header.subtitle', // en /partnerprogramma accordion header.subtitle
+      'layout.6b08714bbb5dd40a0f68b030.header.intro', // en /partnerprogramma accordion header.intro
+      'layout.6b08714bbb5dd40a0f68b030.items.6b08714bbb5dd40a0f68b02b.title', // en /partnerprogramma accordion items.*.title
+      'layout.6b08714bbb5dd40a0f68b030.items.6b08714bbb5dd40a0f68b02c.title', // en /partnerprogramma accordion items.*.title
+      'layout.6b08714bbb5dd40a0f68b030.items.6b08714bbb5dd40a0f68b02d.title', // en /partnerprogramma accordion items.*.title
+      'layout.6b08714bbb5dd40a0f68b030.items.6b08714bbb5dd40a0f68b02e.title', // en /partnerprogramma accordion items.*.title
+      'layout.6b08714bbb5dd40a0f68b030.items.6b08714bbb5dd40a0f68b02f.title', // en /partnerprogramma accordion items.*.title
+      'layout.6b08714bbb5dd40a0f68b030.items.v5-20261127-en-partner-faq-basis.title', // en /partnerprogramma accordion items.*.title
+      'layout.6b08714bbb5dd40a0f68b031.eyebrow', // en /partnerprogramma cta eyebrow
+      'layout.6b08714bbb5dd40a0f68b031.title', // en /partnerprogramma cta title
+      'layout.6b08714bbb5dd40a0f68b031.text', // en /partnerprogramma cta text
+      'layout.6b08714bbb5dd40a0f68b031.button.label', // en /partnerprogramma cta button.label
+      'layout.v5-20261127-en-partner-hero.eyebrow', // en /partnerprogramma productHero eyebrow
+      'layout.v5-20261127-en-partner-hero.title', // en /partnerprogramma productHero title
+      'layout.v5-20261127-en-partner-hero.sub', // en /partnerprogramma productHero sub
+      'layout.v5-20261127-en-partner-hero.priceChip.amount', // en /partnerprogramma productHero priceChip.amount
+      'layout.v5-20261127-en-partner-hero.priceChip.suffix', // en /partnerprogramma productHero priceChip.suffix
+      'layout.v5-20261127-en-partner-hero.buttons.v5-20261127-en-partner-hero-b1.label', // en /partnerprogramma productHero buttons.*.label
+      'layout.v5-20261127-en-partner-hero.buttons.v5-20261127-en-partner-hero-b2.label', // en /partnerprogramma productHero buttons.*.label
+      'layout.v5-20261127-en-partner-hero.showcase.badge', // en /partnerprogramma productHero showcase.badge
+      'layout.v5-20261127-en-partner-hero.showcase.caption', // en /partnerprogramma productHero showcase.caption
+      'layout.v5-20261127-en-partner-hero.showcase.saveLabel', // en /partnerprogramma productHero showcase.saveLabel
+      'layout.v5-20261127-en-partner-hero.showcase.liveLabel', // en /partnerprogramma productHero showcase.liveLabel
+      'layout.v5-20261127-en-partner-hero.showcase.stagingLabel', // en /partnerprogramma productHero showcase.stagingLabel
+      'layout.v5-20261127-en-partner-ladder.eyebrow', // en /partnerprogramma ladderSteps eyebrow
+      'layout.v5-20261127-en-partner-ladder.title', // en /partnerprogramma ladderSteps title
+      'layout.v5-20261127-en-partner-ladder.intro', // en /partnerprogramma ladderSteps intro
+      'layout.v5-20261127-en-partner-ladder.rungs.v5-20261127-en-partner-rung-1.name', // en /partnerprogramma ladderSteps rungs.*.name
+      'layout.v5-20261127-en-partner-ladder.rungs.v5-20261127-en-partner-rung-2.name', // en /partnerprogramma ladderSteps rungs.*.name
+      'layout.v5-20261127-en-partner-ladder.rungs.v5-20261127-en-partner-rung-3.name', // en /partnerprogramma ladderSteps rungs.*.name
+      'layout.v5-20261127-en-partner-ladder.rungs.v5-20261127-en-partner-rung-4.name', // en /partnerprogramma ladderSteps rungs.*.name
+      'layout.v5-20261127-en-partner-ladder.rungs.v5-20261127-en-partner-rung-1.percent', // en /partnerprogramma ladderSteps rungs.*.percent
+      'layout.v5-20261127-en-partner-ladder.rungs.v5-20261127-en-partner-rung-2.percent', // en /partnerprogramma ladderSteps rungs.*.percent
+      'layout.v5-20261127-en-partner-ladder.rungs.v5-20261127-en-partner-rung-3.percent', // en /partnerprogramma ladderSteps rungs.*.percent
+      'layout.v5-20261127-en-partner-ladder.rungs.v5-20261127-en-partner-rung-4.percent', // en /partnerprogramma ladderSteps rungs.*.percent
+      'layout.v5-20261127-en-partner-ladder.rungs.v5-20261127-en-partner-rung-1.text', // en /partnerprogramma ladderSteps rungs.*.text
+      'layout.v5-20261127-en-partner-ladder.rungs.v5-20261127-en-partner-rung-2.text', // en /partnerprogramma ladderSteps rungs.*.text
+      'layout.v5-20261127-en-partner-ladder.rungs.v5-20261127-en-partner-rung-3.text', // en /partnerprogramma ladderSteps rungs.*.text
+      'layout.v5-20261127-en-partner-ladder.rungs.v5-20261127-en-partner-rung-4.text', // en /partnerprogramma ladderSteps rungs.*.text
+      'layout.v5-20261127-en-partner-ladder.footnote', // en /partnerprogramma ladderSteps footnote
+      'layout.v5-20261127-en-partner-steps.eyebrow', // en /partnerprogramma stepsShowcase eyebrow
+      'layout.v5-20261127-en-partner-steps.title', // en /partnerprogramma stepsShowcase title
+      'layout.v5-20261127-en-partner-steps.intro', // en /partnerprogramma stepsShowcase intro
+      'layout.v5-20261127-en-partner-steps.steps.v5-20261127-en-partner-step-1.label', // en /partnerprogramma stepsShowcase steps.*.label
+      'layout.v5-20261127-en-partner-steps.steps.v5-20261127-en-partner-step-2.label', // en /partnerprogramma stepsShowcase steps.*.label
+      'layout.v5-20261127-en-partner-steps.steps.v5-20261127-en-partner-step-3.label', // en /partnerprogramma stepsShowcase steps.*.label
+      'layout.v5-20261127-en-partner-steps.steps.v5-20261127-en-partner-step-1.title', // en /partnerprogramma stepsShowcase steps.*.title
+      'layout.v5-20261127-en-partner-steps.steps.v5-20261127-en-partner-step-2.title', // en /partnerprogramma stepsShowcase steps.*.title
+      'layout.v5-20261127-en-partner-steps.steps.v5-20261127-en-partner-step-3.title', // en /partnerprogramma stepsShowcase steps.*.title
+      'layout.v5-20261127-en-partner-steps.steps.v5-20261127-en-partner-step-1.text', // en /partnerprogramma stepsShowcase steps.*.text
+      'layout.v5-20261127-en-partner-steps.steps.v5-20261127-en-partner-step-2.text', // en /partnerprogramma stepsShowcase steps.*.text
+      'layout.v5-20261127-en-partner-steps.steps.v5-20261127-en-partner-step-3.text', // en /partnerprogramma stepsShowcase steps.*.text
+      'layout.6b08715bbb5dd40a0f68b049.header.eyebrow', // en /platform hero header.eyebrow
+      'layout.6b08715bbb5dd40a0f68b049.header.title', // en /platform hero header.title
+      'layout.6b08715bbb5dd40a0f68b049.header.intro', // en /platform hero header.intro
+      'layout.6b08715bbb5dd40a0f68b056.header.eyebrow', // en /platform services header.eyebrow
+      'layout.6b08715bbb5dd40a0f68b056.header.title', // en /platform services header.title
+      'layout.6b08715bbb5dd40a0f68b056.header.intro', // en /platform services header.intro
+      'layout.6b08715bbb5dd40a0f68b056.cards.6b08715bbb5dd40a0f68b04d.title', // en /platform services cards.*.title
+      'layout.6b08715bbb5dd40a0f68b056.cards.6b08715bbb5dd40a0f68b051.title', // en /platform services cards.*.title
+      'layout.6b08715bbb5dd40a0f68b056.cards.6b08715bbb5dd40a0f68b055.title', // en /platform services cards.*.title
+      'layout.6b08715bbb5dd40a0f68b056.cards.6b08715bbb5dd40a0f68b04d.description', // en /platform services cards.*.description
+      'layout.6b08715bbb5dd40a0f68b056.cards.6b08715bbb5dd40a0f68b051.description', // en /platform services cards.*.description
+      'layout.6b08715bbb5dd40a0f68b056.cards.6b08715bbb5dd40a0f68b055.description', // en /platform services cards.*.description
+      'layout.6b08715bbb5dd40a0f68b056.cards.6b08715bbb5dd40a0f68b04d.features.6b08715bbb5dd40a0f68b04a.text', // en /platform services cards.*.features.*.text
+      'layout.6b08715bbb5dd40a0f68b056.cards.6b08715bbb5dd40a0f68b04d.features.6b08715bbb5dd40a0f68b04b.text', // en /platform services cards.*.features.*.text
+      'layout.6b08715bbb5dd40a0f68b056.cards.6b08715bbb5dd40a0f68b04d.features.6b08715bbb5dd40a0f68b04c.text', // en /platform services cards.*.features.*.text
+      'layout.6b08715bbb5dd40a0f68b056.cards.6b08715bbb5dd40a0f68b051.features.6b08715bbb5dd40a0f68b04e.text', // en /platform services cards.*.features.*.text
+      'layout.6b08715bbb5dd40a0f68b056.cards.6b08715bbb5dd40a0f68b051.features.6b08715bbb5dd40a0f68b04f.text', // en /platform services cards.*.features.*.text
+      'layout.6b08715bbb5dd40a0f68b056.cards.6b08715bbb5dd40a0f68b051.features.6b08715bbb5dd40a0f68b050.text', // en /platform services cards.*.features.*.text
+      'layout.6b08715bbb5dd40a0f68b056.cards.6b08715bbb5dd40a0f68b055.features.6b08715bbb5dd40a0f68b052.text', // en /platform services cards.*.features.*.text
+      'layout.6b08715bbb5dd40a0f68b056.cards.6b08715bbb5dd40a0f68b055.features.6b08715bbb5dd40a0f68b053.text', // en /platform services cards.*.features.*.text
+      'layout.6b08715bbb5dd40a0f68b056.cards.6b08715bbb5dd40a0f68b055.features.6b08715bbb5dd40a0f68b054.text', // en /platform services cards.*.features.*.text
+      'layout.6b08715bbb5dd40a0f68b057.eyebrow', // en /platform diagram eyebrow
+      'layout.6b08715bbb5dd40a0f68b057.title', // en /platform diagram title
+      'layout.6b08715bbb5dd40a0f68b057.caption', // en /platform diagram caption
+      'layout.6b08715bbb5dd40a0f68b05e.header.eyebrow', // en /platform accordion header.eyebrow
+      'layout.6b08715bbb5dd40a0f68b05e.header.title', // en /platform accordion header.title
+      'layout.6b08715bbb5dd40a0f68b05e.header.subtitle', // en /platform accordion header.subtitle
+      'layout.6b08715bbb5dd40a0f68b05e.header.intro', // en /platform accordion header.intro
+      'layout.6b08715bbb5dd40a0f68b05e.items.6b08715bbb5dd40a0f68b058.title', // en /platform accordion items.*.title
+      'layout.6b08715bbb5dd40a0f68b05e.items.6b08715bbb5dd40a0f68b059.title', // en /platform accordion items.*.title
+      'layout.6b08715bbb5dd40a0f68b05e.items.6b08715bbb5dd40a0f68b05a.title', // en /platform accordion items.*.title
+      'layout.6b08715bbb5dd40a0f68b05e.items.6b08715bbb5dd40a0f68b05b.title', // en /platform accordion items.*.title
+      'layout.6b08715bbb5dd40a0f68b05e.items.6b08715bbb5dd40a0f68b05c.title', // en /platform accordion items.*.title
+      'layout.6b08715bbb5dd40a0f68b05e.items.6b08715bbb5dd40a0f68b05d.title', // en /platform accordion items.*.title
+      'layout.6b08715bbb5dd40a0f68b05f.eyebrow', // en /platform cta eyebrow
+      'layout.6b08715bbb5dd40a0f68b05f.title', // en /platform cta title
+      'layout.6b08715bbb5dd40a0f68b05f.text', // en /platform cta text
+      'layout.6b08715bbb5dd40a0f68b05f.button.label', // en /platform cta button.label
+      'layout.6b1123a835427b093bc4e8cc.header.eyebrow', // en /prijsvraag hero header.eyebrow
+      'layout.6b1123a835427b093bc4e8cc.header.title', // en /prijsvraag hero header.title
+      'layout.6b1123a835427b093bc4e8cc.header.intro', // en /prijsvraag hero header.intro
+      'layout.6b1123a835427b093bc4e8cd.header.eyebrow', // en /prijsvraag richText header.eyebrow
+      'layout.6b1123a835427b093bc4e8cd.header.title', // en /prijsvraag richText header.title
+      'layout.6b1123a835427b093bc4e8cd.header.intro', // en /prijsvraag richText header.intro
+      'layout.6b1123a835427b093bc4e8ce.header.eyebrow', // en /prijsvraag richText header.eyebrow
+      'layout.6b1123a835427b093bc4e8ce.header.title', // en /prijsvraag richText header.title
+      'layout.6b1123a835427b093bc4e8ce.header.intro', // en /prijsvraag richText header.intro
+      'layout.6b1123a835427b093bc4e8cf.header.eyebrow', // en /prijsvraag richText header.eyebrow
+      'layout.6b1123a835427b093bc4e8cf.header.title', // en /prijsvraag richText header.title
+      'layout.6b1123a835427b093bc4e8cf.header.intro', // en /prijsvraag richText header.intro
+      'layout.6b1123a835427b093bc4e8d0.header.eyebrow', // en /prijsvraag richText header.eyebrow
+      'layout.6b1123a835427b093bc4e8d0.header.title', // en /prijsvraag richText header.title
+      'layout.6b1123a835427b093bc4e8d0.header.intro', // en /prijsvraag richText header.intro
+      'layout.6b1123a835427b093bc4e8d1.header.eyebrow', // en /prijsvraag richText header.eyebrow
+      'layout.6b1123a835427b093bc4e8d1.header.title', // en /prijsvraag richText header.title
+      'layout.6b1123a835427b093bc4e8d1.header.intro', // en /prijsvraag richText header.intro
+      'layout.6b1123a835427b093bc4e8d2.header.eyebrow', // en /prijsvraag richText header.eyebrow
+      'layout.6b1123a835427b093bc4e8d2.header.title', // en /prijsvraag richText header.title
+      'layout.6b1123a835427b093bc4e8d2.header.intro', // en /prijsvraag richText header.intro
+      'layout.6b1123a835427b093bc4e8dd.header.eyebrow', // en /prijsvraag accordion header.eyebrow
+      'layout.6b1123a835427b093bc4e8dd.header.title', // en /prijsvraag accordion header.title
+      'layout.6b1123a835427b093bc4e8dd.header.subtitle', // en /prijsvraag accordion header.subtitle
+      'layout.6b1123a835427b093bc4e8dd.header.intro', // en /prijsvraag accordion header.intro
+      'layout.6b1123a835427b093bc4e8dd.items.0e1352a2c57f1d02d4c36ea8.title', // en /prijsvraag accordion items.*.title
+      'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8d3.title', // en /prijsvraag accordion items.*.title
+      'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8d4.title', // en /prijsvraag accordion items.*.title
+      'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8d5.title', // en /prijsvraag accordion items.*.title
+      'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8d6.title', // en /prijsvraag accordion items.*.title
+      'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8d7.title', // en /prijsvraag accordion items.*.title
+      'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8d8.title', // en /prijsvraag accordion items.*.title
+      'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8d9.title', // en /prijsvraag accordion items.*.title
+      'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8da.title', // en /prijsvraag accordion items.*.title
+      'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8db.title', // en /prijsvraag accordion items.*.title
+      'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8dc.title', // en /prijsvraag accordion items.*.title
+      'layout.6b1123a835427b093bc4e8de.eyebrow', // en /prijsvraag contestEntry eyebrow
+      'layout.6b1123a835427b093bc4e8de.title', // en /prijsvraag contestEntry title
+      'layout.6b1123a835427b093bc4e8de.intro', // en /prijsvraag contestEntry intro
+      'layout.6b1123a835427b093bc4e8de.submitLabel', // en /prijsvraag contestEntry submitLabel
+      'layout.6b1123a835427b093bc4e8de.declineNote', // en /prijsvraag contestEntry declineNote
+      'layout.6b1123a835427b093bc4e8de.share.title', // en /prijsvraag contestEntry share.title
+      'layout.6b1123a835427b093bc4e8de.share.text', // en /prijsvraag contestEntry share.text
+      'layout.6b1123a835427b093bc4e8de.share.buttonLabel', // en /prijsvraag contestEntry share.buttonLabel
+      'layout.6b1123a835427b093bc4e8de.share.shareText', // en /prijsvraag contestEntry share.shareText
+      'layout.6b1123a835427b093bc4e8de.share.copyLabel', // en /prijsvraag contestEntry share.copyLabel
+      'layout.6b1123a835427b093bc4e8de.share.copiedLabel', // en /prijsvraag contestEntry share.copiedLabel
+      'layout.6b087167bb5dd40a0f68b08d.text', // en /prijzen note text
+      'layout.6b087167bb5dd40a0f68b0b4.header.eyebrow', // en /prijzen accordion header.eyebrow
+      'layout.6b087167bb5dd40a0f68b0b4.header.title', // en /prijzen accordion header.title
+      'layout.6b087167bb5dd40a0f68b0b4.header.subtitle', // en /prijzen accordion header.subtitle
+      'layout.6b087167bb5dd40a0f68b0b4.header.intro', // en /prijzen accordion header.intro
+      'layout.6b087167bb5dd40a0f68b0b4.items.6b087167bb5dd40a0f68b0b0.title', // en /prijzen accordion items.*.title
+      'layout.6b087167bb5dd40a0f68b0b4.items.6b087167bb5dd40a0f68b0b1.title', // en /prijzen accordion items.*.title
+      'layout.6b087167bb5dd40a0f68b0b4.items.6b087167bb5dd40a0f68b0b2.title', // en /prijzen accordion items.*.title
+      'layout.6b087167bb5dd40a0f68b0b4.items.6b087167bb5dd40a0f68b0b3.title', // en /prijzen accordion items.*.title
+      'layout.6b087167bb5dd40a0f68b0b4.items.v5-20261127-en-prijzen-faq-dpa.title', // en /prijzen accordion items.*.title
+      'layout.6b087167bb5dd40a0f68b0b4.items.v5-20261127-en-prijzen-faq-indexation.title', // en /prijzen accordion items.*.title
+      'layout.6b087167bb5dd40a0f68b0b5.eyebrow', // en /prijzen cta eyebrow
+      'layout.6b087167bb5dd40a0f68b0b5.title', // en /prijzen cta title
+      'layout.6b087167bb5dd40a0f68b0b5.text', // en /prijzen cta text
+      'layout.6b087167bb5dd40a0f68b0b5.button.label', // en /prijzen cta button.label
+      'layout.v5-20261127-en-prijzen-hero.eyebrow', // en /prijzen productHero eyebrow
+      'layout.v5-20261127-en-prijzen-hero.title', // en /prijzen productHero title
+      'layout.v5-20261127-en-prijzen-hero.sub', // en /prijzen productHero sub
+      'layout.v5-20261127-en-prijzen-hero.priceChip.amount', // en /prijzen productHero priceChip.amount
+      'layout.v5-20261127-en-prijzen-hero.priceChip.suffix', // en /prijzen productHero priceChip.suffix
+      'layout.v5-20261127-en-prijzen-hero.buttons.v5-20261127-en-prijzen-hero-b1.label', // en /prijzen productHero buttons.*.label
+      'layout.v5-20261127-en-prijzen-hero.showcase.badge', // en /prijzen productHero showcase.badge
+      'layout.v5-20261127-en-prijzen-hero.showcase.caption', // en /prijzen productHero showcase.caption
+      'layout.v5-20261127-en-prijzen-hero.showcase.saveLabel', // en /prijzen productHero showcase.saveLabel
+      'layout.v5-20261127-en-prijzen-hero.showcase.liveLabel', // en /prijzen productHero showcase.liveLabel
+      'layout.v5-20261127-en-prijzen-hero.showcase.stagingLabel', // en /prijzen productHero showcase.stagingLabel
+      'layout.v5-20261127-en-prijzen-plans.eyebrow', // en /prijzen pricingCards eyebrow
+      'layout.v5-20261127-en-prijzen-plans.title', // en /prijzen pricingCards title
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.title', // en /prijzen pricingCards plans.*.title
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.title', // en /prijzen pricingCards plans.*.title
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.title', // en /prijzen pricingCards plans.*.title
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.title', // en /prijzen pricingCards plans.*.title
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.tag', // en /prijzen pricingCards plans.*.tag
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.tag', // en /prijzen pricingCards plans.*.tag
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.tag', // en /prijzen pricingCards plans.*.tag
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.tag', // en /prijzen pricingCards plans.*.tag
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.tagline', // en /prijzen pricingCards plans.*.tagline
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.tagline', // en /prijzen pricingCards plans.*.tagline
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.tagline', // en /prijzen pricingCards plans.*.tagline
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.tagline', // en /prijzen pricingCards plans.*.tagline
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.price', // en /prijzen pricingCards plans.*.price
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.price', // en /prijzen pricingCards plans.*.price
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.price', // en /prijzen pricingCards plans.*.price
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.price', // en /prijzen pricingCards plans.*.price
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.period', // en /prijzen pricingCards plans.*.period
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.period', // en /prijzen pricingCards plans.*.period
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.period', // en /prijzen pricingCards plans.*.period
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.period', // en /prijzen pricingCards plans.*.period
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.priceNote', // en /prijzen pricingCards plans.*.priceNote
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.priceNote', // en /prijzen pricingCards plans.*.priceNote
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.priceNote', // en /prijzen pricingCards plans.*.priceNote
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.priceNote', // en /prijzen pricingCards plans.*.priceNote
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f1.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f2.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f3.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f4.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f5.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f6.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.features.v5-20261127-en-prijzen-plan-1-f7.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.features.v5-20261127-en-prijzen-plan-2-f1.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.features.v5-20261127-en-prijzen-plan-2-f2.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.features.v5-20261127-en-prijzen-plan-2-f3.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.features.v5-20261127-en-prijzen-plan-2-f4.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.features.v5-20261127-en-prijzen-plan-2-f5.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.features.v5-20261127-en-prijzen-plan-2-f6.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.features.v5-20261127-en-prijzen-plan-3-f1.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.features.v5-20261127-en-prijzen-plan-3-f2.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.features.v5-20261127-en-prijzen-plan-3-f3.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.features.v5-20261127-en-prijzen-plan-3-f4.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.features.v5-20261127-en-prijzen-plan-3-f5.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.features.v5-20261127-en-prijzen-plan-3-f6.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.features.v5-20261127-en-prijzen-plan-4-f1.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.features.v5-20261127-en-prijzen-plan-4-f2.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.features.v5-20261127-en-prijzen-plan-4-f3.text', // en /prijzen pricingCards plans.*.features.*.text
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.button.label', // en /prijzen pricingCards plans.*.button.label
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.button.label', // en /prijzen pricingCards plans.*.button.label
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.button.label', // en /prijzen pricingCards plans.*.button.label
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.button.label', // en /prijzen pricingCards plans.*.button.label
+      'layout.v5-20261127-en-prijzen-plans.sharedLine', // en /prijzen pricingCards sharedLine
+      'layout.v5-20261127-en-prijzen-plans.limitsNote', // en /prijzen pricingCards limitsNote
+      'layout.v5-20261127-en-prijzen-showcase.eyebrow', // en /prijzen productShowcase eyebrow
+      'layout.v5-20261127-en-prijzen-showcase.title', // en /prijzen productShowcase title
+      'layout.v5-20261127-en-prijzen-showcase.sub', // en /prijzen productShowcase sub
+      'layout.v5-20261127-en-prijzen-showcase.frame.title', // en /prijzen productShowcase frame.title
+      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-1.label', // en /prijzen productShowcase invoiceRows.*.label
+      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-2.label', // en /prijzen productShowcase invoiceRows.*.label
+      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-3.label', // en /prijzen productShowcase invoiceRows.*.label
+      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-4.label', // en /prijzen productShowcase invoiceRows.*.label
+      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-1.amount', // en /prijzen productShowcase invoiceRows.*.amount
+      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-2.amount', // en /prijzen productShowcase invoiceRows.*.amount
+      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-3.amount', // en /prijzen productShowcase invoiceRows.*.amount
+      'layout.v5-20261127-en-prijzen-showcase.invoiceRows.v5-20261127-en-prijzen-row-4.amount', // en /prijzen productShowcase invoiceRows.*.amount
+      'layout.v5-20261127-en-prijzen-showcase.button.label', // en /prijzen productShowcase button.label
+      'layout.v1-20261212-en-ontwerpstudios-cta.eyebrow', // en niche /voor-ontwerpstudios CTA eyebrow
+      'layout.v1-20261212-en-ontwerpstudios-cta.title', // en niche /voor-ontwerpstudios CTA title
+      'layout.v1-20261212-en-ontwerpstudios-cta.text', // en niche /voor-ontwerpstudios CTA text
+      'layout.v1-20261212-en-ontwerpstudios-cta.button.label', // en niche /voor-ontwerpstudios CTA button label
+      'layout.v1-20261212-en-ontwerpstudios-faq.header.eyebrow', // en /voor-ontwerpstudios accordion header.eyebrow
+      'layout.v1-20261212-en-ontwerpstudios-faq.header.title', // en /voor-ontwerpstudios accordion header.title
+      'layout.v1-20261212-en-ontwerpstudios-faq.header.subtitle', // en /voor-ontwerpstudios accordion header.subtitle
+      'layout.v1-20261212-en-ontwerpstudios-faq.header.intro', // en /voor-ontwerpstudios accordion header.intro
+      'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-1.title', // en niche /voor-ontwerpstudios FAQ question 1
+      'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-2.title', // en niche /voor-ontwerpstudios FAQ question 2
+      'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-3.title', // en niche /voor-ontwerpstudios FAQ question 3
+      'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-4.title', // en niche /voor-ontwerpstudios FAQ question 4
       'layout.v1-20261212-en-ontwerpstudios-hero.header.eyebrow', // en niche /voor-ontwerpstudios hero eyebrow
       'layout.v1-20261212-en-ontwerpstudios-hero.header.title', // en niche /voor-ontwerpstudios hero title
       'layout.v1-20261212-en-ontwerpstudios-hero.header.intro', // en niche /voor-ontwerpstudios hero intro
       'layout.v1-20261212-en-ontwerpstudios-hero.buttons.v1-20261212-en-ontwerpstudios-hero-btn-1.label', // en niche /voor-ontwerpstudios hero button 1 label
       'layout.v1-20261212-en-ontwerpstudios-hero.buttons.v1-20261212-en-ontwerpstudios-hero-btn-2.label', // en niche /voor-ontwerpstudios hero button 2 label
+      'layout.v1-20261212-en-ontwerpstudios-note.text', // en niche /voor-ontwerpstudios footnote
+      'layout.v1-20261212-en-ontwerpstudios-services.header.eyebrow', // en /voor-ontwerpstudios services header.eyebrow
+      'layout.v1-20261212-en-ontwerpstudios-services.header.title', // en /voor-ontwerpstudios services header.title
+      'layout.v1-20261212-en-ontwerpstudios-services.header.intro', // en /voor-ontwerpstudios services header.intro
       'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-1.title', // en niche /voor-ontwerpstudios card 1 title
       'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-2.title', // en niche /voor-ontwerpstudios card 2 title
       'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-3.title', // en niche /voor-ontwerpstudios card 3 title
@@ -381,23 +882,310 @@ export const contentAllowlist = {
       'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-3.description', // en niche /voor-ontwerpstudios card 3 description
       'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-4.description', // en niche /voor-ontwerpstudios card 4 description
       'layout.v1-20261212-en-ontwerpstudios-services.cards.v1-20261212-en-ontwerpstudios-card-5.description', // en niche /voor-ontwerpstudios card 5 description
-      'layout.v1-20261212-en-ontwerpstudios-note.text', // en niche /voor-ontwerpstudios footnote
-      'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-1.title', // en niche /voor-ontwerpstudios FAQ question 1
-      'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-2.title', // en niche /voor-ontwerpstudios FAQ question 2
-      'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-3.title', // en niche /voor-ontwerpstudios FAQ question 3
-      'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-4.title', // en niche /voor-ontwerpstudios FAQ question 4
-      'layout.v1-20261212-en-ontwerpstudios-cta.eyebrow', // en niche /voor-ontwerpstudios CTA eyebrow
-      'layout.v1-20261212-en-ontwerpstudios-cta.title', // en niche /voor-ontwerpstudios CTA title
-      'layout.v1-20261212-en-ontwerpstudios-cta.text', // en niche /voor-ontwerpstudios CTA text
-      'layout.v1-20261212-en-ontwerpstudios-cta.button.label', // en niche /voor-ontwerpstudios CTA button label
+      'layout.6b087175bb5dd40a0f68b0c8.header.eyebrow', // en /website hero header.eyebrow
+      'layout.6b087175bb5dd40a0f68b0c8.header.title', // en /website hero header.title
+      'layout.6b087175bb5dd40a0f68b0c8.header.intro', // en /website hero header.intro
+      'layout.6b087175bb5dd40a0f68b0c8.buttons.6b087175bb5dd40a0f68b0c7.label', // en /website hero buttons.*.label
+      'layout.6b087175bb5dd40a0f68b0d2.header.eyebrow', // en /website services header.eyebrow
+      'layout.6b087175bb5dd40a0f68b0d2.header.title', // en /website services header.title
+      'layout.6b087175bb5dd40a0f68b0d2.header.intro', // en /website services header.intro
+      'layout.6b087175bb5dd40a0f68b0d2.cards.6b087175bb5dd40a0f68b0cb.title', // en /website services cards.*.title
+      'layout.6b087175bb5dd40a0f68b0d2.cards.6b087175bb5dd40a0f68b0ce.title', // en /website services cards.*.title
+      'layout.6b087175bb5dd40a0f68b0d2.cards.6b087175bb5dd40a0f68b0d1.title', // en /website services cards.*.title
+      'layout.6b087175bb5dd40a0f68b0d2.cards.6b087175bb5dd40a0f68b0cb.description', // en /website services cards.*.description
+      'layout.6b087175bb5dd40a0f68b0d2.cards.6b087175bb5dd40a0f68b0ce.description', // en /website services cards.*.description
+      'layout.6b087175bb5dd40a0f68b0d2.cards.6b087175bb5dd40a0f68b0d1.description', // en /website services cards.*.description
+      'layout.6b087175bb5dd40a0f68b0d2.cards.6b087175bb5dd40a0f68b0cb.features.6b087175bb5dd40a0f68b0c9.text', // en /website services cards.*.features.*.text
+      'layout.6b087175bb5dd40a0f68b0d2.cards.6b087175bb5dd40a0f68b0cb.features.6b087175bb5dd40a0f68b0ca.text', // en /website services cards.*.features.*.text
+      'layout.6b087175bb5dd40a0f68b0d2.cards.6b087175bb5dd40a0f68b0ce.features.6b087175bb5dd40a0f68b0cc.text', // en /website services cards.*.features.*.text
+      'layout.6b087175bb5dd40a0f68b0d2.cards.6b087175bb5dd40a0f68b0ce.features.6b087175bb5dd40a0f68b0cd.text', // en /website services cards.*.features.*.text
+      'layout.6b087175bb5dd40a0f68b0d2.cards.6b087175bb5dd40a0f68b0d1.features.6b087175bb5dd40a0f68b0cf.text', // en /website services cards.*.features.*.text
+      'layout.6b087175bb5dd40a0f68b0d2.cards.6b087175bb5dd40a0f68b0d1.features.6b087175bb5dd40a0f68b0d0.text', // en /website services cards.*.features.*.text
+      'layout.6b087175bb5dd40a0f68b0d3.header.eyebrow', // en /website richText header.eyebrow
+      'layout.6b087175bb5dd40a0f68b0d3.header.title', // en /website richText header.title
+      'layout.6b087175bb5dd40a0f68b0d3.header.intro', // en /website richText header.intro
+      'layout.6b087175bb5dd40a0f68b0d6.buttons.6b087175bb5dd40a0f68b0d4.label', // en /website buttonRow buttons.*.label
+      'layout.6b087175bb5dd40a0f68b0d6.buttons.6b087175bb5dd40a0f68b0d5.label', // en /website buttonRow buttons.*.label
+      'layout.6b087175bb5dd40a0f68b0d7.eyebrow', // en /website cta eyebrow
+      'layout.6b087175bb5dd40a0f68b0d7.title', // en /website cta title
+      'layout.6b087175bb5dd40a0f68b0d7.text', // en /website cta text
+      'layout.6b087175bb5dd40a0f68b0d7.button.label', // en /website cta button.label
+      'layout.6b08719fbb5dd40a0f68b11c.header.eyebrow', // en /website-laten-maken-woerden hero header.eyebrow
+      'layout.6b08719fbb5dd40a0f68b11c.header.title', // en /website-laten-maken-woerden hero header.title
+      'layout.6b08719fbb5dd40a0f68b11c.header.intro', // en /website-laten-maken-woerden hero header.intro
+      'layout.6b08719fbb5dd40a0f68b11c.buttons.6b08719fbb5dd40a0f68b11b.label', // en /website-laten-maken-woerden hero buttons.*.label
+      'layout.6b08719fbb5dd40a0f68b120.header.eyebrow', // en /website-laten-maken-woerden services header.eyebrow
+      'layout.6b08719fbb5dd40a0f68b120.header.title', // en /website-laten-maken-woerden services header.title
+      'layout.6b08719fbb5dd40a0f68b120.header.intro', // en /website-laten-maken-woerden services header.intro
+      'layout.6b08719fbb5dd40a0f68b120.cards.6b08719fbb5dd40a0f68b11d.title', // en /website-laten-maken-woerden services cards.*.title
+      'layout.6b08719fbb5dd40a0f68b120.cards.6b08719fbb5dd40a0f68b11e.title', // en /website-laten-maken-woerden services cards.*.title
+      'layout.6b08719fbb5dd40a0f68b120.cards.6b08719fbb5dd40a0f68b11f.title', // en /website-laten-maken-woerden services cards.*.title
+      'layout.6b08719fbb5dd40a0f68b120.cards.6b08719fbb5dd40a0f68b11d.description', // en /website-laten-maken-woerden services cards.*.description
+      'layout.6b08719fbb5dd40a0f68b120.cards.6b08719fbb5dd40a0f68b11e.description', // en /website-laten-maken-woerden services cards.*.description
+      'layout.6b08719fbb5dd40a0f68b120.cards.6b08719fbb5dd40a0f68b11f.description', // en /website-laten-maken-woerden services cards.*.description
+      'layout.6b08719fbb5dd40a0f68b121.header.eyebrow', // en /website-laten-maken-woerden richText header.eyebrow
+      'layout.6b08719fbb5dd40a0f68b121.header.title', // en /website-laten-maken-woerden richText header.title
+      'layout.6b08719fbb5dd40a0f68b121.header.intro', // en /website-laten-maken-woerden richText header.intro
+      'layout.6b08719fbb5dd40a0f68b124.header.eyebrow', // en /website-laten-maken-woerden accordion header.eyebrow
+      'layout.6b08719fbb5dd40a0f68b124.header.title', // en /website-laten-maken-woerden accordion header.title
+      'layout.6b08719fbb5dd40a0f68b124.header.subtitle', // en /website-laten-maken-woerden accordion header.subtitle
+      'layout.6b08719fbb5dd40a0f68b124.header.intro', // en /website-laten-maken-woerden accordion header.intro
+      'layout.6b08719fbb5dd40a0f68b124.items.6b08719fbb5dd40a0f68b122.title', // en /website-laten-maken-woerden accordion items.*.title
+      'layout.6b08719fbb5dd40a0f68b124.items.6b08719fbb5dd40a0f68b123.title', // en /website-laten-maken-woerden accordion items.*.title
+      'layout.6b08719fbb5dd40a0f68b125.eyebrow', // en /website-laten-maken-woerden cta eyebrow
+      'layout.6b08719fbb5dd40a0f68b125.title', // en /website-laten-maken-woerden cta title
+      'layout.6b08719fbb5dd40a0f68b125.text', // en /website-laten-maken-woerden cta text
+      'layout.6b08719fbb5dd40a0f68b125.button.label', // en /website-laten-maken-woerden cta button.label
+      'layout.v1-20261212-en-cultuur-cta.eyebrow', // en niche /website-voor-cultuur CTA eyebrow
+      'layout.v1-20261212-en-cultuur-cta.title', // en niche /website-voor-cultuur CTA title
+      'layout.v1-20261212-en-cultuur-cta.text', // en niche /website-voor-cultuur CTA text
+      'layout.v1-20261212-en-cultuur-cta.button.label', // en niche /website-voor-cultuur CTA button label
+      'layout.v1-20261212-en-cultuur-faq.header.eyebrow', // en /website-voor-cultuur accordion header.eyebrow
+      'layout.v1-20261212-en-cultuur-faq.header.title', // en /website-voor-cultuur accordion header.title
+      'layout.v1-20261212-en-cultuur-faq.header.subtitle', // en /website-voor-cultuur accordion header.subtitle
+      'layout.v1-20261212-en-cultuur-faq.header.intro', // en /website-voor-cultuur accordion header.intro
+      'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-1.title', // en niche /website-voor-cultuur FAQ question 1
+      'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-2.title', // en niche /website-voor-cultuur FAQ question 2
+      'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-3.title', // en niche /website-voor-cultuur FAQ question 3
+      'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-4.title', // en niche /website-voor-cultuur FAQ question 4
+      'layout.v1-20261212-en-cultuur-hero.header.eyebrow', // en niche /website-voor-cultuur hero eyebrow
+      'layout.v1-20261212-en-cultuur-hero.header.title', // en niche /website-voor-cultuur hero title
+      'layout.v1-20261212-en-cultuur-hero.header.intro', // en niche /website-voor-cultuur hero intro
+      'layout.v1-20261212-en-cultuur-hero.buttons.v1-20261212-en-cultuur-hero-btn-1.label', // en niche /website-voor-cultuur hero button 1 label
+      'layout.v1-20261212-en-cultuur-hero.buttons.v1-20261212-en-cultuur-hero-btn-2.label', // en niche /website-voor-cultuur hero button 2 label
+      'layout.v1-20261212-en-cultuur-note.text', // en niche /website-voor-cultuur footnote
+      'layout.v1-20261212-en-cultuur-services.header.eyebrow', // en /website-voor-cultuur services header.eyebrow
+      'layout.v1-20261212-en-cultuur-services.header.title', // en /website-voor-cultuur services header.title
+      'layout.v1-20261212-en-cultuur-services.header.intro', // en /website-voor-cultuur services header.intro
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-1.title', // en niche /website-voor-cultuur card 1 title
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-2.title', // en niche /website-voor-cultuur card 2 title
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-3.title', // en niche /website-voor-cultuur card 3 title
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-4.title', // en niche /website-voor-cultuur card 4 title
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-5.title', // en niche /website-voor-cultuur card 5 title
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-1.description', // en niche /website-voor-cultuur card 1 description
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-2.description', // en niche /website-voor-cultuur card 2 description
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-3.description', // en niche /website-voor-cultuur card 3 description
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-4.description', // en niche /website-voor-cultuur card 4 description
+      'layout.v1-20261212-en-cultuur-services.cards.v1-20261212-en-cultuur-card-5.description', // en niche /website-voor-cultuur card 5 description
+      'layout.v1-20261212-en-kantoren-cta.eyebrow', // en niche /website-voor-kantoren CTA eyebrow
+      'layout.v1-20261212-en-kantoren-cta.title', // en niche /website-voor-kantoren CTA title
+      'layout.v1-20261212-en-kantoren-cta.text', // en niche /website-voor-kantoren CTA text
+      'layout.v1-20261212-en-kantoren-cta.button.label', // en niche /website-voor-kantoren CTA button label
+      'layout.v1-20261212-en-kantoren-faq.header.eyebrow', // en /website-voor-kantoren accordion header.eyebrow
+      'layout.v1-20261212-en-kantoren-faq.header.title', // en /website-voor-kantoren accordion header.title
+      'layout.v1-20261212-en-kantoren-faq.header.subtitle', // en /website-voor-kantoren accordion header.subtitle
+      'layout.v1-20261212-en-kantoren-faq.header.intro', // en /website-voor-kantoren accordion header.intro
+      'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-1.title', // en niche /website-voor-kantoren FAQ question 1
+      'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-2.title', // en niche /website-voor-kantoren FAQ question 2
+      'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-3.title', // en niche /website-voor-kantoren FAQ question 3
+      'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-4.title', // en niche /website-voor-kantoren FAQ question 4
+      'layout.v1-20261212-en-kantoren-hero.header.eyebrow', // en niche /website-voor-kantoren hero eyebrow
+      'layout.v1-20261212-en-kantoren-hero.header.title', // en niche /website-voor-kantoren hero title
+      'layout.v1-20261212-en-kantoren-hero.header.intro', // en niche /website-voor-kantoren hero intro
+      'layout.v1-20261212-en-kantoren-hero.buttons.v1-20261212-en-kantoren-hero-btn-1.label', // en niche /website-voor-kantoren hero button 1 label
+      'layout.v1-20261212-en-kantoren-hero.buttons.v1-20261212-en-kantoren-hero-btn-2.label', // en niche /website-voor-kantoren hero button 2 label
+      'layout.v1-20261212-en-kantoren-note.text', // en niche /website-voor-kantoren footnote
+      'layout.v1-20261212-en-kantoren-services.header.eyebrow', // en /website-voor-kantoren services header.eyebrow
+      'layout.v1-20261212-en-kantoren-services.header.title', // en /website-voor-kantoren services header.title
+      'layout.v1-20261212-en-kantoren-services.header.intro', // en /website-voor-kantoren services header.intro
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-1.title', // en niche /website-voor-kantoren card 1 title
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-2.title', // en niche /website-voor-kantoren card 2 title
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-3.title', // en niche /website-voor-kantoren card 3 title
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-4.title', // en niche /website-voor-kantoren card 4 title
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-5.title', // en niche /website-voor-kantoren card 5 title
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-1.description', // en niche /website-voor-kantoren card 1 description
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-2.description', // en niche /website-voor-kantoren card 2 description
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-3.description', // en niche /website-voor-kantoren card 3 description
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-4.description', // en niche /website-voor-kantoren card 4 description
+      'layout.v1-20261212-en-kantoren-services.cards.v1-20261212-en-kantoren-card-5.description', // en niche /website-voor-kantoren card 5 description
+      'layout.v1-20261212-en-praktijken-cta.eyebrow', // en niche /website-voor-praktijken CTA eyebrow
+      'layout.v1-20261212-en-praktijken-cta.title', // en niche /website-voor-praktijken CTA title
+      'layout.v1-20261212-en-praktijken-cta.text', // en niche /website-voor-praktijken CTA text
+      'layout.v1-20261212-en-praktijken-cta.button.label', // en niche /website-voor-praktijken CTA button label
+      'layout.v1-20261212-en-praktijken-faq.header.eyebrow', // en /website-voor-praktijken accordion header.eyebrow
+      'layout.v1-20261212-en-praktijken-faq.header.title', // en /website-voor-praktijken accordion header.title
+      'layout.v1-20261212-en-praktijken-faq.header.subtitle', // en /website-voor-praktijken accordion header.subtitle
+      'layout.v1-20261212-en-praktijken-faq.header.intro', // en /website-voor-praktijken accordion header.intro
+      'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-1.title', // en niche /website-voor-praktijken FAQ question 1
+      'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-2.title', // en niche /website-voor-praktijken FAQ question 2
+      'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-3.title', // en niche /website-voor-praktijken FAQ question 3
+      'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-4.title', // en niche /website-voor-praktijken FAQ question 4
+      'layout.v1-20261212-en-praktijken-hero.header.eyebrow', // en niche /website-voor-praktijken hero eyebrow
+      'layout.v1-20261212-en-praktijken-hero.header.title', // en niche /website-voor-praktijken hero title
+      'layout.v1-20261212-en-praktijken-hero.header.intro', // en niche /website-voor-praktijken hero intro
+      'layout.v1-20261212-en-praktijken-hero.buttons.v1-20261212-en-praktijken-hero-btn-1.label', // en niche /website-voor-praktijken hero button 1 label
+      'layout.v1-20261212-en-praktijken-hero.buttons.v1-20261212-en-praktijken-hero-btn-2.label', // en niche /website-voor-praktijken hero button 2 label
+      'layout.v1-20261212-en-praktijken-note.text', // en niche /website-voor-praktijken footnote
+      'layout.v1-20261212-en-praktijken-services.header.eyebrow', // en /website-voor-praktijken services header.eyebrow
+      'layout.v1-20261212-en-praktijken-services.header.title', // en /website-voor-praktijken services header.title
+      'layout.v1-20261212-en-praktijken-services.header.intro', // en /website-voor-praktijken services header.intro
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-1.title', // en niche /website-voor-praktijken card 1 title
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-2.title', // en niche /website-voor-praktijken card 2 title
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-3.title', // en niche /website-voor-praktijken card 3 title
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-4.title', // en niche /website-voor-praktijken card 4 title
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-5.title', // en niche /website-voor-praktijken card 5 title
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-1.description', // en niche /website-voor-praktijken card 1 description
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-2.description', // en niche /website-voor-praktijken card 2 description
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-3.description', // en niche /website-voor-praktijken card 3 description
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-4.description', // en niche /website-voor-praktijken card 4 description
+      'layout.v1-20261212-en-praktijken-services.cards.v1-20261212-en-praktijken-card-5.description', // en niche /website-voor-praktijken card 5 description
     ],
   },
   globals: {
-    footer: [
-      // Pinned to one menu row by its Payload row id (per locale).
-      'menuItems.6b0871b9bb5dd40a0f68b137.label', // nl P2-06 footer menu item 4 label
-      'menuItems.6b0871bbbb5dd40a0f68b140.label', // en P2-06 footer menu item 4 label
-      'copyright', // nl+en P2-22 footer copyright
+    header: [
+      'cta.label', // nl+en header cta.label
+      'navItems.6b0871b5bb5dd40a0f68b12a.label', // nl header navItems.*.label
+      'navItems.6b0871b5bb5dd40a0f68b12b.label', // nl header navItems.*.label
+      'navItems.6b0871b5bb5dd40a0f68b12c.label', // nl header navItems.*.label
+      'navItems.6b0871b5bb5dd40a0f68b12d.label', // nl header navItems.*.label
+      'navItems.refactor-20261127-nl-nav-website.label', // nl header navItems.*.label
+      'navItems.6b0871b7bb5dd40a0f68b12f.label', // en header navItems.*.label
+      'navItems.6b0871b7bb5dd40a0f68b130.label', // en header navItems.*.label
+      'navItems.6b0871b7bb5dd40a0f68b131.label', // en header navItems.*.label
+      'navItems.6b0871b7bb5dd40a0f68b132.label', // en header navItems.*.label
+      'navItems.refactor-20261127-en-nav-website.label', // en header navItems.*.label
     ],
+    footer: [
+      'tagline', // nl+en footer tagline
+      'copyright', // nl+en footer copyright
+      'menuItems.6b0871b9bb5dd40a0f68b134.label', // nl footer menuItems.*.label
+      'menuItems.6b0871b9bb5dd40a0f68b135.label', // nl footer menuItems.*.label
+      'menuItems.6b0871b9bb5dd40a0f68b136.label', // nl footer menuItems.*.label
+      'menuItems.6b0871b9bb5dd40a0f68b137.label', // nl footer menuItems.*.label
+      'menuItems.6b0871b9bb5dd40a0f68b138.label', // nl footer menuItems.*.label
+      'menuItems.6b0871b9bb5dd40a0f68b139.label', // nl footer menuItems.*.label
+      'menuItems.6b0871b9bb5dd40a0f68b13a.label', // nl footer menuItems.*.label
+      'infoLinks.6b0871b9bb5dd40a0f68b13b.label', // nl footer infoLinks.*.label
+      'infoLinks.6b0871b9bb5dd40a0f68b13c.label', // nl footer infoLinks.*.label
+      'menuItems.6b0871bbbb5dd40a0f68b13d.label', // en footer menuItems.*.label
+      'menuItems.6b0871bbbb5dd40a0f68b13e.label', // en footer menuItems.*.label
+      'menuItems.6b0871bbbb5dd40a0f68b13f.label', // en footer menuItems.*.label
+      'menuItems.6b0871bbbb5dd40a0f68b140.label', // en footer menuItems.*.label
+      'menuItems.6b0871bbbb5dd40a0f68b141.label', // en footer menuItems.*.label
+      'menuItems.6b0871bbbb5dd40a0f68b142.label', // en footer menuItems.*.label
+      'menuItems.6b0871bbbb5dd40a0f68b143.label', // en footer menuItems.*.label
+      'infoLinks.6b0871bbbb5dd40a0f68b144.label', // en footer infoLinks.*.label
+      'infoLinks.6b0871bbbb5dd40a0f68b145.label', // en footer infoLinks.*.label
+    ],
+  },
+  documents: {
+    collections: {
+      pages: [
+        'layout.v5-20261127-nl-home-faq.items.v5-20261127-nl-home-faq-dpa.body', // nl /home accordion items.*.body
+        'layout.6b087189bb5dd40a0f68b0f1.content', // nl /over richText content
+        'layout.6b087147bb5dd40a0f68aff6.items.6b087147bb5dd40a0f68aff1.body', // nl /partnerprogramma accordion items.*.body
+        'layout.6b087147bb5dd40a0f68aff6.items.6b087147bb5dd40a0f68aff2.body', // nl /partnerprogramma accordion items.*.body
+        'layout.6b087147bb5dd40a0f68aff6.items.6b087147bb5dd40a0f68aff3.body', // nl /partnerprogramma accordion items.*.body
+        'layout.6b087147bb5dd40a0f68aff6.items.6b087147bb5dd40a0f68aff4.body', // nl /partnerprogramma accordion items.*.body
+        'layout.6b087147bb5dd40a0f68aff6.items.6b087147bb5dd40a0f68aff5.body', // nl /partnerprogramma accordion items.*.body
+        'layout.6b087147bb5dd40a0f68aff6.items.v5-20261127-nl-partner-faq-basis.body', // nl /partnerprogramma accordion items.*.body
+        'layout.6b087159bb5dd40a0f68b047.items.6b087159bb5dd40a0f68b041.body', // nl /platform accordion items.*.body
+        'layout.6b087159bb5dd40a0f68b047.items.6b087159bb5dd40a0f68b042.body', // nl /platform accordion items.*.body
+        'layout.6b087159bb5dd40a0f68b047.items.6b087159bb5dd40a0f68b043.body', // nl /platform accordion items.*.body
+        'layout.6b087159bb5dd40a0f68b047.items.6b087159bb5dd40a0f68b044.body', // nl /platform accordion items.*.body
+        'layout.6b087159bb5dd40a0f68b047.items.6b087159bb5dd40a0f68b045.body', // nl /platform accordion items.*.body
+        'layout.6b087159bb5dd40a0f68b047.items.6b087159bb5dd40a0f68b046.body', // nl /platform accordion items.*.body
+        'layout.6b1123a535427b093bc4e8ba.content', // nl /prijsvraag richText content
+        'layout.6b1123a535427b093bc4e8bb.content', // nl /prijsvraag richText content
+        'layout.6b1123a535427b093bc4e8bc.content', // nl /prijsvraag richText content
+        'layout.6b1123a535427b093bc4e8bd.content', // nl /prijsvraag richText content
+        'layout.6b1123a535427b093bc4e8be.content', // nl /prijsvraag richText content
+        'layout.6b1123a535427b093bc4e8bf.content', // nl /prijsvraag richText content
+        'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c0.body', // nl /prijsvraag accordion items.*.body
+        'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c1.body', // nl /prijsvraag accordion items.*.body
+        'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c2.body', // nl /prijsvraag accordion items.*.body
+        'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c3.body', // nl /prijsvraag accordion items.*.body
+        'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c4.body', // nl /prijsvraag accordion items.*.body
+        'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c5.body', // nl /prijsvraag accordion items.*.body
+        'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c6.body', // nl /prijsvraag accordion items.*.body
+        'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c7.body', // nl /prijsvraag accordion items.*.body
+        'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c8.body', // nl /prijsvraag accordion items.*.body
+        'layout.6b1123a535427b093bc4e8ca.items.6b1123a535427b093bc4e8c9.body', // nl /prijsvraag accordion items.*.body
+        'layout.6b1123a535427b093bc4e8ca.items.bd56c832b1045fb0b6c59eb7.body', // nl /prijsvraag accordion items.*.body
+        'layout.6b087164bb5dd40a0f68b089.items.6b087164bb5dd40a0f68b085.body', // nl /prijzen accordion items.*.body
+        'layout.6b087164bb5dd40a0f68b089.items.6b087164bb5dd40a0f68b086.body', // nl /prijzen accordion items.*.body
+        'layout.6b087164bb5dd40a0f68b089.items.6b087164bb5dd40a0f68b087.body', // nl /prijzen accordion items.*.body
+        'layout.6b087164bb5dd40a0f68b089.items.6b087164bb5dd40a0f68b088.body', // nl /prijzen accordion items.*.body
+        'layout.6b087164bb5dd40a0f68b089.items.refactor-20261127-nl-prijzen-faq-dpa.body', // nl /prijzen accordion items.*.body
+        'layout.6b087164bb5dd40a0f68b089.items.v5-20261127-nl-prijzen-faq-indexation.body', // nl /prijzen accordion items.*.body
+        'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-1.body', // nl /voor-ontwerpstudios accordion items.*.body
+        'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-2.body', // nl /voor-ontwerpstudios accordion items.*.body
+        'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-3.body', // nl /voor-ontwerpstudios accordion items.*.body
+        'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-4.body', // nl /voor-ontwerpstudios accordion items.*.body
+        'layout.6b087172bb5dd40a0f68b0c2.content', // nl /website richText content
+        'layout.6b08719cbb5dd40a0f68b116.content', // nl /website-laten-maken-woerden richText content
+        'layout.6b08719cbb5dd40a0f68b119.items.6b08719cbb5dd40a0f68b117.body', // nl /website-laten-maken-woerden accordion items.*.body
+        'layout.6b08719cbb5dd40a0f68b119.items.6b08719cbb5dd40a0f68b118.body', // nl /website-laten-maken-woerden accordion items.*.body
+        'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-1.body', // nl /website-voor-cultuur accordion items.*.body
+        'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-2.body', // nl /website-voor-cultuur accordion items.*.body
+        'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-3.body', // nl /website-voor-cultuur accordion items.*.body
+        'layout.v1-20261212-nl-cultuur-faq.items.v1-20261212-nl-cultuur-faq-4.body', // nl /website-voor-cultuur accordion items.*.body
+        'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-1.body', // nl /website-voor-kantoren accordion items.*.body
+        'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-2.body', // nl /website-voor-kantoren accordion items.*.body
+        'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-3.body', // nl /website-voor-kantoren accordion items.*.body
+        'layout.v1-20261212-nl-kantoren-faq.items.v1-20261212-nl-kantoren-faq-4.body', // nl /website-voor-kantoren accordion items.*.body
+        'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-1.body', // nl /website-voor-praktijken accordion items.*.body
+        'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-2.body', // nl /website-voor-praktijken accordion items.*.body
+        'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-3.body', // nl /website-voor-praktijken accordion items.*.body
+        'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-4.body', // nl /website-voor-praktijken accordion items.*.body
+        'layout.v5-20261127-en-home-faq.items.v5-20261127-en-home-faq-dpa.body', // en /home accordion items.*.body
+        'layout.6b08718bbb5dd40a0f68b0fc.content', // en /over richText content
+        'layout.6b08714bbb5dd40a0f68b030.items.6b08714bbb5dd40a0f68b02b.body', // en /partnerprogramma accordion items.*.body
+        'layout.6b08714bbb5dd40a0f68b030.items.6b08714bbb5dd40a0f68b02c.body', // en /partnerprogramma accordion items.*.body
+        'layout.6b08714bbb5dd40a0f68b030.items.6b08714bbb5dd40a0f68b02d.body', // en /partnerprogramma accordion items.*.body
+        'layout.6b08714bbb5dd40a0f68b030.items.6b08714bbb5dd40a0f68b02e.body', // en /partnerprogramma accordion items.*.body
+        'layout.6b08714bbb5dd40a0f68b030.items.6b08714bbb5dd40a0f68b02f.body', // en /partnerprogramma accordion items.*.body
+        'layout.6b08714bbb5dd40a0f68b030.items.v5-20261127-en-partner-faq-basis.body', // en /partnerprogramma accordion items.*.body
+        'layout.6b08715bbb5dd40a0f68b05e.items.6b08715bbb5dd40a0f68b058.body', // en /platform accordion items.*.body
+        'layout.6b08715bbb5dd40a0f68b05e.items.6b08715bbb5dd40a0f68b059.body', // en /platform accordion items.*.body
+        'layout.6b08715bbb5dd40a0f68b05e.items.6b08715bbb5dd40a0f68b05a.body', // en /platform accordion items.*.body
+        'layout.6b08715bbb5dd40a0f68b05e.items.6b08715bbb5dd40a0f68b05b.body', // en /platform accordion items.*.body
+        'layout.6b08715bbb5dd40a0f68b05e.items.6b08715bbb5dd40a0f68b05c.body', // en /platform accordion items.*.body
+        'layout.6b08715bbb5dd40a0f68b05e.items.6b08715bbb5dd40a0f68b05d.body', // en /platform accordion items.*.body
+        'layout.6b1123a835427b093bc4e8cd.content', // en /prijsvraag richText content
+        'layout.6b1123a835427b093bc4e8ce.content', // en /prijsvraag richText content
+        'layout.6b1123a835427b093bc4e8cf.content', // en /prijsvraag richText content
+        'layout.6b1123a835427b093bc4e8d0.content', // en /prijsvraag richText content
+        'layout.6b1123a835427b093bc4e8d1.content', // en /prijsvraag richText content
+        'layout.6b1123a835427b093bc4e8d2.content', // en /prijsvraag richText content
+        'layout.6b1123a835427b093bc4e8dd.items.0e1352a2c57f1d02d4c36ea8.body', // en /prijsvraag accordion items.*.body
+        'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8d3.body', // en /prijsvraag accordion items.*.body
+        'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8d4.body', // en /prijsvraag accordion items.*.body
+        'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8d5.body', // en /prijsvraag accordion items.*.body
+        'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8d6.body', // en /prijsvraag accordion items.*.body
+        'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8d7.body', // en /prijsvraag accordion items.*.body
+        'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8d8.body', // en /prijsvraag accordion items.*.body
+        'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8d9.body', // en /prijsvraag accordion items.*.body
+        'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8da.body', // en /prijsvraag accordion items.*.body
+        'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8db.body', // en /prijsvraag accordion items.*.body
+        'layout.6b1123a835427b093bc4e8dd.items.6b1123a835427b093bc4e8dc.body', // en /prijsvraag accordion items.*.body
+        'layout.6b087167bb5dd40a0f68b0b4.items.6b087167bb5dd40a0f68b0b0.body', // en /prijzen accordion items.*.body
+        'layout.6b087167bb5dd40a0f68b0b4.items.6b087167bb5dd40a0f68b0b1.body', // en /prijzen accordion items.*.body
+        'layout.6b087167bb5dd40a0f68b0b4.items.6b087167bb5dd40a0f68b0b2.body', // en /prijzen accordion items.*.body
+        'layout.6b087167bb5dd40a0f68b0b4.items.6b087167bb5dd40a0f68b0b3.body', // en /prijzen accordion items.*.body
+        'layout.6b087167bb5dd40a0f68b0b4.items.v5-20261127-en-prijzen-faq-dpa.body', // en /prijzen accordion items.*.body
+        'layout.6b087167bb5dd40a0f68b0b4.items.v5-20261127-en-prijzen-faq-indexation.body', // en /prijzen accordion items.*.body
+        'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-1.body', // en /voor-ontwerpstudios accordion items.*.body
+        'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-2.body', // en /voor-ontwerpstudios accordion items.*.body
+        'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-3.body', // en /voor-ontwerpstudios accordion items.*.body
+        'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-4.body', // en /voor-ontwerpstudios accordion items.*.body
+        'layout.6b087175bb5dd40a0f68b0d3.content', // en /website richText content
+        'layout.6b08719fbb5dd40a0f68b121.content', // en /website-laten-maken-woerden richText content
+        'layout.6b08719fbb5dd40a0f68b124.items.6b08719fbb5dd40a0f68b122.body', // en /website-laten-maken-woerden accordion items.*.body
+        'layout.6b08719fbb5dd40a0f68b124.items.6b08719fbb5dd40a0f68b123.body', // en /website-laten-maken-woerden accordion items.*.body
+        'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-1.body', // en /website-voor-cultuur accordion items.*.body
+        'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-2.body', // en /website-voor-cultuur accordion items.*.body
+        'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-3.body', // en /website-voor-cultuur accordion items.*.body
+        'layout.v1-20261212-en-cultuur-faq.items.v1-20261212-en-cultuur-faq-4.body', // en /website-voor-cultuur accordion items.*.body
+        'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-1.body', // en /website-voor-kantoren accordion items.*.body
+        'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-2.body', // en /website-voor-kantoren accordion items.*.body
+        'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-3.body', // en /website-voor-kantoren accordion items.*.body
+        'layout.v1-20261212-en-kantoren-faq.items.v1-20261212-en-kantoren-faq-4.body', // en /website-voor-kantoren accordion items.*.body
+        'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-1.body', // en /website-voor-praktijken accordion items.*.body
+        'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-2.body', // en /website-voor-praktijken accordion items.*.body
+        'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-3.body', // en /website-voor-praktijken accordion items.*.body
+        'layout.v1-20261212-en-praktijken-faq.items.v1-20261212-en-praktijken-faq-4.body', // en /website-voor-praktijken accordion items.*.body
+      ],
+    },
   },
 } as const satisfies ContentAllowlist
