@@ -7,6 +7,7 @@ import { Turnstile, type TurnstileHandle } from '@rinsly-com/site-core/ui'
 
 import { B2bConfirmCheckbox } from '@/components/B2bConfirmCheckbox'
 import { EmailConsentCheckbox } from '@/components/EmailConsentCheckbox'
+import { OfferteStepBar } from '@/components/OfferteStepBar'
 import { b2bQuoteRequiredText, KVK_FIELD_LABEL, normalizeKvk } from '@/lib/b2bConfirmation'
 import { publicString } from '@/lib/env'
 import { turnstileHeaderRecord } from '@/lib/turnstileHeaders'
@@ -401,21 +402,7 @@ export function OfferteForm({
 
   return (
     <div className="shadow-card rounded-2xl border border-hair bg-card p-6">
-      {/* Step indicator */}
-      <ol className="mb-6 flex items-center gap-2">
-        {steps.map((label, i) => (
-          <li key={label} className="flex flex-1 flex-col gap-1.5">
-            <span
-              className={['h-1 rounded-full transition-colors', i <= step ? 'bg-accent' : 'bg-hair'].join(' ')}
-            />
-            <span
-              className={['text-[11px] font-semibold', i === step ? 'text-accent' : 'text-muted'].join(' ')}
-            >
-              {i + 1}. {label}
-            </span>
-          </li>
-        ))}
-      </ol>
+      <OfferteStepBar steps={steps} currentStep={step} />
 
       {/* Honeypot. Sent as `website` for the client path and `honeypot` for the
           partner path, because on the partner form a website is a real answer. */}
