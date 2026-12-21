@@ -45,6 +45,29 @@ describe('normalizeKvk', () => {
     expect(normalizeKvk(`1234 5678${' '.repeat(20)}`)).toBeNull()
   })
 
+  it('preserves leading zeros as a string', () => {
+    const result = normalizeKvk('01234567')
+    expect(result).toBe('01234567')
+    expect(typeof result).toBe('string')
+    expect(normalizeKvk('0123 4567')).toBe('01234567')
+  })
+
+  it('strips leading and trailing ASCII spaces within the raw length cap', () => {
+    expect(normalizeKvk('12345678 ')).toBe('12345678')
+    expect(normalizeKvk(' 12345678 ')).toBe('12345678')
+    expect(normalizeKvk(`12345678${' '.repeat(12)}`)).toBe('12345678')
+    expect(normalizeKvk(`12345678${' '.repeat(13)}`)).toBeNull()
+  })
+
+  it('rejects tabs and trailing non-space whitespace', () => {
+    expect(normalizeKvk('1234\t5678')).toBeNull()
+    expect(normalizeKvk('\t12345678')).toBeNull()
+    expect(normalizeKvk('12345678\t')).toBeNull()
+    expect(normalizeKvk('12345678\n')).toBeNull()
+    expect(normalizeKvk('12345678\r\n')).toBeNull()
+    expect(normalizeKvk('12345678\u00A0')).toBeNull()
+  })
+
   it('rejects unicode dashes, unicode digits, NBSP, and control characters', () => {
     expect(normalizeKvk('1234\u20135678')).toBeNull()
     expect(normalizeKvk('1234\u20145678')).toBeNull()
