@@ -25,14 +25,14 @@ import type { ProseNode } from './proseLexical'
 import type { Swap } from './textSwaps'
 
 export type GoLiveSlug = 'prijsvraag' | 'prijsvraag-actievoorwaarden'
-export type GoLiveItem = { list: 'ol' | 'ul'; index: number; old: string; new: string }
+type GoLiveItem = { list: 'ol' | 'ul'; index: number; old: string; new: string }
 export type GoLiveRun = {
   old: readonly ProseNode[]
   /** Other known states that also count as old (e.g. the G11 text when K6 replaces it). */
   alsoOld?: readonly (readonly ProseNode[])[]
   new: readonly ProseNode[]
 }
-export type GoLivePage = {
+type GoLivePage = {
   swaps: readonly Swap[]
   items: readonly GoLiveItem[]
   runs: readonly GoLiveRun[]

@@ -86,7 +86,7 @@ export type ContestVerifyEmailCopy = { subject: string; body: string; outro?: st
 export type MessagePair = { title: string; text: string }
 
 /** Labels for the "you are confirming" block (the entry form's own CMS labels). */
-export type ContestConfirmDetailLabels = { kvk: string; website: string }
+type ContestConfirmDetailLabels = { kvk: string; website: string }
 
 export type ContestVerifyPageCopy = {
   confirm: MessagePair & { confirmLabel: string }

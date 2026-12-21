@@ -236,8 +236,7 @@ describe('localized paths (Yaron 2 Dec 14:11)', () => {
 })
 
 describe('entry window (Yaron 2 Dec 14:13)', () => {
-  it('uses explicit CET/CEST instants', () => {
-    expect(new Date(CONTEST_WINDOW.opensAt).toISOString()).toBe('2027-01-12T08:00:00.000Z')
+  it('uses explicit CEST instant', () => {
     expect(new Date(CONTEST_WINDOW.closesAt).toISOString()).toBe('2027-04-12T15:00:00.000Z')
   })
 

@@ -54,7 +54,7 @@ export const FAQ_CHANGES: Record<Locale, string> = {
 
 type Row = { id: string; text: string; included: boolean }
 /** Rows removed by B2, with the row before each (for down). */
-export const REMOVED_ROWS: Record<Locale, { plan: number; after: string; row: Row }[]> = {
+const REMOVED_ROWS: Record<Locale, { plan: number; after: string; row: Row }[]> = {
   nl: [
     {
       plan: 1,
@@ -91,7 +91,7 @@ export const REMOVED_ROWS: Record<Locale, { plan: number; after: string; row: Ro
   ],
 }
 
-export const OP_MAAT: Record<Locale, { price: string; period: string; label: [string, string] }> = {
+const OP_MAAT: Record<Locale, { price: string; period: string; label: [string, string] }> = {
   nl: {
     price: 'vanaf €499',
     period: '/ mnd, excl. btw',
@@ -104,7 +104,7 @@ export const OP_MAAT: Record<Locale, { price: string; period: string; label: [st
   },
 }
 
-export const SUPPORT_QUESTION: Record<Locale, [string, string]> = {
+const SUPPORT_QUESTION: Record<Locale, [string, string]> = {
   nl: ['Wat houdt e-mailondersteuning bij Care in?', 'Wat houdt ticketondersteuning bij Care in?'],
   en: ['What does email support on Care include?', 'What does ticket support on Care include?'],
 }
@@ -121,7 +121,7 @@ const node = ([text, bold]: Segment): Obj => ({
 })
 
 /** P48: the "inbegrepen wijzigingen" answer, old and new, as Lexical text nodes of its one paragraph. */
-export const CHANGES_ANSWER: Record<Locale, { old: Segment[]; next: Segment[] }> = {
+const CHANGES_ANSWER: Record<Locale, { old: Segment[]; next: Segment[] }> = {
   nl: {
     old: [
       ['Bij '],
@@ -176,7 +176,7 @@ export const CHANGES_ANSWER: Record<Locale, { old: Segment[]; next: Segment[] }>
   },
 }
 
-export const PLATFORM_SWAPS: Record<Locale, readonly Swap[]> = {
+const PLATFORM_SWAPS: Record<Locale, readonly Swap[]> = {
   nl: [
     {
       from: 'Dagelijkse back-ups horen bij elk pakket, vanaf Care, zonder onderscheid',
@@ -240,7 +240,7 @@ const sub = (obj: Obj | undefined, key: string): Obj | undefined => {
  *   span it; instead "One-pager en " / "One-pager and " is inserted right before that bold
  *   node, with the same format. The comma, the bold and everything else stay as they are.
  */
-export const SUPPORT_ANSWER_SENTENCE: Record<Locale, readonly Swap[]> = {
+const SUPPORT_ANSWER_SENTENCE: Record<Locale, readonly Swap[]> = {
   nl: [
     {
       from: 'Bij Care beantwoorden we gewone vragen per e-mail.',
@@ -379,7 +379,7 @@ function editOutsideWorkAnswer(
   log.apply(label)
 }
 
-export function editPrijzen(
+function editPrijzen(
   base: PageDoc,
   l: Locale,
   direction: Direction,
@@ -440,7 +440,7 @@ export function editPrijzen(
   return doc
 }
 
-export function editWebsite(base: PageDoc, l: Locale, direction: Direction, log: EditLog): PageDoc {
+function editWebsite(base: PageDoc, l: Locale, direction: Direction, log: EditLog): PageDoc {
   const doc = clone(base)
   const s = WEBSITE_STAGING[l]
   const card = byId(byId(doc.layout, s.block)?.cards, s.card)

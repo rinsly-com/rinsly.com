@@ -120,25 +120,23 @@ export function hasOwnLocaleLayout(localized: LocalePage, dutch: LocalePage): bo
 }
 
 /**
- * Entry window (Yaron, 2 Dec 2026, 14:13; exact times from Marketeer):
- * closes Mon 12 Apr 2027 17:00 CEST (Europe/Amsterdam). Explicit offsets, so the
- * instants do not depend on the server or browser time zone. No opening date is
- * announced: since Yaron's go-live answers of 15 Dec 2026 (G13, wait for Johan's KSB
- * opinion) opening is a switch, not a date: the one flag RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED
- * (contestEntriesOpen in contestWoerden.ts: API, hero label and dialog all follow it). opensAt (12 Jan 2027,
- * the old plan) gates nothing and must never be shown on the site; only closesAt is read.
- * The server enforces the close (POST /api/actie-inzending answers 403 `ended`);
- * the form only mirrors it. Visible date texts come from the CMS, not from here.
- */
-/**
  * Announcement date (Yaron 2 Dec 14:48, "dates a, firm"): Friday 7 May 2027.
  * Non-winning entries become deletable 3 calendar months later, from
  * 2027-08-07. The retention script stays dry-run by default.
  */
 export const CONTEST_ANNOUNCED_AT = '2027-05-07'
 
+/**
+ * Entry window (Yaron, 2 Dec 2026, 14:13; exact times from Marketeer):
+ * closes Mon 12 Apr 2027 17:00 CEST (Europe/Amsterdam). Explicit offset, so the
+ * instant does not depend on the server or browser time zone. No opening date is
+ * announced: since Yaron's go-live answers of 15 Dec 2026 (G13, wait for Johan's KSB
+ * opinion) opening is a switch, not a date: the one flag RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED
+ * (contestEntriesOpen in contestWoerden.ts: API, hero label and dialog all follow it).
+ * The server enforces the close (POST /api/actie-inzending answers 403 `ended`);
+ * the form only mirrors it. Visible date texts come from the CMS, not from here.
+ */
 export const CONTEST_WINDOW = {
-  opensAt: '2027-01-12T09:00:00+01:00',
   closesAt: '2027-04-12T17:00:00+02:00',
 } as const
 

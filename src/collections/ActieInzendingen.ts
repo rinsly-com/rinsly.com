@@ -13,7 +13,7 @@ export const contestEntryNeverUpdate: FieldAccess = () => false
  * Identity fields: replaceable while the row is pending, frozen once verified
  * so a late replace or an admin edit cannot rewrite who confirmed (Security L-1).
  */
-export const VERIFIED_LOCKED_PII_FIELDS = ['kvkNummer', 'website', 'email'] as const
+const VERIFIED_LOCKED_PII_FIELDS = ['kvkNummer', 'website', 'email'] as const
 
 export const LOCKED_ENTRY_FIELDS = [
   'actie',

@@ -29,7 +29,7 @@ import type { PageDoc } from './pages'
  * empty page) counts as not migrated, so down() reverts (Security Low on a50bb1f). A page without
  * swaps (only EN privacy) uses the default check.
  */
-export function jePublishedHoldsMigrated(published: PageDoc, swaps: readonly Swap[]): boolean {
+function jePublishedHoldsMigrated(published: PageDoc, swaps: readonly Swap[]): boolean {
   if (swaps.length === 0) return false
   const noOldText = swaps.every((swap) => countText(published, swap.from) === 0)
   const someNewText = swaps.some((swap) => countText(published, swap.to) > 0)
