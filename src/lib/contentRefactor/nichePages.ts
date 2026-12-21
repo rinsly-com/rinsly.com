@@ -47,12 +47,12 @@ export const nicheId = (locale: Locale, key: NicheKey, part: string): string =>
   `v1-20261212-${locale}-${key}-${part}`
 
 /** Contact page slug: every primary button and every closing CTA button goes there. */
-export const NICHE_CONTACT_SLUG = 'contact'
+const NICHE_CONTACT_SLUG = 'contact'
 
 const pageRef = (slug: string): Json => `@${slug}`
 
 /** The layout of one niche page in one locale, with `@slug` page references. */
-export function buildNicheLayout(def: NichePageDef, locale: Locale): Json[] {
+function buildNicheLayout(def: NichePageDef, locale: Locale): Json[] {
   const c = def.copy[locale]
   const id = (part: string) => nicheId(locale, def.key, part)
   const secondary: Obj =
@@ -124,7 +124,7 @@ export function buildNicheLayout(def: NichePageDef, locale: Locale): Json[] {
   ]
 }
 
-export type NichePageDoc = { title: string; layout: Json[]; meta: Obj }
+type NichePageDoc = { title: string; layout: Json[]; meta: Obj }
 
 /** Title, layout and meta of one niche page in one locale (`@slug` references). */
 export function buildNichePage(def: NichePageDef, locale: Locale): NichePageDoc {
@@ -143,7 +143,7 @@ export function nicheLinkSlugs(): string[] {
   return [...slugs].sort()
 }
 
-export type NicheReport = { created: string[]; unchanged: string[]; skipped: string[] }
+type NicheReport = { created: string[]; unchanged: string[]; skipped: string[] }
 
 const comparable = (raw: Obj, slugById: Map<number, string>): NichePageDoc =>
   toSlugRefs(

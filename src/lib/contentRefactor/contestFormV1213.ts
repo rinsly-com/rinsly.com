@@ -112,7 +112,7 @@ function copyAt(locale: ContestFormLocale, path: Path): string {
 const isEmpty = (value: unknown) => value === null || value === undefined || value === ''
 
 /** Fields kept because they were edited by hand (logged by the run, not a conflict). */
-export type KeptNote = { where: string; field: string }
+type KeptNote = { where: string; field: string }
 
 /**
  * Pure edit of one locale of the landing page. Exported for the unit tests.

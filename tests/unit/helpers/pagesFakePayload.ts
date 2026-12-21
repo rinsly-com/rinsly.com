@@ -6,7 +6,7 @@ import type { Payload } from 'payload'
  * src/lib/contentRefactor/textSwaps.ts makes on `pages`: find (slugs),
  * findByID (latest draft or published, per locale) and update (draft save).
  */
-export type FakeDoc = { layout: unknown[]; meta: Record<string, unknown> }
+type FakeDoc = { layout: unknown[]; meta: Record<string, unknown> }
 export type FakePage = {
   id: number
   slug: string

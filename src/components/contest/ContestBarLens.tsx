@@ -3,9 +3,9 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 
 /** How far (px) from the card the lens starts to open. */
-export const CONTEST_BAR_LENS_REACH = 100
+const CONTEST_BAR_LENS_REACH = 100
 /** Resting radius (px) once the pointer is on the card. */
-export const CONTEST_BAR_LENS_RADIUS = 84
+const CONTEST_BAR_LENS_RADIUS = 84
 
 /** 0 when the pointer is farther than `reach`, 1 when it touches the card. */
 export function contestBarLensPresence(distance: number, reach = CONTEST_BAR_LENS_REACH): number {

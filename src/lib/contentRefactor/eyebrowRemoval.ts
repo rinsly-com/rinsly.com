@@ -27,7 +27,7 @@ import { byId, EditLog, type Json, type Obj } from './edit'
 import type { Locale, PageDoc } from './pages'
 import { type Direction, type PagePlan, runGuardedPageEdits } from './textSwaps'
 
-export type EyebrowField = {
+type EyebrowField = {
   slug: string
   locale: Locale
   /** Layout block id. */
@@ -38,7 +38,7 @@ export type EyebrowField = {
   was: string
 }
 
-export type TitleSwap = {
+type TitleSwap = {
   slug: string
   locale: Locale
   block: string

@@ -47,7 +47,7 @@ function eachArray(value: Json, visit: (array: Json[]) => void): void {
 
 const nodesOf = (run: C1Run['old']): Json[] => proseNodesToLexical(run) as unknown as Json[]
 
-export function indexesOfRun(array: Json[], run: string[]): number[] {
+function indexesOfRun(array: Json[], run: string[]): number[] {
   const hits: number[] = []
   if (run.length === 0) return hits
   const keys = array.map(key)

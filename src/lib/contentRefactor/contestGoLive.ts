@@ -78,7 +78,7 @@ function applyRun(
   return current
 }
 
-export function editContestGoLive(
+function editContestGoLive(
   doc: PageDoc,
   slug: GoLiveSlug,
   locale: Locale,
