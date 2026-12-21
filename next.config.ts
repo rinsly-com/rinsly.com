@@ -1,6 +1,7 @@
 import { withPayload } from '@payloadcms/next/withPayload'
 
 import { readServerEnv } from './src/lib/env'
+import { NON_INDEXABLE_ROBOTS_HEADER } from './src/lib/robotsPolicy'
 import { UNSUBSCRIBE_HEADER_SOURCES, UNSUBSCRIBE_HTTP_HEADERS } from './src/lib/unsubscribeHeaders'
 import type { NextConfig } from 'next'
 import path from 'path'
@@ -136,6 +137,7 @@ if (!isStatic) {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          NON_INDEXABLE_ROBOTS_HEADER,
         ],
       },
       // Next.js applies every matching headers() source; the last value for a
