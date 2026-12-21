@@ -22,7 +22,7 @@ export function OfferteStepBar({ steps, currentStep }: Props) {
             />
             <span
               className={[
-                'sr-only whitespace-nowrap text-[11px] font-semibold sm:not-sr-only',
+                'sr-only text-[11px] font-semibold sm:not-sr-only sm:whitespace-nowrap',
                 i === activeIndex ? 'text-accent' : 'text-muted',
               ].join(' ')}
             >
