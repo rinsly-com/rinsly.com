@@ -1,5 +1,10 @@
 import { z } from 'zod'
 
+import {
+  checkDetectedSignalsSchema,
+  normalizePublicSiteUrl,
+  type CheckDetectedSignals,
+} from './checkPreview'
 import type { Scorecard } from './leadlens'
 import { logCaught } from './logCaught'
 
@@ -19,22 +24,8 @@ import { logCaught } from './logCaught'
 
 /** Accepts bare domains ("kapsalonjan.nl") and full URLs; returns a public https URL. */
 export function normalizeCheckUrl(value: string): URL | null {
-  const candidate = /^https?:\/\//i.test(value.trim()) ? value.trim() : `https://${value.trim()}`
-  let url: URL
-  try {
-    url = new URL(candidate)
-  } catch {
-    return null
-  }
-  const host = url.hostname.toLowerCase()
-  // Public hostnames only. `global_fetch_strictly_public` already guards the
-  // deployed Worker; this also covers dev and gives a clean 422 instead.
-  if (!host.includes('.')) return null
-  if (/^(localhost|127\.|10\.|192\.168\.|169\.254\.|0\.)/.test(host)) return null
-  if (/^172\.(1[6-9]|2\d|3[01])\./.test(host)) return null
-  if (host.endsWith('.local') || host.endsWith('.internal') || host.endsWith('.lan')) return null
-  if (url.port && !['80', '443'].includes(url.port)) return null
-  return url
+  const normalized = normalizePublicSiteUrl(value)
+  return normalized ? new URL(normalized.href) : null
 }
 
 // ---- probes ----------------------------------------------------------------
@@ -351,6 +342,7 @@ export type CheckRunStatus = {
   token: string
   startedAt: string
   message?: string
+  preview?: CheckDetectedSignals
 }
 
 const runStatusSchema = z.object({
@@ -359,6 +351,7 @@ const runStatusSchema = z.object({
   token: z.string(),
   startedAt: z.string(),
   message: z.string().optional(),
+  preview: checkDetectedSignalsSchema.optional(),
 })
 
 export function generateToken(): string {
@@ -399,10 +392,15 @@ export async function runSiteCheck(opts: {
   const { bucket, token, url } = opts
   const now = opts.now ?? (() => new Date())
   const startedAt = now().toISOString()
-  const setStatus = (state: CheckRunStatus['state'], step: CheckRunStatus['step'], message?: string) =>
+  const setStatus = (
+    state: CheckRunStatus['state'],
+    step: CheckRunStatus['step'],
+    message?: string,
+    preview?: CheckDetectedSignals,
+  ) =>
     bucket.put(
       STATUS_KEY(token),
-      JSON.stringify({ state, step, token, startedAt, message } satisfies CheckRunStatus),
+      JSON.stringify({ state, step, token, startedAt, message, preview } satisfies CheckRunStatus),
       { httpMetadata: { contentType: 'application/json' } },
     )
 
@@ -434,8 +432,23 @@ export async function runSiteCheck(opts: {
     await bucket.put(`${token}/scorecard.json`, JSON.stringify(scorecard), {
       httpMetadata: { contentType: 'application/json' },
     })
-    // No screenshots in the self-service v1 — the page omits that section.
-    await setStatus('done', 'done')
+    const preview: CheckDetectedSignals = {
+      domain: scorecard.domain,
+      businessName: scorecard.businessName,
+      ...(probe.html.title ? { title: probe.html.title } : {}),
+      reachable: probe.reachable,
+      httpsUpgraded: !probe.httpNotUpgraded,
+      hasViewport: probe.html.viewport,
+      hasMetaDescription: probe.html.metaDescription,
+      hasTitle: Boolean(probe.html.title),
+      hasHsts: probe.headers.hsts,
+      hasCsp: probe.headers.csp,
+      wordpress: probe.html.wordpress,
+      ...(probe.ttfbMs !== undefined ? { ttfbMs: probe.ttfbMs } : {}),
+      grades,
+      findings: scorecard.findings,
+    }
+    await setStatus('done', 'done', undefined, preview)
   } catch (err) {
     await setStatus('error', 'compose', err instanceof Error ? err.message : String(err)).catch((statusErr: unknown) => {
       logCaught('[site-check] could not persist error status', statusErr)

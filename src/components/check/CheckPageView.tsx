@@ -1,7 +1,6 @@
-import { Eyebrow, Icon, Section, SectionHeading } from '@rinsly-com/site-core/ui'
+import { Eyebrow, Section } from '@rinsly-com/site-core/ui'
 
-import { CheckAanvraagForm } from '@/components/check/CheckAanvraagForm'
-import { CheckRunner } from '@/components/check/CheckRunner'
+import { CheckInteractiveFlow } from '@/components/check/CheckInteractiveFlow'
 import { CHECK_COPY, type CheckLocale } from '@/components/check/checkCopy'
 
 export function CheckPageView({ locale }: { locale: CheckLocale }) {
@@ -36,40 +35,7 @@ export function CheckPageView({ locale }: { locale: CheckLocale }) {
         </Section>
       </div>
 
-      <Section className="pb-block-md">
-        <div className="grid items-start gap-8 lg:grid-cols-[3fr_2fr]">
-          <div className="order-2 lg:order-1">
-            <CheckRunner locale={locale} />
-          </div>
-          <div data-reveal className="order-1 flex flex-col gap-4 lg:order-2">
-            <h2 className="text-lg font-bold tracking-[-0.01em] text-ink">{copy.whatWeTest}</h2>
-            <ul className="flex flex-col gap-2.5">
-              {copy.checks.map((check) => (
-                <li key={check.label} className="flex items-center gap-3 text-[15px] text-ink">
-                  <span className="inline-flex size-9 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                    <Icon name={check.icon} fallback="IconPoint" size={18} stroke={1.75} />
-                  </span>
-                  {check.label}
-                </li>
-              ))}
-            </ul>
-            <p className="text-sm leading-relaxed text-muted">{copy.honestNote}</p>
-          </div>
-        </div>
-      </Section>
-
-      <Section className="pb-block-lg">
-        <SectionHeading
-          header={{
-            eyebrow: copy.manualEyebrow,
-            title: copy.manualTitle,
-            intro: copy.manualIntro,
-          }}
-        />
-        <div className="mt-8 max-w-xl">
-          <CheckAanvraagForm locale={locale} />
-        </div>
-      </Section>
+      <CheckInteractiveFlow locale={locale} />
     </>
   )
 }

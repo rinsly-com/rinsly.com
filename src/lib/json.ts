@@ -1,6 +1,8 @@
 import type { PayloadRequest } from 'payload'
 import { z } from 'zod'
 
+import { checkDetectedSignalsSchema } from './checkPreview'
+
 /** Coerce a JSON value the way the public forms always did, without stringifying objects. */
 export function asText(value: unknown, max?: number): string {
   const raw =
@@ -56,6 +58,7 @@ export const checkPollSchema = z.object({
     .object({
       state: z.string(),
       step: z.string(),
+      preview: checkDetectedSignalsSchema.optional(),
     })
     .optional(),
 })

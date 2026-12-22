@@ -1,18 +1,18 @@
 'use client'
 
 import { useSearchParams } from 'next/navigation'
-import { Suspense, useRef, useState } from 'react'
+import { Suspense, useImperativeHandle, useRef, useState } from 'react'
 
 import { Turnstile, type TurnstileHandle } from '@rinsly-com/site-core/ui'
-
-import { CHECK_COPY, type CheckLocale } from '@/components/check/checkCopy'
-import { publicString } from '@/lib/env'
-import { turnstileHeaderRecord } from '@/lib/turnstileHeaders'
-import { formAckSchema, readJsonResponse } from '@/lib/json'
-import { logCaught } from '@/lib/logCaught'
 import { Button } from '@rinsly-com/ui/button'
 import { Field } from '@rinsly-com/ui/field'
 import { Input } from '@rinsly-com/ui/input'
+
+import { CHECK_COPY, type CheckLocale } from '@/components/check/checkCopy'
+import { publicString } from '@/lib/env'
+import { formAckSchema, readJsonResponse } from '@/lib/json'
+import { logCaught } from '@/lib/logCaught'
+import { turnstileHeaderRecord } from '@/lib/turnstileHeaders'
 
 const API_BASE = publicString(process.env.NEXT_PUBLIC_API_URL).replace(/\/+$/, '')
 const TURNSTILE_REQUIRED = Boolean(publicString(process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY))
@@ -40,17 +40,39 @@ function ExpiredNotice({ message }: { message: string }) {
   )
 }
 
-export function CheckAanvraagForm({ locale = 'nl' }: { locale?: CheckLocale } = {}) {
+export type CheckAanvraagFormHandle = {
+  prefillUrl: (url: string) => void
+}
+
+export function CheckAanvraagForm({
+  locale = 'nl',
+  formRef,
+}: {
+  locale?: CheckLocale
+  formRef?: React.RefObject<CheckAanvraagFormHandle | null>
+} = {}) {
   const copy = CHECK_COPY[locale].form
   const [data, setData] = useState({ url: '', naam: '', telefoon: '', bedrijfsnaam: '' })
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [touched, setTouched] = useState(false)
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null)
   const turnstileRef = useRef<TurnstileHandle | null>(null)
+  const nameInputRef = useRef<HTMLInputElement | null>(null)
+
+  useImperativeHandle(formRef, () => ({
+    prefillUrl(url: string) {
+      if (url) {
+        setData((current) => ({ ...current, url }))
+      }
+      nameInputRef.current?.focus()
+    },
+  }))
 
   const valid = looksLikeSite(data.url) && data.naam.trim() !== '' && isPhone(data.telefoon)
 
-  const set = (key: keyof typeof data) => (e: React.ChangeEvent<HTMLInputElement>) => { setData((d) => ({ ...d, [key]: e.target.value })); }
+  const set = (key: keyof typeof data) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    setData((d) => ({ ...d, [key]: e.target.value }))
+  }
 
   async function submit(e: React.SubmitEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -68,7 +90,9 @@ export function CheckAanvraagForm({ locale = 'nl' }: { locale?: CheckLocale } = 
         },
         body: JSON.stringify(data),
       })
-      const parsed = formAckSchema.safeParse(await readJsonResponse(res, '[check-aanvraag] response was not JSON'))
+      const parsed = formAckSchema.safeParse(
+        await readJsonResponse(res, '[check-aanvraag] response was not JSON'),
+      )
       if (!parsed.success) logCaught('[check-aanvraag] response failed validation', parsed.error)
       setStatus(res.ok && parsed.success && parsed.data.ok ? 'success' : 'error')
     } catch (err) {
@@ -94,8 +118,8 @@ export function CheckAanvraagForm({ locale = 'nl' }: { locale?: CheckLocale } = 
             />
           </svg>
         </span>
-        <h2 className="text-lg font-bold text-ink">{copy.successHeading}</h2>
-        <p className="max-w-sm text-sm text-ink">{copy.successBody}</p>
+        <h3 className="text-xl font-bold text-ink">{copy.successHeading}</h3>
+        <p className="max-w-md text-sm leading-relaxed text-muted">{copy.successBody}</p>
       </div>
     )
   }
@@ -105,7 +129,13 @@ export function CheckAanvraagForm({ locale = 'nl' }: { locale?: CheckLocale } = 
       <Suspense fallback={null}>
         <ExpiredNotice message={copy.expiredNotice} />
       </Suspense>
-      <form onSubmit={(event) => { void submit(event) }} noValidate className="flex flex-col gap-4">
+      <form
+        onSubmit={(event) => {
+          void submit(event)
+        }}
+        noValidate
+        className="flex flex-col gap-4"
+      >
         <input
           type="text"
           name="bedrijfsnaam"
@@ -132,6 +162,7 @@ export function CheckAanvraagForm({ locale = 'nl' }: { locale?: CheckLocale } = 
         <Field.Root className="flex flex-col gap-1.5 text-sm font-semibold text-ink">
           <Field.Label>{copy.nameLabel}</Field.Label>
           <Input
+            ref={nameInputRef}
             id="check-naam"
             type="text"
             name="naam"

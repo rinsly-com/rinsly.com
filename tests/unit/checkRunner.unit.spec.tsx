@@ -148,14 +148,15 @@ afterEach(() => {
 })
 
 describe('CheckRunner poll state machine', () => {
-  it('starts the check, polls, and redirects to the report when done', async () => {
+  it('starts the check, polls, and shows the scorecard link and completion callback when done', async () => {
     const fetchMock: FetchMock = vi.fn()
+    const onComplete = vi.fn()
     fetchMock.mockResolvedValueOnce(startOk())
     fetchMock.mockResolvedValueOnce(poll('running', 'psi'))
     fetchMock.mockResolvedValueOnce(poll('done', 'compose'))
     vi.stubGlobal('fetch', fetchMock)
 
-    mount(createElement(CheckRunner))
+    mount(<CheckRunner onComplete={onComplete} />)
     await startCheck()
 
     expect(fetchMock).toHaveBeenCalledTimes(1)
@@ -168,19 +169,19 @@ describe('CheckRunner poll state machine', () => {
     await tick(2500)
     expect(statusCalls(fetchMock)).toHaveLength(1)
     expect(urlOf(statusCalls(fetchMock)[0])).toBe(`/api/check-run/status?token=${TOKEN}`)
-    expect(assign).not.toHaveBeenCalled()
+    expect(onComplete).not.toHaveBeenCalled()
 
     await tick(2500)
     expect(statusCalls(fetchMock)).toHaveLength(2)
-    expect(assign).toHaveBeenCalledTimes(1)
-    expect(assign).toHaveBeenCalledWith(`/check/${TOKEN}`)
-    expect(screen.getByText(/Klaar! We sturen u door/)).toBeTruthy()
+    expect(assign).not.toHaveBeenCalled()
+    expect(onComplete).toHaveBeenCalledTimes(1)
+    expect(screen.getByRole('link', { name: /open volledige scorecard/i }).getAttribute('href')).toBe(`/check/${TOKEN}`)
 
     await tick(10_000)
     expect(statusCalls(fetchMock)).toHaveLength(2)
   })
 
-  it('keeps waiting while the status is not written yet (404), then redirects', async () => {
+  it('keeps waiting while the status is not written yet (404), then finishes', async () => {
     const fetchMock: FetchMock = vi.fn()
     fetchMock.mockResolvedValueOnce(startOk())
     fetchMock.mockResolvedValueOnce(json({ ok: false }, 404))
@@ -191,12 +192,11 @@ describe('CheckRunner poll state machine', () => {
     await startCheck()
     await tick(2500)
     expect(statusCalls(fetchMock)).toHaveLength(1)
-    expect(assign).not.toHaveBeenCalled()
     expect(screen.getByText(/We testen/)).toBeTruthy()
 
     await tick(2500)
     expect(statusCalls(fetchMock)).toHaveLength(2)
-    expect(assign).toHaveBeenCalledWith(`/check/${TOKEN}`)
+    expect(screen.getByRole('link', { name: /open volledige scorecard/i }).getAttribute('href')).toBe(`/check/${TOKEN}`)
   })
 
   it('retries after a status request fails on the network', async () => {
@@ -211,7 +211,7 @@ describe('CheckRunner poll state machine', () => {
     await tick(2500)
     expect(screen.getByText(/We testen/)).toBeTruthy()
     await tick(2500)
-    expect(assign).toHaveBeenCalledWith(`/check/${TOKEN}`)
+    expect(screen.getByRole('link', { name: /open volledige scorecard/i }).getAttribute('href')).toBe(`/check/${TOKEN}`)
   })
 
   it('shows the rate limit message from the start response', async () => {
@@ -401,7 +401,7 @@ describe('CheckRunner keeps polls from overlapping and gives requests a deadline
 
     await tick(2500)
     expect(statusCalls(fetchMock)).toHaveLength(2)
-    expect(assign).toHaveBeenCalledWith(`/check/${TOKEN}`)
+    expect(screen.getByRole('link', { name: /open volledige scorecard/i }).getAttribute('href')).toBe(`/check/${TOKEN}`)
   })
 })
 
@@ -454,7 +454,7 @@ describe('CheckAanvraagForm error paths', () => {
 })
 
 describe('CheckRunner works without AbortSignal.any and AbortSignal.timeout (Bugbot 4945982619)', () => {
-  it('completes a check and redirects when those static methods are missing', async () => {
+  it('completes a check and shows the scorecard link when those static methods are missing', async () => {
     const anyDesc = Object.getOwnPropertyDescriptor(AbortSignal, 'any')
     const timeoutDesc = Object.getOwnPropertyDescriptor(AbortSignal, 'timeout')
     Reflect.deleteProperty(AbortSignal, 'any')
@@ -475,7 +475,7 @@ describe('CheckRunner works without AbortSignal.any and AbortSignal.timeout (Bug
       await tick(2500)
 
       expect(statusCalls(fetchMock)).toHaveLength(2)
-      expect(assign).toHaveBeenCalledWith(`/check/${TOKEN}`)
+      expect(screen.getByRole('link', { name: /open volledige scorecard/i }).getAttribute('href')).toBe(`/check/${TOKEN}`)
       expect(screen.queryByRole('alert')).toBeNull()
       // The per-request deadline timers were cleared when each request finished.
       expect(vi.getTimerCount()).toBe(0)
@@ -506,7 +506,7 @@ describe('CheckRunner works without AbortSignal.any and AbortSignal.timeout (Bug
 
       await tick(2500)
       expect(statusCalls(fetchMock)).toHaveLength(2)
-      expect(assign).toHaveBeenCalledWith(`/check/${TOKEN}`)
+      expect(screen.getByRole('link', { name: /open volledige scorecard/i }).getAttribute('href')).toBe(`/check/${TOKEN}`)
     } finally {
       if (anyDesc) Object.defineProperty(AbortSignal, 'any', anyDesc)
       if (timeoutDesc) Object.defineProperty(AbortSignal, 'timeout', timeoutDesc)
