@@ -13,7 +13,7 @@ import {
   type CheckDetectedSignals,
   type NormalizedSiteUrl,
 } from '@/lib/checkPreview'
-import { publicString } from '@/lib/env'
+import { publicString } from '@/lib/publicEnv'
 import { checkPollSchema, checkStartSchema, readJsonResponse } from '@/lib/json'
 import { logCaught } from '@/lib/logCaught'
 import { turnstileHeaderRecord } from '@/lib/turnstileHeaders'

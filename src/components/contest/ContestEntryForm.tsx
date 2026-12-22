@@ -31,7 +31,7 @@ import {
   contestWindowState,
   type ContestWindowState,
 } from '@/lib/contestSlugs'
-import { publicString } from '@/lib/env'
+import { publicString } from '@/lib/publicEnv'
 import { formAckSchema, readJsonResponse } from '@/lib/json'
 import { logCaught } from '@/lib/logCaught'
 import { turnstileHeaderRecord } from '@/lib/turnstileHeaders'

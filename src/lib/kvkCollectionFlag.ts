@@ -1,18 +1,13 @@
-import { readServerEnv } from './env'
+import 'server-only'
 
-/** Non-secret wrangler / process env flag. Default off. */
-export const KVK_COLLECTION_FLAG = 'RINSLY_KVK_COLLECTION_ENABLED'
+import { readServerEnv } from './env'
+import { isKvkFlagOn } from './kvkFlagValue'
 
 /**
- * Collection is on only for `1`, `true`, or `yes` (any case, surrounding
- * space ignored). Anything else, including unset, is off.
- *
- * Server-only: this reads `readServerEnv()`. Client modules must take a
- * boolean already resolved on the server (a prop or the preview provider).
+ * Client modules must take this boolean already resolved on the server (a prop
+ * or the preview provider). The Payload endpoint uses `isKvkFlagOn` directly,
+ * because the Payload CLI loads it outside the react-server condition.
  */
-export function isKvkCollectionEnabled(raw?: string): boolean {
-  const source =
-    raw !== undefined ? raw : (readServerEnv().RINSLY_KVK_COLLECTION_ENABLED ?? '')
-  const value = source.trim().toLowerCase()
-  return value === '1' || value === 'true' || value === 'yes'
+export function isKvkCollectionEnabled(): boolean {
+  return isKvkFlagOn(readServerEnv().RINSLY_KVK_COLLECTION_ENABLED ?? '')
 }

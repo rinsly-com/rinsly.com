@@ -2,7 +2,7 @@
  * Branding passed into @rinsly-com/site-core (SEO, URL, theme, logo, CORS).
  * Keep `themeColor` in sync with `--accent` in globals.css.
  */
-import { publicString } from '@/lib/env'
+import { publicString } from '@/lib/publicEnv'
 
 export const siteConfig = {
   name: 'Rinsly',

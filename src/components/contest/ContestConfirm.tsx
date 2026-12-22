@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 
-import { publicString } from '@/lib/env'
+import { publicString } from '@/lib/publicEnv'
 import { contestDisplayValue, contestTokenFromHash, type ContestVerifyPageCopy } from '@/lib/contestVerify'
 
 export const CONTEST_VERIFY_PATH = '/api/actie-inzending/bevestigen'
