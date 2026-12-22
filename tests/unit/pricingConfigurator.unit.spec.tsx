@@ -139,9 +139,9 @@ describe('pricingConfigurator domain calculations', () => {
       tier: 'onepager',
       hostingMonthlyCents: 1995,
       hostingYearlyCents: 21945,
-      buildUpfrontCents: 250000,
+      buildUpfrontCents: 50000,
       partnerDesignRangeCents: null,
-      upfrontTotal: { kind: 'from', cents: 250000 },
+      upfrontTotal: { kind: 'from', cents: 50000 },
       contractMonths: 1,
     })
 
@@ -152,9 +152,9 @@ describe('pricingConfigurator domain calculations', () => {
       tier: 'onepager',
       hostingMonthlyCents: 1995,
       hostingYearlyCents: 21945,
-      buildUpfrontCents: 250000,
+      buildUpfrontCents: 50000,
       partnerDesignRangeCents: [125000, 200000],
-      upfrontTotal: { kind: 'range', minCents: 375000, maxCents: 450000 },
+      upfrontTotal: { kind: 'range', minCents: 175000, maxCents: 250000 },
       contractMonths: 1,
     })
 
@@ -166,7 +166,7 @@ describe('pricingConfigurator domain calculations', () => {
       hostingMonthlyCents: 3995,
       hostingYearlyCents: 43945,
       partnerDesignRangeCents: [150000, 300000],
-      upfrontTotal: { kind: 'range', minCents: 400000, maxCents: 550000 },
+      upfrontTotal: { kind: 'range', minCents: 200000, maxCents: 350000 },
     })
 
     expect(
@@ -177,7 +177,7 @@ describe('pricingConfigurator domain calculations', () => {
       hostingMonthlyCents: 9995,
       hostingYearlyCents: 109945,
       partnerDesignRangeCents: [200000, 400000],
-      upfrontTotal: { kind: 'range', minCents: 450000, maxCents: 650000 },
+      upfrontTotal: { kind: 'range', minCents: 250000, maxCents: 450000 },
     })
   })
 
@@ -255,13 +255,13 @@ describe('PricingCards Design + Build configurator UI', () => {
 
     expect(figmaRadio.getAttribute('aria-checked')).toBe('true')
     expect(partnerRadio.getAttribute('aria-checked')).toBe('false')
-    expect(container.textContent).toContain('vanaf €2.500')
+    expect(container.textContent).toContain('vanaf €500')
 
     fireEvent.click(partnerRadio)
     expect(figmaRadio.getAttribute('aria-checked')).toBe('false')
     expect(partnerRadio.getAttribute('aria-checked')).toBe('true')
     expect(container.textContent).toContain('€1.500 – €3.000')
-    expect(container.textContent).toContain('€4.000 – €5.500')
+    expect(container.textContent).toContain('€2.000 – €3.500')
     expect(container.textContent).toMatch(/indicatief/i)
 
     const buildGroup = within(container).getByRole('radiogroup', { name: /bouwkosten/i })
@@ -286,11 +286,11 @@ describe('PricingCards Design + Build configurator UI', () => {
     const partnerRadio = within(designGroup).getByRole('radio', { name: /vetted rinsly partner designer/i })
 
     expect(figmaRadio.getAttribute('aria-checked')).toBe('true')
-    expect(container.textContent).toContain('from €2,500')
+    expect(container.textContent).toContain('from €500')
 
     fireEvent.keyDown(figmaRadio, { key: 'ArrowRight' })
     expect(partnerRadio.getAttribute('aria-checked')).toBe('true')
-    expect(container.textContent).toContain('€4,000 – €5,500')
+    expect(container.textContent).toContain('€2,000 – €3,500')
     expect(container.textContent).toMatch(/indicative/i)
 
     const buildGroup = within(container).getByRole('radiogroup', { name: /build/i })
@@ -309,10 +309,10 @@ describe('PricingCards Design + Build configurator UI', () => {
     fireEvent.click(partnerRadio)
 
     fireEvent.click(within(container).getByRole('button', { name: /one-pager/i }))
-    expect(container.textContent).toContain('€3.750 – €4.500')
+    expect(container.textContent).toContain('€1.750 – €2.500')
 
     fireEvent.click(within(container).getByRole('button', { name: /growth/i }))
-    expect(container.textContent).toContain('€4.500 – €6.500')
+    expect(container.textContent).toContain('€2.500 – €4.500')
 
     fireEvent.click(within(container).getByRole('button', { name: /op maat/i }))
     expect(container.textContent).toMatch(/op aanvraag/i)

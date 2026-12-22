@@ -80,7 +80,7 @@ describe('legal-safe claims', () => {
     expect(seed).toContain('or no build fee with 36 months of hosting. See Pricing for the terms and the exit amount.')
     expect(seed).not.toContain('bijvoorbeeld Care, €49 per maand')
     expect(seed).toContain('See Pricing for the terms and the exit amount.')
-    expect(seed).toContain('de bouw vanaf €2.500 (excl. btw) met maandelijks opzegbare hosting (opzegtermijn van één maand), of geen bouwkosten bij 36 maanden hosting')
+    expect(seed).toContain('de bouw vanaf €500 (excl. btw) met maandelijks opzegbare hosting (opzegtermijn van één maand), of geen bouwkosten bij 36 maanden hosting')
   })
 
   it('does not put the SLA on every end-client agreement (partner ladder, Legal 7.2)', () => {

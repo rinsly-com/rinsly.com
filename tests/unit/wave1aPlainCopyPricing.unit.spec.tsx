@@ -33,54 +33,26 @@ const BANNED_JARGON = [
   /\bMBs\b/,
 ]
 
-describe('Wave 1A PR 2: Home starting build price', () => {
-  it('renders starting build price on the NL home ProductHero without data-count', () => {
+describe('Home hero has no build price', () => {
+  it.each([
+    ['nl', 'Hosting vanaf €19,95', 'per maand, excl. btw', /Bouw vanaf/],
+    ['en', 'Hosting from €19.95', 'a month, excl. VAT', /Build from/],
+  ] as const)('omits the build price pill on the %s home ProductHero', (locale, amount, suffix, pill) => {
     const html = renderToStaticMarkup(
       <ProductHero
-        locale="nl"
-        title="Wij bouwen en hosten je website."
-        sub="Een website die wij bouwen en bijhouden."
-        priceChip={{ amount: 'Hosting vanaf €19,95', suffix: 'per maand, excl. btw' }}
+        locale={locale}
+        title="Title"
+        sub="Sub"
+        priceChip={{ amount, suffix }}
         buttons={[]}
         variant="split"
-        showcase={{ kind: 'business', url: 'jouwbedrijf.nl' }}
+        showcase={{ kind: 'business', url: 'example.nl' }}
       />,
     )
-    expect(html).toContain('Bouw vanaf €2.500')
-    expect(html).toContain('excl. btw')
-    expect(html).not.toMatch(/data-count[^>]*>[^<]*2\.500/)
-  })
-
-  it('renders starting build price on the EN home ProductHero without data-count', () => {
-    const html = renderToStaticMarkup(
-      <ProductHero
-        locale="en"
-        title="We build and host your website."
-        sub="A website we build and maintain."
-        priceChip={{ amount: 'Hosting from €19.95', suffix: 'a month, excl. VAT' }}
-        buttons={[]}
-        variant="split"
-        showcase={{ kind: 'business', url: 'yourbusiness.com' }}
-      />,
-    )
-    expect(html).toContain('Build from €2,500')
-    expect(html).toContain('excl. VAT')
-    expect(html).not.toMatch(/data-count[^>]*>[^<]*2,500/)
-  })
-
-  it('does not render the home build-price line on studio or environments heroes', () => {
-    const studioHtml = renderToStaticMarkup(
-      <ProductHero
-        locale="nl"
-        title="Partnerprogramma"
-        sub="Voor ontwerpstudio’s."
-        priceChip={{ amount: '10%', suffix: 'aandeel' }}
-        buttons={[]}
-        variant="split"
-        showcase={{ kind: 'studio', url: 'studio.nl' }}
-      />,
-    )
-    expect(studioHtml).not.toContain('Bouw vanaf €2.500')
+    expect(html).toContain(amount)
+    expect(html).not.toContain('home-starting-build-price')
+    expect(html).not.toMatch(pill)
+    expect(html).not.toMatch(/€2[.,]500/)
   })
 })
 
@@ -144,8 +116,9 @@ describe('Wave 1A PR 2: Seed copy on home, /prijzen, /website, /platform', () =>
   }
 
   it('home seed copy mentions the starting build price in NL and EN', () => {
-    expect(homeSeed).toContain('€2.500')
-    expect(homeSeed).toContain('€2,500')
+    expect(homeSeed).toContain('Bouw vanaf €500')
+    expect(homeSeed).toContain('Build from €500')
+    expect(homeSeed).not.toMatch(/€2[.,]500/)
   })
 
   it('prijzen seed copy includes the EU B2B reverse-charge VAT note in NL and EN', () => {

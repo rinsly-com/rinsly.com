@@ -41,7 +41,7 @@ const COPY = {
     partnerHonesty:
       'Het ontwerptarief is een indicatie van een geselecteerde Rinsly-partnerdesigner. Je krijgt één duidelijk totaalvoorstel voor ontwerp en bouw.',
     figmaNote:
-      'Een betaalde bouw start vanaf €2.500 excl. btw en schaalt met de omvang van je website. Met een 36-maandencontract betaal je €0 voor de Rinsly-bouw.',
+      'Een betaalde bouw start vanaf €500 excl. btw en schaalt met de omvang van je website. Met een 36-maandencontract betaal je €0 voor de Rinsly-bouw.',
     customHeadline: 'Op aanvraag',
     customBody:
       'Voor grotere websites maken we een voorstel op maat, met of zonder partnerdesigner.',
@@ -74,7 +74,7 @@ const COPY = {
     partnerHonesty:
       'The design range is an indicative estimate from a vetted Rinsly partner designer. You receive one combined quote covering both design and build.',
     figmaNote:
-      'A one-time build starts from €2,500 excl. VAT and scales with site scope. On a 36-month hosting term, the Rinsly build fee is €0.',
+      'A one-time build starts from €500 excl. VAT and scales with site scope. On a 36-month hosting term, the Rinsly build fee is €0.',
     customHeadline: 'On request',
     customBody:
       'For larger websites we prepare a custom quote, with or without a vetted partner designer.',

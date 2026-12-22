@@ -172,19 +172,6 @@ export function ProductHero({ eyebrow, title, sub, priceChip, buttons, variant, 
                   </strong>
                   {priceChip.suffix && <span className="text-[13px] font-medium text-muted">{priceChip.suffix}</span>}
                 </p>
-                {(showcase?.kind === 'business' || !showcase?.kind) && (
-                  <p
-                    data-testid="home-starting-build-price"
-                    className="inline-flex items-baseline gap-1.5 rounded-pill border border-hair bg-paper py-1.5 pr-3.5 pl-3"
-                  >
-                    <strong className="text-base font-extrabold tracking-[-0.02em] text-ink tabular-nums">
-                      {locale === 'nl' ? 'Bouw vanaf €2.500' : 'Build from €2,500'}
-                    </strong>
-                    <span className="text-[13px] font-medium text-muted">
-                      {locale === 'nl' ? 'excl. btw' : 'excl. VAT'}
-                    </span>
-                  </p>
-                )}
               </div>
             )}
             {first && (
