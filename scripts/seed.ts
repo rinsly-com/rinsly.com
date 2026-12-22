@@ -910,7 +910,7 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
     anchor: 'pakketten',
     header: {
       eyebrow: t(locale, 'Wat de klant betaalt', 'What the client pays'),
-      title: t(locale, 'Vijf pakketten', 'Five plans'),
+      title: t(locale, 'Vier pakketten', 'Four plans'),
       intro: t(
         locale,
         'Dit is het abonnement dat de eindklant bij Rinsly afsluit: ook als een partner de site heeft ontworpen. Bij beëindiging krijgt de klant de gegevens, de website en de broncode mee, mits openstaande facturen zijn betaald (art. 10 algemene voorwaarden). Facturatie gaat vooraf, per maand of per jaar; bij jaarbetaling krijgt u een maand korting, bij Growth twee. Alle prijzen exclusief 21% btw. Dit is de prijs die u bij Rinsly betaalt; factureert een ontwerpstudio u zelf, dan geldt haar prijs.',
@@ -952,23 +952,6 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
         ],
       },
       {
-        name: 'Managed',
-        for: t(locale, 'Volledig ontzorgd', 'Everything taken care of'),
-        price: '€99',
-        per: t(locale, '/ mnd', '/ mo'),
-        priceNote: t(locale, 'of €1.089 per jaar (1 maand gratis)', 'or €1,089 per year (1 month free)'),
-        recommended: true,
-        badge: t(locale, 'Aanbevolen', 'Recommended'),
-        features: [
-          feature(t(locale, 'Ruimte voor foto’s en bestanden (tot 25 GB)', 'Space for photos and files (up to 25 GB)')),
-          feature(t(locale, 'Ruimte voor teksten en pagina’s (tot 1 GB)', 'Space for text and pages (up to 1 GB)')),
-          feature(t(locale, 'Ruimte voor bezoekers (tot 5 miljoen aanvragen/mnd)', 'Room for visitors (up to 5 million hits/mo)')),
-          feature(t(locale, 'Alles uit Care', 'Everything in Care')),
-          feature(t(locale, 'Tot 1 uur/mnd wijzigingen', 'Up to 1 hr/mo changes')),
-          feature(t(locale, 'Eén vast aanspreekpunt', 'One dedicated point of contact')),
-        ],
-      },
-      {
         name: 'Growth',
         for: t(locale, 'Voor sites die moeten groeien', 'For sites that need to grow'),
         price: '€249',
@@ -979,7 +962,7 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
           feature(t(locale, 'Ruimte voor foto’s en bestanden (tot 100 GB)', 'Space for photos and files (up to 100 GB)')),
           feature(t(locale, 'Ruimte voor teksten en pagina’s (tot 5 GB)', 'Space for text and pages (up to 5 GB)')),
           feature(t(locale, 'Ruimte voor bezoekers (tot 25 miljoen aanvragen/mnd)', 'Room for visitors (up to 25 million hits/mo)')),
-          feature(t(locale, 'Alles uit Managed', 'Everything in Managed')),
+          feature(t(locale, 'Alles uit Care', 'Everything in Care')),
           feature(t(locale, 'Tot 4 uur/mnd doorontwikkeling', 'Up to 4 hrs/mo development')),
           feature(t(locale, 'SEO- & performance-optimalisatie', 'SEO & performance optimisation')),
           feature(t(locale, 'Kwartaalreview & roadmap', 'Quarterly review & roadmap')),
@@ -1062,8 +1045,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
         body: richBody(
           t(
             locale,
-            'Bij **Managed** en **Growth** zit een vast aantal uren per maand voor klein layout- en bugfixwerk door ons. Teksten, foto’s en pagina’s beheert u zelf in het CMS; dat is de bedoeling. Wilt u dat wij content aanpassen, dan kan dat binnen die uren, maar het komt uit dezelfde pot. Ongebruikte uren vervallen aan het eind van de maand. Bij **Care** zit geen inbegrepen tijd: u doet content zelf, en technisch werk offreren we apart.',
-            'On **Managed** and **Growth**, a fixed number of hours each month covers small layout and bugfix work by us. Words, pictures and pages you manage yourself in the CMS; that is the design. If you want us to change content, we can do that within those hours, but it draws from the same pool. Unused hours expire at the end of the month. **Care** has no included time: you handle content yourself, and we quote technical work separately.',
+            'Bij **Growth** zit een vast aantal uren per maand voor klein layout- en bugfixwerk door ons. Teksten, foto’s en pagina’s beheert u zelf in het CMS; dat is de bedoeling. Wilt u dat wij content aanpassen, dan kan dat binnen die uren, maar het komt uit dezelfde pot. Ongebruikte uren vervallen aan het eind van de maand. Bij **Care** zit geen inbegrepen tijd: u doet content zelf, en technisch werk offreren we apart.',
+            'On **Growth**, a fixed number of hours each month covers small layout and bugfix work by us. Words, pictures and pages you manage yourself in the CMS; that is the design. If you want us to change content, we can do that within those hours, but it draws from the same pool. Unused hours expire at the end of the month. **Care** has no included time: you handle content yourself, and we quote technical work separately.',
           ),
         ),
       },

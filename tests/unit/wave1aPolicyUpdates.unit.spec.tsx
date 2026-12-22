@@ -256,8 +256,7 @@ describe('Policy 3: partner offer — 5–10% build referral fee only, no Partne
     expect(seed).not.toContain('Build fees and meerwerk are not shared')
     expect(seed).not.toContain('worden niet gedeeld')
     expect(seed).not.toContain('are not shared')
-    expect(seed).not.toContain("'Vier pakketten'")
-    expect(seed).toContain("'Vijf pakketten', 'Five plans'")
+    expect(seed).toContain("'Vier pakketten', 'Four plans'")
   })
 })
 
