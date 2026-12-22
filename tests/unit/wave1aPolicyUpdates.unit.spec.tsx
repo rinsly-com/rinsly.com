@@ -33,7 +33,7 @@ vi.mock('@/lib/bindings', () => ({
 }))
 
 import { Contact } from '@/components/custom/Contact'
-import { LiveProof, LIVE_PROOF_SITES } from '@/components/custom/product/LiveProof'
+import { BUROJAZZ_QUOTE_NL, LiveProof, LIVE_PROOF_SITES } from '@/components/custom/product/LiveProof'
 import { TrustBar } from '@/components/custom/product/TrustBar'
 import { RevenueCalculator } from '@/components/custom/RevenueCalculator'
 import { OfferteForm } from '@/components/OfferteForm'
@@ -81,6 +81,37 @@ describe('Policy 1: live proof on rinsly.com (Buro J.A.Z.Z. + Up2Brand)', () => 
     const standalone = renderToStaticMarkup(<LiveProof locale={locale} />)
     expect(standalone).toContain('burojazz.nl')
     expect(standalone).toContain('up2brand.com')
+  })
+})
+
+describe('Buro J.A.Z.Z. testimonial from Egbert de Boer', () => {
+  const VERBATIM_NL =
+    'Wij zijn als Buro J.A.Z.Z. zeer tevreden over de dienstverlening van Rinsly. Rinsly heeft onze website professioneel geprogrammeerd en succesvol gelanceerd, waarbij er gedurende het hele traject sprake was van korte lijnen, prettig overleg en een goede samenwerking. Zowel het persoonlijke contact als het technische eindresultaat hebben onze verwachtingen volledig waargemaakt.'
+
+  it('renders the verbatim Dutch quote on /nl with his role', () => {
+    expect(BUROJAZZ_QUOTE_NL).toBe(VERBATIM_NL)
+    const html = renderToStaticMarkup(<LiveProof locale="nl" />)
+    expect(html).toContain(VERBATIM_NL)
+    expect(html).toContain('Egbert de Boer')
+    expect(html).toContain('Bestuurder Buro J.A.Z.Z.')
+    expect(html).not.toContain('translated from Dutch')
+  })
+
+  it('renders the English translation on /en, attributed and marked as translated', () => {
+    const html = renderToStaticMarkup(<LiveProof locale="en" />)
+    expect(html).toContain('As Buro J.A.Z.Z., we are very satisfied with the service Rinsly provided.')
+    expect(html).toContain('Egbert de Boer')
+    expect(html).toContain('Director at Buro J.A.Z.Z.')
+    expect(html).toContain('(translated from Dutch)')
+    expect(html).not.toContain(VERBATIM_NL)
+  })
+
+  it('shows no quote for Up2Brand', () => {
+    expect(LIVE_PROOF_SITES.find((s) => s.id === 'up2brand')?.testimonial).toBeUndefined()
+    for (const locale of ['nl', 'en'] as const) {
+      const html = renderToStaticMarkup(<LiveProof locale={locale} />)
+      expect(html.match(/data-testimonial/g)).toHaveLength(1)
+    }
   })
 })
 

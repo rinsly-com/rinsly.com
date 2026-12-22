@@ -8,7 +8,21 @@ export type LiveProofSite = {
   readonly url: `https://${string}`
   readonly role: Record<Locale, string>
   readonly description: Record<Locale, string>
+  readonly testimonial?: LiveProofTestimonial
 }
+
+export type LiveProofTestimonial = {
+  readonly author: string
+  readonly role: Record<Locale, string>
+  readonly quote: Record<Locale, string>
+  readonly translatedFrom?: Partial<Record<Locale, string>>
+}
+
+export const BUROJAZZ_QUOTE_NL =
+  'Wij zijn als Buro J.A.Z.Z. zeer tevreden over de dienstverlening van Rinsly. Rinsly heeft onze website professioneel geprogrammeerd en succesvol gelanceerd, waarbij er gedurende het hele traject sprake was van korte lijnen, prettig overleg en een goede samenwerking. Zowel het persoonlijke contact als het technische eindresultaat hebben onze verwachtingen volledig waargemaakt.'
+
+export const BUROJAZZ_QUOTE_EN =
+  'As Buro J.A.Z.Z., we are very satisfied with the service Rinsly provided. Rinsly professionally built our website and launched it successfully, with short lines of communication, pleasant consultation and good collaboration throughout the entire project. Both the personal contact and the technical end result fully met our expectations.'
 
 export const LIVE_PROOF_SITES: readonly LiveProofSite[] = [
   {
@@ -23,6 +37,15 @@ export const LIVE_PROOF_SITES: readonly LiveProofSite[] = [
     description: {
       nl: 'Live website gehost en onderhouden door Rinsly, ontworpen door onze partner Up2Brand.',
       en: 'Live website hosted and maintained by Rinsly, designed by our partner Up2Brand.',
+    },
+    testimonial: {
+      author: 'Egbert de Boer',
+      role: {
+        nl: 'Bestuurder Buro J.A.Z.Z.',
+        en: 'Director at Buro J.A.Z.Z.',
+      },
+      quote: { nl: BUROJAZZ_QUOTE_NL, en: BUROJAZZ_QUOTE_EN },
+      translatedFrom: { en: 'translated from Dutch' },
     },
   },
   {
@@ -76,6 +99,7 @@ export function LiveProof({ locale = 'nl' }: { locale?: Locale }) {
                 </span>
               </div>
               <p className="text-sm leading-relaxed text-muted">{site.description[locale]}</p>
+              {site.testimonial ? <Testimonial testimonial={site.testimonial} locale={locale} /> : null}
             </div>
             <div>
               <a
@@ -92,5 +116,20 @@ export function LiveProof({ locale = 'nl' }: { locale?: Locale }) {
         ))}
       </ul>
     </Section>
+  )
+}
+
+function Testimonial({ testimonial, locale }: { testimonial: LiveProofTestimonial; locale: Locale }) {
+  const translatedFrom = testimonial.translatedFrom?.[locale]
+  return (
+    <figure data-testimonial className="mt-2 flex flex-col gap-2 border-l-2 border-accent pl-4">
+      <blockquote className="text-sm leading-relaxed text-ink">
+        <p>“{testimonial.quote[locale]}”</p>
+      </blockquote>
+      <figcaption className="text-xs text-muted">
+        <span className="font-semibold text-ink">{testimonial.author}</span>, {testimonial.role[locale]}
+        {translatedFrom ? <span> ({translatedFrom})</span> : null}
+      </figcaption>
+    </figure>
   )
 }
