@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
 
+import type { CheckGradeKey } from '@/lib/checkPreview'
+
 export type CheckLocale = 'nl' | 'en'
 
 export function resolveCheckLocale(locale: string | null | undefined): CheckLocale {
@@ -11,14 +13,14 @@ export const CHECK_COPY = {
     meta: {
       title: 'Gratis websitecheck | Rinsly',
       description:
-        'Test uw website gratis op moderniteit, snelheid, mobiel gebruik, vindbaarheid en veiligheid, met direct resultaat.',
+        'Test uw website gratis op moderniteit, snelheid, mobiel gebruik, vindbaarheid en veiligheid, met direct resultaat en een Rinsly Preview.',
       ogLocale: 'nl_NL',
     },
     page: {
       eyebrow: 'Voor u beslist',
       heading: 'Test uw website, gratis en direct',
       intro:
-        'Vul uw websiteadres in en ontvang binnen een halve minuut een persoonlijke scorecard: vijf rapportcijfers, concrete bevindingen en wat wij eraan zouden doen. Vrijblijvend, u zit nergens aan vast.',
+        'Vul uw websiteadres in en ontvang binnen een halve minuut een persoonlijke scorecard én een interactieve Rinsly Preview: vijf rapportcijfers, concrete bevindingen en hoe uw site er op Rinsly uit kan zien. Vrijblijvend, u zit nergens aan vast.',
       whatWeTest: 'Wat we testen',
       checks: [
         { icon: 'IconSparkles', label: 'Moderniteit' },
@@ -52,12 +54,58 @@ export const CHECK_COPY = {
       ] as const,
       runningHeading: (host: string) => `We testen ${host}…`,
       runningSubtitle: 'Dit duurt meestal een halve minuut.',
-      doneRedirect: 'Klaar! We sturen u door naar uw rapport…',
+      doneHeading: (host: string) => `Resultaat voor ${host} staat klaar`,
+      doneRedirect: 'Uw resultaten en Rinsly Preview staan hieronder klaar.',
+      openScorecardButton: 'Open volledige scorecard',
+      runAnotherButton: 'Nog een website testen',
       urlLabel: 'Uw websiteadres',
       urlPlaceholder: 'bijv. www.uwbedrijf.nl',
       submitButton: 'Test mijn website nu',
       privacyNote:
         'Direct resultaat, geen gegevens nodig. We bewaren alleen het domein en het rapport.',
+    },
+    preview: {
+      eyebrow: 'Rinsly Preview',
+      heading: 'Zo kan uw site eruitzien op Rinsly',
+      placeholderNote:
+        'Vul hierboven uw websiteadres in en start de check om echte meetresultaten van uw huidige site naast deze preview te zien.',
+      liveDataBadge: 'Gebaseerd op uw checkresultaten',
+      structuralBadge: 'Interactief voorbeeld',
+      viewportGroupLabel: 'Kies weergave voor de Rinsly Preview',
+      desktopLabel: 'Desktop',
+      mobileLabel: 'Mobiel',
+      mockupNav: ['Diensten', 'Over ons', 'Contact'] as const,
+      mockupHeroEyebrow: 'Snel, helder en altijd up-to-date',
+      mockupHeroSummary: (brand: string) =>
+        `Een overzichtelijke, snelle website voor ${brand} die bezoekers direct vertrouwen geeft op mobiel én desktop.`,
+      mockupPrimaryCta: 'Neem contact op',
+      mockupSecondaryCta: 'Bekijk diensten',
+      mockupCardLabels: [
+        { title: 'Direct vindbaar', body: 'Heldere structuur voor bezoekers en zoekmachines.' },
+        { title: 'Zonder plug-in-gedoe', body: 'U past teksten zelf aan via een schoon visueel CMS.' },
+        { title: 'Volledig beheerd', body: 'Nachtelijke back-ups + point-in-time restore inbegrepen.' },
+      ] as const,
+      gradesHeading: 'Gemeten rapportcijfers',
+      unreachableHeading: 'Site niet bereikbaar',
+      unreachableBody:
+        'We konden uw site tijdens de controle niet bereiken via HTTPS, dus er zijn geen cijfers gemeten.',
+      gradeLabels: {
+        moderniteit: 'Moderniteit',
+        snelheid: 'Snelheid',
+        mobiel: 'Mobiel',
+        vindbaarheid: 'Vindbaarheid',
+        veiligheid: 'Veiligheid',
+      } satisfies Record<CheckGradeKey, string>,
+      findingsHeading: 'Belangrijkste bevindingen',
+      comparisonHeading: 'Uw huidige site vs. op Rinsly',
+      currentColumnLabel: 'Nu gedetecteerd',
+      rinslyColumnLabel: 'Op Rinsly',
+      statusIssue: 'Verbeterpunt',
+      statusGood: 'In orde',
+      platformHeading: 'Standaard inbegrepen op Rinsly',
+      ctaButton: (domain: string) => `Vraag een persoonlijk voorstel aan voor ${domain}`,
+      ctaButtonGeneric: 'Vraag een persoonlijk voorstel aan',
+      ctaHint: 'Vult uw websiteadres direct in bij het aanvraagformulier hieronder.',
     },
     form: {
       expiredNotice:
@@ -84,14 +132,14 @@ export const CHECK_COPY = {
     meta: {
       title: 'Free website check | Rinsly',
       description:
-        'Test your website for free on design, speed, mobile usability, search visibility, and security, with instant results.',
+        'Test your website for free on design, speed, mobile usability, search visibility, and security, with instant results and a Rinsly Preview.',
       ogLocale: 'en_US',
     },
     page: {
       eyebrow: 'Before you decide',
       heading: 'Test your website, free and instant',
       intro:
-        'Enter your website address and receive a personal scorecard within half a minute: five scores, concrete findings, and what we would improve. No obligations attached.',
+        'Enter your website address and receive a personal scorecard plus an interactive Rinsly Preview within half a minute: five scores, concrete findings, and how your site can look on Rinsly. No obligations attached.',
       whatWeTest: 'What we test',
       checks: [
         { icon: 'IconSparkles', label: 'Modernity' },
@@ -125,12 +173,58 @@ export const CHECK_COPY = {
       ] as const,
       runningHeading: (host: string) => `Testing ${host}…`,
       runningSubtitle: 'This usually takes about half a minute.',
-      doneRedirect: 'Done! Redirecting you to your report…',
+      doneHeading: (host: string) => `Results for ${host} are ready`,
+      doneRedirect: 'Your results and Rinsly Preview are ready below.',
+      openScorecardButton: 'Open full scorecard',
+      runAnotherButton: 'Check another website',
       urlLabel: 'Your website address',
       urlPlaceholder: 'e.g. www.yourcompany.com',
       submitButton: 'Test my website now',
       privacyNote:
         'Instant results, no personal details required. We only store the domain and the report.',
+    },
+    preview: {
+      eyebrow: 'URL-to-Preview',
+      heading: 'Rinsly Preview',
+      placeholderNote:
+        'Enter your website address above and run the check to compare real findings from your current site alongside this preview.',
+      liveDataBadge: 'Based on your check results',
+      structuralBadge: 'Interactive preview',
+      viewportGroupLabel: 'Choose viewport for Rinsly Preview',
+      desktopLabel: 'Desktop',
+      mobileLabel: 'Mobile',
+      mockupNav: ['Services', 'About', 'Contact'] as const,
+      mockupHeroEyebrow: 'Fast, clear, and always up to date',
+      mockupHeroSummary: (brand: string) =>
+        `A crisp, fast website for ${brand} designed to earn visitor trust on both mobile and desktop.`,
+      mockupPrimaryCta: 'Get in touch',
+      mockupSecondaryCta: 'View services',
+      mockupCardLabels: [
+        { title: 'Built to be found', body: 'Clean structure for both visitors and search engines.' },
+        { title: 'No plug-in hassle', body: 'Edit text and images yourself in a clean visual CMS.' },
+        { title: 'Fully managed', body: 'Nightly backups + point-in-time restore included.' },
+      ] as const,
+      gradesHeading: 'Measured scores',
+      unreachableHeading: 'Site not reachable',
+      unreachableBody:
+        'We could not reach your site over HTTPS during the check, so no scores were measured.',
+      gradeLabels: {
+        moderniteit: 'Modernity',
+        snelheid: 'Speed',
+        mobiel: 'Mobile',
+        vindbaarheid: 'Visibility',
+        veiligheid: 'Security',
+      } satisfies Record<CheckGradeKey, string>,
+      findingsHeading: 'Key findings',
+      comparisonHeading: 'Your current site vs. on Rinsly',
+      currentColumnLabel: 'Detected now',
+      rinslyColumnLabel: 'On Rinsly',
+      statusIssue: 'To improve',
+      statusGood: 'Solid',
+      platformHeading: 'Included by default on Rinsly',
+      ctaButton: (domain: string) => `Request a custom preview for ${domain}`,
+      ctaButtonGeneric: 'Request a custom preview',
+      ctaHint: 'Prefills your website address in the request form below.',
     },
     form: {
       expiredNotice:
