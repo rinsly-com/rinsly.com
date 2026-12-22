@@ -149,6 +149,17 @@ describe('normalizePublicSiteUrl', () => {
     expect(normalizePublicSiteUrl('example.nl:80/over')?.hostname).toBe('example.nl')
     expect(normalizePublicSiteUrl('example.nl:8443')).toBeNull()
   })
+
+  it('pairs a bare default port with its own scheme', () => {
+    expect(normalizePublicSiteUrl('example.nl:80')?.href).toBe('http://example.nl/')
+    expect(normalizePublicSiteUrl('example.nl:80/over')?.href).toBe('http://example.nl/over')
+    expect(normalizePublicSiteUrl('example.nl:443')?.href).toBe('https://example.nl/')
+    expect(normalizePublicSiteUrl('https://example.nl:80')).toBeNull()
+    expect(normalizePublicSiteUrl('http://example.nl:443')).toBeNull()
+    expect(normalizePublicSiteUrl('localhost:80')).toBeNull()
+    expect(normalizePublicSiteUrl('127.0.0.1:80')).toBeNull()
+    expect(normalizePublicSiteUrl('example.nl:80/<script>')).toBeNull()
+  })
 })
 
 describe('buildCheckPreviewModel', () => {

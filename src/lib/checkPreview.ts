@@ -71,7 +71,7 @@ const UNSAFE_INPUT_CHARS = /[\s<>'"`\u0000-\u001f\u007f]/
 const EXPLICIT_SCHEME = /^[a-z][a-z0-9+.-]*:/i
 const HTTP_SCHEME = /^https?:\/\//i
 const PUBLIC_HOST_CHARS = /^[a-z0-9.-]+$/
-const BARE_HOST_WITH_PORT = /^[^/:?#]+:\d+(?:[/?#]|$)/
+const BARE_HOST_WITH_PORT = /^[^/:?#]+:(\d+)(?:[/?#]|$)/
 // Without a public-suffix list, "www." is only dropped when what remains is not
 // itself a common second-level suffix such as co.uk or com.au.
 const SECOND_LEVEL_SUFFIX = /^(?:co|com|org|net|gov|edu|ac|or|ne|go)\.[a-z]{2}$/
@@ -111,7 +111,8 @@ export function normalizePublicSiteUrl(value: string): NormalizedSiteUrl | null 
   const hasScheme = EXPLICIT_SCHEME.test(trimmed) && !BARE_HOST_WITH_PORT.test(trimmed)
   if (hasScheme && !HTTP_SCHEME.test(trimmed)) return null
 
-  const candidate = hasScheme ? trimmed : `https://${trimmed}`
+  const barePort = hasScheme ? undefined : BARE_HOST_WITH_PORT.exec(trimmed)?.[1]
+  const candidate = hasScheme ? trimmed : `${barePort === '80' ? 'http' : 'https'}://${trimmed}`
   let url: URL
   try {
     url = new URL(candidate)
@@ -121,7 +122,9 @@ export function normalizePublicSiteUrl(value: string): NormalizedSiteUrl | null 
 
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return null
   if (url.username || url.password) return null
-  if (url.port && url.port !== '80' && url.port !== '443') return null
+  // URL drops a port that matches its scheme's default, so any port left here
+  // either is not 80/443 or pairs 80/443 with the other scheme (https on :80).
+  if (url.port) return null
 
   const hostname = url.hostname.toLowerCase()
   if (isPrivateOrLocalHost(hostname)) return null

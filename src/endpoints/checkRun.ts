@@ -2,6 +2,7 @@ import type { PayloadHandler, PayloadRequest } from 'payload'
 import { z } from 'zod'
 
 import { getRuntime } from '../lib/bindings'
+import { siteDomainFromHostname } from '../lib/checkPreview'
 import { readServerEnv, readWorkerSecrets } from '../lib/env'
 import { asJsonObject, asText, readRequestJson } from '../lib/json'
 import { generateToken, normalizeCheckUrl, readRunStatus, runSiteCheck } from '../lib/siteCheck'
@@ -83,7 +84,7 @@ export const checkRunStartHandler: PayloadHandler = async (req: PayloadRequest) 
   }
 
   const token = generateToken()
-  const domain = url.hostname.replace(/^www\./, '')
+  const domain = siteDomainFromHostname(url.hostname)
 
   try {
     await req.payload.create({
