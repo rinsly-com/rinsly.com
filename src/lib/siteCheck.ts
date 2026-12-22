@@ -46,6 +46,8 @@ export type SiteProbe = {
     nosniff: boolean
     referrerPolicy: boolean
   }
+  /** True when the homepage body could not be read, so html holds defaults rather than observations. */
+  htmlUnreadable?: boolean
   html: {
     title?: string
     siteName?: string
@@ -146,20 +148,21 @@ export async function readBodyCapped(
   { signal, maxBytes = MAX_BODY_BYTES }: { signal?: AbortSignal; maxBytes?: number } = {},
 ): Promise<string> {
   if (!res.body) return ''
-  signal?.throwIfAborted()
   const reader = res.body.getReader()
+  // A deadline keeps what already arrived, like the size cap, so a slow tail
+  // does not erase signals the head of the page already carried.
   const cancel = () => {
     reader.cancel().catch(() => undefined)
   }
   signal?.addEventListener('abort', cancel, { once: true })
+  if (signal?.aborted) cancel()
   const decoder = new TextDecoder()
   let text = ''
   let total = 0
   try {
     for (;;) {
       const { done, value } = await reader.read()
-      signal?.throwIfAborted()
-      if (done) break
+      if (done || signal?.aborted) break
       const room = maxBytes - total
       const chunk = value.byteLength > room ? value.subarray(0, room) : value
       total += chunk.byteLength
@@ -251,7 +254,7 @@ export async function probeSite(url: URL): Promise<SiteProbe> {
   try {
     probe.html = parseHtmlSignals(await readBodyCapped(res, { signal }))
   } catch (err) {
-    // Reachability and headers still grade when the body cannot be read.
+    probe.htmlUnreadable = true
     logCaught('[site-check] homepage body unreadable', err)
     await discardBody(res)
   } finally {
@@ -435,7 +438,8 @@ export function composeFindings(
       95,
       'de site is ook bereikbaar via onbeveiligd http://, bezoekers worden niet naar https doorgestuurd',
     )
-  if (!html.viewport)
+  const htmlKnown = !probe.htmlUnreadable
+  if (htmlKnown && !html.viewport)
     add(
       90,
       'geen mobiele weergave, terwijl meer dan de helft van uw bezoekers op een telefoon kijkt',
@@ -460,9 +464,10 @@ export function composeFindings(
       45,
       'de browserbeveiliging (HSTS) ontbreekt, waardoor verbindingen bij een eerste bezoek te onderscheppen zijn',
     )
-  if (!html.metaDescription)
+  if (htmlKnown && !html.metaDescription)
     add(40, 'er is geen meta-omschrijving. Google verzint dan zelf de tekst onder uw zoekresultaat')
-  if (!html.title) add(40, 'de pagina heeft geen titel, en dat schaadt de vindbaarheid direct')
+  if (htmlKnown && !html.title)
+    add(40, 'de pagina heeft geen titel, en dat schaadt de vindbaarheid direct')
   if (html.wordpress && html.generator)
     add(
       35,

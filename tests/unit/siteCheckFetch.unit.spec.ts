@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
   MAX_BODY_BYTES,
   fetchPublicFollowingRedirects,
+  composeFindings,
   probeSite,
   readBodyCapped,
 } from '@/lib/siteCheck'
@@ -164,7 +165,7 @@ describe('fetchPublicFollowingRedirects edge targets', () => {
 })
 
 describe('body read deadline', () => {
-  it('times out a slow-drip body under 256 KB and cancels the stream', async () => {
+  it('stops a slow-drip body under 256 KB at the deadline, keeps what arrived and cancels the stream', async () => {
     vi.useFakeTimers()
     try {
       let cancelled = false
@@ -186,9 +187,8 @@ describe('body read deadline', () => {
         2000,
       )
       const reading = readBodyCapped(res, { signal })
-      const assertion = expect(reading).rejects.toThrow('site check timed out')
       await vi.advanceTimersByTimeAsync(2100)
-      await assertion
+      expect(await reading).toBe('aaaa')
       release()
       expect(cancelled).toBe(true)
       expect(vi.getTimerCount()).toBe(0)
@@ -244,5 +244,26 @@ describe('probeSite', () => {
     const probe = await probeSite(new URL('https://example.nl/'))
     expect(probe.reachable).toBe(false)
     expect(calls).toEqual(['https://example.nl/'])
+  })
+
+  it('flags an unreadable homepage body and grades no html findings from it', async () => {
+    const broken = new Response(
+      new ReadableStream<Uint8Array>({
+        start(ctl) {
+          ctl.error(new Error('stream reset'))
+        },
+      }),
+      { status: 200 },
+    )
+    let hits = 0
+    mockFetch({
+      'https://example.nl/': () => (hits++ === 0 ? broken : new Response('ok', { status: 200 })),
+      'http://example.nl/': () => redirect('https://example.nl/').res,
+    })
+    const probe = await probeSite(new URL('https://example.nl/'))
+    expect(probe.reachable).toBe(true)
+    expect(probe.htmlUnreadable).toBe(true)
+    const findings = composeFindings(probe, null).join(' ')
+    expect(findings).not.toMatch(/mobiele weergave|meta-omschrijving|titel/)
   })
 })
