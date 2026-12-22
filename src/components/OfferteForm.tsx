@@ -13,6 +13,7 @@ import { publicString } from '@/lib/env'
 import { turnstileHeaderRecord } from '@/lib/turnstileHeaders'
 import { formAckSchema, readJsonResponse } from '@/lib/json'
 import { logCaught } from '@/lib/logCaught'
+import { configuratorTierToOfferteSubscription, parseConfiguratorParams } from '@/lib/pricingConfigurator'
 import { Button } from '@rinsly-com/ui/button'
 import { Checkbox } from '@rinsly-com/ui/checkbox'
 import { Field } from '@rinsly-com/ui/field'
@@ -281,6 +282,34 @@ export function OfferteForm({
   /** Picking an audience is itself the first step's answer, so advance with it. */
   const choose = (next: Audience) => {
     setAudience(next)
+    if (next === 'client' && typeof window !== 'undefined') {
+      const parsed = parseConfiguratorParams(new URLSearchParams(window.location.search))
+      if (parsed.tier || parsed.designMode || parsed.buildPaymentMode) {
+        setData((prev) => {
+          const nextSubscription =
+            !prev.subscription && parsed.tier
+              ? configuratorTierToOfferteSubscription(parsed.tier)
+              : prev.subscription
+          const nextAdditions =
+            parsed.designMode === 'partner' && !prev.additions.includes('design')
+              ? [...prev.additions, 'design']
+              : prev.additions
+          const buildNote =
+            parsed.buildPaymentMode === 'contract36'
+              ? locale === 'nl'
+                ? 'Voorkeur: 36-maandencontract (€0 Rinsly-bouw)'
+                : 'Preference: 36-month hosting term (€0 Rinsly build)'
+              : ''
+          const nextBericht = !prev.bericht && buildNote ? buildNote : prev.bericht
+          return {
+            ...prev,
+            subscription: nextSubscription,
+            additions: nextAdditions,
+            bericht: nextBericht,
+          }
+        })
+      }
+    }
     setStep(1)
   }
 

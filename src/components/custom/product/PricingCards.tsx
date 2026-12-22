@@ -5,11 +5,28 @@ import { useState } from 'react'
 import type { Locale } from '@rinsly-com/site-core'
 import { Section } from '@rinsly-com/site-core/ui'
 
+import {
+  type BuildPaymentMode,
+  type DesignMode,
+  buildConfiguratorHref,
+  calculateConfiguratorEstimate,
+  resolvePlanTierKey,
+} from '@/lib/pricingConfigurator'
 import type { PricingCardsBlock } from '@/payload-types'
 
-import { ProductLink } from './ProductLink'
+import { PricingConfigurator } from './PricingConfigurator'
+import { ProductLink, type ProductLinkFields } from './ProductLink'
 
 type Props = Omit<PricingCardsBlock, 'blockType'> & { locale: Locale }
+
+function resolveSummaryContactHref(link: ProductLinkFields | null | undefined, locale: Locale): string {
+  if (link?.type === 'internal' && link.page && typeof link.page === 'object' && link.page.slug) {
+    const anchor = link.anchor ? `#${link.anchor}` : ''
+    return `/${locale}/${link.page.slug}${anchor}`
+  }
+  if (link?.url) return link.url
+  return `/${locale}/contact`
+}
 
 /**
  * The four plans stay fully readable. Selecting one marks it. Nothing is
@@ -23,7 +40,22 @@ export function PricingCards({ eyebrow, title, plans, sharedLine, limitsNote, lo
   const PlanHeading = title ? 'h3' : 'h2'
   const featured = rows.findIndex((plan) => plan.featured)
   const [selected, setSelected] = useState(featured >= 0 ? featured : 0)
+  const [designMode, setDesignMode] = useState<DesignMode>('figma')
+  const [buildPaymentMode, setBuildPaymentMode] = useState<BuildPaymentMode>('paid')
   if (!rows.length) return null
+
+  const activePlan = rows[selected] ?? rows[0]
+  const activeTier = resolvePlanTierKey(activePlan.title, Boolean(activePlan.price))
+  const estimate = calculateConfiguratorEstimate({
+    tier: activeTier,
+    designMode,
+    buildPaymentMode,
+  })
+  const summaryCtaHref = buildConfiguratorHref(resolveSummaryContactHref(activePlan.button, locale), {
+    tier: activeTier,
+    designMode,
+    buildPaymentMode,
+  })
 
   return (
     <Section className="pt-0 pb-block-md">
@@ -33,10 +65,27 @@ export function PricingCards({ eyebrow, title, plans, sharedLine, limitsNote, lo
           {title && <h2 className="text-2xl font-extrabold tracking-[-0.02em] text-ink sm:text-[30px]">{title}</h2>}
         </div>
       )}
+      <PricingConfigurator
+        locale={locale}
+        selectedPlanTitle={activePlan.title}
+        designMode={designMode}
+        buildPaymentMode={buildPaymentMode}
+        estimate={estimate}
+        ctaHref={summaryCtaHref}
+        onDesignModeChange={setDesignMode}
+        onBuildPaymentModeChange={setBuildPaymentMode}
+      />
       <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
         {rows.map((plan, i) => {
           const on = i === selected
           const recommended = plan.featured === true
+          const planTier = resolvePlanTierKey(plan.title, Boolean(plan.price))
+          const transformHref = (href: string) =>
+            buildConfiguratorHref(href, {
+              tier: planTier,
+              designMode,
+              buildPaymentMode,
+            })
           return (
             <article
               key={plan.id ?? i}
@@ -93,7 +142,13 @@ export function PricingCards({ eyebrow, title, plans, sharedLine, limitsNote, lo
                 </ul>
               ) : null}
               <div className="mt-auto pt-3">
-                <ProductLink link={plan.button} locale={locale} look={on ? 'primary' : 'outline'} className="w-full" />
+                <ProductLink
+                  link={plan.button}
+                  locale={locale}
+                  look={on ? 'primary' : 'outline'}
+                  className="w-full"
+                  transformHref={transformHref}
+                />
               </div>
             </article>
           )
