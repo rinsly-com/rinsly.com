@@ -13,10 +13,12 @@ const checkConfig = readFileSync(new URL('../../src/check.config.ts', import.met
 
 const DAILY_NL = 'Dagelijkse back-ups'
 const DAILY_EN = 'Daily backups'
-const PITR_NL = 'doorlopend puntherstel van de database via Cloudflare D1 Time Travel'
-const PITR_EN = 'continuous point-in-time database restore via Cloudflare D1 Time Travel'
-const MEDIA_NL = 'nachtelijke mediaback-up'
-const MEDIA_EN = 'nightly media backup'
+const PITR_NL = 'inhoud terugzetten naar een eerder moment'
+const PITR_EN = 'restore content to an earlier moment'
+const MEDIA_NL = 'elke nacht een kopie van je foto’s'
+const MEDIA_EN = 'nightly backup of your photos'
+const CHECK_PITR_NL = 'doorlopend puntherstel van de database via Cloudflare D1 Time Travel'
+const CHECK_MEDIA_NL = 'nachtelijke mediaback-up'
 
 function prijzenLayoutSource(): string {
   const start = seed.indexOf('const prijzenLayout')
@@ -69,7 +71,7 @@ describe('Care daily backups', () => {
     expect(checkConfig).toContain('One-pager (website van één pagina) vanaf €19,95 per maand, excl. btw')
     expect(checkConfig).not.toContain('vanaf €49 per maand')
     expect(checkConfig).toContain('dagelijkse back-ups')
-    expect(checkConfig).toContain(PITR_NL)
-    expect(checkConfig).toContain(MEDIA_NL)
+    expect(checkConfig).toContain(CHECK_PITR_NL)
+    expect(checkConfig).toContain(CHECK_MEDIA_NL)
   })
 })
