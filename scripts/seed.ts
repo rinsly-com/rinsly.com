@@ -469,8 +469,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         title: t(locale, 'Operatie met harde cijfers', 'Operations in hard numbers'),
         description: t(
           locale,
-          'Limieten in gigabytes en requests, dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up). Geen "ruime opslag", geen kleine letters.',
-          'Limits in gigabytes and requests, daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup). No "generous storage", no fine print.',
+          'Limieten in gigabytes en requests, elke nacht een kopie van je site en terugzetten naar een eerder moment. Geen "ruime opslag", geen kleine letters.',
+          'Limits in gigabytes and requests, nightly backup of your site and restore to an earlier point in time. No "generous storage", no fine print.',
         ),
         features: [
           feature(t(locale, 'Staging bij elke site', 'Staging on every site')),
@@ -567,12 +567,12 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         title: t(locale, '3. Wij draaien het', '3. We run it'),
         description: t(
           locale,
-          'Edge-hosting, SSL, uptime-monitoring, dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up), beveiliging en CMS-updates, en uitrol over alle sites.',
-          'Edge hosting, SSL, uptime monitoring, daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup), security and CMS updates, and rollout across every site.',
+          'Edge-hosting, SSL, uptime-monitoring, elke nacht een kopie van je site en terugzetten naar een eerder moment, beveiliging en CMS-updates, en uitrol over alle sites.',
+          'Edge hosting, SSL, uptime monitoring, nightly backup of your site and restore to an earlier point in time, security and CMS updates, and rollout across every site.',
         ),
         features: [
           feature(t(locale, 'Aandeel van de doorlopende abonnementsomzet', 'A share of the recurring subscription revenue')),
-          feature(t(locale, 'Bouwkosten en meerwerk worden niet gedeeld', 'Build fees and meerwerk are not shared')),
+          feature(t(locale, 'Doorverwijsvergoeding op de bouw: 5–10% (geen vaste Partner One-pager)', 'Build referral fee: 5–10% (no fixed-scope Partner One-pager)')),
         ],
       },
     ],
@@ -583,8 +583,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
     t(locale, 'Drie stappen, en maar één ervan is van jou', 'Three steps, and only one of them is yours'),
     t(
       locale,
-      'Jullie leveren het design system aan. Rinsly bouwt het als een echte applicatie op de gedeelde engine en zet het live, en draait daarna edge-hosting, SSL, uptime-monitoring, dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up), beveiliging en CMS-updates.',
-      'You deliver the design system. Rinsly builds it as a real application on the shared engine and takes it live, then runs edge hosting, SSL, uptime monitoring, daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup), security and CMS updates.',
+      'Jullie leveren het design system aan. Rinsly bouwt het als een echte applicatie op de gedeelde engine en zet het live, en draait daarna edge-hosting, SSL, uptime-monitoring, elke nacht een kopie van je site en terugzetten naar een eerder moment, beveiliging en CMS-updates.',
+      'You deliver the design system. Rinsly builds it as a real application on the shared engine and takes it live, then runs edge hosting, SSL, uptime monitoring, nightly backup of your site and restore to an earlier point in time, security and CMS updates.',
     ),
   ),
   {
@@ -673,8 +673,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         body: richBody(
           t(
             locale,
-            'De basis van het aandeel is 0%. Partners leveren een design system aan; de tool is aan jullie, en dat verandert het percentage niet. Eenmalige bouwkosten en meerwerk worden niet gedeeld.',
-            'The base of the share is 0%. Partners deliver a design system; the tool is up to you, and it does not change the percentage. One-off build fees and meerwerk are not shared.',
+            'De basis van het aandeel is 0%. Partners leveren een design system aan; de tool is aan jullie, en dat verandert het percentage niet. Eenmalige bouwkosten en meerwerk vallen buiten het aandeel; voor aangebrachte bouwprojecten geldt alleen de eenmalige doorverwijsvergoeding van 5–10%.',
+            'The base of the share is 0%. Partners deliver a design system; the tool is up to you, and it does not change the percentage. One-off build fees and meerwerk fall outside the share; referred builds earn only the one-off 5–10% build referral fee.',
           ),
         ),
       },
@@ -802,8 +802,8 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
         body: richBody(
           t(
             locale,
-            'Dagelijkse back-ups horen bij elk pakket, vanaf Care, zonder onderscheid: we kunnen de inhoud van je site terugzetten naar een eerder moment en maken elke nacht een kopie van je foto’s en bestanden. Afbeeldingen en uploads gaan elke nacht naar aparte opslag, zodat verwijderde of overschreven bestanden herstelbaar blijven. We hosten je site op een snel, wereldwijd netwerk en spannen ons in voor goede bereikbaarheid. Externe controle kijkt dag en nacht of je site online is en waarschuwt ons als er iets misgaat. Dat is geen belofte van een reactie- of hersteltijd. Een gegarandeerde ononderbroken beschikbaarheid bestaat sowieso niet, en wie dat belooft moet je niet vertrouwen. Wil je wél vaste afspraken over reactietijden op papier, dan kan dat bij Op maat.',
-            'Daily backups come with every plan, from Care up, with no distinction: we can restore your site’s content to an earlier moment and make a nightly backup of your photos and files. Images and uploads are copied every night to separate storage so deleted or overwritten files stay recoverable. We host your site on a fast global network and work hard for good availability. External monitoring checks around the clock whether your site is online and alerts us if it goes down. That is not a promised response or fix time. Guaranteed uninterrupted availability does not exist regardless, and anyone promising it should not be trusted. If you do want written response-time agreements, that is available on the Custom plan.',
+            'Dagelijkse back-ups horen bij elk pakket, ook bij One-pager, zonder onderscheid: we kunnen de inhoud van je site terugzetten naar een eerder moment en maken elke nacht een kopie van je foto’s en bestanden. Afbeeldingen en uploads gaan elke nacht naar aparte opslag, zodat verwijderde of overschreven bestanden herstelbaar blijven. We hosten je site op een snel, wereldwijd netwerk en spannen ons in voor goede bereikbaarheid. Externe controle kijkt dag en nacht of je site online is en waarschuwt ons als er iets misgaat. Dat is geen belofte van een reactie- of hersteltijd. Een gegarandeerde ononderbroken beschikbaarheid bestaat sowieso niet, en wie dat belooft moet je niet vertrouwen. Wil je wél vaste afspraken over reactietijden op papier, dan kan dat bij Op maat.',
+            'Daily backups come with every plan, including One-pager, with no distinction: we can restore your site’s content to an earlier moment and make a nightly backup of your photos and files. Images and uploads are copied every night to separate storage so deleted or overwritten files stay recoverable. We host your site on a fast global network and work hard for good availability. External monitoring checks around the clock whether your site is online and alerts us if it goes down. That is not a promised response or fix time. Guaranteed uninterrupted availability does not exist regardless, and anyone promising it should not be trusted. If you do want written response-time agreements, that is available on the Custom plan.',
           ),
         ),
       },
@@ -919,12 +919,27 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
     },
     tiers: [
       {
+        name: 'One-pager',
+        for: t(locale, 'Voor een sterke enkelpagina-site', 'For a focused one-page site'),
+        price: t(locale, '€19,95', '€19.95'),
+        per: t(locale, '/ mnd', '/ mo'),
+        priceNote: t(locale, 'of €219,45 per jaar (1 maand gratis)', 'or €219.45 per year (1 month free)'),
+        recommended: false,
+        features: [
+          feature(t(locale, 'Hosting & monitoring', 'Hosting & monitoring')),
+          feature(t(locale, 'Beveiligings- & CMS-updates', 'Security & CMS updates')),
+          feature(t(locale, 'Dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s en bestanden)', 'Daily backups (restore content to an earlier moment and a nightly backup of your photos and files)')),
+          feature(t(locale, 'Ticketondersteuning', 'Ticket support')),
+        ],
+      },
+      {
         name: 'Care',
         for: t(locale, 'Voor sites die wij bouwden', 'For sites we built'),
         price: '€49',
         per: t(locale, '/ mnd', '/ mo'),
         priceNote: t(locale, 'of €539 per jaar (1 maand gratis)', 'or €539 per year (1 month free)'),
-        recommended: false,
+        recommended: true,
+        badge: t(locale, 'Aanbevolen', 'Recommended'),
         features: [
           feature(t(locale, 'Ruimte voor foto’s en bestanden (tot 5 GB)', 'Space for photos and files (up to 5 GB)')),
           feature(t(locale, 'Ruimte voor teksten en pagina’s (tot 250 MB)', 'Space for text and pages (up to 250 MB)')),
@@ -938,23 +953,6 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
         ],
       },
       {
-        name: 'Managed',
-        for: t(locale, 'Volledig ontzorgd', 'Everything taken care of'),
-        price: '€99',
-        per: t(locale, '/ mnd', '/ mo'),
-        priceNote: t(locale, 'of €1.089 per jaar (1 maand gratis)', 'or €1,089 per year (1 month free)'),
-        recommended: true,
-        badge: t(locale, 'Aanbevolen', 'Recommended'),
-        features: [
-          feature(t(locale, 'Ruimte voor foto’s en bestanden (tot 25 GB)', 'Space for photos and files (up to 25 GB)')),
-          feature(t(locale, 'Ruimte voor teksten en pagina’s (tot 1 GB)', 'Space for text and pages (up to 1 GB)')),
-          feature(t(locale, 'Ruimte voor bezoekers (tot 5 miljoen aanvragen/mnd)', 'Room for visitors (up to 5 million hits/mo)')),
-          feature(t(locale, 'Alles uit Care', 'Everything in Care')),
-          feature(t(locale, 'Tot 1 uur/mnd wijzigingen', 'Up to 1 hr/mo changes')),
-          feature(t(locale, 'Eén vast aanspreekpunt', 'One dedicated point of contact')),
-        ],
-      },
-      {
         name: 'Growth',
         for: t(locale, 'Voor sites die moeten groeien', 'For sites that need to grow'),
         price: '€249',
@@ -965,7 +963,9 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
           feature(t(locale, 'Ruimte voor foto’s en bestanden (tot 100 GB)', 'Space for photos and files (up to 100 GB)')),
           feature(t(locale, 'Ruimte voor teksten en pagina’s (tot 5 GB)', 'Space for text and pages (up to 5 GB)')),
           feature(t(locale, 'Ruimte voor bezoekers (tot 25 miljoen aanvragen/mnd)', 'Room for visitors (up to 25 million hits/mo)')),
-          feature(t(locale, 'Alles uit Managed', 'Everything in Managed')),
+          feature(t(locale, 'Alles uit Care', 'Everything in Care')),
+          feature(t(locale, 'Tot 1 uur/mnd wijzigingen', 'Up to 1 hr/mo changes')),
+          feature(t(locale, 'Eén vast aanspreekpunt', 'One dedicated point of contact')),
           feature(t(locale, 'Tot 4 uur/mnd doorontwikkeling', 'Up to 4 hrs/mo development')),
           feature(t(locale, 'SEO- & performance-optimalisatie', 'SEO & performance optimisation')),
           feature(t(locale, 'Kwartaalreview & roadmap', 'Quarterly review & roadmap')),
@@ -1048,8 +1048,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
         body: richBody(
           t(
             locale,
-            'Bij **Managed** en **Growth** zit een vast aantal uren per maand voor klein layout- en bugfixwerk door ons. Teksten, foto’s en pagina’s beheert u zelf in het CMS; dat is de bedoeling. Wilt u dat wij content aanpassen, dan kan dat binnen die uren, maar het komt uit dezelfde pot. Ongebruikte uren vervallen aan het eind van de maand. Bij **Care** zit geen inbegrepen tijd: u doet content zelf, en technisch werk offreren we apart.',
-            'On **Managed** and **Growth**, a fixed number of hours each month covers small layout and bugfix work by us. Words, pictures and pages you manage yourself in the CMS; that is the design. If you want us to change content, we can do that within those hours, but it draws from the same pool. Unused hours expire at the end of the month. **Care** has no included time: you handle content yourself, and we quote technical work separately.',
+            'Bij **Growth** zit een vast aantal uren per maand voor klein layout- en bugfixwerk door ons. Teksten, foto’s en pagina’s beheert u zelf in het CMS; dat is de bedoeling. Wilt u dat wij content aanpassen, dan kan dat binnen die uren, maar het komt uit dezelfde pot. Ongebruikte uren vervallen aan het eind van de maand. Bij **Care** zit geen inbegrepen tijd: u doet content zelf, en technisch werk offreren we apart.',
+            'On **Growth**, a fixed number of hours each month covers small layout and bugfix work by us. Words, pictures and pages you manage yourself in the CMS; that is the design. If you want us to change content, we can do that within those hours, but it draws from the same pool. Unused hours expire at the end of the month. **Care** has no included time: you handle content yourself, and we quote technical work separately.',
           ),
         ),
       },

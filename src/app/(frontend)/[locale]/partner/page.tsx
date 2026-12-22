@@ -4,7 +4,7 @@ import { Suspense } from 'react'
 import { Eyebrow, Section } from '@rinsly-com/site-core/ui'
 
 import { PartnerTokenGate } from '@/components/partner/PartnerTokenGate'
-import { partnerFormCopyV33 } from '@/lib/partnerLadder'
+import { partnerBuildReferralCopy, partnerFormCopyV33 } from '@/lib/partnerLadder'
 
 /**
  * /nl/partner and /en/partner — where a recruited studio configures itself.
@@ -76,7 +76,9 @@ export async function generateMetadata({
 export default async function PartnerPage({ params }: { params: Promise<Params> }) {
   const { locale } = await params
   const t = copyFor(locale)
-  const commercial = partnerFormCopyV33(locale === 'en' ? 'en' : 'nl')
+  const ladderLocale = locale === 'en' ? 'en' : 'nl'
+  const commercial = partnerFormCopyV33(ladderLocale)
+  const buildReferral = partnerBuildReferralCopy(ladderLocale)
 
   return (
     <>
@@ -138,6 +140,10 @@ export default async function PartnerPage({ params }: { params: Promise<Params> 
                 </li>
               ))}
             </ul>
+            <div className="rounded-xl border border-hair bg-card p-3.5 text-sm leading-relaxed text-muted">
+              <p className="font-bold text-ink">{buildReferral.title}</p>
+              <p className="mt-1">{buildReferral.body}</p>
+            </div>
             <p className="text-sm leading-relaxed text-muted">{commercial.caveat}</p>
             <p className="text-sm leading-relaxed text-muted">{commercial.asideFigma}</p>
           </aside>

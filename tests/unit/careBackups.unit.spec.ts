@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 /**
  * Care (€49/mo) includes daily backups: continuous point-in-time database
  * restore (Cloudflare D1 Time Travel) plus a nightly media backup. The same
- * line is inherited by Managed, Growth and Op maat ("everything in Care").
+ * line is inherited by Growth and Op maat ("everything in Care").
  * Daily backups must not read as a Growth-only extra, and Care must not be
  * described as weekly.
  */
@@ -52,17 +52,17 @@ describe('Care daily backups', () => {
   })
 
   it('does not list daily backups as a Growth-only extra', () => {
-    expect(growth).toContain('Alles uit Managed')
-    expect(growth).toContain('Everything in Managed')
+    expect(growth).toContain('Alles uit Care')
+    expect(growth).toContain('Everything in Care')
     expect(growth).not.toContain(DAILY_NL)
     expect(growth).not.toContain(DAILY_EN)
     expect(growth).not.toContain('Wekelijkse')
     expect(growth).not.toContain('Weekly')
   })
 
-  it('says the platform FAQ includes them from Care on every plan', () => {
-    expect(seed).toContain('Dagelijkse back-ups horen bij elk pakket, vanaf Care, zonder onderscheid')
-    expect(seed).toContain('Daily backups come with every plan, from Care up, with no distinction')
+  it('says the platform FAQ includes them on every plan, One-pager too', () => {
+    expect(seed).toContain('Dagelijkse back-ups horen bij elk pakket, ook bij One-pager, zonder onderscheid')
+    expect(seed).toContain('Daily backups come with every plan, including One-pager, with no distinction')
     expect(seed).not.toContain('Wekelijkse back-ups')
     expect(seed).not.toContain('Weekly backups')
   })

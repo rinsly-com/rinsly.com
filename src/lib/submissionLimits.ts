@@ -53,13 +53,15 @@ export function offerteFieldsTooLong(input: {
   email: string
   bericht: string
   additionsOther: string
+  callbackPhone?: string
 }): boolean {
   return (
     exceedsMax(input.bedrijf, SHORT_TEXT_MAX) ||
     exceedsMax(input.naam, SHORT_TEXT_MAX) ||
     exceedsMax(input.email, SHORT_TEXT_MAX) ||
     exceedsMax(input.bericht, FREE_TEXT_MAX) ||
-    exceedsMax(input.additionsOther, FREE_TEXT_MAX)
+    exceedsMax(input.additionsOther, FREE_TEXT_MAX) ||
+    exceedsMax(input.callbackPhone ?? '', SHORT_TEXT_MAX)
   )
 }
 
