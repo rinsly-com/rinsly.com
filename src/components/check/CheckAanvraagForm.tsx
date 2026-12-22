@@ -5,6 +5,7 @@ import { Suspense, useRef, useState } from 'react'
 
 import { Turnstile, type TurnstileHandle } from '@rinsly-com/site-core/ui'
 
+import { CHECK_COPY, type CheckLocale } from '@/components/check/checkCopy'
 import { publicString } from '@/lib/env'
 import { turnstileHeaderRecord } from '@/lib/turnstileHeaders'
 import { formAckSchema, readJsonResponse } from '@/lib/json'
@@ -13,9 +14,6 @@ import { Button } from '@rinsly-com/ui/button'
 import { Field } from '@rinsly-com/ui/field'
 import { Input } from '@rinsly-com/ui/input'
 
-// Empty on accp (same origin). The static rinsly.com build inlines the accp API
-// origin (NEXT_PUBLIC_API_URL) and the form posts cross-origin (CORS-allowed) —
-// the same wiring as the OfferteForm quote wizard.
 const API_BASE = publicString(process.env.NEXT_PUBLIC_API_URL).replace(/\/+$/, '')
 const TURNSTILE_REQUIRED = Boolean(publicString(process.env.NEXT_PUBLIC_TURNSTILE_SITEKEY))
 
@@ -26,11 +24,10 @@ const isPhone = (value: string) => value.replace(/[^\d]/g, '').length >= 8
 const looksLikeSite = (value: string) => /.\../.test(value.trim())
 
 /**
- * Reads `?link=verlopen` (set when a personal /check/<token> link is unknown or
- * expired) and shows the notice from handoff §2C. useSearchParams needs a
- * Suspense boundary on the statically exported page, hence the split component.
+ * useSearchParams needs a Suspense boundary on the statically exported page,
+ * hence the split component.
  */
-function ExpiredNotice() {
+function ExpiredNotice({ message }: { message: string }) {
   const params = useSearchParams()
   if (params.get('link') !== 'verlopen') return null
   return (
@@ -38,17 +35,13 @@ function ExpiredNotice() {
       role="status"
       className="mb-5 rounded-xl border border-accent/30 bg-accent-soft px-4 py-3 text-sm text-ink"
     >
-      Deze persoonlijke link is verlopen. Vraag hieronder een nieuwe gratis beoordeling aan. We
-      sturen u binnen één werkdag een verse scorecard.
+      {message}
     </div>
   )
 }
 
-/**
- * Lead form for the generic /check page: website + naam + telefoonnummer.
- * Submissions land in the `check-aanvragen` collection for sales follow-up.
- */
-export function CheckAanvraagForm() {
+export function CheckAanvraagForm({ locale = 'nl' }: { locale?: CheckLocale } = {}) {
+  const copy = CHECK_COPY[locale].form
   const [data, setData] = useState({ url: '', naam: '', telefoon: '', bedrijfsnaam: '' })
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [touched, setTouched] = useState(false)
@@ -101,10 +94,8 @@ export function CheckAanvraagForm() {
             />
           </svg>
         </span>
-        <h2 className="text-lg font-bold text-ink">Aanvraag ontvangen</h2>
-        <p className="max-w-sm text-sm text-ink">
-          Bedankt! We bekijken uw website en nemen binnen één werkdag contact met u op.
-        </p>
+        <h2 className="text-lg font-bold text-ink">{copy.successHeading}</h2>
+        <p className="max-w-sm text-sm text-ink">{copy.successBody}</p>
       </div>
     )
   }
@@ -112,10 +103,9 @@ export function CheckAanvraagForm() {
   return (
     <div className="shadow-card rounded-2xl border border-hair bg-card p-6 sm:p-8">
       <Suspense fallback={null}>
-        <ExpiredNotice />
+        <ExpiredNotice message={copy.expiredNotice} />
       </Suspense>
       <form onSubmit={(event) => { void submit(event) }} noValidate className="flex flex-col gap-4">
-        {/* Honeypot — hidden from real visitors; bots that fill it are ignored. */}
         <input
           type="text"
           name="bedrijfsnaam"
@@ -127,41 +117,41 @@ export function CheckAanvraagForm() {
           className="hidden"
         />
         <Field.Root className="flex flex-col gap-1.5 text-sm font-semibold text-ink">
-          <Field.Label>Uw website</Field.Label>
+          <Field.Label>{copy.urlLabel}</Field.Label>
           <Input
             id="check-url"
             type="url"
             name="url"
             required
-            placeholder="bijv. www.uwbedrijf.nl"
+            placeholder={copy.urlPlaceholder}
             value={data.url}
             onChange={set('url')}
             className={inputClass}
           />
         </Field.Root>
         <Field.Root className="flex flex-col gap-1.5 text-sm font-semibold text-ink">
-          <Field.Label>Uw naam</Field.Label>
+          <Field.Label>{copy.nameLabel}</Field.Label>
           <Input
             id="check-naam"
             type="text"
             name="naam"
             required
             autoComplete="name"
-            placeholder="Voor- en achternaam"
+            placeholder={copy.namePlaceholder}
             value={data.naam}
             onChange={set('naam')}
             className={inputClass}
           />
         </Field.Root>
         <Field.Root className="flex flex-col gap-1.5 text-sm font-semibold text-ink">
-          <Field.Label>Telefoonnummer</Field.Label>
+          <Field.Label>{copy.phoneLabel}</Field.Label>
           <Input
             id="check-telefoon"
             type="tel"
             name="telefoon"
             required
             autoComplete="tel"
-            placeholder="bijv. 06 12 34 56 78"
+            placeholder={copy.phonePlaceholder}
             value={data.telefoon}
             onChange={set('telefoon')}
             className={inputClass}
@@ -169,12 +159,12 @@ export function CheckAanvraagForm() {
         </Field.Root>
         {touched && !valid && status !== 'submitting' && (
           <p className="text-sm text-muted" role="alert">
-            Vul uw websiteadres, naam en telefoonnummer in, dan kunnen we u bereiken.
+            {copy.validationError}
           </p>
         )}
         {status === 'error' && (
           <p className="text-sm font-semibold text-ink" role="alert">
-            Er ging iets mis bij het versturen. Probeer het nog eens, of mail ons op{' '}
+            {copy.submitErrorPrefix}
             <a href="mailto:contact@rinsly.com" className="text-accent underline">
               contact@rinsly.com
             </a>
@@ -194,11 +184,9 @@ export function CheckAanvraagForm() {
           data-magnetic=""
           className="inline-flex items-center justify-center gap-2 self-start rounded-pill bg-accent px-6 py-3 text-sm font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-60"
         >
-          {status === 'submitting' ? 'Versturen…' : 'Vraag de gratis check aan'}
+          {status === 'submitting' ? copy.submittingButton : copy.submitButton}
         </Button>
-        <p className="text-xs text-muted">
-          We gebruiken uw gegevens alleen om contact op te nemen over uw websitecheck.
-        </p>
+        <p className="text-xs text-muted">{copy.privacyNote}</p>
       </form>
     </div>
   )
