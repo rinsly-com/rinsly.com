@@ -355,6 +355,25 @@ describe('composeFindings with incomplete html', () => {
     expect(findings).toMatch(/dus meta-omschrijving konden we niet beoordelen/)
     expect(findings).not.toMatch(/titel|mobiele weergave/)
   })
+
+  it('never gives a clean verdict when every graded tag arrived but the body was cut off', () => {
+    const probe = {
+      reachable: true,
+      httpNotUpgraded: false,
+      htmlIncomplete: true,
+      headers: { hsts: true, csp: true, xfo: true, nosniff: true, referrerPolicy: true },
+      html: {
+        title: 'Kapsalon',
+        viewport: true,
+        metaDescription: true,
+        lang: true,
+        wordpress: false,
+      },
+    }
+    const findings = composeFindings(probe, null).join(' ')
+    expect(findings).toMatch(/niet alles op de pagina kon worden beoordeeld/)
+    expect(findings).not.toMatch(/technische basis staat er goed bij/)
+  })
 })
 
 function withAllTags(probe: Awaited<ReturnType<typeof probeSite>>) {

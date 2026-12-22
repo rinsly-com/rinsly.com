@@ -501,10 +501,12 @@ export function composeFindings(
         !html.viewport && 'mobiele weergave',
         !html.metaDescription && 'meta-omschrijving',
       ].filter((label): label is string => Boolean(label))
-  if (unobserved.length)
+  if (!htmlKnown)
     add(
       50,
-      `de homepage laadde niet volledig tijdens de controle, dus ${unobserved.join(', ')} konden we niet beoordelen`,
+      unobserved.length
+        ? `de homepage laadde niet volledig tijdens de controle, dus ${unobserved.join(', ')} konden we niet beoordelen`
+        : 'de homepage laadde niet volledig tijdens de controle, dus niet alles op de pagina kon worden beoordeeld',
     )
 
   if (findings.length === 0)
