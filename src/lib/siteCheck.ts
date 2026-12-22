@@ -494,6 +494,12 @@ export function composeFindings(
       `scriptwerk blokkeert de pagina ${Math.round(psi.tbtMs)} ms tijdens het laden op mobiel`,
     )
 
+  if (!htmlKnown)
+    add(
+      50,
+      'de homepage laadde niet volledig tijdens de controle, dus titel, mobiele weergave en meta-omschrijving konden we niet beoordelen',
+    )
+
   if (findings.length === 0)
     add(
       10,

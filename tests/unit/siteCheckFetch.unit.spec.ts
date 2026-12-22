@@ -265,7 +265,7 @@ describe('probeSite', () => {
     expect(probe.reachable).toBe(true)
     expect(probe.htmlIncomplete).toBe(true)
     const findings = composeFindings(probe, null).join(' ')
-    expect(findings).not.toMatch(/mobiele weergave|meta-omschrijving|titel/)
+    expect(findings).not.toMatch(/geen mobiele weergave|geen meta-omschrijving|geen titel/)
     expect(deriveGrades(probe, null)).toEqual(deriveGrades(withAllTags(probe), null))
   })
 
@@ -301,7 +301,7 @@ describe('probeSite', () => {
       expect(probe.htmlIncomplete).toBe(true)
       expect(probe.html.copyrightYear).toBe(2019)
       const findings = composeFindings(probe, null, new Date('2026-12-22')).join(' ')
-      expect(findings).not.toMatch(/mobiele weergave|meta-omschrijving|titel|copyrightjaar/)
+      expect(findings).not.toMatch(/geen mobiele weergave|geen meta-omschrijving|geen titel|copyrightjaar/)
       const now = new Date('2026-12-22')
       expect(deriveGrades(probe, null, now)).toEqual(
         deriveGrades(
@@ -313,6 +313,26 @@ describe('probeSite', () => {
     } finally {
       vi.useRealTimers()
     }
+  })
+})
+
+describe('composeFindings with incomplete html', () => {
+  it('says the html was not fully observed instead of claiming a clean site', async () => {
+    mockFetch({
+      'https://example.nl/': () =>
+        new Response('ok', {
+          status: 200,
+          headers: {
+            'strict-transport-security': 'max-age=1',
+            'content-security-policy': "default-src 'self'",
+          },
+        }),
+      'http://example.nl/': () => redirect('https://example.nl/').res,
+    })
+    const probe = await probeSite(new URL('https://example.nl/'))
+    const findings = composeFindings({ ...probe, htmlIncomplete: true }, null).join(' ')
+    expect(findings).toMatch(/laadde niet volledig/)
+    expect(findings).not.toMatch(/technische basis staat er goed bij/)
   })
 })
 
