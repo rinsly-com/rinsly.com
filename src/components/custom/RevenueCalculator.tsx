@@ -5,7 +5,7 @@ import { useState } from 'react'
 import type { Locale } from '@rinsly-com/site-core'
 import { Section, SectionHeading } from '@rinsly-com/site-core/ui'
 
-import { LADDER_V33, partnerRateV33, type RungsV33 } from '@/lib/partnerLadder'
+import { LADDER_V33, partnerBuildReferralCopy, partnerRateV33, type RungsV33 } from '@/lib/partnerLadder'
 
 /**
  * What a partner would earn, worked out live, on the terms v3.3 ladder
@@ -86,6 +86,7 @@ type Props = {
 export function RevenueCalculator({ eyebrow, title, intro, footnote, locale }: Props) {
   const lang = locale === 'en' ? 'en' : 'nl'
   const c = COPY[lang]
+  const buildReferral = partnerBuildReferralCopy(locale)
   const [planKey, setPlanKey] = useState<string>('care')
   const [clients, setClients] = useState(3)
   const [rungs, setRungs] = useState<RungsV33>({ firstLine: true, sales: false })
@@ -256,6 +257,10 @@ export function RevenueCalculator({ eyebrow, title, intro, footnote, locale }: P
           </dl>
 
           <p className="text-xs leading-relaxed text-muted">{c.volumeRule}</p>
+          <div className="rounded-xl border border-hair bg-card p-3.5 text-xs leading-relaxed text-muted">
+            <p className="font-bold text-ink">{buildReferral.title}</p>
+            <p className="mt-1">{buildReferral.body}</p>
+          </div>
         </div>
       </div>
 

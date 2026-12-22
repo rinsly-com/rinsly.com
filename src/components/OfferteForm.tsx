@@ -9,6 +9,7 @@ import { B2bConfirmCheckbox } from '@/components/B2bConfirmCheckbox'
 import { EmailConsentCheckbox } from '@/components/EmailConsentCheckbox'
 import { OfferteStepBar } from '@/components/OfferteStepBar'
 import { b2bQuoteRequiredText, KVK_FIELD_LABEL, normalizeKvk } from '@/lib/b2bConfirmation'
+import { CALLBACK_WINDOWS, type CallbackWindow } from '@/lib/callbackRequest'
 import { publicString } from '@/lib/env'
 import { turnstileHeaderRecord } from '@/lib/turnstileHeaders'
 import { formAckSchema, readJsonResponse } from '@/lib/json'
@@ -33,6 +34,9 @@ type Data = {
   subscription: string
   additions: string[]
   additionsOther: string
+  callbackRequested: boolean
+  callbackPhone: string
+  callbackWindow: CallbackWindow
   // Partner path
   domein: string
   telefoon: string
@@ -65,6 +69,15 @@ const COPY = {
     naam: 'Contactpersoon',
     email: 'E-mail',
     telefoon: 'Telefoon (optioneel)',
+    callbackToggle: 'Bel mij terug',
+    callbackPhone: 'Telefoonnummer (optioneel)',
+    callbackWindowLabel: 'Voorkeurstijd (optioneel)',
+    callbackWindows: {
+      any: 'Geen voorkeur',
+      morning: 'Ochtend (09:00–12:00)',
+      afternoon: 'Middag (13:00–17:00)',
+    },
+    callbackSummary: 'Terugbelverzoek',
     domein: 'Je eigen website',
     additionsHint: 'Wat wilt u nog meer? (optioneel)',
     other: 'Anders, namelijk…',
@@ -102,6 +115,15 @@ const COPY = {
     naam: 'Contact person',
     email: 'Email',
     telefoon: 'Phone (optional)',
+    callbackToggle: 'Request a callback',
+    callbackPhone: 'Phone number (optional)',
+    callbackWindowLabel: 'Preferred time (optional)',
+    callbackWindows: {
+      any: 'No preference',
+      morning: 'Morning (09:00–12:00)',
+      afternoon: 'Afternoon (13:00–17:00)',
+    },
+    callbackSummary: 'Callback request',
     domein: 'Your own website',
     additionsHint: 'Anything else you need? (optional)',
     other: 'Other, namely…',
@@ -226,6 +248,9 @@ const EMPTY: Data = {
   subscription: '',
   additions: [],
   additionsOther: '',
+  callbackRequested: false,
+  callbackPhone: '',
+  callbackWindow: 'any',
   domein: '',
   telefoon: '',
   bouwtZelf: false,
@@ -343,6 +368,13 @@ export function OfferteForm({
           additions: data.additions,
           additionsOther: data.additionsOther,
           bericht: data.bericht,
+          callbackRequested: data.callbackRequested,
+          ...(data.callbackRequested
+            ? {
+                callbackPhone: data.callbackPhone,
+                callbackWindow: data.callbackWindow,
+              }
+            : {}),
           emailConsent: data.emailConsent,
           b2bConfirmed: data.b2bConfirmed,
           ...(kvkCollectionEnabled ? { kvkNummer: data.kvkNummer } : {}),
@@ -521,6 +553,42 @@ export function OfferteForm({
             type="email"
             autoComplete="email"
           />
+          <Check
+            id="offerte-callback"
+            label={c.callbackToggle}
+            checked={data.callbackRequested}
+            onChange={(checked) => { set('callbackRequested', checked); }}
+          />
+          {data.callbackRequested && (
+            <div className="flex flex-col gap-3 rounded-xl border border-hair bg-paper p-3.5">
+              <TextField
+                id="offerte-callback-phone"
+                label={c.callbackPhone}
+                value={data.callbackPhone}
+                onValue={(v) => { set('callbackPhone', v); }}
+                type="tel"
+                autoComplete="tel"
+              />
+              <label htmlFor="offerte-callback-window" className="flex flex-col gap-1 text-xs font-medium text-muted">
+                <span>{c.callbackWindowLabel}</span>
+                <select
+                  id="offerte-callback-window"
+                  value={data.callbackWindow}
+                  onChange={(e) => {
+                    const next = CALLBACK_WINDOWS.find((w) => w === e.target.value)
+                    if (next) set('callbackWindow', next)
+                  }}
+                  className={inputClass}
+                >
+                  {CALLBACK_WINDOWS.map((w) => (
+                    <option key={w} value={w}>
+                      {c.callbackWindows[w]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
         </div>
       )}
 
@@ -596,6 +664,15 @@ export function OfferteForm({
             <Row label={c.bedrijf} value={data.bedrijf} />
             <Row label={c.naam} value={data.naam} />
             <Row label={c.email} value={data.email} />
+            {data.callbackRequested && (
+              <Row
+                label={c.callbackSummary}
+                value={[
+                  data.callbackPhone.trim() || c.yes,
+                  c.callbackWindows[data.callbackWindow],
+                ].join(' · ')}
+              />
+            )}
             <Row label={steps[2]} value={subLabel(data.subscription)} />
             <Row
               label={steps[3]}

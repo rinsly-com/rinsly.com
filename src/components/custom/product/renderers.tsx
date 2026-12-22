@@ -31,7 +31,7 @@ export const productRenderers: Record<string, BlockRenderer> = {
   productHero: (block, locale) => <ProductHero {...as<BlockOf<'productHero'>>(block)} locale={locale} />,
   doorCards: (block, locale) => <DoorCards {...as<BlockOf<'doorCards'>>(block)} locale={locale} />,
   stepsShowcase: (block) => <StepsShowcase {...as<BlockOf<'stepsShowcase'>>(block)} />,
-  trustBar: (block) => <TrustBar {...as<BlockOf<'trustBar'>>(block)} />,
+  trustBar: (block, locale) => <TrustBar {...as<BlockOf<'trustBar'>>(block)} locale={locale} />,
   pricingCards: (block, locale) => <PricingCards {...as<BlockOf<'pricingCards'>>(block)} locale={locale} />,
   productShowcase: (block, locale) => <ProductShowcase {...as<BlockOf<'productShowcase'>>(block)} locale={locale} />,
   ladderSteps: (block) => <LadderSteps {...as<BlockOf<'ladderSteps'>>(block)} />,

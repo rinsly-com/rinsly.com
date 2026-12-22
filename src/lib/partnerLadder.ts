@@ -24,6 +24,24 @@
 import { PARTNER } from './contentRefactor/copy'
 
 /** Terms v3.3 art. 5. Keep in step with Ledger tenantRate.ts and the contract generator. */
+export const PARTNER_BUILD_REFERRAL = {
+  minPct: 5,
+  maxPct: 10,
+} as const
+
+export function partnerBuildReferralCopy(locale: LadderLocale): { title: string; body: string } {
+  if (locale === 'en') {
+    return {
+      title: 'Build referral fee: 5–10%',
+      body: 'Referred builds earn a 5–10% one-off build referral fee alongside your recurring subscription share. There is no fixed-scope Partner One-pager.',
+    }
+  }
+  return {
+    title: 'Doorverwijsvergoeding bouw: 5–10%',
+    body: 'Voor aangebrachte bouwprojecten geldt een eenmalige doorverwijsvergoeding van 5–10% op de bouwkosten, naast je aandeel in het doorlopende abonnement. Er is geen vaste Partner One-pager.',
+  }
+}
+
 export const LADDER_V33 = {
   basePct: 10,
   firstLinePct: 10,

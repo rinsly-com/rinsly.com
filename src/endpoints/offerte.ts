@@ -2,6 +2,7 @@ import type { PayloadHandler, PayloadRequest } from 'payload'
 import { z } from 'zod'
 
 import { b2bFromSubmission } from '../lib/b2bConfirmation'
+import { appendCallbackNote, CALLBACK_WINDOWS, formatCallbackNote } from '../lib/callbackRequest'
 import { isKvkCollectionEnabled } from '../lib/kvkCollectionFlag'
 import { getRuntime } from '../lib/bindings'
 import { emailConsentFromSubmission } from '../lib/emailConsent'
@@ -28,6 +29,7 @@ const ADDITIONS = ['localization', 'email', 'design', 'seo', 'content', 'other']
 const text = z.unknown().optional().transform((value) => asText(value))
 const addition = z.enum(ADDITIONS)
 const subscription = z.enum([...SUBSCRIPTIONS, ...LEGACY_SUBSCRIPTIONS])
+const callbackWindow = z.enum(CALLBACK_WINDOWS)
 
 const offerteSchema = z.object({
   website: z.unknown().optional(),
@@ -37,6 +39,12 @@ const offerteSchema = z.object({
   subscription: text,
   additionsOther: text,
   bericht: text,
+  callbackRequested: z.unknown().optional().transform((value) => value === true),
+  callbackPhone: text,
+  callbackWindow: z.unknown().optional().transform((value) => {
+    const parsed = callbackWindow.safeParse(value)
+    return parsed.success ? parsed.data : 'any'
+  }),
   additions: z.unknown().optional().transform((value) => {
     if (!Array.isArray(value)) return []
     return value.flatMap((item) => {
@@ -77,8 +85,8 @@ export const offerteHandler: PayloadHandler = async (req: PayloadRequest) => {
     return json({ ok: true })
   }
 
-  const { bedrijf, naam, email, additionsOther, bericht, additions } = body
-  if (offerteFieldsTooLong({ bedrijf, naam, email, bericht, additionsOther })) {
+  const { bedrijf, naam, email, additionsOther, bericht, additions, callbackRequested, callbackPhone, callbackWindow: preferredWindow } = body
+  if (offerteFieldsTooLong({ bedrijf, naam, email, bericht, additionsOther, callbackPhone })) {
     return json({ ok: false, error: 'validation' }, 422)
   }
   const legacy = (LEGACY_SUBSCRIPTIONS as readonly unknown[]).includes(body.subscription)
@@ -104,6 +112,12 @@ export const offerteHandler: PayloadHandler = async (req: PayloadRequest) => {
 
   // Server clock and the locale constant. Client consentAt / consentText are ignored.
   const consent = emailConsentFromSubmission(rawObject)
+  const callbackNote = formatCallbackNote({
+    requested: callbackRequested,
+    phone: callbackPhone,
+    window: preferredWindow,
+  })
+  const storedBericht = appendCallbackNote(bericht, callbackNote)
   try {
     await req.payload.create({
       collection: 'offertes',
@@ -114,7 +128,7 @@ export const offerteHandler: PayloadHandler = async (req: PayloadRequest) => {
         subscription: chosen.data,
         additions,
         ...(additions.includes('other') && additionsOther ? { additionsOther } : {}),
-        ...(bericht ? { bericht } : {}),
+        ...(storedBericht ? { bericht: storedBericht } : {}),
         ...consent,
         ...b2b,
       },
@@ -140,7 +154,7 @@ export const offerteHandler: PayloadHandler = async (req: PayloadRequest) => {
           naam,
           email,
           subscription: chosen.data,
-          bericht,
+          bericht: storedBericht,
           consent,
           ...(b2b.kvkNummer !== undefined ? { kvkNummer: b2b.kvkNummer } : {}),
         }),
