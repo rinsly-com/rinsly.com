@@ -24,6 +24,10 @@ export default defineConfig({
   ],
   webServer: {
     command: 'pnpm dev',
+    // test:e2e loads tsx through NODE_OPTIONS for Playwright itself. pnpm 11 would
+    // inherit that import and crash resolving the optional .pnpmfile.mjs. The dev
+    // script sets its own NODE_OPTIONS for next, so nothing else is lost here.
+    env: { NODE_OPTIONS: '--no-deprecation' },
     reuseExistingServer: true,
     url: 'http://localhost:3000',
   },
