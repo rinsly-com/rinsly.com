@@ -163,3 +163,13 @@ describe('Wave 1A PR 2: Seed copy on home, /prijzen, /website, /platform', () =>
     }
   })
 })
+
+describe('Wave 1A: traffic limits keep the request unit', () => {
+  it('does not relabel request limits as page views', () => {
+    expect(prijzenSeed).not.toMatch(/page views|pagina-aanvragen/i)
+    expect(prijzenSeed).toContain('up to 1 million hits/mo')
+    expect(prijzenSeed).toContain('tot 1 miljoen aanvragen/mnd')
+    expect(prijzenSeed).toContain('€2 per extra million hits a month')
+    expect(prijzenSeed).toContain('€2 per extra miljoen aanvragen per maand')
+  })
+})

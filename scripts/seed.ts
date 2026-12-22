@@ -254,8 +254,8 @@ const homeLayout = (locale: Locale, ids: PageIds): Block[] => [
     ),
     t(
       locale,
-      'Rinsly is de bouw- en beheerafdeling die ontwerpstudio’s niet hebben. Jullie leveren het ontwerp aan, wij bouwen de site en houden hem draaiend: snelle hosting, updates en dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s). Bouw vanaf €2.500 excl. btw, hosting vanaf €19,95 per maand excl. btw. Elke keer dat de klant betaalt, gaat er een deel naar jullie.',
-      'Rinsly is the build-and-run department design studios don’t have. You deliver the design, we build the site and keep it running: fast hosting, updates and daily backups (restore content to an earlier moment and a nightly backup of your photos). Build from €2,500 excl. VAT, hosting from €19.95 a month excl. VAT. Every time the client pays, a share of it comes to you.',
+      'Rinsly is de bouw- en beheerafdeling die ontwerpstudio’s niet hebben. Jullie leveren het ontwerp aan, wij bouwen de site en houden hem draaiend: snelle hosting, updates en dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s en bestanden). Bouw vanaf €2.500 excl. btw, hosting vanaf €19,95 per maand excl. btw. Elke keer dat de klant betaalt, gaat er een deel naar jullie.',
+      'Rinsly is the build-and-run department design studios don’t have. You deliver the design, we build the site and keep it running: fast hosting, updates and daily backups (restore content to an earlier moment and a nightly backup of your photos and files). Build from €2,500 excl. VAT, hosting from €19.95 a month excl. VAT. Every time the client pays, a share of it comes to you.',
     ),
     [
       pageLink(t(locale, 'Word partner', 'Become a partner'), ids, SLUG.partner, { variant: 'primary' }),
@@ -311,7 +311,7 @@ const homeLayout = (locale: Locale, ids: PageIds): Block[] => [
         ),
         features: [
           feature(t(locale, 'Snelle hosting en veilig slotje (HTTPS)', 'Fast hosting and secure padlock (HTTPS)')),
-          feature(t(locale, 'Dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s)', 'Daily backups (restore content to an earlier moment and a nightly backup of your photos)')),
+          feature(t(locale, 'Dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s en bestanden)', 'Daily backups (restore content to an earlier moment and a nightly backup of your photos and files)')),
         ],
       },
     ],
@@ -753,7 +753,7 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
         ),
         features: [
           feature(t(locale, 'Snelle hosting met veilig slotje (HTTPS)', 'Fast hosting with a secure padlock (HTTPS)')),
-          feature(t(locale, 'Dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s)', 'Daily backups (restore content to an earlier moment and a nightly backup of your photos)')),
+          feature(t(locale, 'Dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s en bestanden)', 'Daily backups (restore content to an earlier moment and a nightly backup of your photos and files)')),
           feature(t(locale, 'Duidelijke ruimte voor foto’s en bezoekers', 'Clear room for photos and visitors')),
         ],
       },
@@ -928,10 +928,10 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
         features: [
           feature(t(locale, 'Ruimte voor foto’s en bestanden (tot 5 GB)', 'Space for photos and files (up to 5 GB)')),
           feature(t(locale, 'Ruimte voor teksten en pagina’s (tot 250 MB)', 'Space for text and pages (up to 250 MB)')),
-          feature(t(locale, 'Ruimte voor bezoekers (tot 1 miljoen pagina-aanvragen/mnd)', 'Room for visitors (up to 1 million page views/mo)')),
+          feature(t(locale, 'Ruimte voor bezoekers (tot 1 miljoen aanvragen/mnd)', 'Room for visitors (up to 1 million hits/mo)')),
           feature(t(locale, 'Snelle hosting en veilig slotje (HTTPS)', 'Fast hosting and secure padlock (HTTPS)')),
           feature(t(locale, 'Beveiligings- en software-updates inbegrepen', 'Security and software updates included')),
-          feature(t(locale, 'Dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s)', 'Daily backups (restore content to an earlier moment and a nightly backup of your photos)')),
+          feature(t(locale, 'Dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s en bestanden)', 'Daily backups (restore content to an earlier moment and a nightly backup of your photos and files)')),
           feature(t(locale, 'E-mailantwoord op vragen binnen een week', 'Email reply to questions within a week')),
           feature(t(locale, 'Staging-omgeving', 'Staging environment')),
           feature(t(locale, 'Wijzigingen inbegrepen', 'Changes included'), false),
@@ -948,7 +948,7 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
         features: [
           feature(t(locale, 'Ruimte voor foto’s en bestanden (tot 25 GB)', 'Space for photos and files (up to 25 GB)')),
           feature(t(locale, 'Ruimte voor teksten en pagina’s (tot 1 GB)', 'Space for text and pages (up to 1 GB)')),
-          feature(t(locale, 'Ruimte voor bezoekers (tot 5 miljoen pagina-aanvragen/mnd)', 'Room for visitors (up to 5 million page views/mo)')),
+          feature(t(locale, 'Ruimte voor bezoekers (tot 5 miljoen aanvragen/mnd)', 'Room for visitors (up to 5 million hits/mo)')),
           feature(t(locale, 'Alles uit Care', 'Everything in Care')),
           feature(t(locale, 'Tot 1 uur/mnd wijzigingen', 'Up to 1 hr/mo changes')),
           feature(t(locale, 'Eén vast aanspreekpunt', 'One dedicated point of contact')),
@@ -964,7 +964,7 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
         features: [
           feature(t(locale, 'Ruimte voor foto’s en bestanden (tot 100 GB)', 'Space for photos and files (up to 100 GB)')),
           feature(t(locale, 'Ruimte voor teksten en pagina’s (tot 5 GB)', 'Space for text and pages (up to 5 GB)')),
-          feature(t(locale, 'Ruimte voor bezoekers (tot 25 miljoen pagina-aanvragen/mnd)', 'Room for visitors (up to 25 million page views/mo)')),
+          feature(t(locale, 'Ruimte voor bezoekers (tot 25 miljoen aanvragen/mnd)', 'Room for visitors (up to 25 million hits/mo)')),
           feature(t(locale, 'Alles uit Managed', 'Everything in Managed')),
           feature(t(locale, 'Tot 4 uur/mnd doorontwikkeling', 'Up to 4 hrs/mo development')),
           feature(t(locale, 'SEO- & performance-optimalisatie', 'SEO & performance optimisation')),
@@ -991,8 +991,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
     blockType: 'note',
     text: t(
       locale,
-      'Groei je over de ruimte van je pakket heen? Dan melden we dat vooraf en kies je: bijbetalen per extra eenheid (€1 per extra GB voor foto’s en bestanden, €5 per extra GB voor teksten en pagina’s, €2 per extra miljoen pagina-aanvragen per maand) of overstappen naar een groter pakket. We knijpen je site nooit stilletjes af. Alle prijzen zijn exclusief 21% btw; zakelijke klanten in de EU buiten Nederland met een geldig btw-nummer betalen 0% btw (btw verlegd).',
-      'Outgrowing your plan’s space? We tell you in advance and you choose: pay per extra unit (€1 per extra GB for photos and files, €5 per extra GB for text and pages, €2 per extra million page views a month) or move up a plan. We never throttle your site quietly. All prices exclude 21% VAT; EU business clients outside the Netherlands with a valid VAT number pay 0% VAT (reverse charge).',
+      'Groei je over de ruimte van je pakket heen? Dan melden we dat vooraf en kies je: bijbetalen per extra eenheid (€1 per extra GB voor foto’s en bestanden, €5 per extra GB voor teksten en pagina’s, €2 per extra miljoen aanvragen per maand) of overstappen naar een groter pakket. We knijpen je site nooit stilletjes af. Alle prijzen zijn exclusief 21% btw; zakelijke klanten in de EU buiten Nederland met een geldig btw-nummer betalen 0% btw (btw verlegd).',
+      'Outgrowing your plan’s space? We tell you in advance and you choose: pay per extra unit (€1 per extra GB for photos and files, €5 per extra GB for text and pages, €2 per extra million hits a month) or move up a plan. We never throttle your site quietly. All prices exclude 21% VAT; EU business clients outside the Netherlands with a valid VAT number pay 0% VAT (reverse charge).',
     ),
   },
   {
@@ -1130,8 +1130,8 @@ const websiteLayout = (locale: Locale, ids: PageIds): Block[] => [
         title: t(locale, 'Hosting en onderhoud inbegrepen', 'Hosting and maintenance included'),
         description: t(
           locale,
-          'Eén maandbedrag voor snelle hosting, veilig slotje (HTTPS), dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s) en updates. Geen losse rekeningen voor een plugin-update.',
-          'One monthly fee for fast hosting, secure padlock (HTTPS), daily backups (restore content to an earlier moment and a nightly backup of your photos) and updates. No separate bills for a plugin update.',
+          'Eén maandbedrag voor snelle hosting, veilig slotje (HTTPS), dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s en bestanden) en updates. Geen losse rekeningen voor een plugin-update.',
+          'One monthly fee for fast hosting, secure padlock (HTTPS), daily backups (restore content to an earlier moment and a nightly backup of your photos and files) and updates. No separate bills for a plugin update.',
         ),
         features: [
           feature(t(locale, 'Vaste limieten, vooraf bekend', 'Stated limits, known up front')),
