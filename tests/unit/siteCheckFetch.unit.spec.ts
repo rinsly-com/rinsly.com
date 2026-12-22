@@ -109,6 +109,60 @@ describe('fetchPublicFollowingRedirects', () => {
   })
 })
 
+describe('fetchPublicFollowingRedirects edge targets', () => {
+  it('follows a public redirect whose path holds characters user input may not', async () => {
+    const calls = mockFetch({
+      'https://example.nl/': () => redirect("/o'brien?q=`x`").res,
+      "https://example.nl/o'brien?q=`x`": () => new Response('ok', { status: 200 }),
+    })
+    const { url } = await fetchPublicFollowingRedirects('https://example.nl/', 1000)
+    expect(url).toBe("https://example.nl/o'brien?q=`x`")
+    expect(calls).toHaveLength(2)
+  })
+
+  it('follows a redirect to a fully qualified trailing-dot host', async () => {
+    mockFetch({
+      'https://example.nl/': () => redirect('https://www.example.nl./').res,
+      'https://www.example.nl./': () => new Response('ok', { status: 200 }),
+    })
+    const { url } = await fetchPublicFollowingRedirects('https://example.nl/', 1000)
+    expect(url).toBe('https://www.example.nl./')
+  })
+
+  it('still refuses a trailing-dot private host', async () => {
+    mockFetch({ 'https://example.nl/': () => redirect('http://localhost./').res })
+    await expect(fetchPublicFollowingRedirects('https://example.nl/', 1000)).rejects.toThrow(
+      'redirect to non-public target',
+    )
+  })
+
+  it('applies one deadline to the whole redirect chain', async () => {
+    vi.useFakeTimers()
+    const signals: AbortSignal[] = []
+    vi.stubGlobal(
+      'fetch',
+      vi.fn((_input: string, init?: RequestInit) => {
+        if (init?.signal) signals.push(init.signal)
+        return new Promise<Response>((resolve, reject) => {
+          init?.signal?.addEventListener('abort', () => {
+            reject(new Error('aborted'))
+          })
+          setTimeout(() => {
+            resolve(redirect(`/${signals.length}`).res)
+          }, 400)
+        })
+      }),
+    )
+    const pending = fetchPublicFollowingRedirects('https://example.nl/', 1000)
+    const assertion = expect(pending).rejects.toThrow('aborted')
+    await vi.advanceTimersByTimeAsync(1100)
+    await assertion
+    expect(signals).toHaveLength(3)
+    expect(new Set(signals).size).toBe(1)
+    vi.useRealTimers()
+  })
+})
+
 describe('probeSite', () => {
   it('caps the homepage read, cancels the http probe body and confirms the upgrade', async () => {
     const first = new Uint8Array(100 * 1024).fill(97)

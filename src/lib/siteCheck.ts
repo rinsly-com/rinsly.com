@@ -66,20 +66,12 @@ const FETCH_UA =
 export const MAX_BODY_BYTES = 256 * 1024
 export const MAX_REDIRECTS = 5
 
-async function fetchWithTimeout(url: string, ms: number) {
-  const ctl = new AbortController()
-  const timer = setTimeout(() => {
-    ctl.abort()
-  }, ms)
-  try {
-    return await fetch(url, {
-      redirect: 'manual',
-      signal: ctl.signal,
-      headers: { 'user-agent': FETCH_UA, accept: 'text/html,application/xhtml+xml' },
-    })
-  } finally {
-    clearTimeout(timer)
-  }
+async function fetchManual(url: string, signal: AbortSignal) {
+  return fetch(url, {
+    redirect: 'manual',
+    signal,
+    headers: { 'user-agent': FETCH_UA, accept: 'text/html,application/xhtml+xml' },
+  })
 }
 
 async function discardBody(res: Response) {
@@ -88,6 +80,22 @@ async function discardBody(res: Response) {
 
 function isRedirect(status: number) {
   return status >= 300 && status < 400
+}
+
+function publicRedirectTarget(location: string, base: string): string | null {
+  let target: URL
+  try {
+    target = new URL(location, base)
+  } catch {
+    return null
+  }
+  if (target.protocol !== 'http:' && target.protocol !== 'https:') return null
+  if (target.username || target.password || target.port) return null
+  // Only the host decides public vs private; path and query may legitimately
+  // hold characters the user-input filter refuses, and a fully qualified
+  // trailing dot still names the same public host.
+  const host = target.hostname.replace(/\.$/, '')
+  return normalizePublicSiteUrl(`${target.protocol}//${host}/`) ? target.href : null
 }
 
 export type FollowedResponse = { res: Response; url: string }
@@ -100,23 +108,25 @@ export async function fetchPublicFollowingRedirects(
   startUrl: string,
   ms: number,
 ): Promise<FollowedResponse> {
-  let current = startUrl
-  for (let hop = 0; ; hop++) {
-    const res = await fetchWithTimeout(current, ms)
-    if (!isRedirect(res.status)) return { res, url: current }
-    const location = res.headers.get('location')
-    await discardBody(res)
-    if (!location) return { res, url: current }
-    if (hop >= MAX_REDIRECTS) throw new Error('too many redirects')
-    let resolved: string
-    try {
-      resolved = new URL(location, current).href
-    } catch {
-      throw new Error('invalid redirect target')
+  const ctl = new AbortController()
+  const timer = setTimeout(() => {
+    ctl.abort()
+  }, ms)
+  try {
+    let current = startUrl
+    for (let hop = 0; ; hop++) {
+      const res = await fetchManual(current, ctl.signal)
+      if (!isRedirect(res.status)) return { res, url: current }
+      const location = res.headers.get('location')
+      await discardBody(res)
+      if (!location) return { res, url: current }
+      if (hop >= MAX_REDIRECTS) throw new Error('too many redirects')
+      const next = publicRedirectTarget(location, current)
+      if (!next) throw new Error('redirect to non-public target')
+      current = next
     }
-    const target = normalizePublicSiteUrl(resolved)
-    if (!target) throw new Error('redirect to non-public target')
-    current = target.href
+  } finally {
+    clearTimeout(timer)
   }
 }
 
