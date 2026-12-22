@@ -469,8 +469,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         title: t(locale, 'Operatie met harde cijfers', 'Operations in hard numbers'),
         description: t(
           locale,
-          'Limieten in gigabytes en requests, dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up). Geen "ruime opslag", geen kleine letters.',
-          'Limits in gigabytes and requests, daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup). No "generous storage", no fine print.',
+          'Limieten in gigabytes en requests, elke nacht een kopie van je site en terugzetten naar een eerder moment. Geen "ruime opslag", geen kleine letters.',
+          'Limits in gigabytes and requests, nightly backup of your site and restore to an earlier point in time. No "generous storage", no fine print.',
         ),
         features: [
           feature(t(locale, 'Staging bij elke site', 'Staging on every site')),
@@ -567,12 +567,12 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         title: t(locale, '3. Wij draaien het', '3. We run it'),
         description: t(
           locale,
-          'Edge-hosting, SSL, uptime-monitoring, dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up), beveiliging en CMS-updates, en uitrol over alle sites.',
-          'Edge hosting, SSL, uptime monitoring, daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup), security and CMS updates, and rollout across every site.',
+          'Edge-hosting, SSL, uptime-monitoring, elke nacht een kopie van je site en terugzetten naar een eerder moment, beveiliging en CMS-updates, en uitrol over alle sites.',
+          'Edge hosting, SSL, uptime monitoring, nightly backup of your site and restore to an earlier point in time, security and CMS updates, and rollout across every site.',
         ),
         features: [
           feature(t(locale, 'Aandeel van de doorlopende abonnementsomzet', 'A share of the recurring subscription revenue')),
-          feature(t(locale, 'Bouwkosten en meerwerk worden niet gedeeld', 'Build fees and meerwerk are not shared')),
+          feature(t(locale, 'Doorverwijsvergoeding op de bouw: 5–10% (geen vaste Partner One-pager)', 'Build referral fee: 5–10% (no fixed-scope Partner One-pager)')),
         ],
       },
     ],
@@ -583,8 +583,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
     t(locale, 'Drie stappen, en maar één ervan is van jou', 'Three steps, and only one of them is yours'),
     t(
       locale,
-      'Jullie leveren het design system aan. Rinsly bouwt het als een echte applicatie op de gedeelde engine en zet het live, en draait daarna edge-hosting, SSL, uptime-monitoring, dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up), beveiliging en CMS-updates.',
-      'You deliver the design system. Rinsly builds it as a real application on the shared engine and takes it live, then runs edge hosting, SSL, uptime monitoring, daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup), security and CMS updates.',
+      'Jullie leveren het design system aan. Rinsly bouwt het als een echte applicatie op de gedeelde engine en zet het live, en draait daarna edge-hosting, SSL, uptime-monitoring, elke nacht een kopie van je site en terugzetten naar een eerder moment, beveiliging en CMS-updates.',
+      'You deliver the design system. Rinsly builds it as a real application on the shared engine and takes it live, then runs edge hosting, SSL, uptime monitoring, nightly backup of your site and restore to an earlier point in time, security and CMS updates.',
     ),
   ),
   {
@@ -673,8 +673,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         body: richBody(
           t(
             locale,
-            'De basis van het aandeel is 0%. Partners leveren een design system aan; de tool is aan jullie, en dat verandert het percentage niet. Eenmalige bouwkosten en meerwerk worden niet gedeeld.',
-            'The base of the share is 0%. Partners deliver a design system; the tool is up to you, and it does not change the percentage. One-off build fees and meerwerk are not shared.',
+            'De basis van het aandeel is 0%. Partners leveren een design system aan; de tool is aan jullie, en dat verandert het percentage niet. Eenmalige bouwkosten en meerwerk vallen buiten het aandeel; voor aangebrachte bouwprojecten geldt alleen de eenmalige doorverwijsvergoeding van 5–10%.',
+            'The base of the share is 0%. Partners deliver a design system; the tool is up to you, and it does not change the percentage. One-off build fees and meerwerk fall outside the share; referred builds earn only the one-off 5–10% build referral fee.',
           ),
         ),
       },
@@ -910,7 +910,7 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
     anchor: 'pakketten',
     header: {
       eyebrow: t(locale, 'Wat de klant betaalt', 'What the client pays'),
-      title: t(locale, 'Vier pakketten', 'Four plans'),
+      title: t(locale, 'Vijf pakketten', 'Five plans'),
       intro: t(
         locale,
         'Dit is het abonnement dat de eindklant bij Rinsly afsluit: ook als een partner de site heeft ontworpen. Bij beëindiging krijgt de klant de gegevens, de website en de broncode mee, mits openstaande facturen zijn betaald (art. 10 algemene voorwaarden). Facturatie gaat vooraf, per maand of per jaar; bij jaarbetaling krijgt u een maand korting, bij Growth twee. Alle prijzen exclusief 21% btw. Dit is de prijs die u bij Rinsly betaalt; factureert een ontwerpstudio u zelf, dan geldt haar prijs.',
@@ -918,6 +918,20 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
       ),
     },
     tiers: [
+      {
+        name: 'One-pager',
+        for: t(locale, 'Voor een sterke enkelpagina-site', 'For a focused one-page site'),
+        price: t(locale, '€19,95', '€19.95'),
+        per: t(locale, '/ mnd', '/ mo'),
+        priceNote: t(locale, 'of €219,45 per jaar (1 maand gratis)', 'or €219.45 per year (1 month free)'),
+        recommended: false,
+        features: [
+          feature(t(locale, 'Hosting & monitoring', 'Hosting & monitoring')),
+          feature(t(locale, 'Beveiligings- & CMS-updates', 'Security & CMS updates')),
+          feature(t(locale, 'Dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s en bestanden)', 'Daily backups (restore content to an earlier moment and a nightly backup of your photos and files)')),
+          feature(t(locale, 'Ticketondersteuning', 'Ticket support')),
+        ],
+      },
       {
         name: 'Care',
         for: t(locale, 'Voor sites die wij bouwden', 'For sites we built'),
