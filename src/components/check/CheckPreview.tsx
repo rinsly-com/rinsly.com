@@ -261,8 +261,9 @@ export function CheckPreview({
         </div>
       </div>
 
-      {model.hasRealCheckData && model.grades && (
+      {model.hasRealCheckData && (
         <div className="mt-8 space-y-6 border-t border-hair pt-6">
+          {model.grades ? (
           <div>
             <h3 className="text-base font-bold tracking-[-0.01em] text-ink">
               {copy.gradesHeading}
@@ -286,6 +287,14 @@ export function CheckPreview({
               })}
             </div>
           </div>
+          ) : (
+            <div role="status">
+              <h3 className="text-base font-bold tracking-[-0.01em] text-ink">
+                {copy.unreachableHeading}
+              </h3>
+              <p className="mt-1.5 text-sm text-muted">{copy.unreachableBody}</p>
+            </div>
+          )}
 
           {model.findings.length > 0 && (
             <div>

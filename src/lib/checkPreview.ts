@@ -23,6 +23,7 @@ export const checkDetectedSignalsSchema = z.object({
   hasHsts: z.boolean(),
   hasCsp: z.boolean(),
   wordpress: z.boolean(),
+  httpNotUpgraded: z.boolean().optional(),
   ttfbMs: z.number().nonnegative().optional(),
   grades: z.object({
     moderniteit: z.number(),
@@ -70,6 +71,18 @@ const UNSAFE_INPUT_CHARS = /[\s<>'"`\u0000-\u001f\u007f]/
 const EXPLICIT_SCHEME = /^[a-z][a-z0-9+.-]*:/i
 const HTTP_SCHEME = /^https?:\/\//i
 const PUBLIC_HOST_CHARS = /^[a-z0-9.-]+$/
+const BARE_HOST_WITH_PORT = /^[^/:?#]+:\d+(?:[/?#]|$)/
+// Without a public-suffix list, "www." is only dropped when what remains is not
+// itself a common second-level suffix such as co.uk or com.au.
+const SECOND_LEVEL_SUFFIX = /^(?:co|com|org|net|gov|edu|ac|or|ne|go)\.[a-z]{2}$/
+
+export function siteDomainFromHostname(hostname: string): string {
+  const host = hostname.toLowerCase()
+  if (!host.startsWith('www.')) return host
+  const rest = host.slice(4)
+  if (!rest.includes('.') || SECOND_LEVEL_SUFFIX.test(rest)) return host
+  return rest
+}
 
 function isPrivateOrLocalHost(host: string): boolean {
   if (!host.includes('.') || host.startsWith('.') || host.endsWith('.') || host.includes('..')) {
@@ -95,7 +108,7 @@ export function normalizePublicSiteUrl(value: string): NormalizedSiteUrl | null 
   const trimmed = value.trim()
   if (!trimmed || UNSAFE_INPUT_CHARS.test(trimmed)) return null
 
-  const hasScheme = EXPLICIT_SCHEME.test(trimmed)
+  const hasScheme = EXPLICIT_SCHEME.test(trimmed) && !BARE_HOST_WITH_PORT.test(trimmed)
   if (hasScheme && !HTTP_SCHEME.test(trimmed)) return null
 
   const candidate = hasScheme ? trimmed : `https://${trimmed}`
@@ -113,8 +126,7 @@ export function normalizePublicSiteUrl(value: string): NormalizedSiteUrl | null 
   const hostname = url.hostname.toLowerCase()
   if (isPrivateOrLocalHost(hostname)) return null
 
-  const domain = hostname.replace(/^www\./, '')
-  if (!domain.includes('.')) return null
+  const domain = siteDomainFromHostname(hostname)
 
   return {
     href: url.href,
@@ -135,7 +147,8 @@ export function deriveBrandName(domain: string, detectedBusinessName?: string): 
   const sanitized = sanitizeLabel(detectedBusinessName)
   if (sanitized) return sanitized
 
-  const primary = domain.split('.')[0] ?? domain
+  const labels = domain.split('.')
+  const primary = labels[0] === 'www' && labels.length > 2 ? labels[1] : labels[0]
   const words = primary
     .split(/[-_]+/)
     .map((part) => part.trim())
@@ -201,6 +214,30 @@ const PLATFORM_FEATURES: Record<CheckPreviewLocale, PlatformFeature[]> = {
   ],
 }
 
+type HttpsStatus = 'redirects' | 'not-upgraded' | 'unconfirmed'
+
+function httpsStatusOf(detected: CheckDetectedSignals): HttpsStatus {
+  if (detected.httpsUpgraded) return 'redirects'
+  // Payloads from before httpNotUpgraded existed only knew "not confirmed".
+  if (detected.httpNotUpgraded === false) return 'unconfirmed'
+  return 'not-upgraded'
+}
+
+const HTTPS_STATUS_TEXT: Record<HttpsStatus, Record<CheckPreviewLocale, string>> = {
+  redirects: {
+    en: 'HTTP traffic redirects to HTTPS',
+    nl: 'HTTP-verkeer wordt netjes doorgestuurd naar HTTPS',
+  },
+  'not-upgraded': {
+    en: 'Unencrypted HTTP access detected without HTTPS redirect',
+    nl: 'Onbeveiligde HTTP-toegang gedetecteerd zonder HTTPS-doorverwijzing',
+  },
+  unconfirmed: {
+    en: 'HTTPS works; plain HTTP did not answer, so no redirect could be confirmed',
+    nl: 'HTTPS werkt; gewone HTTP gaf geen antwoord, dus een doorverwijzing is niet bevestigd',
+  },
+}
+
 function buildImprovements(
   detected: CheckDetectedSignals,
   locale: CheckPreviewLocale,
@@ -223,20 +260,15 @@ function buildImprovements(
     return items
   }
 
+  const httpsStatus = httpsStatusOf(detected)
   items.push({
     id: 'https',
     category: 'HTTPS',
-    currentStatus: detected.httpsUpgraded
-      ? isEn
-        ? 'HTTP traffic redirects to HTTPS'
-        : 'HTTP-verkeer wordt netjes doorgestuurd naar HTTPS'
-      : isEn
-        ? 'Unencrypted HTTP access detected without HTTPS redirect'
-        : 'Onbeveiligde HTTP-toegang gedetecteerd zonder HTTPS-doorverwijzing',
+    currentStatus: HTTPS_STATUS_TEXT[httpsStatus][locale],
     rinslySolution: isEn
       ? 'Forced HTTPS redirect with HSTS at the edge'
       : 'Verplichte HTTPS-doorverwijzing met HSTS op de edge',
-    severity: detected.httpsUpgraded ? 'good' : 'issue',
+    severity: httpsStatus === 'not-upgraded' ? 'issue' : 'good',
   })
 
   items.push({
@@ -326,6 +358,20 @@ function buildImprovements(
   return items
 }
 
+// The server composes findings in Dutch only; English visitors get the issue
+// lines of the localized comparison instead.
+function localizedFindings(
+  detected: CheckDetectedSignals,
+  improvements: PreviewImprovement[],
+  locale: CheckPreviewLocale,
+): string[] {
+  if (locale === 'nl') return detected.findings
+  return improvements
+    .filter((item) => item.severity === 'issue')
+    .map((item) => item.currentStatus)
+    .slice(0, 5)
+}
+
 export function buildCheckPreviewModel({
   normalizedUrl,
   detected,
@@ -339,6 +385,8 @@ export function buildCheckPreviewModel({
   const domain = detected?.domain || normalizedUrl?.domain || placeholderDomain
   const isPlaceholder = !detected && !normalizedUrl
   const brandName = deriveBrandName(domain, detected?.businessName)
+  const improvements = detected ? buildImprovements(detected, locale) : []
+  const measured = detected?.reachable ? detected : null
 
   return {
     domain,
@@ -348,9 +396,9 @@ export function buildCheckPreviewModel({
     isPlaceholder,
     hasRealCheckData: Boolean(detected),
     accentVariant: deterministicVariant(domain),
-    grades: detected ? detected.grades : null,
-    findings: detected ? detected.findings : [],
-    improvements: detected ? buildImprovements(detected, locale) : [],
+    grades: measured ? measured.grades : null,
+    findings: detected ? localizedFindings(detected, improvements, locale) : [],
+    improvements,
     platformFeatures: PLATFORM_FEATURES[locale],
   }
 }

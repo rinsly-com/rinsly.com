@@ -3,6 +3,7 @@ import { z } from 'zod'
 import {
   checkDetectedSignalsSchema,
   normalizePublicSiteUrl,
+  siteDomainFromHostname,
   type CheckDetectedSignals,
 } from './checkPreview'
 import type { Scorecard } from './leadlens'
@@ -36,6 +37,8 @@ export type SiteProbe = {
   finalUrl?: string
   /** Plain http:// serves content without upgrading to https. */
   httpNotUpgraded: boolean
+  /** Plain http:// answered and ended on https; false when it failed or was closed. */
+  httpRedirectConfirmed?: boolean
   headers: {
     hsts: boolean
     csp: boolean
@@ -151,7 +154,9 @@ export async function probeSite(url: URL): Promise<SiteProbe> {
   // scheme we end up on.
   try {
     const httpRes = await fetchWithTimeout(`http://${url.hostname}/`, 15_000, 'follow')
-    probe.httpNotUpgraded = httpRes.ok && new URL(httpRes.url).protocol === 'http:'
+    const endedOnHttp = new URL(httpRes.url).protocol === 'http:'
+    probe.httpNotUpgraded = httpRes.ok && endedOnHttp
+    probe.httpRedirectConfirmed = httpRes.ok && !endedOnHttp
   } catch (err) {
     // http closed entirely → fine (not a downgrade risk)
     logCaught('[site-check] http upgrade probe failed', err)
@@ -416,13 +421,13 @@ export async function runSiteCheck(opts: {
     const scorecard: Scorecard = {
       version: 1,
       token,
-      domain: url.hostname.replace(/^www\./, ''),
+      domain: siteDomainFromHostname(url.hostname),
       businessName:
         probe.html.siteName ||
         // Split only on a separator with surrounding space, so hyphenated names
         // ("e-invoicing for everyone") survive.
         probe.html.title?.split(/\s+[|–—-]\s+/)[0].trim() ||
-        url.hostname.replace(/^www\./, ''),
+        siteDomainFromHostname(url.hostname),
       grades,
       findings: composeFindings(probe, psi, now()),
       pitch: composePitch(grades, probe),
@@ -437,7 +442,8 @@ export async function runSiteCheck(opts: {
       businessName: scorecard.businessName,
       ...(probe.html.title ? { title: probe.html.title } : {}),
       reachable: probe.reachable,
-      httpsUpgraded: !probe.httpNotUpgraded,
+      httpsUpgraded: probe.reachable && probe.httpRedirectConfirmed === true,
+      httpNotUpgraded: probe.httpNotUpgraded,
       hasViewport: probe.html.viewport,
       hasMetaDescription: probe.html.metaDescription,
       hasTitle: Boolean(probe.html.title),

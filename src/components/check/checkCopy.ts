@@ -86,6 +86,9 @@ export const CHECK_COPY = {
         { title: 'Volledig beheerd', body: 'Nachtelijke back-ups + point-in-time restore inbegrepen.' },
       ] as const,
       gradesHeading: 'Gemeten rapportcijfers',
+      unreachableHeading: 'Site niet bereikbaar',
+      unreachableBody:
+        'We konden uw site tijdens de controle niet bereiken via HTTPS, dus er zijn geen cijfers gemeten.',
       gradeLabels: {
         moderniteit: 'Moderniteit',
         snelheid: 'Snelheid',
@@ -202,6 +205,9 @@ export const CHECK_COPY = {
         { title: 'Fully managed', body: 'Nightly backups + point-in-time restore included.' },
       ] as const,
       gradesHeading: 'Measured scores',
+      unreachableHeading: 'Site not reachable',
+      unreachableBody:
+        'We could not reach your site over HTTPS during the check, so no scores were measured.',
       gradeLabels: {
         moderniteit: 'Modernity',
         snelheid: 'Speed',

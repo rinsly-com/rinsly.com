@@ -181,6 +181,18 @@ describe('CheckRunner poll state machine', () => {
     expect(statusCalls(fetchMock)).toHaveLength(2)
   })
 
+  it('clears earlier results through onReset when a new check starts', async () => {
+    const fetchMock: FetchMock = vi.fn()
+    const onReset = vi.fn()
+    fetchMock.mockResolvedValueOnce(startOk())
+    vi.stubGlobal('fetch', fetchMock)
+
+    mount(<CheckRunner onReset={onReset} />)
+    await startCheck()
+
+    expect(onReset).toHaveBeenCalledTimes(1)
+  })
+
   it('keeps waiting while the status is not written yet (404), then finishes', async () => {
     const fetchMock: FetchMock = vi.fn()
     fetchMock.mockResolvedValueOnce(startOk())

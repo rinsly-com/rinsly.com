@@ -48,6 +48,9 @@ export function CheckInteractiveFlow({ locale }: { locale: CheckLocale }) {
               locale={locale}
               onUrlChange={handleUrlChange}
               onComplete={handleCheckComplete}
+              onReset={() => {
+                setDetected(null)
+              }}
             />
           </div>
           <div data-reveal className="order-1 flex flex-col gap-4 lg:order-2">

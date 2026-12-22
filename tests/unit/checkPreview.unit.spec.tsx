@@ -12,6 +12,7 @@ import { CheckPreview } from '@/components/check/CheckPreview'
 import {
   buildCheckPreviewModel,
   normalizePublicSiteUrl,
+  siteDomainFromHostname,
   type CheckDetectedSignals,
 } from '@/lib/checkPreview'
 
@@ -135,6 +136,19 @@ describe('normalizePublicSiteUrl', () => {
       expect(normalizePublicSiteUrl(input), input).toBeNull()
     }
   })
+
+  it('keeps www. when stripping it would leave a bare suffix', () => {
+    expect(normalizePublicSiteUrl('www.com')?.domain).toBe('www.com')
+    expect(normalizePublicSiteUrl('www.co.uk')?.domain).toBe('www.co.uk')
+    expect(normalizePublicSiteUrl('www.example.co.uk')?.domain).toBe('example.co.uk')
+    expect(siteDomainFromHostname('www.com.au')).toBe('www.com.au')
+  })
+
+  it('accepts bare host:port on default ports only', () => {
+    expect(normalizePublicSiteUrl('example.nl:443')?.hostname).toBe('example.nl')
+    expect(normalizePublicSiteUrl('example.nl:80/over')?.hostname).toBe('example.nl')
+    expect(normalizePublicSiteUrl('example.nl:8443')).toBeNull()
+  })
 })
 
 describe('buildCheckPreviewModel', () => {
@@ -170,6 +184,36 @@ describe('buildCheckPreviewModel', () => {
     expect(model.improvements.some((item) => item.id === 'mobile')).toBe(true)
     expect(model.improvements.some((item) => item.id === 'speed' && item.currentStatus.includes('1420 ms'))).toBe(true)
     expect(model.improvements.some((item) => item.id === 'cms')).toBe(true)
+  })
+
+  it('shows no grades when the site was unreachable', () => {
+    const model = buildCheckPreviewModel({
+      normalizedUrl: null,
+      detected: { ...SAMPLE_DETECTED, reachable: false },
+      locale: 'nl',
+    })
+    expect(model.hasRealCheckData).toBe(true)
+    expect(model.grades).toBeNull()
+    expect(model.improvements.map((item) => item.id)).toEqual(['reachable'])
+  })
+
+  it('localises findings on locale="en" instead of showing the Dutch server text', () => {
+    const model = buildCheckPreviewModel({ normalizedUrl: null, detected: SAMPLE_DETECTED, locale: 'en' })
+    expect(model.findings.length).toBeGreaterThan(0)
+    for (const finding of SAMPLE_DETECTED.findings) expect(model.findings).not.toContain(finding)
+    expect(model.findings).toContain('No mobile viewport tag detected')
+  })
+
+  it('only reports an HTTPS redirect when it was confirmed', () => {
+    const https = (detected: CheckDetectedSignals) =>
+      buildCheckPreviewModel({ normalizedUrl: null, detected, locale: 'en' }).improvements.find(
+        (item) => item.id === 'https',
+      )
+    expect(https({ ...SAMPLE_DETECTED, httpsUpgraded: true })?.currentStatus).toBe('HTTP traffic redirects to HTTPS')
+    const closed = https({ ...SAMPLE_DETECTED, httpsUpgraded: false, httpNotUpgraded: false })
+    expect(closed?.currentStatus).toContain('no redirect could be confirmed')
+    expect(closed?.severity).toBe('good')
+    expect(https({ ...SAMPLE_DETECTED, httpsUpgraded: false, httpNotUpgraded: true })?.severity).toBe('issue')
   })
 
   it('produces English labels on locale="en" and formal Dutch u/uw on locale="nl"', () => {
@@ -296,7 +340,7 @@ describe('CheckInteractiveFlow handoff', () => {
       expect(screen.getByText('Based on your check results')).toBeTruthy()
       expect(screen.getByText('Measured scores')).toBeTruthy()
       expect(screen.getByText('45/100')).toBeTruthy()
-      expect(screen.getByText(/1420 ms/)).toBeTruthy()
+      expect(screen.getAllByText(/1420 ms/).length).toBeGreaterThan(0)
       expect(
         screen.getByRole('link', { name: /open full scorecard/i }).getAttribute('href'),
       ).toBe('/check/tok-live-123')

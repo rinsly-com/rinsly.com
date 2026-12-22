@@ -115,10 +115,12 @@ export function CheckRunner({
   locale = 'nl',
   onUrlChange,
   onComplete,
+  onReset,
 }: {
   locale?: CheckLocale
   onUrlChange?: (normalized: NormalizedSiteUrl | null) => void
   onComplete?: (result: CheckCompletedResult) => void
+  onReset?: () => void
 } = {}) {
   const copy = CHECK_COPY[locale].runner
   const [url, setUrl] = useState('')
@@ -142,6 +144,7 @@ export function CheckRunner({
     runRef.current?.abort()
     setPhase({ kind: 'idle' })
     setTurnstileToken(null)
+    onReset?.()
   }
 
   async function start(e: React.SubmitEvent<HTMLFormElement>) {
@@ -151,6 +154,7 @@ export function CheckRunner({
     // reset() would miss; remounted form must wait for a fresh token.
     const tokenToSend = turnstileToken
     setTurnstileToken(null)
+    onReset?.()
     setPhase({ kind: 'running', token: '', step: 'probe' })
 
     runRef.current?.abort()
