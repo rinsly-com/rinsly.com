@@ -101,6 +101,7 @@ if (!isStatic) {
     // recruiting may not be Dutch. Bare /partner keeps working — invites already
     // sent carry that form, and Next preserves the ?token= query across this.
     { source: '/partner', destination: '/nl/partner', permanent: false },
+    { source: '/modules', destination: '/nl/modules', permanent: true },
     // Bare /afmelden is redirected in middleware, not here. OpenNext's
     // routingHandler.handleRedirects would return this 307 before headers()
     // or (in the server function) middleware, dropping no-referrer/no-store.
