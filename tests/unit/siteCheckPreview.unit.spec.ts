@@ -36,4 +36,24 @@ describe('preview of an incomplete homepage body', () => {
   it('still reports tags that did arrive', () => {
     expect(ids({ ...base, htmlIncomplete: true, hasViewport: true })).toContain('mobile')
   })
+
+  it('tells English visitors the homepage did not load fully', () => {
+    const model = buildCheckPreviewModel({
+      normalizedUrl: null,
+      detected: {
+        ...base,
+        htmlIncomplete: true,
+        hasViewport: true,
+        hasTitle: true,
+        hasMetaDescription: true,
+      },
+      locale: 'en',
+    })
+    expect(model.improvements.map((item) => item.id)).toContain('incomplete')
+    expect(model.findings.join(' ')).toMatch(/did not load fully/)
+  })
+
+  it('has no coverage item when the body was read in full', () => {
+    expect(ids(base)).not.toContain('incomplete')
+  })
 })
