@@ -63,18 +63,86 @@ export type SiteProbe = {
 const FETCH_UA =
   'Mozilla/5.0 (compatible; RinslyCheck/1.0; +https://rinsly.com/check) Chrome/140 Safari/537.36'
 
-async function fetchWithTimeout(url: string, ms: number, redirect: 'follow' | 'manual') {
+export const MAX_BODY_BYTES = 256 * 1024
+export const MAX_REDIRECTS = 5
+
+async function fetchWithTimeout(url: string, ms: number) {
   const ctl = new AbortController()
-  const timer = setTimeout(() => { ctl.abort(); }, ms)
+  const timer = setTimeout(() => {
+    ctl.abort()
+  }, ms)
   try {
     return await fetch(url, {
-      redirect,
+      redirect: 'manual',
       signal: ctl.signal,
       headers: { 'user-agent': FETCH_UA, accept: 'text/html,application/xhtml+xml' },
     })
   } finally {
     clearTimeout(timer)
   }
+}
+
+async function discardBody(res: Response) {
+  await res.body?.cancel().catch(() => undefined)
+}
+
+function isRedirect(status: number) {
+  return status >= 300 && status < 400
+}
+
+export type FollowedResponse = { res: Response; url: string }
+
+/**
+ * Follows redirects by hand so every hop is re-validated as a public site URL;
+ * fetch's own 'follow' would happily land on internal or private hosts.
+ */
+export async function fetchPublicFollowingRedirects(
+  startUrl: string,
+  ms: number,
+): Promise<FollowedResponse> {
+  let current = startUrl
+  for (let hop = 0; ; hop++) {
+    const res = await fetchWithTimeout(current, ms)
+    if (!isRedirect(res.status)) return { res, url: current }
+    const location = res.headers.get('location')
+    await discardBody(res)
+    if (!location) return { res, url: current }
+    if (hop >= MAX_REDIRECTS) throw new Error('too many redirects')
+    let resolved: string
+    try {
+      resolved = new URL(location, current).href
+    } catch {
+      throw new Error('invalid redirect target')
+    }
+    const target = normalizePublicSiteUrl(resolved)
+    if (!target) throw new Error('redirect to non-public target')
+    current = target.href
+  }
+}
+
+export async function readBodyCapped(res: Response, maxBytes = MAX_BODY_BYTES): Promise<string> {
+  if (!res.body) return ''
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let text = ''
+  let total = 0
+  try {
+    for (;;) {
+      const { done, value } = await reader.read()
+      if (done) break
+      const room = maxBytes - total
+      const chunk = value.byteLength > room ? value.subarray(0, room) : value
+      total += chunk.byteLength
+      text += decoder.decode(chunk, { stream: true })
+      if (total >= maxBytes) {
+        await reader.cancel().catch(() => undefined)
+        break
+      }
+    }
+  } finally {
+    reader.releaseLock()
+  }
+  return text + decoder.decode()
 }
 
 /** Parse the signals we grade on out of a homepage's HTML. */
@@ -123,28 +191,33 @@ export async function probeSite(url: URL): Promise<SiteProbe> {
   }
 
   let res: Response
+  let finalUrl: string
   try {
     const started = Date.now()
-    res = await fetchWithTimeout(url.href, 20_000, 'follow')
+    ;({ res, url: finalUrl } = await fetchPublicFollowingRedirects(url.href, 20_000))
     probe.ttfbMs = Date.now() - started
   } catch (err) {
     logCaught('[site-check] https probe failed', err)
     return probe
   }
-  if (!res.ok) return probe
+  if (!res.ok) {
+    await discardBody(res)
+    return probe
+  }
 
   probe.reachable = true
-  probe.finalUrl = res.url || url.href
+  probe.finalUrl = finalUrl
   const h = res.headers
   probe.headers = {
     hsts: h.has('strict-transport-security'),
     csp: h.has('content-security-policy'),
-    xfo: h.has('x-frame-options') || /frame-ancestors/i.test(h.get('content-security-policy') ?? ''),
+    xfo:
+      h.has('x-frame-options') || /frame-ancestors/i.test(h.get('content-security-policy') ?? ''),
     nosniff: (h.get('x-content-type-options') ?? '').toLowerCase().includes('nosniff'),
     referrerPolicy: h.has('referrer-policy'),
   }
   try {
-    probe.html = parseHtmlSignals(await res.text())
+    probe.html = parseHtmlSignals(await readBodyCapped(res))
   } catch (err) {
     // Reachability and headers still grade when the body cannot be read.
     logCaught('[site-check] homepage body unreadable', err)
@@ -153,8 +226,12 @@ export async function probeSite(url: URL): Promise<SiteProbe> {
   // Does plain http:// upgrade to https? Follow redirects and look at the
   // scheme we end up on.
   try {
-    const httpRes = await fetchWithTimeout(`http://${url.hostname}/`, 15_000, 'follow')
-    const endedOnHttp = new URL(httpRes.url).protocol === 'http:'
+    const { res: httpRes, url: httpFinalUrl } = await fetchPublicFollowingRedirects(
+      `http://${url.hostname}/`,
+      15_000,
+    )
+    await discardBody(httpRes)
+    const endedOnHttp = new URL(httpFinalUrl).protocol === 'http:'
     probe.httpNotUpgraded = httpRes.ok && endedOnHttp
     probe.httpRedirectConfirmed = httpRes.ok && !endedOnHttp
   } catch (err) {
@@ -189,11 +266,14 @@ export async function fetchPsi(url: string, apiKey?: string): Promise<PsiResult 
   const endpoint = new URL('https://www.googleapis.com/pagespeedonline/v5/runPagespeed')
   endpoint.searchParams.set('url', url)
   endpoint.searchParams.set('strategy', 'mobile')
-  for (const c of ['PERFORMANCE', 'SEO', 'ACCESSIBILITY']) endpoint.searchParams.append('category', c)
+  for (const c of ['PERFORMANCE', 'SEO', 'ACCESSIBILITY'])
+    endpoint.searchParams.append('category', c)
   if (apiKey) endpoint.searchParams.set('key', apiKey)
 
   const ctl = new AbortController()
-  const timer = setTimeout(() => { ctl.abort(); }, 75_000)
+  const timer = setTimeout(() => {
+    ctl.abort()
+  }, 75_000)
   try {
     const res = await fetch(endpoint, { signal: ctl.signal })
     if (!res.ok) return null
@@ -214,7 +294,8 @@ export async function fetchPsi(url: string, apiKey?: string): Promise<PsiResult 
     }
     const ms = (id: string) => {
       const audit = lhr.audits?.[id]
-      if (typeof audit !== 'object' || audit === null || !('numericValue' in audit)) return undefined
+      if (typeof audit !== 'object' || audit === null || !('numericValue' in audit))
+        return undefined
       return typeof audit.numericValue === 'number' ? audit.numericValue : undefined
     }
     return {
@@ -261,14 +342,29 @@ export function deriveGrades(probe: SiteProbe, psi: PsiResult | null, now = new 
   // Speed: PSI when available, else a TTFB heuristic (coarse but honest).
   const snelheid =
     psi?.performance ??
-    (probe.ttfbMs === undefined ? 50 : probe.ttfbMs < 400 ? 80 : probe.ttfbMs < 1000 ? 65 : probe.ttfbMs < 2500 ? 45 : 25)
+    (probe.ttfbMs === undefined
+      ? 50
+      : probe.ttfbMs < 400
+        ? 80
+        : probe.ttfbMs < 1000
+          ? 65
+          : probe.ttfbMs < 2500
+            ? 45
+            : 25)
 
   const mobiel = html.viewport
     ? clamp(60 + (psi?.performance ?? 60) * 0.4)
     : clamp(10 + (psi?.performance ?? 0) * 0.1)
 
   const vindbaarheid =
-    psi?.seo ?? clamp(30 + (html.title ? 25 : 0) + (html.metaDescription ? 25 : 0) + (html.lang ? 10 : 0) + (html.viewport ? 10 : 0))
+    psi?.seo ??
+    clamp(
+      30 +
+        (html.title ? 25 : 0) +
+        (html.metaDescription ? 25 : 0) +
+        (html.lang ? 10 : 0) +
+        (html.viewport ? 10 : 0),
+    )
 
   return {
     moderniteit: clamp(moderniteit),
@@ -282,40 +378,70 @@ export function deriveGrades(probe: SiteProbe, psi: PsiResult | null, now = new 
 const fmtSec = (ms: number) => `${(ms / 1000).toFixed(1).replace('.', ',')} s`
 
 /** Compose the Dutch findings, worst signals first, max 5 (datacontract). */
-export function composeFindings(probe: SiteProbe, psi: PsiResult | null, now = new Date()): string[] {
+export function composeFindings(
+  probe: SiteProbe,
+  psi: PsiResult | null,
+  now = new Date(),
+): string[] {
   const findings: Array<{ weight: number; text: string }> = []
   const add = (weight: number, text: string) => findings.push({ weight, text })
 
   if (!probe.reachable) {
-    return ['de site was tijdens onze controle niet bereikbaar via https, en dat kost u élke bezoeker']
+    return [
+      'de site was tijdens onze controle niet bereikbaar via https, en dat kost u élke bezoeker',
+    ]
   }
 
   const { headers: hd, html } = probe
   if (probe.httpNotUpgraded)
-    add(95, 'de site is ook bereikbaar via onbeveiligd http://, bezoekers worden niet naar https doorgestuurd')
+    add(
+      95,
+      'de site is ook bereikbaar via onbeveiligd http://, bezoekers worden niet naar https doorgestuurd',
+    )
   if (!html.viewport)
-    add(90, 'geen mobiele weergave, terwijl meer dan de helft van uw bezoekers op een telefoon kijkt')
+    add(
+      90,
+      'geen mobiele weergave, terwijl meer dan de helft van uw bezoekers op een telefoon kijkt',
+    )
   const yearsStale = html.copyrightYear ? now.getFullYear() - html.copyrightYear : 0
   if (html.copyrightYear && yearsStale >= 2)
-    add(80, `het copyrightjaar staat al ${yearsStale} jaar vast op ${html.copyrightYear}. Dat wekt de indruk dat er niemand meer naar de site omkijkt`)
+    add(
+      80,
+      `het copyrightjaar staat al ${yearsStale} jaar vast op ${html.copyrightYear}. Dat wekt de indruk dat er niemand meer naar de site omkijkt`,
+    )
   if (psi?.fcpMs && psi.fcpMs > 3000)
     add(75, `bezoekers kijken ${fmtSec(psi.fcpMs)} naar een leeg scherm voordat er iets verschijnt`)
   if (psi?.lcpMs && psi.lcpMs > 2500)
-    add(70, `het belangrijkste beeld is pas na ${fmtSec(psi.lcpMs)} zichtbaar. Google rekent alles boven 2,5 s als traag`)
+    add(
+      70,
+      `het belangrijkste beeld is pas na ${fmtSec(psi.lcpMs)} zichtbaar. Google rekent alles boven 2,5 s als traag`,
+    )
   if (!psi && probe.ttfbMs !== undefined && probe.ttfbMs > 1000)
     add(70, `de server doet er ${fmtSec(probe.ttfbMs)} over voordat de pagina begint te laden`)
   if (!hd.hsts && !probe.httpNotUpgraded)
-    add(45, 'de browserbeveiliging (HSTS) ontbreekt, waardoor verbindingen bij een eerste bezoek te onderscheppen zijn')
+    add(
+      45,
+      'de browserbeveiliging (HSTS) ontbreekt, waardoor verbindingen bij een eerste bezoek te onderscheppen zijn',
+    )
   if (!html.metaDescription)
     add(40, 'er is geen meta-omschrijving. Google verzint dan zelf de tekst onder uw zoekresultaat')
   if (!html.title) add(40, 'de pagina heeft geen titel, en dat schaadt de vindbaarheid direct')
   if (html.wordpress && html.generator)
-    add(35, `de site draait op ${html.generator}. Verouderde WordPress-installaties zijn het grootste inbraakrisico voor MKB-sites`)
+    add(
+      35,
+      `de site draait op ${html.generator}. Verouderde WordPress-installaties zijn het grootste inbraakrisico voor MKB-sites`,
+    )
   if (psi?.tbtMs && psi.tbtMs > 300)
-    add(30, `scriptwerk blokkeert de pagina ${Math.round(psi.tbtMs)} ms tijdens het laden op mobiel`)
+    add(
+      30,
+      `scriptwerk blokkeert de pagina ${Math.round(psi.tbtMs)} ms tijdens het laden op mobiel`,
+    )
 
   if (findings.length === 0)
-    add(10, 'de technische basis staat er goed bij. De winst zit in de puntjes op de i (snelheid, vindbaarheid, conversie)')
+    add(
+      10,
+      'de technische basis staat er goed bij. De winst zit in de puntjes op de i (snelheid, vindbaarheid, conversie)',
+    )
 
   return findings
     .sort((a, b) => b.weight - a.weight)
@@ -367,7 +493,10 @@ export function generateToken(): string {
 
 const STATUS_KEY = (token: string) => `${token}/status.json`
 
-export async function readRunStatus(bucket: R2Bucket, token: string): Promise<CheckRunStatus | null> {
+export async function readRunStatus(
+  bucket: R2Bucket,
+  token: string,
+): Promise<CheckRunStatus | null> {
   const obj = await bucket.get(STATUS_KEY(token))
   if (!obj) return null
   try {
@@ -456,8 +585,10 @@ export async function runSiteCheck(opts: {
     }
     await setStatus('done', 'done', undefined, preview)
   } catch (err) {
-    await setStatus('error', 'compose', err instanceof Error ? err.message : String(err)).catch((statusErr: unknown) => {
-      logCaught('[site-check] could not persist error status', statusErr)
-    })
+    await setStatus('error', 'compose', err instanceof Error ? err.message : String(err)).catch(
+      (statusErr: unknown) => {
+        logCaught('[site-check] could not persist error status', statusErr)
+      },
+    )
   }
 }

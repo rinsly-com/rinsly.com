@@ -1,0 +1,146 @@
+import { afterEach, describe, expect, it, vi } from 'vitest'
+
+import {
+  MAX_BODY_BYTES,
+  fetchPublicFollowingRedirects,
+  probeSite,
+  readBodyCapped,
+} from '@/lib/siteCheck'
+
+type Tracked = { res: Response; cancelled: () => boolean }
+
+function trackedResponse(chunks: Uint8Array[], init: ResponseInit = {}): Tracked {
+  let cancelled = false
+  let i = 0
+  const body = new ReadableStream<Uint8Array>({
+    pull(ctl) {
+      if (i < chunks.length) ctl.enqueue(chunks[i++])
+      else ctl.close()
+    },
+    cancel() {
+      cancelled = true
+    },
+  })
+  return { res: new Response(body, init), cancelled: () => cancelled }
+}
+
+const redirect = (location: string, status = 302) =>
+  trackedResponse([new TextEncoder().encode('moved')], { status, headers: { location } })
+
+function mockFetch(routes: Record<string, () => Response>) {
+  const calls: string[] = []
+  vi.stubGlobal(
+    'fetch',
+    vi.fn((input: string, init?: RequestInit) => {
+      calls.push(input)
+      expect(init?.redirect).toBe('manual')
+      const route = routes[input] as (() => Response) | undefined
+      if (!route) return Promise.reject(new Error(`unexpected fetch ${input}`))
+      return Promise.resolve(route())
+    }),
+  )
+  return calls
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals()
+})
+
+describe('readBodyCapped', () => {
+  it('reads a small body completely', async () => {
+    const { res } = trackedResponse([new TextEncoder().encode('<title>Hi</title>')])
+    expect(await readBodyCapped(res)).toBe('<title>Hi</title>')
+  })
+
+  it('stops at 256 KB and cancels the stream', async () => {
+    const chunk = new Uint8Array(100 * 1024).fill(97)
+    const t = trackedResponse([chunk, chunk, chunk, chunk, chunk])
+    const text = await readBodyCapped(t.res)
+    expect(text.length).toBe(MAX_BODY_BYTES)
+    expect(t.cancelled()).toBe(true)
+  })
+
+  it('returns an empty string without a body', async () => {
+    expect(await readBodyCapped(new Response(null, { status: 200 }))).toBe('')
+  })
+})
+
+describe('fetchPublicFollowingRedirects', () => {
+  it('follows absolute and relative public redirects and cancels hop bodies', async () => {
+    const hop1 = redirect('https://www.example.nl/start')
+    const hop2 = redirect('/home', 301)
+    const calls = mockFetch({
+      'https://example.nl/': () => hop1.res,
+      'https://www.example.nl/start': () => hop2.res,
+      'https://www.example.nl/home': () => new Response('ok', { status: 200 }),
+    })
+    const { res, url } = await fetchPublicFollowingRedirects('https://example.nl/', 1000)
+    expect(res.status).toBe(200)
+    expect(url).toBe('https://www.example.nl/home')
+    expect(calls).toHaveLength(3)
+    expect(hop1.cancelled()).toBe(true)
+    expect(hop2.cancelled()).toBe(true)
+  })
+
+  it('rejects more than 5 redirects', async () => {
+    const routes: Record<string, () => Response> = {}
+    for (let n = 0; n <= 6; n++) routes[`https://example.nl/${n}`] = () => redirect(`/${n + 1}`).res
+    const calls = mockFetch(routes)
+    await expect(fetchPublicFollowingRedirects('https://example.nl/0', 1000)).rejects.toThrow(
+      'too many redirects',
+    )
+    expect(calls).toHaveLength(6)
+  })
+
+  it.each([
+    'http://localhost/admin',
+    'http://127.0.0.1/',
+    'http://10.0.0.5/',
+    'http://169.254.169.254/latest/meta-data',
+    'http://[::1]/',
+    'ftp://example.nl/',
+    'https://example.nl:8443/',
+  ])('refuses to follow a redirect to %s without fetching it', async (location) => {
+    const calls = mockFetch({ 'https://example.nl/': () => redirect(location).res })
+    await expect(fetchPublicFollowingRedirects('https://example.nl/', 1000)).rejects.toThrow(
+      'redirect to non-public target',
+    )
+    expect(calls).toEqual(['https://example.nl/'])
+  })
+})
+
+describe('probeSite', () => {
+  it('caps the homepage read, cancels the http probe body and confirms the upgrade', async () => {
+    const first = new Uint8Array(100 * 1024).fill(97)
+    first.set(new TextEncoder().encode('<html lang="nl"><title>Kapsalon</title>'))
+    const filler = new Uint8Array(100 * 1024).fill(97)
+    const home = trackedResponse([first, filler, filler, filler], {
+      status: 200,
+      headers: { 'strict-transport-security': 'max-age=1' },
+    })
+    const httpHop = redirect('https://example.nl/')
+    const httpFinal = trackedResponse([new TextEncoder().encode('home')], { status: 200 })
+    let homeHits = 0
+    mockFetch({
+      'https://example.nl/': () => (homeHits++ === 0 ? home.res : httpFinal.res),
+      'http://example.nl/': () => httpHop.res,
+    })
+    const probe = await probeSite(new URL('https://example.nl/'))
+    expect(probe.reachable).toBe(true)
+    expect(probe.finalUrl).toBe('https://example.nl/')
+    expect(probe.headers.hsts).toBe(true)
+    expect(probe.html.title).toBe('Kapsalon')
+    expect(home.cancelled()).toBe(true)
+    expect(httpHop.cancelled()).toBe(true)
+    expect(httpFinal.cancelled()).toBe(true)
+    expect(probe.httpRedirectConfirmed).toBe(true)
+    expect(probe.httpNotUpgraded).toBe(false)
+  })
+
+  it('treats a redirect to a private host as unreachable', async () => {
+    const calls = mockFetch({ 'https://example.nl/': () => redirect('http://192.168.1.1/').res })
+    const probe = await probeSite(new URL('https://example.nl/'))
+    expect(probe.reachable).toBe(false)
+    expect(calls).toEqual(['https://example.nl/'])
+  })
+})
