@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 import { LOCAL_PAGE_SLUG, buildLocalPageJsonLd } from '../../src/lib/localPageJsonLd'
 import { PLACEHOLDER_NOINDEX_SLUGS, SITEMAP_EXCLUDED_SLUGS, slugsForSitemap } from '../../src/lib/sitemapSlugs'
+import { placeholderNoindexMeta, seedNoindexMeta } from '../../scripts/seedLock'
 
 /**
  * Yaron (26 Nov 15:59, own card answer in Marketeer's chat): the Woerden/Utrecht
@@ -48,12 +49,8 @@ describe('local page Woerden/Utrecht: structure', () => {
     expect(SITEMAP_EXCLUDED_SLUGS.has(LOCAL_PAGE_SLUG)).toBe(true)
     expect(slugsForSitemap(['over', LOCAL_PAGE_SLUG])).not.toContain(LOCAL_PAGE_SLUG)
     expect(slugsForSitemap(['over', LOCAL_PAGE_SLUG])).toContain('over')
-    expect(seed).toMatch(/PLACEHOLDER_NOINDEX_SLUGS/)
-    expect(seed).toMatch(/placeholderNoindexMeta/)
-    expect(seed).toMatch(/noindex:\s*true/)
-    // The helper writes false for indexable slugs, but only when the seed creates the page row.
-    expect(seed).toMatch(/noindex:\s*false/)
-    expect(seed).toMatch(/SITEMAP_EXCLUDED_SLUGS\.has\(slug\)/)
+    expect(seed).toMatch(/seedNoindexMeta\(page\.slug, created\.has\(page\.slug\)/)
+    expect(placeholderNoindexMeta(LOCAL_PAGE_SLUG)).toEqual({ meta: { noindex: true } })
     const metaStart = seed.indexOf('const localWoerdenMeta')
     const metaEnd = seed.indexOf('const localWoerdenLayout')
     expect(metaStart).toBeGreaterThan(-1)
@@ -61,14 +58,6 @@ describe('local page Woerden/Utrecht: structure', () => {
   })
 
   it('a slug not in the placeholder list gets noindex false and keeps its title/description', () => {
-    // Same helper as scripts/seed.ts (pass 2 merges page.meta with this).
-    const placeholderNoindexMeta = (
-      slug: string,
-    ): { meta: { noindex: boolean } } | Record<string, never> => {
-      if (PLACEHOLDER_NOINDEX_SLUGS.has(slug)) return { meta: { noindex: true } }
-      if (SITEMAP_EXCLUDED_SLUGS.has(slug)) return {}
-      return { meta: { noindex: false } }
-    }
     const merge = (slug: string, pageMeta: { title: string; description: string }) => ({
       ...pageMeta,
       ...placeholderNoindexMeta(slug).meta,
@@ -90,6 +79,18 @@ describe('local page Woerden/Utrecht: structure', () => {
 
     expect(placeholderNoindexMeta('privacy')).toEqual({})
     expect(placeholderNoindexMeta('voorwaarden')).toEqual({})
+  })
+
+  it('finishing an existing stub writes placeholder noindex only when none is stored', () => {
+    for (const slug of [LOCAL_PAGE_SLUG, 'cases']) {
+      expect(seedNoindexMeta(slug, false, null), slug + ' null').toEqual({ meta: { noindex: true } })
+      expect(seedNoindexMeta(slug, false, undefined), slug + ' undefined').toEqual({ meta: { noindex: true } })
+      expect(seedNoindexMeta(slug, false, false), slug + ' false').toEqual({})
+      expect(seedNoindexMeta(slug, false, true), slug + ' true').toEqual({})
+      expect(seedNoindexMeta(slug, true, false), slug + ' created').toEqual({ meta: { noindex: true } })
+    }
+    expect(seedNoindexMeta('over', false, null)).toEqual({})
+    expect(seedNoindexMeta('over', true, null)).toEqual({ meta: { noindex: false } })
   })
 
   it('has hero, how-we-work cards, region prose, FAQ and a contact CTA', () => {

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 import { PLACEHOLDER_NOINDEX_SLUGS, SITEMAP_EXCLUDED_SLUGS, slugsForSitemap } from '../../src/lib/sitemapSlugs'
+import { placeholderNoindexMeta, seedNoindexMeta } from '../../scripts/seedLock'
 
 /**
  * Yaron (26 Nov 15:59): a cases page is OK for burojazz.nl and Up2Brand. The
@@ -47,10 +48,8 @@ describe('cases page', () => {
     expect(SITEMAP_EXCLUDED_SLUGS.has('cases')).toBe(true)
     expect(slugsForSitemap(['over', 'cases'])).not.toContain('cases')
     expect(slugsForSitemap(['over', 'cases'])).toContain('over')
-    expect(seed).toMatch(/PLACEHOLDER_NOINDEX_SLUGS/)
-    expect(seed).toMatch(/noindex:\s*true/)
-    // The helper writes false for indexable slugs, but only when the seed creates the page row.
-    expect(seed).toMatch(/noindex:\s*false/)
+    expect(placeholderNoindexMeta('cases')).toEqual({ meta: { noindex: true } })
+    expect(seedNoindexMeta('cases', false, null)).toEqual({ meta: { noindex: true } })
   })
 
   it('has one block per case, for exactly burojazz.nl and Up2Brand, each with an external link', () => {

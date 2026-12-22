@@ -34,8 +34,9 @@
  * access, including on a local seed. In production the seed also skips
  * orphan-version repair and oldest-user admin promotion.
  *
- * noindex: the placeholder-noindex helper is applied only to a page row created
- * by this run. A seed rerun never flips meta.noindex on an existing page; for
+ * noindex: the placeholder-noindex helper is applied to a page row created by
+ * this run, and to an existing placeholder stub with no noindex stored yet. A
+ * seed rerun never flips a stored meta.noindex on an existing page; for
  * /cases and the Woerden page, dropping noindex goes through the content
  * endpoint or the admin.
  *
@@ -62,28 +63,14 @@ import {
   recreateLinkWarning,
   unrelinkedPaths,
   type GlobalLinks,
+  placeholderNoindexMeta,
+  seedNoindexMeta,
   type PageSeedAction,
 } from './seedLock'
-import { PLACEHOLDER_NOINDEX_SLUGS, SITEMAP_EXCLUDED_SLUGS } from '../src/lib/sitemapSlugs'
 
 type PayloadInstance = Awaited<ReturnType<typeof getPayload>>
 type Block = Record<string, unknown>
 type Locale = 'nl' | 'en'
-
-/**
- * Placeholder pages are noindex. Every other indexable slug writes false:
- * Payload updates deep-merge, so omitting the field leaves a former placeholder
- * noindexed after it leaves PLACEHOLDER_NOINDEX_SLUGS and the sitemap lists it.
- * Privacy and voorwaarden stay excluded and keep the noindex stored in admin.
- */
-const placeholderNoindexMeta = (
-  slug: string,
-): { meta: { noindex: boolean } } | Record<string, never> => {
-  if (PLACEHOLDER_NOINDEX_SLUGS.has(slug)) return { meta: { noindex: true } }
-  if (SITEMAP_EXCLUDED_SLUGS.has(slug)) return {}
-  return { meta: { noindex: false } }
-}
-
 
 const t = <T,>(locale: Locale, nl: T, en: T): T => (locale === 'nl' ? nl : en)
 
@@ -2141,6 +2128,7 @@ async function run() {
   const ids: PageIds = {}
   const created = new Set<string>()
   const finish = new Map<string, PageSeedAction>()
+  const storedNoindex = new Map<string, unknown>()
   const readPageLocale = async (pageId: number, locale: Locale, draft: boolean) => {
     const found = await payload.find({
       collection: 'pages',
@@ -2165,6 +2153,7 @@ async function run() {
     const stored = found === undefined ? undefined : idRowSchema.safeParse(found)
     if (stored && !stored.success) throw new Error(`seed: page row ${page.slug} failed validation`)
     let pageId = stored?.success ? stored.data.id : undefined
+    if (found !== undefined) storedNoindex.set(page.slug, (found as { meta?: { noindex?: unknown } }).meta?.noindex)
     if (pageId === undefined) {
       const createdRow = idRowSchema.safeParse(
         await payload.create({
@@ -2227,17 +2216,14 @@ async function run() {
           title: page.title(locale),
           layout: page.layout(locale, ids),
           // Localized meta (title/description) is written with the locale it
-          // completes. `noindex` is document-level, so it is only seeded for a
-          // page row created in this run; completing a locale on an existing
-          // page must not touch an editor's noindex choice.
-          ...(page.meta || created.has(page.slug)
-            ? {
-                meta: {
-                  ...(page.meta ? page.meta(locale) : {}),
-                  ...(created.has(page.slug) ? placeholderNoindexMeta(page.slug).meta : {}),
-                },
-              }
-            : {}),
+          // completes. noindex is document-level: see seedNoindexMeta for why
+          // an existing page only gets it when nothing is stored yet.
+          ...(() => {
+            const noindex = seedNoindexMeta(page.slug, created.has(page.slug), storedNoindex.get(page.slug))
+            return page.meta || noindex.meta
+              ? { meta: { ...(page.meta ? page.meta(locale) : {}), ...noindex.meta } }
+              : {}
+          })(),
           _status: 'published',
         } as never,
         user,
