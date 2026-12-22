@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 
 import {
   calculateQuoteSummary,
@@ -30,16 +30,24 @@ export function QuoteCalculatorDemo({ locale }: { locale: ModulesLocale }) {
   const copy = MODULES_COPY[locale].calculator
   const [step, setStep] = useState<QuoteStep>(1)
   const [input, setInput] = useState<QuoteInput>(INITIAL_INPUT)
+  const [extraPagesDraft, setExtraPagesDraft] = useState(String(INITIAL_INPUT.extraPages))
+  const [visitorsDraft, setVisitorsDraft] = useState(String(INITIAL_INPUT.monthlyVisitors))
+  const tabRefs = useRef<Partial<Record<QuoteStep, HTMLButtonElement | null>>>({})
 
   const summary = calculateQuoteSummary(input)
+
+  function goToStep(next: QuoteStep) {
+    setStep(next)
+    tabRefs.current[next]?.focus()
+  }
 
   function handleStepKeyDown(event: React.KeyboardEvent<HTMLButtonElement>, current: QuoteStep) {
     if (event.key === 'ArrowRight') {
       event.preventDefault()
-      setStep(current === 3 ? 1 : current === 1 ? 2 : 3)
+      goToStep(current === 3 ? 1 : current === 1 ? 2 : 3)
     } else if (event.key === 'ArrowLeft') {
       event.preventDefault()
-      setStep(current === 1 ? 3 : current === 3 ? 2 : 1)
+      goToStep(current === 1 ? 3 : current === 3 ? 2 : 1)
     }
   }
 
@@ -54,6 +62,10 @@ export function QuoteCalculatorDemo({ locale }: { locale: ModulesLocale }) {
                 key={num}
                 type="button"
                 role="tab"
+                ref={(node) => {
+                  tabRefs.current[num] = node
+                }}
+                tabIndex={active ? 0 : -1}
                 aria-selected={active}
                 aria-current={active ? 'step' : undefined}
                 onClick={() => {
@@ -125,13 +137,18 @@ export function QuoteCalculatorDemo({ locale }: { locale: ModulesLocale }) {
                   type="number"
                   min={0}
                   max={20}
-                  value={input.extraPages}
+                  value={extraPagesDraft}
                   onChange={(event) => {
-                    const parsed = Number(event.target.value)
+                    const raw = event.target.value
+                    setExtraPagesDraft(raw)
+                    if (raw === '') return
                     setInput((prev) => ({
                       ...prev,
-                      extraPages: clampInt(parsed, 0, 20),
+                      extraPages: clampInt(Number(raw), 0, 20),
                     }))
+                  }}
+                  onBlur={() => {
+                    setExtraPagesDraft(String(input.extraPages))
                   }}
                   className="w-full rounded-xl border border-hair bg-paper px-3.5 py-2.5 text-sm text-ink outline-none focus:border-accent"
                 />
@@ -148,13 +165,18 @@ export function QuoteCalculatorDemo({ locale }: { locale: ModulesLocale }) {
                   min={100}
                   max={100000}
                   step={100}
-                  value={input.monthlyVisitors}
+                  value={visitorsDraft}
                   onChange={(event) => {
-                    const parsed = Number(event.target.value)
+                    const raw = event.target.value
+                    setVisitorsDraft(raw)
+                    if (raw === '') return
                     setInput((prev) => ({
                       ...prev,
-                      monthlyVisitors: clampInt(parsed, 100, 100000),
+                      monthlyVisitors: clampInt(Number(raw), 100, 100000),
                     }))
+                  }}
+                  onBlur={() => {
+                    setVisitorsDraft(String(input.monthlyVisitors))
                   }}
                   className="w-full rounded-xl border border-hair bg-paper px-3.5 py-2.5 text-sm text-ink outline-none focus:border-accent"
                 />
@@ -255,6 +277,8 @@ export function QuoteCalculatorDemo({ locale }: { locale: ModulesLocale }) {
               type="button"
               onClick={() => {
                 setInput(INITIAL_INPUT)
+                setExtraPagesDraft(String(INITIAL_INPUT.extraPages))
+                setVisitorsDraft(String(INITIAL_INPUT.monthlyVisitors))
                 setStep(1)
               }}
               className="rounded-full border border-hair bg-paper px-4 py-2 text-sm font-medium text-ink transition hover:border-accent"
