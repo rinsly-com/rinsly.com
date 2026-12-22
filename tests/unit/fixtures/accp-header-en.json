@@ -1,0 +1,59 @@
+{
+  "id": 1,
+  "navItems": [
+    {
+      "label": "Get a website built",
+      "type": "internal",
+      "page": 7,
+      "url": null,
+      "anchor": null,
+      "newTab": false,
+      "id": "refactor-20261127-en-nav-website"
+    },
+    {
+      "label": "For design studios",
+      "type": "internal",
+      "page": 4,
+      "url": null,
+      "anchor": null,
+      "newTab": false,
+      "id": "6b0871b7bb5dd40a0f68b130"
+    },
+    {
+      "label": "Pricing",
+      "type": "internal",
+      "page": 6,
+      "url": null,
+      "anchor": null,
+      "newTab": false,
+      "id": "6b0871b7bb5dd40a0f68b131"
+    },
+    {
+      "label": "Platform",
+      "type": "internal",
+      "page": 5,
+      "url": null,
+      "anchor": null,
+      "newTab": false,
+      "id": "6b0871b7bb5dd40a0f68b12f"
+    },
+    {
+      "label": "About",
+      "type": "internal",
+      "page": 8,
+      "url": null,
+      "anchor": null,
+      "newTab": false,
+      "id": "6b0871b7bb5dd40a0f68b132"
+    }
+  ],
+  "cta": {
+    "label": "Contact",
+    "type": "internal",
+    "page": 9,
+    "url": null,
+    "anchor": "contact",
+    "newTab": false
+  },
+  "globalType": "header"
+}

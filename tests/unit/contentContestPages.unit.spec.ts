@@ -52,7 +52,7 @@ describe('content endpoint: contest admin fields stay refused', () => {
     const text = (contentAllowlist.collections.pages as readonly string[]).join('\n')
     expect(text).not.toMatch(/verifyEmail/)
     expect(Object.keys(contentAllowlist.collections)).toEqual(['pages'])
-    expect(Object.keys(contentAllowlist.globals)).toEqual(['footer'])
+    expect(Object.keys(contentAllowlist.globals)).toEqual(['header', 'footer'])
     for (const path of ['slug', 'title', '_status', 'id']) {
       expect(allowed(path), path).toBe(false)
     }
