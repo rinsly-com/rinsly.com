@@ -2139,7 +2139,9 @@ async function run() {
       limit: 1,
       depth: 0,
     })
-    return found.docs[0] as { layout?: unknown; _status?: unknown; updatedAt?: unknown } | undefined
+    return found.docs[0] as
+      | { layout?: unknown; _status?: unknown; updatedAt?: unknown; meta?: { noindex?: unknown } }
+      | undefined
   }
   for (const page of sitePages) {
     const existing = await payload.find({
@@ -2153,7 +2155,6 @@ async function run() {
     const stored = found === undefined ? undefined : idRowSchema.safeParse(found)
     if (stored && !stored.success) throw new Error(`seed: page row ${page.slug} failed validation`)
     let pageId = stored?.success ? stored.data.id : undefined
-    if (found !== undefined) storedNoindex.set(page.slug, (found as { meta?: { noindex?: unknown } }).meta?.noindex)
     if (pageId === undefined) {
       const createdRow = idRowSchema.safeParse(
         await payload.create({
@@ -2173,6 +2174,9 @@ async function run() {
       nl: await readPageLocale(pageId, 'nl', false),
       en: await readPageLocale(pageId, 'en', false),
     }
+    // Pass 2 writes the published page, so gate noindex on the published value,
+    // not on a newer draft that may disagree with it.
+    if (found !== undefined) storedNoindex.set(page.slug, published.nl?.meta?.noindex)
     const drafts = {
       nl: await readPageLocale(pageId, 'nl', true),
       en: await readPageLocale(pageId, 'en', true),
