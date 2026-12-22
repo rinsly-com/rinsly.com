@@ -20,6 +20,7 @@ export const checkDetectedSignalsSchema = z.object({
   hasViewport: z.boolean(),
   hasMetaDescription: z.boolean(),
   hasTitle: z.boolean(),
+  htmlIncomplete: z.boolean().optional(),
   hasHsts: z.boolean(),
   hasCsp: z.boolean(),
   wordpress: z.boolean(),
@@ -38,7 +39,7 @@ export const checkDetectedSignalsSchema = z.object({
 export type CheckDetectedSignals = z.infer<typeof checkDetectedSignalsSchema>
 
 export type PreviewImprovement = {
-  id: 'reachable' | 'https' | 'mobile' | 'speed' | 'headers' | 'seo' | 'cms'
+  id: 'reachable' | 'incomplete' | 'https' | 'mobile' | 'speed' | 'headers' | 'seo' | 'cms'
   category: string
   currentStatus: string
   rinslySolution: string
@@ -268,6 +269,20 @@ function buildImprovements(
     return items
   }
 
+  if (detected.htmlIncomplete) {
+    items.push({
+      id: 'incomplete',
+      category: isEn ? 'Scan coverage' : 'Volledigheid controle',
+      currentStatus: isEn
+        ? 'The homepage did not load fully during the scan, so not every page signal could be checked'
+        : 'De homepage laadde niet volledig tijdens de controle, dus niet alles op de pagina kon worden beoordeeld',
+      rinslySolution: isEn
+        ? 'Fast static edge delivery that serves the full page quickly'
+        : 'Snelle statische edge-levering die de volledige pagina direct uitlevert',
+      severity: 'issue',
+    })
+  }
+
   const httpsStatus = httpsStatusOf(detected)
   items.push({
     id: 'https',
@@ -279,7 +294,7 @@ function buildImprovements(
     severity: httpsStatus === 'not-upgraded' ? 'issue' : 'good',
   })
 
-  items.push({
+  if (detected.hasViewport || !detected.htmlIncomplete) items.push({
     id: 'mobile',
     category: isEn ? 'Mobile layout' : 'Mobiele weergave',
     currentStatus: detected.hasViewport
@@ -330,7 +345,7 @@ function buildImprovements(
     severity: missingHeaders.length === 0 ? 'good' : 'issue',
   })
 
-  if (!detected.hasMetaDescription || !detected.hasTitle) {
+  if (!detected.htmlIncomplete && (!detected.hasMetaDescription || !detected.hasTitle)) {
     const missingMeta = [
       !detected.hasTitle && (isEn ? 'page title' : 'paginatitel'),
       !detected.hasMetaDescription && (isEn ? 'meta description' : 'meta-omschrijving'),
