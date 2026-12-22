@@ -98,6 +98,7 @@ const DYNAMIC_ROUTES = [
   'src/app/(frontend)/[locale]/contest/confirm/page.tsx',
   // /check renders the site header/footer (CMS globals) since plan 003 K-03.
   'src/app/(frontend)/[locale]/check/page.tsx',
+  'src/app/(frontend)/[locale]/modules/page.tsx',
   'src/app/(frontend)/check/page.tsx',
   // sitemap.xml is force-dynamic on accp; static export reads the snapshot.
   'src/app/sitemap.ts',
