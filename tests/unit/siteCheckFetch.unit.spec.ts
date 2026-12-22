@@ -163,6 +163,54 @@ describe('fetchPublicFollowingRedirects edge targets', () => {
   })
 })
 
+describe('body read deadline', () => {
+  it('times out a slow-drip body under 256 KB and cancels the stream', async () => {
+    vi.useFakeTimers()
+    try {
+      let cancelled = false
+      let ticker: ReturnType<typeof setInterval> | undefined
+      const body = new ReadableStream<Uint8Array>({
+        start(ctl) {
+          ticker = setInterval(() => {
+            ctl.enqueue(new TextEncoder().encode('a'))
+          }, 500)
+        },
+        cancel() {
+          cancelled = true
+          clearInterval(ticker)
+        },
+      })
+      mockFetch({ 'https://example.nl/': () => new Response(body, { status: 200 }) })
+      const { res, signal, release } = await fetchPublicFollowingRedirects(
+        'https://example.nl/',
+        2000,
+      )
+      const reading = readBodyCapped(res, { signal })
+      const assertion = expect(reading).rejects.toThrow('site check timed out')
+      await vi.advanceTimersByTimeAsync(2100)
+      await assertion
+      release()
+      expect(cancelled).toBe(true)
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+
+  it('release clears the deadline so no timer is left behind', async () => {
+    vi.useFakeTimers()
+    try {
+      mockFetch({ 'https://example.nl/': () => new Response('ok', { status: 200 }) })
+      const { release } = await fetchPublicFollowingRedirects('https://example.nl/', 2000)
+      expect(vi.getTimerCount()).toBe(1)
+      release()
+      expect(vi.getTimerCount()).toBe(0)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+})
+
 describe('probeSite', () => {
   it('caps the homepage read, cancels the http probe body and confirms the upgrade', async () => {
     const first = new Uint8Array(100 * 1024).fill(97)

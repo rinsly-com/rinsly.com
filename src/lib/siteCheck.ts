@@ -98,7 +98,13 @@ function publicRedirectTarget(location: string, base: string): string | null {
   return normalizePublicSiteUrl(`${target.protocol}//${host}/`) ? target.href : null
 }
 
-export type FollowedResponse = { res: Response; url: string }
+export type FollowedResponse = {
+  res: Response
+  url: string
+  /** Stays armed until release() so body reads share the chain's deadline. */
+  signal: AbortSignal
+  release: () => void
+}
 
 /**
  * Follows redirects by hand so every hop is re-validated as a public site URL;
@@ -110,35 +116,49 @@ export async function fetchPublicFollowingRedirects(
 ): Promise<FollowedResponse> {
   const ctl = new AbortController()
   const timer = setTimeout(() => {
-    ctl.abort()
+    ctl.abort(new Error('site check timed out'))
   }, ms)
+  const release = () => {
+    clearTimeout(timer)
+  }
   try {
     let current = startUrl
     for (let hop = 0; ; hop++) {
       const res = await fetchManual(current, ctl.signal)
-      if (!isRedirect(res.status)) return { res, url: current }
+      const done = { res, url: current, signal: ctl.signal, release }
+      if (!isRedirect(res.status)) return done
       const location = res.headers.get('location')
       await discardBody(res)
-      if (!location) return { res, url: current }
+      if (!location) return done
       if (hop >= MAX_REDIRECTS) throw new Error('too many redirects')
       const next = publicRedirectTarget(location, current)
       if (!next) throw new Error('redirect to non-public target')
       current = next
     }
-  } finally {
-    clearTimeout(timer)
+  } catch (err) {
+    release()
+    throw err
   }
 }
 
-export async function readBodyCapped(res: Response, maxBytes = MAX_BODY_BYTES): Promise<string> {
+export async function readBodyCapped(
+  res: Response,
+  { signal, maxBytes = MAX_BODY_BYTES }: { signal?: AbortSignal; maxBytes?: number } = {},
+): Promise<string> {
   if (!res.body) return ''
+  signal?.throwIfAborted()
   const reader = res.body.getReader()
+  const cancel = () => {
+    reader.cancel().catch(() => undefined)
+  }
+  signal?.addEventListener('abort', cancel, { once: true })
   const decoder = new TextDecoder()
   let text = ''
   let total = 0
   try {
     for (;;) {
       const { done, value } = await reader.read()
+      signal?.throwIfAborted()
       if (done) break
       const room = maxBytes - total
       const chunk = value.byteLength > room ? value.subarray(0, room) : value
@@ -150,6 +170,7 @@ export async function readBodyCapped(res: Response, maxBytes = MAX_BODY_BYTES): 
       }
     }
   } finally {
+    signal?.removeEventListener('abort', cancel)
     reader.releaseLock()
   }
   return text + decoder.decode()
@@ -200,23 +221,24 @@ export async function probeSite(url: URL): Promise<SiteProbe> {
     html: { viewport: false, metaDescription: false, lang: false, wordpress: false },
   }
 
-  let res: Response
-  let finalUrl: string
+  let followed: FollowedResponse
   try {
     const started = Date.now()
-    ;({ res, url: finalUrl } = await fetchPublicFollowingRedirects(url.href, 20_000))
+    followed = await fetchPublicFollowingRedirects(url.href, 20_000)
     probe.ttfbMs = Date.now() - started
   } catch (err) {
     logCaught('[site-check] https probe failed', err)
     return probe
   }
+  const { res, signal, release } = followed
   if (!res.ok) {
+    release()
     await discardBody(res)
     return probe
   }
 
   probe.reachable = true
-  probe.finalUrl = finalUrl
+  probe.finalUrl = followed.url
   const h = res.headers
   probe.headers = {
     hsts: h.has('strict-transport-security'),
@@ -227,19 +249,24 @@ export async function probeSite(url: URL): Promise<SiteProbe> {
     referrerPolicy: h.has('referrer-policy'),
   }
   try {
-    probe.html = parseHtmlSignals(await readBodyCapped(res))
+    probe.html = parseHtmlSignals(await readBodyCapped(res, { signal }))
   } catch (err) {
     // Reachability and headers still grade when the body cannot be read.
     logCaught('[site-check] homepage body unreadable', err)
+    await discardBody(res)
+  } finally {
+    release()
   }
 
   // Does plain http:// upgrade to https? Follow redirects and look at the
   // scheme we end up on.
   try {
-    const { res: httpRes, url: httpFinalUrl } = await fetchPublicFollowingRedirects(
-      `http://${url.hostname}/`,
-      15_000,
-    )
+    const {
+      res: httpRes,
+      url: httpFinalUrl,
+      release: releaseHttp,
+    } = await fetchPublicFollowingRedirects(`http://${url.hostname}/`, 15_000)
+    releaseHttp()
     await discardBody(httpRes)
     const endedOnHttp = new URL(httpFinalUrl).protocol === 'http:'
     probe.httpNotUpgraded = httpRes.ok && endedOnHttp
