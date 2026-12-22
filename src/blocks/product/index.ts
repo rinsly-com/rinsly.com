@@ -108,7 +108,7 @@ export const productHeroBlock: Block = {
 }
 
 /** §4.2 productShowcase: copy beside a browser frame (here: the invoice/price list). */
-export const productShowcaseBlock: Block = {
+const productShowcaseBlock: Block = {
   slug: 'productShowcase',
   interfaceName: 'ProductShowcaseBlock',
   labels: { singular: t('Product showcase', 'Productshowcase'), plural: t('Product showcases', 'Productshowcases') },
@@ -166,7 +166,7 @@ export const productShowcaseBlock: Block = {
 }
 
 /** §4.3 stepsShowcase: three steps, each with a small frame (wireframe → live → CMS). */
-export const stepsShowcaseBlock: Block = {
+const stepsShowcaseBlock: Block = {
   slug: 'stepsShowcase',
   interfaceName: 'StepsShowcaseBlock',
   labels: { singular: t('Steps showcase', 'Stappen met frames'), plural: t('Steps showcases', 'Stappen met frames') },
@@ -204,7 +204,7 @@ export const stepsShowcaseBlock: Block = {
 }
 
 /** §4.4 doorCards: the two home doors as offer cards (2 or 3 bullets, price, one button each). */
-export const doorCardsBlock: Block = {
+const doorCardsBlock: Block = {
   slug: 'doorCards',
   interfaceName: 'DoorCardsBlock',
   labels: { singular: t('Door cards', 'Deurkaarten'), plural: t('Door cards', 'Deurkaarten') },
@@ -233,7 +233,7 @@ export const doorCardsBlock: Block = {
 }
 
 /** §4.5 pricingCards: the live plans, each with its own button. */
-export const pricingCardsBlock: Block = {
+const pricingCardsBlock: Block = {
   slug: 'pricingCards',
   interfaceName: 'PricingCardsBlock',
   labels: { singular: t('Pricing cards', 'Prijskaarten'), plural: t('Pricing cards', 'Prijskaarten') },
@@ -276,7 +276,7 @@ export const pricingCardsBlock: Block = {
 }
 
 /** §4.6 ladderSteps: the partner ladder as four equal rungs plus one footnote. */
-export const ladderStepsBlock: Block = {
+const ladderStepsBlock: Block = {
   slug: 'ladderSteps',
   interfaceName: 'LadderStepsBlock',
   labels: { singular: t('Ladder', 'Ladder'), plural: t('Ladders', 'Ladders') },
@@ -302,7 +302,7 @@ export const ladderStepsBlock: Block = {
 }
 
 /** §4.8 trustBar: three or four short lines, not a card grid. */
-export const trustBarBlock: Block = {
+const trustBarBlock: Block = {
   slug: 'trustBar',
   interfaceName: 'TrustBarBlock',
   labels: { singular: t('Trust bar', 'Vertrouwensbalk'), plural: t('Trust bars', 'Vertrouwensbalken') },

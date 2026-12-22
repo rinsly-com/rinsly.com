@@ -21,7 +21,7 @@
  * or stores the value.
  */
 
-export const UNSUBSCRIBE_TOKEN_VERSION = 1 as const
+const UNSUBSCRIBE_TOKEN_VERSION = 1 as const
 
 const ID_PREFIX = 'unsub-id:v1:'
 const SIG_PREFIX = 'unsub-sig:v1:'

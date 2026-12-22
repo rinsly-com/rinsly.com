@@ -6,6 +6,7 @@
 import type { NextRequest } from 'next/server'
 
 import { getBindings } from '@/lib/bindings'
+import { logCaught } from '@/lib/logCaught'
 import { handleUnsubscribeRequest } from '@/lib/unsubscribeRequest'
 import { D1UnsubscribeStore, type UnsubscribeD1 } from '@/lib/unsubscribeD1Store'
 import { readUnsubscribeTokenSecret } from '@/lib/unsubscribeSecret'
@@ -37,8 +38,9 @@ export async function POST(req: NextRequest, ctx: Ctx) {
 
   let db: UnsubscribeD1
   try {
-    db = ((await getBindings()) as unknown as { D1?: UnsubscribeD1 }).D1
-  } catch {
+    db = (await getBindings()).D1
+  } catch (err) {
+    logCaught('[afmelden/one-click] bindings unavailable', err)
     db = undefined
   }
 

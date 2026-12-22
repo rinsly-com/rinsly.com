@@ -8,7 +8,7 @@ import type { UnsubscribeLocale } from './unsubscribeToken'
 
 export type UnsubscribeView = 'confirm' | 'success' | 'invalid' | 'unavailable'
 
-export function escapeHtml(value: string): string {
+function escapeHtml(value: string): string {
   return value
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')

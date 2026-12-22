@@ -16,7 +16,7 @@
  * would let this run, but would also drop trailing-slash 308s on every other
  * path, which we will not do. The follow-up /afmelden 307 has the headers.
  */
-export const UNSUBSCRIBE_BARE_DESTINATION = '/nl/afmelden' as const
+const UNSUBSCRIBE_BARE_DESTINATION = '/nl/afmelden' as const
 
 export function unsubscribeBareRedirect(pathname: string): { pathname: typeof UNSUBSCRIBE_BARE_DESTINATION } | null {
   if (pathname === '/afmelden' || pathname === '/afmelden/') {
