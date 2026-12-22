@@ -4,6 +4,7 @@ import {
   MAX_BODY_BYTES,
   fetchPublicFollowingRedirects,
   composeFindings,
+  deriveGrades,
   probeSite,
   readBodyCapped,
 } from '@/lib/siteCheck'
@@ -262,8 +263,63 @@ describe('probeSite', () => {
     })
     const probe = await probeSite(new URL('https://example.nl/'))
     expect(probe.reachable).toBe(true)
-    expect(probe.htmlUnreadable).toBe(true)
+    expect(probe.htmlIncomplete).toBe(true)
     const findings = composeFindings(probe, null).join(' ')
     expect(findings).not.toMatch(/mobiele weergave|meta-omschrijving|titel/)
+    expect(deriveGrades(probe, null)).toEqual(deriveGrades(withAllTags(probe), null))
+  })
+
+  it('treats a homepage body cut off by the deadline as incomplete, not as missing tags', async () => {
+    vi.useFakeTimers()
+    try {
+      let ticker: ReturnType<typeof setInterval> | undefined
+      let cancelled = false
+      const slow = new Response(
+        new ReadableStream<Uint8Array>({
+          start(ctl) {
+            ctl.enqueue(new TextEncoder().encode('<html><body>© 2019 '))
+            ticker = setInterval(() => {
+              ctl.enqueue(new TextEncoder().encode(' '))
+            }, 1000)
+          },
+          cancel() {
+            cancelled = true
+            clearInterval(ticker)
+          },
+        }),
+        { status: 200 },
+      )
+      let hits = 0
+      mockFetch({
+        'https://example.nl/': () => (hits++ === 0 ? slow : new Response('ok', { status: 200 })),
+        'http://example.nl/': () => redirect('https://example.nl/').res,
+      })
+      const pending = probeSite(new URL('https://example.nl/'))
+      await vi.advanceTimersByTimeAsync(21_000)
+      const probe = await pending
+      expect(cancelled).toBe(true)
+      expect(probe.htmlIncomplete).toBe(true)
+      expect(probe.html.copyrightYear).toBe(2019)
+      const findings = composeFindings(probe, null, new Date('2026-12-22')).join(' ')
+      expect(findings).not.toMatch(/mobiele weergave|meta-omschrijving|titel|copyrightjaar/)
+      const now = new Date('2026-12-22')
+      expect(deriveGrades(probe, null, now)).toEqual(
+        deriveGrades(
+          { ...withAllTags(probe), html: { ...withAllTags(probe).html, copyrightYear: undefined } },
+          null,
+          now,
+        ),
+      )
+    } finally {
+      vi.useRealTimers()
+    }
   })
 })
+
+function withAllTags(probe: Awaited<ReturnType<typeof probeSite>>) {
+  return {
+    ...probe,
+    htmlIncomplete: false,
+    html: { ...probe.html, title: 'Kapsalon', viewport: true, metaDescription: true, lang: true },
+  }
+}

@@ -46,8 +46,8 @@ export type SiteProbe = {
     nosniff: boolean
     referrerPolicy: boolean
   }
-  /** True when the homepage body could not be read, so html holds defaults rather than observations. */
-  htmlUnreadable?: boolean
+  /** True when the homepage body failed or hit the deadline, so absent html signals are unknown rather than missing. */
+  htmlIncomplete?: boolean
   html: {
     title?: string
     siteName?: string
@@ -253,8 +253,9 @@ export async function probeSite(url: URL): Promise<SiteProbe> {
   }
   try {
     probe.html = parseHtmlSignals(await readBodyCapped(res, { signal }))
+    if (signal.aborted) probe.htmlIncomplete = true
   } catch (err) {
-    probe.htmlUnreadable = true
+    probe.htmlIncomplete = true
     logCaught('[site-check] homepage body unreadable', err)
     await discardBody(res)
   } finally {
@@ -359,8 +360,22 @@ export async function fetchPsi(url: string, apiKey?: string): Promise<PsiResult 
 
 const clamp = (n: number) => Math.max(0, Math.min(100, Math.round(n)))
 
+/** Tags that may simply not have arrived get the benefit of the doubt. */
+function gradableHtml({ html, htmlIncomplete }: SiteProbe) {
+  const assume = htmlIncomplete === true
+  return {
+    title: assume || Boolean(html.title),
+    viewport: assume || html.viewport,
+    metaDescription: assume || html.metaDescription,
+    lang: assume || html.lang,
+    copyrightYear: html.copyrightYear,
+    wordpress: html.wordpress,
+  }
+}
+
 export function deriveGrades(probe: SiteProbe, psi: PsiResult | null, now = new Date()) {
-  const { headers: hd, html } = probe
+  const { headers: hd } = probe
+  const html = gradableHtml(probe)
 
   let veiligheid = 20 // reachable over https at all
   if (!probe.httpNotUpgraded) veiligheid += 25
@@ -375,7 +390,7 @@ export function deriveGrades(probe: SiteProbe, psi: PsiResult | null, now = new 
   if (html.lang) moderniteit += 10
   const yearsStale = html.copyrightYear ? now.getFullYear() - html.copyrightYear : 0
   if (html.copyrightYear && yearsStale <= 1) moderniteit += 20
-  else if (yearsStale >= 3) moderniteit -= 10 * Math.min(4, yearsStale - 2)
+  else if (!probe.htmlIncomplete && yearsStale >= 3) moderniteit -= 10 * Math.min(4, yearsStale - 2)
   if (html.wordpress) moderniteit -= 10
   if (hd.csp || hd.hsts) moderniteit += 10
 
@@ -438,14 +453,14 @@ export function composeFindings(
       95,
       'de site is ook bereikbaar via onbeveiligd http://, bezoekers worden niet naar https doorgestuurd',
     )
-  const htmlKnown = !probe.htmlUnreadable
+  const htmlKnown = !probe.htmlIncomplete
   if (htmlKnown && !html.viewport)
     add(
       90,
       'geen mobiele weergave, terwijl meer dan de helft van uw bezoekers op een telefoon kijkt',
     )
   const yearsStale = html.copyrightYear ? now.getFullYear() - html.copyrightYear : 0
-  if (html.copyrightYear && yearsStale >= 2)
+  if (htmlKnown && html.copyrightYear && yearsStale >= 2)
     add(
       80,
       `het copyrightjaar staat al ${yearsStale} jaar vast op ${html.copyrightYear}. Dat wekt de indruk dat er niemand meer naar de site omkijkt`,
@@ -615,6 +630,7 @@ export async function runSiteCheck(opts: {
       reachable: probe.reachable,
       httpsUpgraded: probe.reachable && probe.httpRedirectConfirmed === true,
       httpNotUpgraded: probe.httpNotUpgraded,
+      ...(probe.htmlIncomplete ? { htmlIncomplete: true } : {}),
       hasViewport: probe.html.viewport,
       hasMetaDescription: probe.html.metaDescription,
       hasTitle: Boolean(probe.html.title),

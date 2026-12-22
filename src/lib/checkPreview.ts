@@ -20,6 +20,7 @@ export const checkDetectedSignalsSchema = z.object({
   hasViewport: z.boolean(),
   hasMetaDescription: z.boolean(),
   hasTitle: z.boolean(),
+  htmlIncomplete: z.boolean().optional(),
   hasHsts: z.boolean(),
   hasCsp: z.boolean(),
   wordpress: z.boolean(),
@@ -146,7 +147,10 @@ export function normalizePublicSiteUrl(value: string): NormalizedSiteUrl | null 
 
 function sanitizeLabel(value: string | undefined, maxLength = 60): string | undefined {
   if (!value) return undefined
-  const cleaned = value.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim()
+  const cleaned = value
+    .replace(/[\u0000-\u001f\u007f]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
   if (!cleaned) return undefined
   return cleaned.slice(0, maxLength)
 }
@@ -180,7 +184,8 @@ const PLATFORM_FEATURES: Record<CheckPreviewLocale, PlatformFeature[]> = {
     {
       id: 'edge',
       title: 'Snelle statische edge-levering',
-      detail: 'Uw pagina’s worden wereldwijd dichtbij bezoekers uitgeleverd zonder trage database-queries.',
+      detail:
+        'Uw pagina’s worden wereldwijd dichtbij bezoekers uitgeleverd zonder trage database-queries.',
     },
     {
       id: 'cms',
@@ -190,34 +195,40 @@ const PLATFORM_FEATURES: Record<CheckPreviewLocale, PlatformFeature[]> = {
     {
       id: 'backups',
       title: 'Nachtelijke back-ups + point-in-time restore',
-      detail: 'Elke nacht een automatische back-up met herstel naar een eerder moment wanneer dat nodig is.',
+      detail:
+        'Elke nacht een automatische back-up met herstel naar een eerder moment wanneer dat nodig is.',
     },
     {
       id: 'staging',
       title: 'Eigen staging-subdomein',
-      detail: 'U bekijkt en keurt wijzigingen eerst rustig goed op een aparte testomgeving voordat iets live gaat.',
+      detail:
+        'U bekijkt en keurt wijzigingen eerst rustig goed op een aparte testomgeving voordat iets live gaat.',
     },
   ],
   en: [
     {
       id: 'edge',
       title: 'Fast static edge delivery',
-      detail: 'Your pages are served close to visitors from the edge without slow origin round-trips.',
+      detail:
+        'Your pages are served close to visitors from the edge without slow origin round-trips.',
     },
     {
       id: 'cms',
       title: 'Clean visual CMS',
-      detail: 'Update copy and images yourself without fragile plug-ins or ongoing maintenance overhead.',
+      detail:
+        'Update copy and images yourself without fragile plug-ins or ongoing maintenance overhead.',
     },
     {
       id: 'backups',
       title: 'Nightly backups + point-in-time restore',
-      detail: 'Automated nightly backups with point-in-time restore whenever you need to roll back safely.',
+      detail:
+        'Automated nightly backups with point-in-time restore whenever you need to roll back safely.',
     },
     {
       id: 'staging',
       title: 'Dedicated staging subdomain',
-      detail: 'Review and approve every update on a private staging subdomain before anything goes live.',
+      detail:
+        'Review and approve every update on a private staging subdomain before anything goes live.',
     },
   ],
 }
@@ -279,21 +290,22 @@ function buildImprovements(
     severity: httpsStatus === 'not-upgraded' ? 'issue' : 'good',
   })
 
-  items.push({
-    id: 'mobile',
-    category: isEn ? 'Mobile layout' : 'Mobiele weergave',
-    currentStatus: detected.hasViewport
-      ? isEn
-        ? 'Mobile viewport tag detected'
-        : 'Mobiele viewport-tag aanwezig'
-      : isEn
-        ? 'No mobile viewport tag detected'
-        : 'Geen mobiele viewport-tag gevonden',
-    rinslySolution: isEn
-      ? 'Responsive design built and verified for mobile and desktop'
-      : 'Responsief ontwerp gebouwd en getest voor mobiel en desktop',
-    severity: detected.hasViewport ? 'good' : 'issue',
-  })
+  if (detected.hasViewport || !detected.htmlIncomplete)
+    items.push({
+      id: 'mobile',
+      category: isEn ? 'Mobile layout' : 'Mobiele weergave',
+      currentStatus: detected.hasViewport
+        ? isEn
+          ? 'Mobile viewport tag detected'
+          : 'Mobiele viewport-tag aanwezig'
+        : isEn
+          ? 'No mobile viewport tag detected'
+          : 'Geen mobiele viewport-tag gevonden',
+      rinslySolution: isEn
+        ? 'Responsive design built and verified for mobile and desktop'
+        : 'Responsief ontwerp gebouwd en getest voor mobiel en desktop',
+      severity: detected.hasViewport ? 'good' : 'issue',
+    })
 
   if (detected.ttfbMs !== undefined) {
     const slow = detected.ttfbMs >= 800
@@ -330,7 +342,7 @@ function buildImprovements(
     severity: missingHeaders.length === 0 ? 'good' : 'issue',
   })
 
-  if (!detected.hasMetaDescription || !detected.hasTitle) {
+  if (!detected.htmlIncomplete && (!detected.hasMetaDescription || !detected.hasTitle)) {
     const missingMeta = [
       !detected.hasTitle && (isEn ? 'page title' : 'paginatitel'),
       !detected.hasMetaDescription && (isEn ? 'meta description' : 'meta-omschrijving'),
