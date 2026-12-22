@@ -52,3 +52,12 @@ export const extraRenderers: Record<string, BlockRenderer> = {
     <ContestOrRichText {...as<BlockOf<'richText'>>(block)} locale={locale} edit={edit} />
   ),
 }
+
+/**
+ * Home suppresses the contestBar block so the homepage never renders a banner
+ * linking to /nl/prijsvraag while the contest is inactive on prod.
+ */
+export const homeExtraRenderers: Record<string, BlockRenderer> = {
+  ...extraRenderers,
+  contestBar: () => null,
+}

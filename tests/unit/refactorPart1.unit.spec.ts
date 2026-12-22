@@ -130,6 +130,9 @@ describe('T-03 redirects', () => {
     expect(lines).toContain('/:a/:b/    /:a/:b    308')
     // The specific /check rules come before the generic trailing-slash rules.
     expect(lines.indexOf('/nl/check/*    /check/:splat    301')).toBeLessThan(lines.indexOf('/:a/:b/    /:a/:b    308'))
+    for (const l of ['nl', 'en']) {
+      expect(lines.indexOf(`/${l}/check/    /${l}/check    308`)).toBeLessThan(lines.indexOf(`/${l}/check/*    /check/:splat    301`))
+    }
     expect(lines.join('\n')).not.toMatch(/^\/\s+\/nl\s+302$/m)
     expect(read('scripts/build-static.mjs')).toContain('staticRedirectLines(DEFAULT_LOCALE, LOCALES)')
   })
