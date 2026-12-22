@@ -441,6 +441,32 @@ describe('content endpoint default-deny & security rejections', () => {
     expect(allowed('title', 'unknown-global', 'global')).toBe(false)
   })
 
+  it('refuses company identity values in contact blocks on /contact and /over (email, phone, address, KvK, BTW)', () => {
+    const snaps = loadAccpSnapshots()
+    let checked = 0
+    for (const locale of LOCALES) {
+      for (const slug of ['contact', 'over']) {
+        const doc = snaps[locale].docs.find((d) => d.slug === slug)
+        const contact = doc?.layout.find((b) => b.blockType === 'contact')
+        const items = (contact?.items ?? []) as { id: string }[]
+        expect(items.length, `${locale} /${slug} contact items`).toBeGreaterThan(0)
+        for (const item of items) {
+          const path = `layout.${contact?.id ?? ''}.items.${item.id}.value`
+          expect(allowed(path, 'pages', 'collection', pagesFields), path).toBe(false)
+          expect(docAllowed(path, 'pages', 'collection', pagesFields), path).toBe(false)
+          checked++
+        }
+      }
+    }
+    expect(checked).toBeGreaterThanOrEqual(8)
+    expect(MARKETING_BLOCK_TEXT_FIELDS.contact).not.toContain('items.*.value')
+    expect(pagePaths.some((path) => path.endsWith('.value'))).toBe(false)
+    for (const field of ['email', 'phone', 'address', 'kvk', 'btw']) {
+      expect(footerPaths).not.toContain(field)
+      expect(pagePaths.some((path) => path.split('.').includes(field)), field).toBe(false)
+    }
+  })
+
   it('refuses every block and rich-text document on all legal pages (NL + EN)', () => {
     const snaps = loadAccpSnapshots()
     const legalBlockIds: string[] = []

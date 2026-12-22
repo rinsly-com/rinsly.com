@@ -79,7 +79,6 @@ export const MARKETING_BLOCK_TEXT_FIELDS = {
     'header.title',
     'header.intro',
     'items.*.label',
-    'items.*.value',
     'buttons.*.label',
   ],
   accordion: [

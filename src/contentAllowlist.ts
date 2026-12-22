@@ -21,8 +21,6 @@ export const contentAllowlist = {
       'layout.6b087194bb5dd40a0f68b10a.header.intro', // nl /contact contact header.intro
       'layout.6b087194bb5dd40a0f68b10a.items.6b087194bb5dd40a0f68b107.label', // nl /contact contact items.*.label
       'layout.6b087194bb5dd40a0f68b10a.items.6b087194bb5dd40a0f68b108.label', // nl /contact contact items.*.label
-      'layout.6b087194bb5dd40a0f68b10a.items.6b087194bb5dd40a0f68b107.value', // nl /contact contact items.*.value
-      'layout.6b087194bb5dd40a0f68b10a.items.6b087194bb5dd40a0f68b108.value', // nl /contact contact items.*.value
       'layout.6b087194bb5dd40a0f68b10a.buttons.6b087194bb5dd40a0f68b109.label', // nl /contact contact buttons.*.label
       'layout.6b1ea02629477c41d6b31fce.eyebrow', // nl /home contestBar eyebrow
       'layout.6b1ea02629477c41d6b31fce.title', // nl /home contestBar title
@@ -101,10 +99,6 @@ export const contentAllowlist = {
       'layout.6b087189bb5dd40a0f68b0fa.items.6b087189bb5dd40a0f68b0f6.label', // nl /over contact items.*.label
       'layout.6b087189bb5dd40a0f68b0fa.items.6b087189bb5dd40a0f68b0f7.label', // nl /over contact items.*.label
       'layout.6b087189bb5dd40a0f68b0fa.items.6b087189bb5dd40a0f68b0f8.label', // nl /over contact items.*.label
-      'layout.6b087189bb5dd40a0f68b0fa.items.6b087189bb5dd40a0f68b0f5.value', // nl /over contact items.*.value
-      'layout.6b087189bb5dd40a0f68b0fa.items.6b087189bb5dd40a0f68b0f6.value', // nl /over contact items.*.value
-      'layout.6b087189bb5dd40a0f68b0fa.items.6b087189bb5dd40a0f68b0f7.value', // nl /over contact items.*.value
-      'layout.6b087189bb5dd40a0f68b0fa.items.6b087189bb5dd40a0f68b0f8.value', // nl /over contact items.*.value
       'layout.6b087189bb5dd40a0f68b0fa.buttons.6b087189bb5dd40a0f68b0f9.label', // nl /over contact buttons.*.label
       'layout.6b087147bb5dd40a0f68afed.eyebrow', // nl /partnerprogramma revenueCalculator eyebrow
       'layout.6b087147bb5dd40a0f68afed.title', // nl /partnerprogramma revenueCalculator title
@@ -531,8 +525,6 @@ export const contentAllowlist = {
       'layout.6b087195bb5dd40a0f68b10f.header.intro', // en /contact contact header.intro
       'layout.6b087195bb5dd40a0f68b10f.items.6b087195bb5dd40a0f68b10c.label', // en /contact contact items.*.label
       'layout.6b087195bb5dd40a0f68b10f.items.6b087195bb5dd40a0f68b10d.label', // en /contact contact items.*.label
-      'layout.6b087195bb5dd40a0f68b10f.items.6b087195bb5dd40a0f68b10c.value', // en /contact contact items.*.value
-      'layout.6b087195bb5dd40a0f68b10f.items.6b087195bb5dd40a0f68b10d.value', // en /contact contact items.*.value
       'layout.6b087195bb5dd40a0f68b10f.buttons.6b087195bb5dd40a0f68b10e.label', // en /contact contact buttons.*.label
       'layout.v5-20261127-en-home-cta.eyebrow', // en /home cta eyebrow
       'layout.v5-20261127-en-home-cta.title', // en /home cta title
@@ -607,10 +599,6 @@ export const contentAllowlist = {
       'layout.6b08718bbb5dd40a0f68b105.items.6b08718bbb5dd40a0f68b101.label', // en /over contact items.*.label
       'layout.6b08718bbb5dd40a0f68b105.items.6b08718bbb5dd40a0f68b102.label', // en /over contact items.*.label
       'layout.6b08718bbb5dd40a0f68b105.items.6b08718bbb5dd40a0f68b103.label', // en /over contact items.*.label
-      'layout.6b08718bbb5dd40a0f68b105.items.6b08718bbb5dd40a0f68b100.value', // en /over contact items.*.value
-      'layout.6b08718bbb5dd40a0f68b105.items.6b08718bbb5dd40a0f68b101.value', // en /over contact items.*.value
-      'layout.6b08718bbb5dd40a0f68b105.items.6b08718bbb5dd40a0f68b102.value', // en /over contact items.*.value
-      'layout.6b08718bbb5dd40a0f68b105.items.6b08718bbb5dd40a0f68b103.value', // en /over contact items.*.value
       'layout.6b08718bbb5dd40a0f68b105.buttons.6b08718bbb5dd40a0f68b104.label', // en /over contact buttons.*.label
       'layout.6b08714bbb5dd40a0f68b027.eyebrow', // en /partnerprogramma revenueCalculator eyebrow
       'layout.6b08714bbb5dd40a0f68b027.title', // en /partnerprogramma revenueCalculator title
