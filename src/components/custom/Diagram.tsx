@@ -34,8 +34,8 @@ type RouteLabels = {
 
 const T: Record<'nl' | 'en', { figma: FigmaLabels; fleet: FleetLabels; routes: RouteLabels }> = {
   nl: {
-    figma: { a: 'Design system', aSub: 'jullie leveren aan', b: 'Rinsly bouwt', bSub: 'getypeerde app op de engine', c: 'Live site', cSub: 'edge · CMS' },
-    fleet: { engine: '@rinsly-com/site-core', fix: 'één fix', sites: 'elke klantsite', release: 'één release' },
+    figma: { a: 'Ontwerp', aSub: 'jullie leveren aan', b: 'Rinsly bouwt', bSub: 'op onze gedeelde basis', c: 'Live site', cSub: 'snelle hosting · eigen beheer' },
+    fleet: { engine: 'Gedeelde Rinsly-basis', fix: 'één update', sites: 'elke klantsite', release: 'één uitrol' },
     routes: {
       a: 'Rinsly factureert',
       b: 'Partner factureert',
@@ -50,8 +50,8 @@ const T: Record<'nl' | 'en', { figma: FigmaLabels; fleet: FleetLabels; routes: R
     },
   },
   en: {
-    figma: { a: 'Design system', aSub: 'you deliver', b: 'Rinsly builds', bSub: 'typed app on the engine', c: 'Live site', cSub: 'edge · CMS' },
-    fleet: { engine: '@rinsly-com/site-core', fix: 'one fix', sites: 'every client site', release: 'one release' },
+    figma: { a: 'Design', aSub: 'you deliver', b: 'Rinsly builds', bSub: 'on our shared foundation', c: 'Live site', cSub: 'fast hosting · easy editing' },
+    fleet: { engine: 'Shared Rinsly foundation', fix: 'one update', sites: 'every client site', release: 'one rollout' },
     routes: {
       a: 'Rinsly invoices',
       b: 'Partner invoices',

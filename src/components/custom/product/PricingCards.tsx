@@ -101,6 +101,14 @@ export function PricingCards({ eyebrow, title, plans, sharedLine, limitsNote, lo
       </div>
       {sharedLine && <p className="mt-3 text-sm font-semibold text-ink">{sharedLine}</p>}
       {limitsNote && <p className="mt-1.5 max-w-[80ch] text-[13px] leading-relaxed text-muted">{limitsNote}</p>}
+      <p
+        data-testid="eu-vat-reverse-charge-note"
+        className="mt-1.5 max-w-[80ch] text-[13px] leading-relaxed text-muted"
+      >
+        {locale === 'nl'
+          ? 'Alle prijzen zijn exclusief 21% btw. Zakelijke klanten in de EU buiten Nederland met een geldig btw-nummer betalen 0% btw (btw verlegd).'
+          : 'All prices exclude 21% VAT. EU business clients outside the Netherlands with a valid VAT number pay 0% VAT (reverse charge).'}
+      </p>
     </Section>
   )
 }
