@@ -9,7 +9,7 @@ import { Field } from '@rinsly-com/ui/field'
 import { Input } from '@rinsly-com/ui/input'
 
 import { CHECK_COPY, type CheckLocale } from '@/components/check/checkCopy'
-import { publicString } from '@/lib/env'
+import { publicString } from '@/lib/publicEnv'
 import { formAckSchema, readJsonResponse } from '@/lib/json'
 import { logCaught } from '@/lib/logCaught'
 import { turnstileHeaderRecord } from '@/lib/turnstileHeaders'

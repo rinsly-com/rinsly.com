@@ -107,9 +107,3 @@ export function readWorkerSecrets(env: CloudflareEnv): WorkerSecrets {
   }
   return parsed.data
 }
-
-/** `NEXT_PUBLIC_*` string, or '' when unset. Pass the direct `process.env` read so Next can inline it. */
-export function publicString(value: string | undefined): string {
-  const parsed = optionalString.safeParse(value)
-  return parsed.success && parsed.data !== undefined ? parsed.data : ''
-}

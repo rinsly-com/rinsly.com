@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import { Turnstile, type TurnstileHandle } from '@rinsly-com/site-core/ui'
 
-import { publicString } from '@/lib/env'
+import { publicString } from '@/lib/publicEnv'
 import { turnstileHeaderRecord } from '@/lib/turnstileHeaders'
 import { formAckSchema, partnerVerifySchema, readJsonResponse } from '@/lib/json'
 import { logCaught } from '@/lib/logCaught'
