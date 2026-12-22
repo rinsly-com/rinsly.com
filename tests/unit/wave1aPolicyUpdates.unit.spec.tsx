@@ -276,3 +276,24 @@ describe('Policy 4: One-pager backups include point-in-time restore in plain lan
     expect(marketingSeed).not.toContain('from Care up, with no distinction')
   })
 })
+
+describe('Seeded pricing after retiring Managed', () => {
+  const seed = readFileSync(resolve(process.cwd(), 'scripts/seed.ts'), 'utf8')
+  const tier = (start: string, end: string) => seed.slice(seed.indexOf(start), seed.indexOf(end))
+
+  it('keeps the former Managed inclusions in Growth: 1 hr/mo changes and a dedicated contact (NL & EN)', () => {
+    const growth = tier("name: 'Growth'", "name: t(locale, 'Op maat'")
+    expect(growth).toContain('Alles uit Care')
+    expect(growth).toContain("'Tot 1 uur/mnd wijzigingen', 'Up to 1 hr/mo changes'")
+    expect(growth).toContain("'Eén vast aanspreekpunt', 'One dedicated point of contact'")
+  })
+
+  it('marks Care as the single recommended plan with the Aanbevolen/Recommended badge', () => {
+    const care = tier("name: 'Care'", "name: 'Growth'")
+    expect(care).toContain('recommended: true')
+    expect(care).toContain("badge: t(locale, 'Aanbevolen', 'Recommended')")
+    const marketingSeed = seed.slice(0, seed.indexOf('const privacyNodes:'))
+    expect(marketingSeed.match(/recommended: true/g)).toHaveLength(1)
+  })
+})
+

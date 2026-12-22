@@ -938,7 +938,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
         price: '€49',
         per: t(locale, '/ mnd', '/ mo'),
         priceNote: t(locale, 'of €539 per jaar (1 maand gratis)', 'or €539 per year (1 month free)'),
-        recommended: false,
+        recommended: true,
+        badge: t(locale, 'Aanbevolen', 'Recommended'),
         features: [
           feature(t(locale, 'Ruimte voor foto’s en bestanden (tot 5 GB)', 'Space for photos and files (up to 5 GB)')),
           feature(t(locale, 'Ruimte voor teksten en pagina’s (tot 250 MB)', 'Space for text and pages (up to 250 MB)')),
@@ -963,6 +964,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
           feature(t(locale, 'Ruimte voor teksten en pagina’s (tot 5 GB)', 'Space for text and pages (up to 5 GB)')),
           feature(t(locale, 'Ruimte voor bezoekers (tot 25 miljoen aanvragen/mnd)', 'Room for visitors (up to 25 million hits/mo)')),
           feature(t(locale, 'Alles uit Care', 'Everything in Care')),
+          feature(t(locale, 'Tot 1 uur/mnd wijzigingen', 'Up to 1 hr/mo changes')),
+          feature(t(locale, 'Eén vast aanspreekpunt', 'One dedicated point of contact')),
           feature(t(locale, 'Tot 4 uur/mnd doorontwikkeling', 'Up to 4 hrs/mo development')),
           feature(t(locale, 'SEO- & performance-optimalisatie', 'SEO & performance optimisation')),
           feature(t(locale, 'Kwartaalreview & roadmap', 'Quarterly review & roadmap')),
