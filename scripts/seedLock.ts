@@ -41,6 +41,7 @@
  */
 
 import { assertSeedAllowed } from '@rinsly-com/site-core/content'
+import { PLACEHOLDER_NOINDEX_SLUGS, SITEMAP_EXCLUDED_SLUGS } from '../src/lib/sitemapSlugs'
 
 type Env = Record<string, string | undefined>
 
@@ -399,4 +400,34 @@ export function beginSeed(options?: { command?: string; target?: string; env?: E
     })
   }
   return { production }
+}
+
+/**
+ * Placeholder pages are noindex. Every other indexable slug writes false:
+ * Payload updates deep-merge, so omitting the field leaves a former placeholder
+ * noindexed after it leaves PLACEHOLDER_NOINDEX_SLUGS and the sitemap lists it.
+ * Privacy and voorwaarden stay excluded and keep the noindex stored in admin.
+ */
+export const placeholderNoindexMeta = (
+  slug: string,
+): { meta: { noindex: boolean } } | Record<string, never> => {
+  if (PLACEHOLDER_NOINDEX_SLUGS.has(slug)) return { meta: { noindex: true } }
+  if (SITEMAP_EXCLUDED_SLUGS.has(slug)) return {}
+  return { meta: { noindex: false } }
+}
+
+/**
+ * An existing page keeps any stored noindex (an editor's choice, true or
+ * false). A title-only placeholder stub left by an earlier run has no stored
+ * value, so finishing it must still apply the placeholder noindex or it would
+ * publish indexable.
+ */
+export function seedNoindexMeta(
+  slug: string,
+  createdThisRun: boolean,
+  storedNoindex: unknown,
+): { meta?: { noindex: boolean } } {
+  if (createdThisRun) return placeholderNoindexMeta(slug)
+  if (storedNoindex == null && PLACEHOLDER_NOINDEX_SLUGS.has(slug)) return { meta: { noindex: true } }
+  return {}
 }
