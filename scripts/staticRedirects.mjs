@@ -37,10 +37,9 @@ export function contestSwapRedirectLines(contestInExport) {
 export function staticRedirectLines(defaultLocale, locales) {
   return [
     `/    /${defaultLocale}    308`,
-    ...locales.flatMap((l) => [
-      `/${l}/check    /check    301`,
-      `/${l}/check/*    /check/:splat    301`,
-    ]),
+    // Cloudflare's splat also matches an empty capture, so without this rule
+    // /en/check/ would land on the Dutch /check instead of /en/check.
+    ...locales.flatMap((l) => [`/${l}/check/    /${l}/check    308`, `/${l}/check/*    /check/:splat    301`]),
     // The mirror of next.config's /partner rule: bare /partner goes to the
     // default locale, so an invite link without one still lands on the form.
     `/partner    /${defaultLocale}/partner    302`,

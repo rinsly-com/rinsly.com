@@ -31,17 +31,21 @@ export function ProductLink({
   locale,
   look,
   className,
+  transformHref,
 }: {
   link?: ProductLinkFields | null
   locale: Locale
   look: LinkLook
   className?: string
+  transformHref?: (href: string) => string
 }) {
   if (!link?.label) return null
   const external = link.type === 'external'
+  const baseHref = hrefFor(link as LinkFields, locale)
+  const href = !external && transformHref ? transformHref(baseHref) : baseHref
   return (
     <a
-      href={hrefFor(link as LinkFields, locale)}
+      href={href}
       className={[LOOKS[look], className].filter(Boolean).join(' ')}
       {...(link.newTab ? { target: '_blank', rel: 'noopener noreferrer' } : external ? { rel: 'noopener' } : {})}
     >

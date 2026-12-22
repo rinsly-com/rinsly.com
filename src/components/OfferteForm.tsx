@@ -14,6 +14,7 @@ import { publicString } from '@/lib/env'
 import { turnstileHeaderRecord } from '@/lib/turnstileHeaders'
 import { formAckSchema, readJsonResponse } from '@/lib/json'
 import { logCaught } from '@/lib/logCaught'
+import { configuratorTierToOfferteSubscription, parseConfiguratorParams } from '@/lib/pricingConfigurator'
 import { Button } from '@rinsly-com/ui/button'
 import { Checkbox } from '@rinsly-com/ui/checkbox'
 import { Field } from '@rinsly-com/ui/field'
@@ -154,6 +155,11 @@ const COPY = {
 // track the tier names. `partner` is displayed as **Growth** — "Partner" now means
 // a design studio, never a subscription tier. Renaming the stored value needs a
 // migration; see FACILITATOR-MIGRATION.md in the repo root.
+const CONTRACT36_NOTE: Record<Locale, string> = {
+  nl: 'Voorkeur: 36-maandencontract (€0 Rinsly-bouw)',
+  en: 'Preference: 36-month hosting term (€0 Rinsly build)',
+}
+
 const SUBSCRIPTIONS = [
   // Pricelist v2 (Yaron, 9 Dec 2026): One-pager added, Managed (`beheerd`) no longer offered,
   // Care recommended, Op maat without a price.
@@ -306,6 +312,32 @@ export function OfferteForm({
   /** Picking an audience is itself the first step's answer, so advance with it. */
   const choose = (next: Audience) => {
     setAudience(next)
+    if (next !== 'client') {
+      setData((prev) => (prev.bericht === CONTRACT36_NOTE[locale] ? { ...prev, bericht: '' } : prev))
+    }
+    if (next === 'client' && typeof window !== 'undefined') {
+      const parsed = parseConfiguratorParams(new URLSearchParams(window.location.search))
+      if (parsed.tier || parsed.designMode || parsed.buildPaymentMode) {
+        setData((prev) => {
+          const nextSubscription =
+            !prev.subscription && parsed.tier
+              ? configuratorTierToOfferteSubscription(parsed.tier)
+              : prev.subscription
+          const nextAdditions =
+            parsed.designMode === 'partner' && !prev.additions.includes('design')
+              ? [...prev.additions, 'design']
+              : prev.additions
+          const buildNote = parsed.buildPaymentMode === 'contract36' ? CONTRACT36_NOTE[locale] : ''
+          const nextBericht = !prev.bericht && buildNote ? buildNote : prev.bericht
+          return {
+            ...prev,
+            subscription: nextSubscription,
+            additions: nextAdditions,
+            bericht: nextBericht,
+          }
+        })
+      }
+    }
     setStep(1)
   }
 
