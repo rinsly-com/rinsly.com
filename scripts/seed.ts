@@ -254,8 +254,8 @@ const homeLayout = (locale: Locale, ids: PageIds): Block[] => [
     ),
     t(
       locale,
-      'Rinsly is de bouw- en beheerafdeling die ontwerpstudio’s niet hebben. Jullie leveren het ontwerp aan, wij bouwen de site en houden hem draaiend: snelle hosting, updates en dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s en bestanden). Bouw vanaf €2.500 excl. btw, hosting vanaf €19,95 per maand excl. btw. Elke keer dat de klant betaalt, gaat er een deel naar jullie.',
-      'Rinsly is the build-and-run department design studios don’t have. You deliver the design, we build the site and keep it running: fast hosting, updates and daily backups (restore content to an earlier moment and a nightly backup of your photos and files). Build from €2,500 excl. VAT, hosting from €19.95 a month excl. VAT. Every time the client pays, a share of it comes to you.',
+      'Rinsly is de bouw- en beheerafdeling die ontwerpstudio’s niet hebben. Jullie leveren het ontwerp aan, wij bouwen de site en houden hem draaiend: snelle hosting, updates en dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s en bestanden). Bouw vanaf €500 excl. btw, hosting vanaf €19,95 per maand excl. btw. Elke keer dat de klant betaalt, gaat er een deel naar jullie.',
+      'Rinsly is the build-and-run department design studios don’t have. You deliver the design, we build the site and keep it running: fast hosting, updates and daily backups (restore content to an earlier moment and a nightly backup of your photos and files). Build from €500 excl. VAT, hosting from €19.95 a month excl. VAT. Every time the client pays, a share of it comes to you.',
     ),
     [
       pageLink(t(locale, 'Word partner', 'Become a partner'), ids, SLUG.partner, { variant: 'primary' }),
@@ -884,8 +884,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
       title: t(locale, 'Twee routes', 'Two routes'),
       intro: t(
         locale,
-        'Route 1: geen bouwkosten bij 36 maanden hosting¹. Route 2: betaal de bouw, vanaf €2.500 excl. btw; het abonnement is dan maandelijks opzegbaar met een opzegtermijn van één maand.',
-        'Route 1: no build fee on 36 months of hosting¹. Route 2: pay for the build, from €2,500 excl. VAT; the subscription is then cancellable monthly with one month’s notice.',
+        'Route 1: geen bouwkosten bij 36 maanden hosting¹. Route 2: betaal de bouw, vanaf €500 excl. btw; het abonnement is dan maandelijks opzegbaar met een opzegtermijn van één maand.',
+        'Route 1: no build fee on 36 months of hosting¹. Route 2: pay for the build, from €500 excl. VAT; the subscription is then cancellable monthly with one month’s notice.',
       ),
     },
   },
@@ -893,8 +893,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
     blockType: 'note',
     text: t(
       locale,
-      'Of betaal de bouw: vanaf €2.500, daarna doorlopend en maandelijks opzegbaar met een opzegtermijn van één maand. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar. Alle prijzen exclusief 21% btw. Een betaalde bouw schaalt met de complexiteit.',
-      'Or pay for the build: from €2,500, then ongoing and cancellable monthly with one month’s notice. A paid build can, by arrangement, be spread over the first year. All prices exclude 21% VAT. A paid build scales with complexity.',
+      'Of betaal de bouw: vanaf €500, daarna doorlopend en maandelijks opzegbaar met een opzegtermijn van één maand. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar. Alle prijzen exclusief 21% btw. Een betaalde bouw schaalt met de complexiteit.',
+      'Or pay for the build: from €500, then ongoing and cancellable monthly with one month’s notice. A paid build can, by arrangement, be spread over the first year. All prices exclude 21% VAT. A paid build scales with complexity.',
     ),
   },
   {
@@ -1013,8 +1013,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
           ),
           t(
             locale,
-            '**Betaal de bouw:** vanaf €2.500 (excl. btw). De prijs schaalt met de complexiteit. Het hostingabonnement is doorlopend en maandelijks opzegbaar met een opzegtermijn van één maand. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar.',
-            '**Pay the build:** from €2,500 (excl. VAT). The price scales with complexity. The hosting subscription is ongoing and cancellable monthly with one month’s notice. A paid build can, by arrangement, be spread over the first year.',
+            '**Betaal de bouw:** vanaf €500 (excl. btw). De prijs schaalt met de complexiteit. Het hostingabonnement is doorlopend en maandelijks opzegbaar met een opzegtermijn van één maand. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar.',
+            '**Pay the build:** from €500 (excl. VAT). The price scales with complexity. The hosting subscription is ongoing and cancellable monthly with one month’s notice. A paid build can, by arrangement, be spread over the first year.',
           ),
           t(
             locale,
@@ -1165,7 +1165,7 @@ const websiteLayout = (locale: Locale, ids: PageIds): Block[] => [
       locale === 'nl'
         ? [
             { ol: [
-              'Je vertelt wat je nodig hebt. Wij zeggen wat het kost: de bouw vanaf €2.500 (excl. btw) met maandelijks opzegbare hosting (opzegtermijn van één maand), of geen bouwkosten bij 36 maanden hosting. Zie Prijzen voor de voorwaarden en het uitstapbedrag.',
+              'Je vertelt wat je nodig hebt. Wij zeggen wat het kost: de bouw vanaf €500 (excl. btw) met maandelijks opzegbare hosting (opzegtermijn van één maand), of geen bouwkosten bij 36 maanden hosting. Zie Prijzen voor de voorwaarden en het uitstapbedrag.',
               'Er komt een ontwerp: van je eigen ontwerper, van een partner van ons, of op basis van wat je aanlevert.',
               'Wij bouwen het en zetten het live, inclusief domein en e-mailrouting.',
               'Daarna draaien wij het. Je past teksten en foto’s zelf aan in je beheerscherm; het technische deel hoef je nooit aan te raken.',
@@ -1173,7 +1173,7 @@ const websiteLayout = (locale: Locale, ids: PageIds): Block[] => [
           ]
         : [
             { ol: [
-              'You tell us what you need. We tell you what it costs: the build from €2,500 (excl. VAT) with monthly-cancellable hosting (one month’s notice), or no build fee with 36 months of hosting. See Pricing for the terms and the exit amount.',
+              'You tell us what you need. We tell you what it costs: the build from €500 (excl. VAT) with monthly-cancellable hosting (one month’s notice), or no build fee with 36 months of hosting. See Pricing for the terms and the exit amount.',
               'A design appears: from your own designer, from one of our partners, or based on what you supply.',
               'We build it and take it live, domain and email routing included.',
               'After that we run it. You manage the words and pictures yourself in the CMS; you never have to touch the technical part.',

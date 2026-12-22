@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
  * The pricing page leads with the "no build fee on 36 months of hosting" route
  * (Legal-safe wording, 27 Nov 2026: no "gratis", no "afkoop") and keeps the
  * paid build as the later, secondary route, using blocks that already exist.
- * Figures: 36 months minimum, then monthly cancellable; or from €2.500,
+ * Figures: 36 months minimum, then monthly cancellable; or from €500,
  * ongoing, cancel monthly with one month's notice.
  */
 const seed = readFileSync(new URL('../../scripts/seed.ts', import.meta.url), 'utf8')
@@ -23,7 +23,7 @@ describe('pricing page build routes', () => {
 
   it('puts the no-build-fee route before the paid alternative, and both before the plans', () => {
     const free = layout.indexOf("t(locale, 'Geen bouwkosten bij 36 maanden hosting', 'No build fee on 36 months of hosting')")
-    const paid = layout.indexOf('betaal de bouw: vanaf €2.500')
+    const paid = layout.indexOf('betaal de bouw: vanaf €500')
 
     expect(free).toBeGreaterThan(-1)
     expect(paid).toBeGreaterThan(free)
@@ -37,7 +37,7 @@ describe('pricing page build routes', () => {
     expect(layout).toContain('Route 1: no build fee on 36 months of hosting¹.')
     expect(layout).toContain('Daarna is het abonnement maandelijks opzegbaar, met een opzegtermijn van één maand.')
     expect(layout).toContain('Alleen voor zakelijke opdrachtgevers.')
-    expect(layout).toContain('from €2,500')
+    expect(layout).toContain('from €500')
     expect(layout).toContain('daarna doorlopend en maandelijks opzegbaar met een opzegtermijn van één maand')
     expect(layout).toContain('then ongoing and cancellable monthly with one month’s notice')
     expect(layout).toContain('Alle prijzen exclusief 21% btw.')
@@ -48,7 +48,7 @@ describe('pricing page build routes', () => {
     const note = layout.indexOf("blockType: 'note'")
     expect(note).toBeGreaterThan(-1)
     expect(note).toBeLessThan(tiers)
-    expect(layout.slice(note, tiers)).toContain('betaal de bouw: vanaf €2.500')
+    expect(layout.slice(note, tiers)).toContain('betaal de bouw: vanaf €500')
     expect(layout).toContain('voor een bedrijfs- of brochuresite binnen de pakketgrenzen')
     expect(layout).toContain('business or brochure site within the plan limits')
     expect(layout).toContain('gespreid worden over het eerste jaar')

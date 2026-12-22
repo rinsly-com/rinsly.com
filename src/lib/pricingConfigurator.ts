@@ -35,7 +35,7 @@ export interface ParsedConfiguratorParams {
   readonly buildPaymentMode: BuildPaymentMode | null
 }
 
-export const PAID_BUILD_BASE_CENTS = 250000
+export const PAID_BUILD_BASE_CENTS = 50000
 
 const TIER_SPEC: Record<
   ConfiguredTierKey,
