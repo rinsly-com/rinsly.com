@@ -673,8 +673,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         body: richBody(
           t(
             locale,
-            'De basis van het aandeel is 0%. Partners leveren een design system aan; de tool is aan jullie, en dat verandert het percentage niet. Eenmalige bouwkosten en meerwerk worden niet gedeeld.',
-            'The base of the share is 0%. Partners deliver a design system; the tool is up to you, and it does not change the percentage. One-off build fees and meerwerk are not shared.',
+            'De basis van het aandeel is 0%. Partners leveren een design system aan; de tool is aan jullie, en dat verandert het percentage niet. Eenmalige bouwkosten en meerwerk vallen buiten het aandeel; voor aangebrachte bouwprojecten geldt alleen de eenmalige doorverwijsvergoeding van 5–10%.',
+            'The base of the share is 0%. Partners deliver a design system; the tool is up to you, and it does not change the percentage. One-off build fees and meerwerk fall outside the share; referred builds earn only the one-off 5–10% build referral fee.',
           ),
         ),
       },
@@ -910,7 +910,7 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
     anchor: 'pakketten',
     header: {
       eyebrow: t(locale, 'Wat de klant betaalt', 'What the client pays'),
-      title: t(locale, 'Vier pakketten', 'Four plans'),
+      title: t(locale, 'Vijf pakketten', 'Five plans'),
       intro: t(
         locale,
         'Dit is het abonnement dat de eindklant bij Rinsly afsluit: ook als een partner de site heeft ontworpen. Bij beëindiging krijgt de klant de gegevens, de website en de broncode mee, mits openstaande facturen zijn betaald (art. 10 algemene voorwaarden). Facturatie gaat vooraf, per maand of per jaar; bij jaarbetaling krijgt u een maand korting, bij Growth twee. Alle prijzen exclusief 21% btw. Dit is de prijs die u bij Rinsly betaalt; factureert een ontwerpstudio u zelf, dan geldt haar prijs.',

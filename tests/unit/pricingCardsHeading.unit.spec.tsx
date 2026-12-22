@@ -28,7 +28,7 @@ describe('PricingCards heading levels', () => {
   })
 
   it('keeps the plan titles as h3 under the block section title (h2)', () => {
-    const html = renderToStaticMarkup(<PricingCards locale="en" eyebrow={null} title="Four plans" plans={plans} />)
-    expect(headings(html)).toEqual(['h2:Four plans', 'h3:One-pager', 'h3:Care', 'h3:Growth', 'h3:Op maat'])
+    const html = renderToStaticMarkup(<PricingCards locale="en" eyebrow={null} title="Five plans" plans={plans} />)
+    expect(headings(html)).toEqual(['h2:Five plans', 'h3:One-pager', 'h3:Care', 'h3:Growth', 'h3:Op maat'])
   })
 })

@@ -18,11 +18,11 @@ const ICON: Record<string, string> = {
 const CALLBACK_HINT: Record<Locale, { label: string; value: string }> = {
   nl: {
     label: 'Liever bellen?',
-    value: 'Vink "Bel mij terug" aan in het formulier, dan bellen wij je op een moment dat past.',
+    value: 'Vraag je als opdrachtgever een offerte aan? Vink "Bel mij terug" aan in het formulier, dan bellen wij je op een moment dat past.',
   },
   en: {
     label: 'Prefer a call?',
-    value: 'Tick "Request a callback" in the form and we will call you back at a time that suits you.',
+    value: 'Requesting a quote as a client? Tick "Request a callback" in the form and we will call you back at a time that suits you.',
   },
 }
 
