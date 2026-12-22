@@ -36,8 +36,14 @@ export function QuoteCalculatorDemo({ locale }: { locale: ModulesLocale }) {
 
   const summary = calculateQuoteSummary(input)
 
-  function goToStep(next: QuoteStep) {
+  function changeStep(next: QuoteStep) {
+    setExtraPagesDraft(String(input.extraPages))
+    setVisitorsDraft(String(input.monthlyVisitors))
     setStep(next)
+  }
+
+  function goToStep(next: QuoteStep) {
+    changeStep(next)
     tabRefs.current[next]?.focus()
   }
 
@@ -69,7 +75,7 @@ export function QuoteCalculatorDemo({ locale }: { locale: ModulesLocale }) {
                 aria-selected={active}
                 aria-current={active ? 'step' : undefined}
                 onClick={() => {
-                  setStep(num)
+                  changeStep(num)
                 }}
                 onKeyDown={(event) => {
                   handleStepKeyDown(event, num)
@@ -256,7 +262,7 @@ export function QuoteCalculatorDemo({ locale }: { locale: ModulesLocale }) {
             type="button"
             disabled={step === 1}
             onClick={() => {
-              setStep(step === 3 ? 2 : 1)
+              changeStep(step === 3 ? 2 : 1)
             }}
             className="rounded-full border border-hair bg-paper px-4 py-2 text-sm font-medium text-ink transition hover:border-accent disabled:cursor-not-allowed disabled:opacity-40"
           >
@@ -266,7 +272,7 @@ export function QuoteCalculatorDemo({ locale }: { locale: ModulesLocale }) {
             <button
               type="button"
               onClick={() => {
-                setStep(step === 1 ? 2 : 3)
+                changeStep(step === 1 ? 2 : 3)
               }}
               className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-accent-ink transition hover:opacity-90"
             >
