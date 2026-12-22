@@ -9,7 +9,7 @@
 import { integer, sqliteTable, text, uniqueIndex } from 'drizzle-orm/sqlite-core'
 import type { SQLiteSchemaHook } from '@payloadcms/db-d1-sqlite'
 
-export const marketingOptoutsTable = sqliteTable(
+const marketingOptoutsTable = sqliteTable(
   'marketing_optouts',
   {
     id: integer('id').primaryKey({ autoIncrement: true }),
@@ -22,7 +22,7 @@ export const marketingOptoutsTable = sqliteTable(
   (table) => [uniqueIndex('marketing_optouts_email_hash_idx').on(table.email_hash)],
 )
 
-export const registerMarketingOptouts: SQLiteSchemaHook = ({ schema }) => ({
+const registerMarketingOptouts: SQLiteSchemaHook = ({ schema }) => ({
   ...schema,
   tables: {
     ...schema.tables,

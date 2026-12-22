@@ -32,7 +32,7 @@ function blocksFromLayout(layout: unknown): unknown[] {
   return []
 }
 
-export function documentHasCasesBlockAnchor(doc: { layout?: unknown } | null | undefined): boolean {
+function documentHasCasesBlockAnchor(doc: { layout?: unknown } | null | undefined): boolean {
   return blocksFromLayout(doc?.layout).some((block) => {
     if (!block || typeof block !== 'object') return false
     const anchor = (block as { anchor?: unknown }).anchor
