@@ -112,7 +112,12 @@ export function normalizePublicSiteUrl(value: string): NormalizedSiteUrl | null 
   if (hasScheme && !HTTP_SCHEME.test(trimmed)) return null
 
   const barePort = hasScheme ? undefined : BARE_HOST_WITH_PORT.exec(trimmed)?.[1]
-  const candidate = hasScheme ? trimmed : `${barePort === '80' ? 'http' : 'https'}://${trimmed}`
+  // A bare default port carries no scheme information, so drop it and probe
+  // https first; the check itself reports whether plain http upgrades.
+  const bareDefaultPort = barePort === '80' || barePort === '443'
+  const candidate = hasScheme
+    ? trimmed
+    : `https://${bareDefaultPort ? trimmed.replace(/^([^/:?#]+):\d+/, '$1') : trimmed}`
   let url: URL
   try {
     url = new URL(candidate)
