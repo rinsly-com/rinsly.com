@@ -5,6 +5,7 @@ import { b2bFromSubmission } from '../lib/b2bConfirmation'
 import { appendCallbackNote, CALLBACK_WINDOWS, formatCallbackNote } from '../lib/callbackRequest'
 import { isKvkFlagOn } from '../lib/kvkFlagValue'
 import { getRuntime } from '../lib/bindings'
+import { readServerEnv } from '../lib/env'
 import { emailConsentFromSubmission } from '../lib/emailConsent'
 import { asJsonObject, asText, readRequestJson } from '../lib/json'
 import { offerteFieldsTooLong, offerteMailSubject, offerteNotificationText } from '../lib/submissionLimits'
@@ -92,7 +93,9 @@ export const offerteHandler: PayloadHandler = async (req: PayloadRequest) => {
   const legacy = (LEGACY_SUBSCRIPTIONS as readonly unknown[]).includes(body.subscription)
   const chosen = subscription.safeParse(body.subscription)
   const runtime = await getRuntime()
-  const collectKvk = isKvkFlagOn(kvkCollectionFlagFrom(runtime.env) ?? '')
+  const collectKvk = isKvkFlagOn(
+    kvkCollectionFlagFrom(runtime.env) ?? readServerEnv().RINSLY_KVK_COLLECTION_ENABLED ?? '',
+  )
   const b2b = b2bFromSubmission(rawObject, new Date(), { collectKvk })
   if (!bedrijf || !naam || !EMAIL_RE.test(email) || !chosen.success) {
     return json({ ok: false, error: 'validation' }, 422)
