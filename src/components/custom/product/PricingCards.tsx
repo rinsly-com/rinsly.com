@@ -28,6 +28,10 @@ function resolveSummaryContactHref(link: ProductLinkFields | null | undefined, l
   return `/${locale}/contact`
 }
 
+function isExternalLink(link: ProductLinkFields | null | undefined): boolean {
+  return link?.type === 'external'
+}
+
 /**
  * The four plans stay fully readable. Selecting one marks it. Nothing is
  * hidden behind the mark, including features that are not included.
@@ -51,11 +55,11 @@ export function PricingCards({ eyebrow, title, plans, sharedLine, limitsNote, lo
     designMode,
     buildPaymentMode,
   })
-  const summaryCtaHref = buildConfiguratorHref(resolveSummaryContactHref(activePlan.button, locale), {
-    tier: activeTier,
-    designMode,
-    buildPaymentMode,
-  })
+  const summaryBaseHref = resolveSummaryContactHref(activePlan.button, locale)
+  const summaryCtaHref =
+    isExternalLink(activePlan.button)
+      ? summaryBaseHref
+      : buildConfiguratorHref(summaryBaseHref, { tier: activeTier, designMode, buildPaymentMode })
 
   return (
     <Section className="pt-0 pb-block-md">

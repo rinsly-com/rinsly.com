@@ -1,6 +1,6 @@
 'use client'
 
-import type { KeyboardEvent } from 'react'
+import { type KeyboardEvent, useRef } from 'react'
 
 import type { Locale } from '@rinsly-com/site-core'
 
@@ -82,6 +82,13 @@ const COPY = {
   },
 } as const
 
+const ARROW_STEP: Record<string, number | undefined> = {
+  ArrowRight: 1,
+  ArrowDown: 1,
+  ArrowLeft: -1,
+  ArrowUp: -1,
+}
+
 interface OptionItem<T extends string> {
   readonly value: T
   readonly label: string
@@ -99,13 +106,14 @@ function RadioOptionGroup<T extends string>({
   options: readonly [OptionItem<T>, OptionItem<T>]
   onChange: (next: T) => void
 }) {
+  const optionRefs = useRef<(HTMLButtonElement | null)[]>([])
   const handleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft' && event.key !== 'ArrowDown' && event.key !== 'ArrowUp') {
-      return
-    }
+    const step = ARROW_STEP[event.key]
+    if (step === undefined) return
     event.preventDefault()
-    const nextIndex = currentIndex === 0 ? 1 : 0
+    const nextIndex = (currentIndex + step + options.length) % options.length
     onChange(options[nextIndex].value)
+    optionRefs.current[nextIndex]?.focus()
   }
 
   return (
@@ -122,6 +130,7 @@ function RadioOptionGroup<T extends string>({
             <button
               key={option.value}
               type="button"
+              ref={(node) => { optionRefs.current[index] = node }}
               role="radio"
               aria-checked={checked}
               tabIndex={checked ? 0 : -1}

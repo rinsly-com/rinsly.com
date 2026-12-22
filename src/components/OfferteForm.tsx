@@ -133,6 +133,11 @@ const COPY = {
 // track the tier names. `partner` is displayed as **Growth** — "Partner" now means
 // a design studio, never a subscription tier. Renaming the stored value needs a
 // migration; see FACILITATOR-MIGRATION.md in the repo root.
+const CONTRACT36_NOTE: Record<Locale, string> = {
+  nl: 'Voorkeur: 36-maandencontract (€0 Rinsly-bouw)',
+  en: 'Preference: 36-month hosting term (€0 Rinsly build)',
+}
+
 const SUBSCRIPTIONS = [
   // Pricelist v2 (Yaron, 9 Dec 2026): One-pager added, Managed (`beheerd`) no longer offered,
   // Care recommended, Op maat without a price.
@@ -282,6 +287,9 @@ export function OfferteForm({
   /** Picking an audience is itself the first step's answer, so advance with it. */
   const choose = (next: Audience) => {
     setAudience(next)
+    if (next !== 'client') {
+      setData((prev) => (prev.bericht === CONTRACT36_NOTE[locale] ? { ...prev, bericht: '' } : prev))
+    }
     if (next === 'client' && typeof window !== 'undefined') {
       const parsed = parseConfiguratorParams(new URLSearchParams(window.location.search))
       if (parsed.tier || parsed.designMode || parsed.buildPaymentMode) {
@@ -294,12 +302,7 @@ export function OfferteForm({
             parsed.designMode === 'partner' && !prev.additions.includes('design')
               ? [...prev.additions, 'design']
               : prev.additions
-          const buildNote =
-            parsed.buildPaymentMode === 'contract36'
-              ? locale === 'nl'
-                ? 'Voorkeur: 36-maandencontract (€0 Rinsly-bouw)'
-                : 'Preference: 36-month hosting term (€0 Rinsly build)'
-              : ''
+          const buildNote = parsed.buildPaymentMode === 'contract36' ? CONTRACT36_NOTE[locale] : ''
           const nextBericht = !prev.bericht && buildNote ? buildNote : prev.bericht
           return {
             ...prev,
