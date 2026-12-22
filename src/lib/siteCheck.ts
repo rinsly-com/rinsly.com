@@ -494,10 +494,17 @@ export function composeFindings(
       `scriptwerk blokkeert de pagina ${Math.round(psi.tbtMs)} ms tijdens het laden op mobiel`,
     )
 
-  if (!htmlKnown)
+  const unobserved = htmlKnown
+    ? []
+    : [
+        !html.title && 'titel',
+        !html.viewport && 'mobiele weergave',
+        !html.metaDescription && 'meta-omschrijving',
+      ].filter((label): label is string => Boolean(label))
+  if (unobserved.length)
     add(
       50,
-      'de homepage laadde niet volledig tijdens de controle, dus titel, mobiele weergave en meta-omschrijving konden we niet beoordelen',
+      `de homepage laadde niet volledig tijdens de controle, dus ${unobserved.join(', ')} konden we niet beoordelen`,
     )
 
   if (findings.length === 0)

@@ -301,7 +301,9 @@ describe('probeSite', () => {
       expect(probe.htmlIncomplete).toBe(true)
       expect(probe.html.copyrightYear).toBe(2019)
       const findings = composeFindings(probe, null, new Date('2026-12-22')).join(' ')
-      expect(findings).not.toMatch(/geen mobiele weergave|geen meta-omschrijving|geen titel|copyrightjaar/)
+      expect(findings).not.toMatch(
+        /geen mobiele weergave|geen meta-omschrijving|geen titel|copyrightjaar/,
+      )
       const now = new Date('2026-12-22')
       expect(deriveGrades(probe, null, now)).toEqual(
         deriveGrades(
@@ -333,6 +335,25 @@ describe('composeFindings with incomplete html', () => {
     const findings = composeFindings({ ...probe, htmlIncomplete: true }, null).join(' ')
     expect(findings).toMatch(/laadde niet volledig/)
     expect(findings).not.toMatch(/technische basis staat er goed bij/)
+  })
+
+  it('only names the tags that did not arrive', () => {
+    const probe = {
+      reachable: true,
+      httpNotUpgraded: false,
+      htmlIncomplete: true,
+      headers: { hsts: true, csp: true, xfo: true, nosniff: true, referrerPolicy: true },
+      html: {
+        title: 'Kapsalon',
+        viewport: true,
+        metaDescription: false,
+        lang: true,
+        wordpress: false,
+      },
+    }
+    const findings = composeFindings(probe, null).join(' ')
+    expect(findings).toMatch(/dus meta-omschrijving konden we niet beoordelen/)
+    expect(findings).not.toMatch(/titel|mobiele weergave/)
   })
 })
 
