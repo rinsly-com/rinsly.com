@@ -3,12 +3,14 @@
  * Keep `themeColor` in sync with `--accent` in globals.css.
  */
 import { publicString } from '@/lib/publicEnv'
+import { RINSLY_LOGO_KEY, staticCdnSrc } from '@/lib/staticCdn'
 
 export const siteConfig = {
   name: 'Rinsly',
   url: (publicString(process.env.NEXT_PUBLIC_SITE_URL) || 'https://rinsly.com').replace(/\/+$/, ''),
   themeColor: '#2c7ea8',
-  logo: '/rinsly-logo.png',
+  logo: staticCdnSrc(RINSLY_LOGO_KEY, 640),
+  icon: '/rinsly-logo.png',
   // Rinsly's only asset is the square mark, so the header renders the name as
   // text beside it (engine 0.7.4+). A brand whose logo already contains its name
   // leaves this off.
