@@ -50,6 +50,8 @@ describe('RinslyFooter in the static export', () => {
     expect(html).toContain('<footer')
     expect(html).toContain('/en/platform')
     expect(html).toContain('/en/privacy')
+    expect(html).toContain('src="https://cdn.rinsly.com/rinsly/rinsly-logo.png?w=640&amp;q=75"')
+    expect(html).toContain('sizes="36px"')
   })
 
   it('fails the build when the snapshot has no footer, instead of shipping none', async () => {
