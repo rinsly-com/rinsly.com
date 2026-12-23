@@ -124,9 +124,10 @@
     // Hostnames allowed on Turnstile siteverify (no localhost in production).
     // Secret: wrangler secret put TURNSTILE_SECRET
     "TURNSTILE_HOSTNAMES": "rinsly.com,www.rinsly.com,accp.rinsly.com",
-    // Shared Media CDN site slug (routes /api/media/file/* to https://cdn.rinsly.com/rinsly/*
-    // and configures Payload mediaPurgePlugin when MEDIA_CDN_PURGE_SECRET is set).
-    "NEXT_PUBLIC_MEDIA_CDN_SITE": "rinsly",
+    // Server-only Media CDN site slug for the Payload media purge hook (only active when
+    // MEDIA_CDN_PURGE_SECRET is set). Public URL routing uses NEXT_PUBLIC_MEDIA_CDN_SITE from
+    // .env.production at next build, so next dev (platform proxy) keeps media local.
+    "MEDIA_CDN_SITE": "rinsly",
   },
   // Workers Observability — Payload admin/API failures (save throws, D1/R2 errors)
   // don't surface on homepage uptime checks. head_sampling_rate 1 matches current
