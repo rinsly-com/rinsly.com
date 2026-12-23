@@ -35,6 +35,8 @@ const nextConfig: NextConfig = {
     // Static export can't use the Next image optimizer.
     unoptimized: isStatic,
     localPatterns: [{ pathname: '/api/media/file/**' }],
+    // CMS media served from the shared Media CDN (NEXT_PUBLIC_MEDIA_CDN_SITE=rinsly).
+    remotePatterns: [{ protocol: 'https', hostname: 'cdn.rinsly.com', pathname: '/rinsly/**' }],
   },
   // Packages with Cloudflare Workers (workerd) specific code.
   // https://opennext.js.org/cloudflare/howtos/workerd
