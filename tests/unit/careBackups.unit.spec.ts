@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 /**
  * Care (€49/mo) includes daily backups: continuous point-in-time database
  * restore (Cloudflare D1 Time Travel) plus a nightly media backup. The same
- * line is inherited by Managed, Growth and Op maat ("everything in Care").
+ * line is inherited by Growth and Op maat ("everything in Care").
  * Daily backups must not read as a Growth-only extra, and Care must not be
  * described as weekly.
  */
@@ -13,10 +13,12 @@ const checkConfig = readFileSync(new URL('../../src/check.config.ts', import.met
 
 const DAILY_NL = 'Dagelijkse back-ups'
 const DAILY_EN = 'Daily backups'
-const PITR_NL = 'doorlopend puntherstel van de database via Cloudflare D1 Time Travel'
-const PITR_EN = 'continuous point-in-time database restore via Cloudflare D1 Time Travel'
-const MEDIA_NL = 'nachtelijke mediaback-up'
-const MEDIA_EN = 'nightly media backup'
+const PITR_NL = 'inhoud terugzetten naar een eerder moment'
+const PITR_EN = 'restore content to an earlier moment'
+const MEDIA_NL = 'elke nacht een kopie van je foto’s en bestanden'
+const MEDIA_EN = 'nightly backup of your photos and files'
+const CHECK_PITR_NL = 'doorlopend puntherstel van de database via Cloudflare D1 Time Travel'
+const CHECK_MEDIA_NL = 'nachtelijke mediaback-up'
 
 function prijzenLayoutSource(): string {
   const start = seed.indexOf('const prijzenLayout')
@@ -50,17 +52,17 @@ describe('Care daily backups', () => {
   })
 
   it('does not list daily backups as a Growth-only extra', () => {
-    expect(growth).toContain('Alles uit Managed')
-    expect(growth).toContain('Everything in Managed')
+    expect(growth).toContain('Alles uit Care')
+    expect(growth).toContain('Everything in Care')
     expect(growth).not.toContain(DAILY_NL)
     expect(growth).not.toContain(DAILY_EN)
     expect(growth).not.toContain('Wekelijkse')
     expect(growth).not.toContain('Weekly')
   })
 
-  it('says the platform FAQ includes them from Care on every plan', () => {
-    expect(seed).toContain('Dagelijkse back-ups horen bij elk pakket, vanaf Care, zonder onderscheid')
-    expect(seed).toContain('Daily backups come with every plan, from Care up, with no distinction')
+  it('says the platform FAQ includes them on every plan, One-pager too', () => {
+    expect(seed).toContain('Dagelijkse back-ups horen bij elk pakket, ook bij One-pager, zonder onderscheid')
+    expect(seed).toContain('Daily backups come with every plan, including One-pager, with no distinction')
     expect(seed).not.toContain('Wekelijkse back-ups')
     expect(seed).not.toContain('Weekly backups')
   })
@@ -69,7 +71,7 @@ describe('Care daily backups', () => {
     expect(checkConfig).toContain('One-pager (website van één pagina) vanaf €19,95 per maand, excl. btw')
     expect(checkConfig).not.toContain('vanaf €49 per maand')
     expect(checkConfig).toContain('dagelijkse back-ups')
-    expect(checkConfig).toContain(PITR_NL)
-    expect(checkConfig).toContain(MEDIA_NL)
+    expect(checkConfig).toContain(CHECK_PITR_NL)
+    expect(checkConfig).toContain(CHECK_MEDIA_NL)
   })
 })

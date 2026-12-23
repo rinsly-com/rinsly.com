@@ -57,7 +57,7 @@ function indexesOfRun(array: Json[], run: string[]): number[] {
   return hits
 }
 
-function countRun(doc: Json, run: Json[]): number {
+export function countRun(doc: Json, run: Json[]): number {
   const keys = run.map(key)
   let total = 0
   eachArray(doc, (array) => {
@@ -66,12 +66,12 @@ function countRun(doc: Json, run: Json[]): number {
   return total
 }
 
-function containsRun(outer: Json[], inner: Json[]): boolean {
+export function containsRun(outer: Json[], inner: Json[]): boolean {
   return indexesOfRun(outer, inner.map(key)).length > 0
 }
 
 /** Replace the one run `from` by `to`; the caller counted it. */
-function replaceRun(doc: Json, from: Json[], to: Json[]): void {
+export function replaceRun(doc: Json, from: Json[], to: Json[]): void {
   const keys = from.map(key)
   let done = false
   eachArray(doc, (array) => {
@@ -127,7 +127,7 @@ function applyRuns(
   return current
 }
 
-function textPreview(node: Json | undefined): string {
+export function textPreview(node: Json | undefined): string {
   const out: string[] = []
   const walk = (value: Json | undefined): void => {
     if (Array.isArray(value)) value.forEach(walk)

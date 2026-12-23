@@ -14,10 +14,10 @@
 export const CONTEST_ENTRY_PATH = '/api/actie-inzending'
 
 /** Spec §1: e-mail max 254, website max 2048 characters. */
-export const CONTEST_EMAIL_MAX = 254
-export const CONTEST_WEBSITE_MAX = 2048
+const CONTEST_EMAIL_MAX = 254
+const CONTEST_WEBSITE_MAX = 2048
 /** Raw KvK input cap before spaces, dots and hyphens are stripped. */
-export const CONTEST_KVK_RAW_MAX = 32
+const CONTEST_KVK_RAW_MAX = 32
 
 /**
  * Code default for messages.rateLimited (Marketeer, page-ui-copy.md). A 429 may
@@ -146,7 +146,7 @@ export function normalizeEntryUrl(value: string): string | null {
 }
 
 /** Trim and lower-case the domain part (spec §1). The local part keeps its case here. */
-export function normalizeContestEmail(value: unknown): string {
+function normalizeContestEmail(value: unknown): string {
   if (typeof value !== 'string') return ''
   const trimmed = value.trim()
   const at = trimmed.lastIndexOf('@')

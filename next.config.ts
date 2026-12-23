@@ -1,6 +1,7 @@
 import { withPayload } from '@payloadcms/next/withPayload'
 
 import { readServerEnv } from './src/lib/env'
+import { NON_INDEXABLE_ROBOTS_HEADER } from './src/lib/robotsPolicy'
 import { UNSUBSCRIBE_HEADER_SOURCES, UNSUBSCRIBE_HTTP_HEADERS } from './src/lib/unsubscribeHeaders'
 import type { NextConfig } from 'next'
 import path from 'path'
@@ -34,6 +35,8 @@ const nextConfig: NextConfig = {
     // Static export can't use the Next image optimizer.
     unoptimized: isStatic,
     localPatterns: [{ pathname: '/api/media/file/**' }],
+    // CMS media served from the shared Media CDN (NEXT_PUBLIC_MEDIA_CDN_SITE=rinsly).
+    remotePatterns: [{ protocol: 'https', hostname: 'cdn.rinsly.com', pathname: '/rinsly/**' }],
   },
   // Packages with Cloudflare Workers (workerd) specific code.
   // https://opennext.js.org/cloudflare/howtos/workerd
@@ -95,11 +98,12 @@ if (!isStatic) {
     { source: '/', destination: '/nl', permanent: true },
     // /check is deliberately locale-less (short URL in the LeadLens mail, Dutch
     // only) — catch intuitive locale-prefixed variants instead of 404ing.
-    { source: '/:locale(nl|en)/check/:path*', destination: '/check/:path*', permanent: true },
+    { source: '/:locale(nl|en)/check/:token+', destination: '/check/:token+', permanent: true },
     // /partner is the opposite: it lives under a locale, because a studio worth
     // recruiting may not be Dutch. Bare /partner keeps working — invites already
     // sent carry that form, and Next preserves the ?token= query across this.
     { source: '/partner', destination: '/nl/partner', permanent: false },
+    { source: '/modules', destination: '/nl/modules', permanent: true },
     // Bare /afmelden is redirected in middleware, not here. OpenNext's
     // routingHandler.handleRedirects would return this 307 before headers()
     // or (in the server function) middleware, dropping no-referrer/no-store.
@@ -136,6 +140,7 @@ if (!isStatic) {
           { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
           { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
           { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+          NON_INDEXABLE_ROBOTS_HEADER,
         ],
       },
       // Next.js applies every matching headers() source; the last value for a

@@ -1,6 +1,670 @@
 {
   "docs": [
     {
+      "id": 18,
+      "title": "Voor ontwerpstudio’s",
+      "generateSlug": false,
+      "slug": "voor-ontwerpstudios",
+      "layout": [
+        {
+          "id": "v1-20261212-nl-ontwerpstudios-hero",
+          "variant": "quiet",
+          "anchor": null,
+          "blockName": null,
+          "buttons": [
+            {
+              "id": "v1-20261212-nl-ontwerpstudios-hero-btn-1",
+              "label": "Vraag een partnergesprek aan",
+              "variant": "primary",
+              "type": "internal",
+              "page": 9,
+              "url": null,
+              "anchor": null,
+              "newTab": false
+            },
+            {
+              "id": "v1-20261212-nl-ontwerpstudios-hero-btn-2",
+              "label": "Bekijk het partnerprogramma",
+              "variant": "secondary",
+              "type": "internal",
+              "page": 4,
+              "url": null,
+              "anchor": null,
+              "newTab": false
+            }
+          ],
+          "blockType": "hero",
+          "header": {
+            "eyebrow": "",
+            "title": "Jij ontwerpt. Wij bouwen en hosten de website van je klant.",
+            "intro": "Vraagt een klant wie de website bouwt en host? Dan hoef jij geen developer te zoeken en geen hosting te regelen. Jij levert het ontwerp of design system aan, Rinsly bouwt het als applicatie en draait het daarna: hosting, beveiligings- en CMS-updates. Jij kunt meeverdienen aan het abonnement, volgens de partnervoorwaarden."
+          }
+        },
+        {
+          "id": "v1-20261212-nl-ontwerpstudios-services",
+          "anchor": null,
+          "blockName": null,
+          "cards": [
+            {
+              "id": "v1-20261212-nl-ontwerpstudios-card-1",
+              "icon": null,
+              "title": "Jij blijft ontwerpen",
+              "description": "Bouw, hosting en updates zijn ons werk. Je hoeft geen developer te zoeken en geen hosting of updates zelf te regelen.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-ontwerpstudios-card-2",
+              "icon": null,
+              "title": "Van design system naar productie",
+              "description": "Wij bouwen vanuit je design system. Type-scale, spacing, responsive gedrag en motion zitten in de engine, dus het ontwerp overleeft de bouw.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-ontwerpstudios-card-3",
+              "icon": null,
+              "title": "Eén engine, geen plug-ins",
+              "description": "Elke site is een applicatie op dezelfde geversioneerde engine, geen thema met plug-ins. Een beveiligingsfix maken we één keer en rollen we uit naar alle sites op de engine.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-ontwerpstudios-card-4",
+              "icon": null,
+              "title": "Jij kiest wie de klant factureert",
+              "description": "Factureert Rinsly, of factureer je zelf: jij kiest. Doorverkoop en eigen branding zijn toegestaan. De overeenkomst voor bouw en hosting loopt tussen Rinsly en de eindklant. Het aandeel en de voorwaarden staan op de partnerpagina.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-ontwerpstudios-card-5",
+              "icon": null,
+              "title": "Prijzen in getallen, vooraf bekend",
+              "description": "Je klant betaalt voor hosting vanaf €19,95 per maand (One-pager), €39,95 (Care) of €99,95 (Growth), excl. btw. De bouw kost vanaf €2.500 excl. btw. Kiest de klant het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in de offerte. Limieten staan in gigabytes en requests, niet in bijvoeglijke naamwoorden.",
+              "features": []
+            }
+          ],
+          "blockType": "services",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-nl-ontwerpstudios-note",
+          "text": "¹ Stopt de klant binnen de 36 maanden (gerekend vanaf de startdatum in de offerte), dan betaalt de klant de abonnementsvergoeding van het pakket voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden). De klant behoudt de website. De gegevens krijgt de klant altijd mee. Zie de algemene voorwaarden en de offerte.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "note"
+        },
+        {
+          "id": "v1-20261212-nl-ontwerpstudios-faq",
+          "anchor": null,
+          "blockName": null,
+          "items": [
+            {
+              "id": "v1-20261212-nl-ontwerpstudios-faq-1",
+              "title": "Neemt Rinsly mijn klant over?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-nl-ontwerpstudios-faq-2",
+              "title": "Wat moet ik aanleveren?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-nl-ontwerpstudios-faq-3",
+              "title": "Wat betaalt mijn klant?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-nl-ontwerpstudios-faq-4",
+              "title": "Wat krijgt mijn klant mee als het stopt?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            }
+          ],
+          "blockType": "accordion",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "subtitle": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-nl-ontwerpstudios-cta",
+          "eyebrow": "",
+          "title": "Zullen we het gewoon bespreken?",
+          "text": "Vertel wat je maakt en hoe je het nu oplevert. Past het niet, dan zeggen we dat. Bouw je zelf websites en wil je dat blijven doen? Dan is dit eerlijk gezegd minder iets voor jou.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "cta",
+          "button": {
+            "label": "Vraag een partnergesprek aan",
+            "variant": "primary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        }
+      ],
+      "meta": {
+        "title": "Bouw en hosting voor ontwerpstudio’s en ontwerpers · Rinsly",
+        "description": "Jij ontwerpt, Rinsly bouwt het ontwerp als applicatie en host het. Jij kunt meeverdienen aan het abonnement, volgens de partnervoorwaarden.",
+        "image": null,
+        "noindex": true
+      },
+      "updatedAt": "2026-12-13T13:34:50.913Z",
+      "createdAt": "2026-12-13T10:38:19.519Z",
+      "_status": "published"
+    },
+    {
+      "id": 17,
+      "title": "Website voor kantoren",
+      "generateSlug": false,
+      "slug": "website-voor-kantoren",
+      "layout": [
+        {
+          "id": "v1-20261212-nl-kantoren-hero",
+          "variant": "quiet",
+          "anchor": null,
+          "blockName": null,
+          "buttons": [
+            {
+              "id": "v1-20261212-nl-kantoren-hero-btn-1",
+              "label": "Vraag een offerte aan",
+              "variant": "primary",
+              "type": "internal",
+              "page": 9,
+              "url": null,
+              "anchor": null,
+              "newTab": false
+            },
+            {
+              "id": "v1-20261212-nl-kantoren-hero-btn-2",
+              "label": "Gratis websitecheck",
+              "variant": "secondary",
+              "type": "external",
+              "page": null,
+              "url": "/check",
+              "anchor": null,
+              "newTab": false
+            }
+          ],
+          "blockType": "hero",
+          "header": {
+            "eyebrow": "",
+            "title": "De website van je kantoor, gebouwd en bijgehouden door één partij.",
+            "intro": "Je website is je visitekaartje bij nieuwe klanten, maar niemand in huis wil de techniek bijhouden. Rinsly bouwt de site vanuit je eigen ontwerp, host hem en onderhoudt hem, voor een maandbedrag dat in de offerte staat. Heb je nog geen ontwerp, dan kunnen we je in contact brengen met een ontwerpstudio: je kiest zelf. Alleen voor zakelijke opdrachtgevers."
+          }
+        },
+        {
+          "id": "v1-20261212-nl-kantoren-services",
+          "anchor": null,
+          "blockName": null,
+          "cards": [
+            {
+              "id": "v1-20261212-nl-kantoren-card-1",
+              "icon": null,
+              "title": "Eén partij, één maandbedrag",
+              "description": "Hosting, SSL en updates zitten in één maandbedrag, vanaf €19,95 per maand excl. btw. Updates van de engine zitten in het maandbedrag. Werk buiten het abonnement is meerwerk, vooraf afgestemd. De limieten staan vooraf in gigabytes en requests.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-kantoren-card-2",
+              "icon": null,
+              "title": "Geen WordPress-plug-ins",
+              "description": "Onze sites draaien niet op WordPress en gebruiken geen WordPress-plug-ins. Kwetsbaarheden in zulke plug-ins zijn dus niet van toepassing op je site. Een website zonder enig risico bestaat niet: ook onze eigen engine krijgt beveiligingsupdates. In 2025 telde Patchstack 11.334 nieuwe kwetsbaarheden in het WordPress-ecosysteem, 91% daarvan in plug-ins. Een beveiligingsfix maken we één keer en rollen we uit naar alle sites op de engine. (Bron: Patchstack, State of WordPress Security in 2026, bijgewerkt 25 februari 2026, patchstack.com/whitepaper/state-of-wordpress-security-in-2026/.)",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-kantoren-card-3",
+              "icon": null,
+              "title": "Teksten zelf aanpassen, vóór je live gaat",
+              "description": "Je site heeft een volwaardig CMS: je beheert teksten, pagina’s en media zelf. Elke site krijgt een staging-omgeving, zodat je wijzigingen kunt bekijken vóór ze live gaan.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-kantoren-card-4",
+              "icon": null,
+              "title": "Wijzigingen: in het pakket of per uur",
+              "description": "Growth (€99,95 per maand excl. btw) bevat tot 1 uur wijzigingen per maand en één vast aanspreekpunt. Overig werk is meerwerk tegen €95 per uur excl. btw, vooraf afgestemd.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-kantoren-card-5",
+              "icon": null,
+              "title": "Jouw gegevens zijn van jou",
+              "description": "Je gegevens krijg je altijd mee. De website en de broncode krijg je mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en je offerte.",
+              "features": []
+            }
+          ],
+          "blockType": "services",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-nl-kantoren-note",
+          "text": "¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je de abonnementsvergoeding van je pakket voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "note"
+        },
+        {
+          "id": "v1-20261212-nl-kantoren-faq",
+          "anchor": null,
+          "blockName": null,
+          "items": [
+            {
+              "id": "v1-20261212-nl-kantoren-faq-1",
+              "title": "Is 36 maanden niet lang?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-nl-kantoren-faq-2",
+              "title": "Wat krijg ik voor €39,95, en wat voor €99,95?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-nl-kantoren-faq-3",
+              "title": "Zit ik vast aan Rinsly?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-nl-kantoren-faq-4",
+              "title": "Kunnen we een verwerkersovereenkomst afsluiten?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            }
+          ],
+          "blockType": "accordion",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "subtitle": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-nl-kantoren-cta",
+          "eyebrow": "",
+          "title": "Een heldere offerte, geen verrassingen achteraf",
+          "text": "Vertel wat je nodig hebt, dan komen we terug met een offerte waarin de kosten en voorwaarden staan. Wil je eerst weten hoe je huidige site ervoor staat? Laat hem gratis meten.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "cta",
+          "button": {
+            "label": "Vraag een offerte aan",
+            "variant": "primary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        }
+      ],
+      "meta": {
+        "title": "Website laten bouwen voor kantoren en adviesbureaus · Rinsly",
+        "description": "Rinsly bouwt en host de website van je kantoor of adviesbureau, voor een maandbedrag dat in de offerte staat. Alleen voor zakelijke opdrachtgevers.",
+        "image": null,
+        "noindex": true
+      },
+      "updatedAt": "2026-12-13T13:34:50.921Z",
+      "createdAt": "2026-12-13T10:38:14.827Z",
+      "_status": "published"
+    },
+    {
+      "id": 16,
+      "title": "Website voor praktijken",
+      "generateSlug": false,
+      "slug": "website-voor-praktijken",
+      "layout": [
+        {
+          "id": "v1-20261212-nl-praktijken-hero",
+          "variant": "quiet",
+          "anchor": null,
+          "blockName": null,
+          "buttons": [
+            {
+              "id": "v1-20261212-nl-praktijken-hero-btn-1",
+              "label": "Vraag een offerte aan",
+              "variant": "primary",
+              "type": "internal",
+              "page": 9,
+              "url": null,
+              "anchor": null,
+              "newTab": false
+            },
+            {
+              "id": "v1-20261212-nl-praktijken-hero-btn-2",
+              "label": "Bekijk de prijzen",
+              "variant": "secondary",
+              "type": "internal",
+              "page": 6,
+              "url": null,
+              "anchor": null,
+              "newTab": false
+            }
+          ],
+          "blockType": "hero",
+          "header": {
+            "eyebrow": "",
+            "title": "De website van je praktijk, gebouwd, gehost en bijgehouden.",
+            "intro": "Patiënten zoeken, vergelijken en maken een afspraak. Je website is dan vaak het eerste contact met je praktijk. Rinsly bouwt de site vanuit je eigen ontwerp, host hem en houdt de techniek bij, zodat je je op je praktijk richt. Heb je nog geen ontwerp, dan kunnen we je in contact brengen met een ontwerpstudio: je kiest zelf. Alleen voor zakelijke opdrachtgevers."
+          }
+        },
+        {
+          "id": "v1-20261212-nl-praktijken-services",
+          "anchor": null,
+          "blockName": null,
+          "cards": [
+            {
+              "id": "v1-20261212-nl-praktijken-card-1",
+              "icon": null,
+              "title": "Je richt je op je praktijk, wij op de techniek",
+              "description": "Hosting, SSL, beveiligings- en CMS-updates zitten in één maandbedrag, vanaf €19,95 per maand excl. btw. Updates van de engine zitten in het maandbedrag. Werk buiten het abonnement is meerwerk, vooraf afgestemd.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-praktijken-card-2",
+              "icon": null,
+              "title": "Teksten, tarieven en team zelf aanpassen",
+              "description": "Nieuwe behandelaar, nieuwe locatie of andere openingstijden? Je beheert teksten, pagina’s en media zelf in het CMS. Wijzigingen bekijk je eerst in de staging-omgeving, vóór ze live gaan.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-praktijken-card-3",
+              "icon": null,
+              "title": "Het ontwerp blijft zoals het bedacht is",
+              "description": "Wij bouwen vanuit je ontwerp. Type-scale, spacing en responsive gedrag zitten in de engine, dus het ontwerp overleeft de bouw.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-praktijken-card-4",
+              "icon": null,
+              "title": "Hulp bij wijzigingen, als je dat wilt",
+              "description": "Growth (€99,95 per maand excl. btw) bevat tot 1 uur wijzigingen per maand en één vast aanspreekpunt. Overig werk is meerwerk tegen €95 per uur excl. btw, vooraf afgestemd.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-praktijken-card-5",
+              "icon": null,
+              "title": "Prijzen in getallen, vooraf bekend",
+              "description": "De bouw kost vanaf €2.500 excl. btw. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Het pakket volgt niet het aantal pagina’s, maar hoeveel de site opslaat en hoeveel verkeer die trekt.",
+              "features": []
+            }
+          ],
+          "blockType": "services",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-nl-praktijken-note",
+          "text": "¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je de abonnementsvergoeding van je pakket voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "note"
+        },
+        {
+          "id": "v1-20261212-nl-praktijken-faq",
+          "anchor": null,
+          "blockName": null,
+          "items": [
+            {
+              "id": "v1-20261212-nl-praktijken-faq-1",
+              "title": "Wat kost een website voor een praktijk?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-nl-praktijken-faq-2",
+              "title": "Kunnen jullie een afsprakenmodule of boekingssysteem koppelen?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-nl-praktijken-faq-3",
+              "title": "Kan de website patiëntgegevens verwerken?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-nl-praktijken-faq-4",
+              "title": "Moet ik zelf een ontwerp hebben?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            }
+          ],
+          "blockType": "accordion",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "subtitle": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-nl-praktijken-cta",
+          "eyebrow": "",
+          "title": "Een heldere offerte, geen verrassingen achteraf",
+          "text": "Vertel wat je praktijk nodig heeft, dan komen we terug met een offerte waarin de kosten en voorwaarden staan.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "cta",
+          "button": {
+            "label": "Vraag een offerte aan",
+            "variant": "primary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        }
+      ],
+      "meta": {
+        "title": "Website laten bouwen voor je praktijk · Rinsly",
+        "description": "Rinsly bouwt en host de website van je praktijk en houdt de techniek bij. Prijzen in getallen. Alleen voor zakelijke opdrachtgevers.",
+        "image": null,
+        "noindex": true
+      },
+      "updatedAt": "2026-12-13T13:34:50.907Z",
+      "createdAt": "2026-12-13T10:38:10.222Z",
+      "_status": "published"
+    },
+    {
+      "id": 15,
+      "title": "Website voor cultuur",
+      "generateSlug": false,
+      "slug": "website-voor-cultuur",
+      "layout": [
+        {
+          "id": "v1-20261212-nl-cultuur-hero",
+          "variant": "quiet",
+          "anchor": null,
+          "blockName": null,
+          "buttons": [
+            {
+              "id": "v1-20261212-nl-cultuur-hero-btn-1",
+              "label": "Vraag een offerte aan",
+              "variant": "primary",
+              "type": "internal",
+              "page": 9,
+              "url": null,
+              "anchor": null,
+              "newTab": false
+            },
+            {
+              "id": "v1-20261212-nl-cultuur-hero-btn-2",
+              "label": "Bekijk de prijzen",
+              "variant": "secondary",
+              "type": "internal",
+              "page": 6,
+              "url": null,
+              "anchor": null,
+              "newTab": false
+            }
+          ],
+          "blockType": "hero",
+          "header": {
+            "eyebrow": "",
+            "title": "Een website die meebeweegt met je programma.",
+            "intro": "Een nieuw seizoen, een nieuwe editie, een nieuwe huisstijl: de website moet mee. Rinsly bouwt de site vanuit het ontwerp van je ontwerper, host hem en houdt de techniek bij. Je team past teksten, pagina’s en beeld zelf aan in het CMS. Alleen voor zakelijke opdrachtgevers."
+          }
+        },
+        {
+          "id": "v1-20261212-nl-cultuur-services",
+          "anchor": null,
+          "blockName": null,
+          "cards": [
+            {
+              "id": "v1-20261212-nl-cultuur-card-1",
+              "icon": null,
+              "title": "Het ontwerp blijft zoals het bedacht is",
+              "description": "Wij bouwen vanuit het design system van je ontwerper. Type-scale, spacing, responsive gedrag en motion zitten in de engine, dus het ontwerp overleeft de bouw.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-cultuur-card-2",
+              "icon": null,
+              "title": "Teksten, pagina’s en beeld zelf beheren",
+              "description": "Je beheert teksten, pagina’s en media zelf in een volwaardig CMS. Wijzigingen bekijk je eerst in de staging-omgeving, vóór ze live gaan.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-cultuur-card-3",
+              "icon": null,
+              "title": "Kosten in getallen, vooraf in de offerte",
+              "description": "Hosting vanaf €19,95 per maand excl. btw, met limieten in gigabytes en requests. De bouw kost vanaf €2.500 excl. btw en kan in overleg gespreid worden over het eerste jaar. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-cultuur-card-4",
+              "icon": null,
+              "title": "Je eigen ontwerper kan blijven",
+              "description": "Werk je met een ontwerper of studio? Dan bouwen wij hun ontwerp. Zij kunnen als partner met ons samenwerken. De overeenkomst voor bouw en hosting loopt tussen Rinsly en je organisatie.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-nl-cultuur-card-5",
+              "icon": null,
+              "title": "Eén engine, geen plug-ins",
+              "description": "Elke site is een applicatie op dezelfde geversioneerde engine, geen thema met plug-ins. Een beveiligingsfix maken we één keer en rollen we uit naar alle sites op de engine.",
+              "features": []
+            }
+          ],
+          "blockType": "services",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-nl-cultuur-note",
+          "text": "¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je de abonnementsvergoeding van je pakket voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "note"
+        },
+        {
+          "id": "v1-20261212-nl-cultuur-faq",
+          "anchor": null,
+          "blockName": null,
+          "items": [
+            {
+              "id": "v1-20261212-nl-cultuur-faq-1",
+              "title": "Wat kost het, en kunnen we de bouw spreiden?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-nl-cultuur-faq-2",
+              "title": "Kunnen meerdere mensen de site bijhouden?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-nl-cultuur-faq-3",
+              "title": "We hebben al een ontwerper. Kunnen jullie dat bouwen?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-nl-cultuur-faq-4",
+              "title": "Wat krijgen we mee als we stoppen?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            }
+          ],
+          "blockType": "accordion",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "subtitle": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-nl-cultuur-cta",
+          "eyebrow": "",
+          "title": "Een heldere offerte, geen verrassingen achteraf",
+          "text": "Vertel wat je organisatie nodig heeft en wie het ontwerp maakt, dan komen we terug met een offerte waarin de kosten en voorwaarden staan.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "cta",
+          "button": {
+            "label": "Vraag een offerte aan",
+            "variant": "primary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        }
+      ],
+      "meta": {
+        "title": "Website voor podia, festivals en ensembles · Rinsly",
+        "description": "Rinsly bouwt en host de website van je organisatie vanuit het ontwerp van je ontwerper. Teksten en media pas je zelf aan. Prijzen in getallen.",
+        "image": null,
+        "noindex": true
+      },
+      "updatedAt": "2026-12-13T13:34:50.921Z",
+      "createdAt": "2026-12-13T10:38:05.574Z",
+      "_status": "published"
+    },
+    {
       "id": 14,
       "title": "Privacyverklaring bij de prijsvraag ‘Ouderwetste bedrijfswebsite’",
       "generateSlug": false,
@@ -24,11 +688,11 @@
       ],
       "meta": {
         "title": null,
-        "description": null,
+        "description": "Privacyverklaring bij de prijsvraag ‘Ouderwetste bedrijfswebsite’ van Rinsly.",
         "image": null,
         "noindex": true
       },
-      "updatedAt": "2026-12-03T18:12:14.656Z",
+      "updatedAt": "2026-12-13T13:34:14.202Z",
       "createdAt": "2026-12-03T08:09:25.361Z",
       "_status": "published"
     },
@@ -56,11 +720,11 @@
       ],
       "meta": {
         "title": null,
-        "description": null,
+        "description": "Actievoorwaarden van de prijsvraag ‘Ouderwetste bedrijfswebsite’ van Rinsly.",
         "image": null,
         "noindex": true
       },
-      "updatedAt": "2026-12-03T18:12:01.909Z",
+      "updatedAt": "2026-12-18T16:32:40.004Z",
       "createdAt": "2026-12-03T08:09:16.750Z",
       "_status": "published"
     },
@@ -80,7 +744,7 @@
           "header": {
             "eyebrow": "Een prijsvraag van Rinsly uit Woerden.",
             "title": "Ouderwetste bedrijfswebsite",
-            "intro": "Kent u een bedrijfswebsite die er gedateerd uitziet? Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. De winnaar krijgt een nieuwe website plus 12 maanden het Managed-pakket, zonder kosten voor de winnaar. Meerwerk buiten het pakket en verbruik boven de limieten tegen de dan geldende normale tarieven. De actievoorwaarden beschrijven de prijs.\n\nDit is een actie van Rinsly, om ons lokaal bekend te maken. Rinsly bouwt en host websites. Alleen bedrijven kunnen meedoen."
+            "intro": "Ken je een bedrijfswebsite die er gedateerd uitziet? Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Er zijn drie winnaars. De prijs is het eerste contractjaar van het pakket Care (jaarabonnement) gratis, bij een overeenkomst voor 36 maanden. Een deelnemer die niet wint en uiterlijk 31 mei 2027 bestelt, betaalt voor dat jaar met de deelnemerskorting 70% van de lijstprijs van het jaarabonnement Care; de winnaar betaalt voor dat jaar niets. Jaar 2 en 3 betaal je de dan geldende prijs van Care. De bouw van de website is gratis, zoals voor elke klant die voor 36 maanden afneemt; die bouw hoort niet bij de prijs. Je bent niet verplicht de prijs aan te nemen. Los van de prijs kan iedereen met een bevestigde inzending 30% deelnemerskorting krijgen op het abonnement van alle pakketten, voor het eerste contractjaar van het abonnement, bij een bestelling uiterlijk 31 mei 2027; dat is geen prijs. Meerwerk buiten het pakket en verbruik boven de limieten worden berekend tegen de dan geldende normale tarieven. De actievoorwaarden beschrijven de prijs en de deelnemerskorting.\n\nDit is een actie van Rinsly, om ons lokaal bekend te maken. Rinsly bouwt en host websites. Alleen bedrijven kunnen meedoen."
           }
         },
         {
@@ -201,14 +865,14 @@
             },
             {
               "id": "6b1123a535427b093bc4e8c3",
-              "title": "Wat kan de winnaar winnen?",
+              "title": "Wat kunnen de winnaars winnen?",
               "body": {
                 "root": "<rich text omitted>"
               }
             },
             {
               "id": "6b1123a535427b093bc4e8c4",
-              "title": "Moet de winnaar meewerken aan publiciteit?",
+              "title": "Wat betekent de bekendmaking voor winnaars?",
               "body": {
                 "root": "<rich text omitted>"
               }
@@ -222,7 +886,7 @@
             },
             {
               "id": "6b1123a535427b093bc4e8c6",
-              "title": "Hoe wordt de winnaar gekozen?",
+              "title": "Hoe worden de drie winnaars gekozen?",
               "body": {
                 "root": "<rich text omitted>"
               }
@@ -243,7 +907,14 @@
             },
             {
               "id": "6b1123a535427b093bc4e8c9",
-              "title": "Wat gebeurt er na de 12 maanden?",
+              "title": "Wat gebeurt er na het eerste contractjaar?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "bd56c832b1045fb0b6c59eb7",
+              "title": "Krijg ik als deelnemer ook iets?",
               "body": {
                 "root": "<rich text omitted>"
               }
@@ -261,65 +932,77 @@
           "id": "6b1123a535427b093bc4e8cb",
           "eyebrow": null,
           "title": "Doe mee",
-          "intro": "Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Een stichting of vereniging mag alleen meedoen als zij een onderneming drijft. De campagne in en rond Woerden is geen voorwaarde voor deelname. Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die op de openingsdatum van de actie klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden. Per bedrijf is één inzending mogelijk. Deelname is gratis.",
-          "privacyNotice": "Persoonsgegevens.\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is verantwoordelijk voor de verwerking van de gegevens die u in het inzendformulier invult.\n\nWelke gegevens.. Bedrijfsnaam, KvK-nummer, websiteadres, naam van de contactpersoon, e-mailadres en, als u die invult, een korte toelichting. Voor de beoordeling mag Rinsly interne schermafbeeldingen van de ingezonden website maken; openbaar gebruik daarvan gebeurt niet zonder een apart schriftelijk akkoord. Wij vragen geen telefoonnummer en geen aanmelding voor een nieuwsbrief.\n\nDoel.. Het uitvoeren en beoordelen van deze prijsvraag, uw e-mailadres bevestigen, het contact over uw inzending, en het contact met de winnaar over de prijs. Meedoen is geen overeenkomst voor het bouwen van een website.\n\nGrondslag.. De uitvoering van uw deelname (artikel 6 lid 1 onder b AVG). Bekendmaking van de winnaar gebeurt alleen als de winnaar vrijwillig akkoord gaat met de exacte tekst. Medewerking aan publiciteit is vrijwillig en is geen voorwaarde voor de prijs.\n\nOntvangers.. De jury ziet uw inzending om te beoordelen. De jury bestaat uit Yaron (Rinsly) en Sven de Boer (Up2Brand, een partner van Rinsly). Inzendingen worden met Sven pas gedeeld na een verwerkersovereenkomst en een NDA (Sven/Up2Brand is dan verwerker van Rinsly). Gegevens gaan verder niet naar derden, behalve naar onze verwerkers voor hosting en e-mail, onder een verwerkersovereenkomst. De bevestigingsmail wordt verzonden via Cloudflare (Cloudflare Email Sending), vanaf noreply@rinsly.com; Cloudflare is daarbij onze verwerker. Cloudflare kan daarbij gegevens buiten de EER verwerken; dat gebeurt onder de waarborgen in de verwerkersovereenkomst van Cloudflare (standaardcontractbepalingen van de EU en/of het EU-VS Data Privacy Framework).\n\nBewaartermijn.. Een niet bevestigde inzending verwijderen wij in beginsel na 7 dagen, of eerder als de inschrijving dan al is gesloten. Kon de bevestigingsmail door verzendlimieten niet worden verstuurd, dan blijft de inzending onbevestigd staan tot de sluiting, maandag 12 april 2027, 17:00 (Europe/Amsterdam), zodat wij u alsnog een bevestigingslink kunnen sturen of u kunt bevestigen door vanaf het opgegeven e-mailadres te mailen naar contact@rinsly.com. Daarna verwijderen wij de gegevens als de inzending dan nog niet is bevestigd. Inzendingen die niet winnen, verwijderen wij 3 maanden na de uitslag. Gegevens van de winnaar bewaren wij onder de prijs-overeenkomst.\n\nUw rechten.. U hebt recht op inzage, correctie, verwijdering, beperking en overdraagbaarheid. U kunt een klacht indienen bij de Autoriteit Persoonsgegevens. Mail daarvoor naar contact@rinsly.com.\n\nDe bevestigingsmail is een servicebericht, geen marketing. Wij gebruiken deze gegevens niet voor een nieuwsbrief of andere marketing, tenzij u daar later zelf om vraagt.",
+          "intro": "Alleen een onderneming met een inschrijving en KvK-nummer in het Nederlandse Handelsregister kan meedoen. Een stichting of vereniging mag alleen meedoen als zij een onderneming drijft. De campagne in en rond Woerden is geen voorwaarde voor deelname. Niet deelnemen kunnen: consumenten, hobbysites, webbureaus en zelfstandige websitebouwers; Rinsly, de juryleden en hun directe bloed- of aanverwanten; Up2Brand en Buro J.A.Z.Z., en hun medewerkers en eigenaren; bedrijven die bij de start van de inschrijving klant zijn van Rinsly of Up2Brand; en profielen op platforms van derden. Per bedrijf is één inzending mogelijk. Deelname is gratis.",
+          "privacyLine": "We gebruiken je gegevens alleen voor deze prijsvraag, inclusief de prijs en de deelnemerskorting. Lees hoe in de {link}.",
+          "privacyLineLinkLabel": "privacyverklaring bij deze prijsvraag",
           "declineNote": "Wij kunnen een inzending weigeren als die niet aan de voorwaarden voldoet.",
-          "submitLabel": "Inzenden",
+          "submitLabel": "Doe mee",
           "organiser": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com",
           "anchor": null,
           "blockName": null,
           "blockType": "contestEntry",
           "labels": {
-            "bedrijfsnaam": "Bedrijfsnaam",
-            "kvkNummer": "KvK-nummer",
-            "website": "Website-URL",
-            "contactNaam": "Naam contactpersoon",
             "email": "E-mailadres",
-            "motivatie": "Korte toelichting (waarom deze site)",
-            "motivatieHint": "Optioneel, maximaal ongeveer 500 tekens. U mag toelichten waarom deze huidige website in aanmerking komt, bijvoorbeeld op uitstraling, vindbaarheid (SEO), snelheid, kwaliteit/techniek of verhaal. De jury beoordeelt de live website van de deelnemer. Dit veld gaat niet over Rinsly."
+            "emailPlaceholder": "jij@jouwbedrijf.nl",
+            "kvkNummer": "KvK-nummer",
+            "kvkNummerPlaceholder": "8 cijfers",
+            "kvkNummerHelper": "Het KvK-nummer van je eigen bedrijf, 8 cijfers.",
+            "website": "Deelnemende website",
+            "websitePlaceholder": "https://www.jouwbedrijf.nl"
           },
           "boxes": {
-            "bevoegd": "Ik ben bevoegd om namens dit bedrijf deze website in te zenden en aan de jury te tonen.",
-            "voorwaarden": "Ik heb de {link} gelezen en ga daarmee akkoord. Meedoen is geen overeenkomst voor het bouwen van een website.",
-            "voorwaardenLinkLabel": "actievoorwaarden",
-            "privacy": "Ik heb de {link} gelezen.",
-            "privacyLinkLabel": "privacyverklaring bij deze prijsvraag"
+            "terms": "Ik ben eigenaar van dit bedrijf en ik ga akkoord met de {link}.",
+            "termsLinkLabel": "actievoorwaarden",
+            "publicity": "Ik begrijp dat de deelnemende website en de bedrijfsnaam openbaar worden getoond als ik een van de drie winnaars ben (zie de {link}).",
+            "publicityLinkLabel": "actievoorwaarden"
           },
           "messages": {
             "missing": "Niet alle verplichte velden zijn (geldig) ingevuld. Controleer de gemarkeerde velden en de verklaringen, en probeer het opnieuw.",
-            "successTitle": "Controleer uw e-mail om te bevestigen",
-            "successText": "Dank u. Wij sturen een e-mail naar het opgegeven adres. Uw inzending telt pas mee als u die via de link in de e-mail bevestigt. De link is 7 dagen geldig, en uiterlijk tot de sluiting.",
-            "error": "Het verzenden is niet gelukt. Probeer het later opnieuw. Lukt het dan nog niet, dan kunt u mailen naar contact@rinsly.com.",
-            "notYetOpen": "De inschrijving is nog niet open. U kunt inzenden vanaf dinsdag 12 januari 2027, 09:00 (Europe/Amsterdam).",
+            "successTitle": "Controleer je e-mail om te bevestigen",
+            "successText": "Dank je. Wij sturen een e-mail naar het opgegeven adres. Je inzending telt pas mee als je die via de link in de e-mail bevestigt. De link is 7 dagen geldig, en uiterlijk tot de sluiting.",
+            "error": "Het verzenden is niet gelukt. Probeer het later opnieuw. Lukt het dan nog niet, dan kun je mailen naar contact@rinsly.com.",
+            "notYetOpen": "De inschrijving opent binnenkort. Wij maken de opening op deze pagina bekend. Lees ondertussen de actievoorwaarden.",
             "closed": "De inschrijving is gesloten. Nieuwe inzendingen worden niet meer in behandeling genomen.",
             "rateLimited": "Dit is nu even niet gelukt. Probeer het later opnieuw, of mail naar contact@rinsly.com.",
             "verifySent": {
-              "title": "Controleer uw e-mail om te bevestigen",
-              "text": "Dank u. Wij sturen een e-mail naar het opgegeven adres. Uw inzending telt pas mee als u die via de link in de e-mail bevestigt. De link is 7 dagen geldig, en uiterlijk tot de sluiting. De bevestigingsmail is een servicebericht, geen marketing.",
+              "title": "Controleer je e-mail om te bevestigen",
+              "text": "Dank je. Wij sturen een e-mail naar het opgegeven adres. Je inzending telt pas mee als je die via de link in de e-mail bevestigt. De link is 7 dagen geldig, en uiterlijk tot de sluiting. De bevestigingsmail is een servicebericht, geen marketing.",
               "noMail": "Geen bevestigingsmail ontvangen? Kijk ook in de map ongewenste mail. Is de mail er dan nog niet, stuur dan een bericht naar contact@rinsly.com."
             },
             "verified": {
-              "title": "Uw inzending is bevestigd",
-              "text": "Dank u. Uw inzending is bevestigd. Als u de prijsvraag wint, nemen wij per e-mail contact met u op."
+              "title": "Je inzending is bevestigd",
+              "text": "Dank je. Je inzending is bevestigd. Als je de prijsvraag wint, nemen wij per e-mail contact met jou op. Alle deelnemers met een bevestigde inzending kunnen 30% korting krijgen op het abonnement van alle pakketten, voor het eerste contractjaar van het abonnement, bij een bestelling uiterlijk 31 mei 2027; zie de actievoorwaarden. Wij sturen je geen aparte actiemail."
             },
             "verifyExpired": {
               "title": "Deze link is niet geldig",
               "text": "Deze bevestigingslink is ongeldig of niet meer geldig. Is de termijn van 7 dagen verstreken, of is de inschrijving al gesloten, dan telt de inzending niet mee en verwijderen wij de gegevens."
             },
             "verifyConfirm": {
-              "title": "Bevestig uw inzending",
-              "text": "U bent bijna klaar. Klik op de knop hieronder om uw e-mailadres en uw inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ te bevestigen.",
+              "title": "Bevestig je inzending",
+              "text": "Je bent bijna klaar. Klik op de knop hieronder om je e-mailadres en je inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ te bevestigen.",
               "confirmLabel": "Inzending bevestigen"
             }
           },
+          "errors": {
+            "emailRequired": "Vul je e-mailadres in.",
+            "emailInvalid": "Dit lijkt geen geldig e-mailadres. Controleer het adres, bijvoorbeeld jij@jouwbedrijf.nl.",
+            "kvkRequired": "Vul je KvK-nummer in.",
+            "kvkFormat": "Een KvK-nummer bestaat uit 8 cijfers. Controleer het nummer.",
+            "websiteRequired": "Vul het adres van de deelnemende website in.",
+            "websiteInvalid": "Dit lijkt geen geldig websiteadres. Vul het volledige adres in, bijvoorbeeld https://www.jouwbedrijf.nl.",
+            "termsRequired": "Vink aan dat je eigenaar bent en akkoord gaat met de actievoorwaarden.",
+            "publicityRequired": "Vink aan dat je begrijpt dat de website en de bedrijfsnaam van de winnaars openbaar worden getoond."
+          },
           "verifyEmail": {
-            "subject": "Bevestig uw inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’",
-            "body": "Goedendag,\n\nU ontvangt deze e-mail omdat er een inzending is gedaan voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ van Rinsly, met dit e-mailadres. Uw inzending telt pas mee als u die bevestigt via de knop of de link hieronder. U hebt daar 7 dagen de tijd voor, en uiterlijk tot de sluiting van de inschrijving.\n\nHebt u zich niet aangemeld? Dan kunt u dit bericht negeren. Zonder bevestiging verwijderen wij de gegevens.",
-            "outro": "Dit is een servicebericht over uw inzending, geen marketing.\n\nVragen? Mail naar contact@rinsly.com.\n\nMet vriendelijke groet,\nRinsly\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835"
+            "subject": "Bevestig je inzending voor de prijsvraag ‘Ouderwetste bedrijfswebsite’",
+            "body": "Goedendag,\n\nJe ontvangt deze e-mail omdat er een inzending is gedaan voor de prijsvraag ‘Ouderwetste bedrijfswebsite’ van Rinsly, met dit e-mailadres. Je inzending telt pas mee als je die bevestigt via de knop of de link hieronder. Je hebt daar 7 dagen de tijd voor, en uiterlijk tot de sluiting van de inschrijving.\n\nHeb je je niet aangemeld? Dan kun je dit bericht negeren. Zonder bevestiging verwijderen wij de gegevens.",
+            "outro": "Dit is een servicebericht over je inzending, geen marketing.\n\nVragen? Mail naar contact@rinsly.com.\n\nMet vriendelijke groet,\nRinsly\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835"
           },
           "share": {
-            "title": "Kent u een bedrijf dat in aanmerking komt?",
-            "text": "Kent u een bedrijf waarvan de website in aanmerking komt? Stuur zelf de link naar deze pagina door. Rinsly bewaart uw tip niet en neemt zelf geen contact op.",
+            "title": "Tip een bedrijf",
+            "text": "Ken je een ondernemer met een website die in aanmerking komt? Deel de link naar deze pagina. Alleen de ondernemer zelf kan zijn of haar eigen bedrijf inschrijven. Rinsly slaat bij het delen niets op en neemt zelf geen contact op.",
+            "buttonLabel": "Tip een bedrijf",
+            "shareText": "Kijk eens naar de prijsvraag ‘Ouderwetste bedrijfswebsite’ van Rinsly:",
             "copyLabel": "Kopieer de link",
             "copiedLabel": "Link gekopieerd"
           }
@@ -327,11 +1010,11 @@
       ],
       "meta": {
         "title": null,
-        "description": null,
+        "description": "Prijsvraag van Rinsly uit Woerden: 3 winnaars krijgen het eerste jaar Care gratis, bij een overeenkomst voor 36 maanden. Alleen met KvK-nummer.",
         "image": null,
         "noindex": true
       },
-      "updatedAt": "2026-12-03T18:12:37.533Z",
+      "updatedAt": "2026-12-18T16:32:51.085Z",
       "createdAt": "2026-12-03T08:09:06.063Z",
       "_status": "published"
     },
@@ -360,7 +1043,7 @@
           ],
           "blockType": "hero",
           "header": {
-            "eyebrow": "Vanuit Woerden",
+            "eyebrow": "",
             "title": "Websites bouwen en hosten, op afstand vanuit Woerden",
             "intro": "Rinsly zit in Woerden. Voor ontwerpstudio’s in de provincie Utrecht werken we op afstand: kennismaken per telefoon of video, bouwen en beheren zonder dat iemand hoeft te reizen."
           }
@@ -394,7 +1077,7 @@
           ],
           "blockType": "services",
           "header": {
-            "eyebrow": "Op afstand",
+            "eyebrow": "",
             "title": "Zo werken we samen",
             "intro": "We werken op afstand. Dat houdt het eenvoudig, ook als je studio in de stad Utrecht of elders in de provincie zit."
           }
@@ -409,7 +1092,7 @@
           "blockName": null,
           "blockType": "richText",
           "header": {
-            "eyebrow": "Regio",
+            "eyebrow": "",
             "title": "Voor ontwerpstudio’s in de provincie Utrecht",
             "intro": null
           }
@@ -436,15 +1119,15 @@
           ],
           "blockType": "accordion",
           "header": {
-            "eyebrow": "Veelgestelde vragen",
-            "title": "Praktisch",
+            "eyebrow": "",
+            "title": "Veelgestelde vragen",
             "subtitle": null,
             "intro": null
           }
         },
         {
           "id": "6b08719cbb5dd40a0f68b11a",
-          "eyebrow": "Contact",
+          "eyebrow": "",
           "title": "Laten we praten",
           "text": "Stuur een bericht, dan plannen we een gesprek op afstand.",
           "anchor": null,
@@ -467,7 +1150,7 @@
         "image": null,
         "noindex": true
       },
-      "updatedAt": "2026-11-27T11:34:11.899Z",
+      "updatedAt": "2026-12-13T01:36:41.422Z",
       "createdAt": "2026-11-26T17:49:41.055Z",
       "_status": "published"
     },
@@ -485,7 +1168,7 @@
           "buttons": [],
           "blockType": "hero",
           "header": {
-            "eyebrow": "Contact",
+            "eyebrow": "",
             "title": "Waar kunnen we mee helpen?",
             "intro": "Ontwerpstudio en nieuwsgierig naar het partnerprogramma, of ondernemer met een site in gedachten? Kies hieronder wie u bent, dan stellen we de juiste vragen."
           }
@@ -523,7 +1206,7 @@
           ],
           "blockType": "contact",
           "header": {
-            "eyebrow": "Stuur een bericht",
+            "eyebrow": "",
             "title": "Vertel wat u nodig heeft",
             "intro": null
           }
@@ -535,7 +1218,7 @@
         "image": null,
         "noindex": false
       },
-      "updatedAt": "2026-12-03T18:13:04.514Z",
+      "updatedAt": "2026-12-13T13:34:14.167Z",
       "createdAt": "2026-08-05T21:56:56.454Z",
       "_status": "published"
     },
@@ -553,7 +1236,7 @@
           "buttons": [],
           "blockType": "hero",
           "header": {
-            "eyebrow": "Over Rinsly",
+            "eyebrow": "",
             "title": "Een technisch bedrijf, geen websitebouwer",
             "intro": "Rinsly is de bouw- en beheerafdeling die ontwerpstudio’s niet hebben. Wij verkopen geen ontwerp. Dat doen onze partners. Wij nemen hun design system en maken er een applicatie van die we daarna blijven draaien."
           }
@@ -568,7 +1251,7 @@
           "blockName": null,
           "blockType": "richText",
           "header": {
-            "eyebrow": "Hoe we werken",
+            "eyebrow": "",
             "title": "Korte lijnen, harde cijfers",
             "intro": null
           }
@@ -647,7 +1330,7 @@
           ],
           "blockType": "contact",
           "header": {
-            "eyebrow": "Gegevens",
+            "eyebrow": "",
             "title": "Bedrijfsgegevens",
             "intro": "Rinsly: Rinse Yaron Schaeffer, webontwikkeling & hosting. Gevestigd in Woerden."
           }
@@ -659,7 +1342,7 @@
         "image": null,
         "noindex": false
       },
-      "updatedAt": "2026-11-27T12:03:47.183Z",
+      "updatedAt": "2026-12-13T13:34:14.202Z",
       "createdAt": "2026-08-05T21:56:55.308Z",
       "_status": "published"
     },
@@ -688,7 +1371,7 @@
           ],
           "blockType": "hero",
           "header": {
-            "eyebrow": "Direct bij Rinsly",
+            "eyebrow": "",
             "title": "Een website voor uw bedrijf, gebouwd en onderhouden door Rinsly",
             "intro": "Rinsly bouwt en host websites voor zakelijke opdrachtgevers. Rechtstreeks bij ons krijgt u dezelfde engine en dezelfde limieten als klanten van een ontwerpstudio, tegen de prijzen op de prijzenpagina. Alleen voor zakelijke opdrachtgevers."
           }
@@ -726,7 +1409,7 @@
                 },
                 {
                   "id": "6b087172bb5dd40a0f68b0bc",
-                  "text": "Staging vóór elke livegang"
+                  "text": "Staging vóór elke livegang (vanaf Care)"
                 }
               ]
             },
@@ -749,7 +1432,7 @@
           ],
           "blockType": "services",
           "header": {
-            "eyebrow": "Wat u krijgt",
+            "eyebrow": "",
             "title": "Een site die blijft werken",
             "intro": null
           }
@@ -764,7 +1447,7 @@
           "blockName": null,
           "blockType": "richText",
           "header": {
-            "eyebrow": "Hoe het gaat",
+            "eyebrow": "",
             "title": "Van eerste gesprek tot live",
             "intro": null
           }
@@ -800,7 +1483,7 @@
         },
         {
           "id": "6b087172bb5dd40a0f68b0c6",
-          "eyebrow": "Aan de slag",
+          "eyebrow": "",
           "title": "Klaar om online te gaan?",
           "text": "Vertel ons over uw project, dan laten we u eerlijk weten of en hoe het past.",
           "anchor": null,
@@ -823,7 +1506,7 @@
         "image": null,
         "noindex": false
       },
-      "updatedAt": "2026-11-27T12:03:18.480Z",
+      "updatedAt": "2026-12-13T13:34:14.202Z",
       "createdAt": "2026-08-05T21:56:54.210Z",
       "_status": "published"
     },
@@ -835,8 +1518,8 @@
       "layout": [
         {
           "id": "v5-20261127-nl-prijzen-hero",
-          "eyebrow": "Prijzen",
-          "title": "Prijzen: hosting vanaf €49 per maand",
+          "eyebrow": "Pakketten en limieten",
+          "title": "Prijzen: hosting vanaf €19,95 per maand",
           "sub": "Vier pakketten, excl. 21% btw. De bouwkosten en de looptijd staan in de offerte.",
           "variant": "split",
           "anchor": null,
@@ -861,7 +1544,7 @@
           "showcase": {
             "kind": "environments",
             "url": "example.nl",
-            "badge": "Managed · Aanbevolen €99 / mnd, excl. btw",
+            "badge": "One-pager · €19,95 / mnd, excl. btw",
             "caption": "Voorbeeldindeling",
             "showPhone": false,
             "saveLabel": null,
@@ -880,58 +1563,48 @@
           "plans": [
             {
               "id": "v5-20261127-nl-prijzen-plan-1",
-              "title": "Care",
+              "title": "One-pager",
               "tag": null,
-              "tagline": "Voor sites die wij bouwden",
-              "price": "€49",
+              "tagline": "Website van één pagina",
+              "price": "€19,95",
               "period": "/ mnd, excl. btw",
-              "priceNote": "of €539 per jaar (1 maand gratis)",
+              "priceNote": "of €219,45 per jaar",
               "featured": false,
               "features": [
                 {
                   "id": "v5-20261127-nl-prijzen-plan-1-f1",
-                  "text": "Tot 5 GB media",
+                  "text": "Tot 1 GB media",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-1-f2",
-                  "text": "Tot 250 MB database",
+                  "text": "Tot 50 MB database",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-1-f3",
-                  "text": "Tot 1 miljoen requests per maand",
+                  "text": "Tot 250.000 requests per maand",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-1-f4",
-                  "text": "Edge-hosting & SSL",
+                  "text": "Hosting & monitoring",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-1-f5",
-                  "text": "Beveiligings- & CMS-updates",
+                  "text": "Updates",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-1-f6",
-                  "text": "Eén omgeving per site, aan de edge",
+                  "text": "Doorlopend puntherstel van de database (D1 Time Travel) en nachtelijke mediaback-up",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-1-f7",
-                  "text": "E-mailondersteuning bij vragen",
+                  "text": "Ticketondersteuning",
                   "included": true
-                },
-                {
-                  "id": "v5-20261127-nl-prijzen-plan-1-f8",
-                  "text": "Staging-omgeving",
-                  "included": true
-                },
-                {
-                  "id": "v5-20261127-nl-prijzen-plan-1-f9",
-                  "text": "Wijzigingen niet inbegrepen",
-                  "included": false
                 }
               ],
               "button": {
@@ -946,42 +1619,42 @@
             },
             {
               "id": "v5-20261127-nl-prijzen-plan-2",
-              "title": "Managed",
+              "title": "Care",
               "tag": "Aanbevolen",
-              "tagline": "Ontzorgd, inclusief 1 uur wijzigingen per maand",
-              "price": "€99",
+              "tagline": "Hosting, monitoring en updates",
+              "price": "€39,95",
               "period": "/ mnd, excl. btw",
-              "priceNote": "of €1.089 per jaar (1 maand gratis)",
+              "priceNote": "of €439,45 per jaar",
               "featured": true,
               "features": [
                 {
                   "id": "v5-20261127-nl-prijzen-plan-2-f1",
-                  "text": "Tot 25 GB media",
+                  "text": "Tot 5 GB media",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-2-f2",
-                  "text": "Tot 1 GB database",
+                  "text": "Tot 250 MB database",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-2-f3",
-                  "text": "Tot 5 miljoen requests per maand",
+                  "text": "Tot 1 miljoen requests per maand",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-2-f4",
-                  "text": "Alles uit Care",
+                  "text": "Updates",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-2-f5",
-                  "text": "Tot 1 uur/mnd wijzigingen",
+                  "text": "Doorlopend puntherstel van de database (D1 Time Travel) en nachtelijke mediaback-up",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-2-f6",
-                  "text": "Eén vast aanspreekpunt",
+                  "text": "Ticketondersteuning",
                   "included": true
                 }
               ],
@@ -999,45 +1672,40 @@
               "id": "v5-20261127-nl-prijzen-plan-3",
               "title": "Growth",
               "tag": null,
-              "tagline": "Voor sites die moeten groeien",
-              "price": "€249",
+              "tagline": "Ontzorgd, inclusief 1 uur wijzigingen per maand",
+              "price": "€99,95",
               "period": "/ mnd, excl. btw",
-              "priceNote": "of €2.490 per jaar (2 maanden gratis)",
+              "priceNote": "of €1.099,45 per jaar",
               "featured": false,
               "features": [
                 {
                   "id": "v5-20261127-nl-prijzen-plan-3-f1",
-                  "text": "Tot 100 GB media",
+                  "text": "Tot 25 GB media",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-3-f2",
-                  "text": "Tot 5 GB database",
+                  "text": "Tot 1 GB database",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-3-f3",
-                  "text": "Tot 25 miljoen requests per maand",
+                  "text": "Tot 5 miljoen requests per maand",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-3-f4",
-                  "text": "Alles uit Managed",
+                  "text": "Alles uit Care",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-3-f5",
-                  "text": "Tot 4 uur/mnd doorontwikkeling",
+                  "text": "Tot 1 uur/mnd wijzigingen",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-nl-prijzen-plan-3-f6",
-                  "text": "SEO- & performance-optimalisatie",
-                  "included": true
-                },
-                {
-                  "id": "v5-20261127-nl-prijzen-plan-3-f7",
-                  "text": "Kwartaalreview & roadmap",
+                  "text": "Eén vast aanspreekpunt",
                   "included": true
                 }
               ],
@@ -1056,8 +1724,8 @@
               "title": "Op maat",
               "tag": null,
               "tagline": "Grotere organisaties",
-              "price": "vanaf €499",
-              "period": "/ mnd, excl. btw",
+              "price": "",
+              "period": "",
               "priceNote": "opslag en verkeer naar volume",
               "featured": false,
               "features": [
@@ -1078,7 +1746,7 @@
                 }
               ],
               "button": {
-                "label": "Vraag een offerte aan",
+                "label": "Neem contact op",
                 "variant": "secondary",
                 "type": "internal",
                 "page": 9,
@@ -1099,7 +1767,7 @@
         },
         {
           "id": "v5-20261127-nl-prijzen-showcase",
-          "eyebrow": "Wat de klant betaalt",
+          "eyebrow": "",
           "title": "Vier pakketten",
           "sub": "Dit is het abonnement dat de eindklant bij Rinsly afsluit: ook als een partner de site heeft ontworpen.",
           "layout": "copyLeft",
@@ -1109,23 +1777,23 @@
           "invoiceRows": [
             {
               "id": "v5-20261127-nl-prijzen-row-1",
-              "label": "Care",
-              "amount": "€49"
+              "label": "One-pager",
+              "amount": "€19,95"
             },
             {
               "id": "v5-20261127-nl-prijzen-row-2",
-              "label": "Managed",
-              "amount": "€99"
+              "label": "Care",
+              "amount": "€39,95"
             },
             {
               "id": "v5-20261127-nl-prijzen-row-3",
               "label": "Growth",
-              "amount": "€249"
+              "amount": "€99,95"
             },
             {
               "id": "v5-20261127-nl-prijzen-row-4",
               "label": "Op maat",
-              "amount": "vanaf €499"
+              "amount": "Neem contact op"
             }
           ],
           "blockType": "productShowcase",
@@ -1158,7 +1826,7 @@
             },
             {
               "id": "6b087164bb5dd40a0f68b088",
-              "title": "Wat houdt e-mailondersteuning bij Care in?",
+              "title": "Wat houdt ticketondersteuning bij Care in?",
               "body": {
                 "root": "<rich text omitted>"
               }
@@ -1194,7 +1862,7 @@
           ],
           "blockType": "accordion",
           "header": {
-            "eyebrow": "Veelgestelde vragen",
+            "eyebrow": "",
             "title": "Over prijs en looptijd",
             "subtitle": null,
             "intro": null
@@ -1220,12 +1888,12 @@
         }
       ],
       "meta": {
-        "title": "Hosting vanaf €49 per maand excl. btw · Rinsly",
-        "description": "Hosting vanaf €49 per maand. Limieten in gigabytes en requests, niet in bijvoeglijke naamwoorden.",
+        "title": "Hosting vanaf €19,95 per maand excl. btw · Rinsly",
+        "description": "Hosting vanaf €19,95 per maand. Limieten in gigabytes en requests, niet in bijvoeglijke naamwoorden.",
         "image": null,
         "noindex": false
       },
-      "updatedAt": "2026-12-03T18:13:04.551Z",
+      "updatedAt": "2026-12-13T13:34:14.202Z",
       "createdAt": "2026-08-05T21:56:53.043Z",
       "_status": "published"
     },
@@ -1243,7 +1911,7 @@
           "buttons": [],
           "blockType": "hero",
           "header": {
-            "eyebrow": "Het platform",
+            "eyebrow": "",
             "title": "Eén engine, al onze sites, één maandbedrag",
             "intro": "Elke site die wij bouwen is een applicatie op dezelfde geversioneerde engine. Dat is geen technische voorkeur maar de reden dat we veel sites tegelijk kunnen onderhouden zonder dat het onderhoud ontspoort."
           }
@@ -1316,7 +1984,7 @@
           ],
           "blockType": "services",
           "header": {
-            "eyebrow": "De stack",
+            "eyebrow": "",
             "title": "Waar het op draait",
             "intro": null
           }
@@ -1324,7 +1992,7 @@
         {
           "id": "6b087159bb5dd40a0f68b040",
           "kind": "oneEngineFleet",
-          "eyebrow": "Al onze sites",
+          "eyebrow": "",
           "title": "Eén release voor alle sites op de engine",
           "caption": "Elke site deelt één engine en houdt zijn eigen ontwerp. Een beveiligingsfix maken we één keer en rollen we uit over al onze sites.",
           "anchor": null,
@@ -1381,7 +2049,7 @@
           ],
           "blockType": "accordion",
           "header": {
-            "eyebrow": "Goed om te weten",
+            "eyebrow": "",
             "title": "De techniek, zonder omhaal",
             "subtitle": null,
             "intro": null
@@ -1389,7 +2057,7 @@
         },
         {
           "id": "6b087159bb5dd40a0f68b048",
-          "eyebrow": "Meten",
+          "eyebrow": "",
           "title": "Vijf rapportcijfers in een halve minuut",
           "text": "Probeer onze meting op elke URL. Gratis, zonder account.",
           "anchor": null,
@@ -1412,7 +2080,7 @@
         "image": null,
         "noindex": false
       },
-      "updatedAt": "2026-11-27T11:59:06.650Z",
+      "updatedAt": "2026-12-13T13:34:14.202Z",
       "createdAt": "2026-08-05T21:56:51.908Z",
       "_status": "published"
     },
@@ -1424,7 +2092,7 @@
       "layout": [
         {
           "id": "v5-20261127-nl-partner-hero",
-          "eyebrow": "Voor ontwerpstudio’s",
+          "eyebrow": "",
           "title": "Jullie ontwerpen. Rinsly bouwt en host.",
           "sub": "Jullie kunnen meeverdienen aan de doorlopende abonnementsomzet, volgens de partnervoorwaarden.",
           "variant": "split",
@@ -1470,7 +2138,7 @@
         },
         {
           "id": "v5-20261127-nl-partner-ladder",
-          "eyebrow": "Omzetaandeel",
+          "eyebrow": "",
           "title": "Het aandeel: een vaste ladder",
           "intro": null,
           "footnote": "De percentages gelden over de doorlopende abonnementsomzet exclusief btw, volgens de partnervoorwaarden. Eerste lijn en verkoop komen er alleen bij als die trede loopt. Volume telt vanaf vijf betalende toegeschreven eindklanten. Het maximum van alle treden samen is 35%.",
@@ -1506,7 +2174,7 @@
         },
         {
           "id": "v5-20261127-nl-partner-steps",
-          "eyebrow": "Hoe het werkt",
+          "eyebrow": "",
           "title": "Zo werkt de samenwerking",
           "intro": null,
           "anchor": "hoe",
@@ -1514,21 +2182,21 @@
           "steps": [
             {
               "id": "v5-20261127-nl-partner-step-1",
-              "label": "Stap 1",
+              "label": "",
               "title": "Jullie ontwerpen",
               "text": "Wij verkopen geen ontwerp. Dat doen onze partners.",
               "frameKind": "wireframe"
             },
             {
               "id": "v5-20261127-nl-partner-step-2",
-              "label": "Stap 2",
+              "label": "",
               "title": "Wij bouwen en zetten live",
               "text": "Wij maken er een echte applicatie van op onze engine en zetten die live. De klant sluit de overeenkomst bij Rinsly.",
               "frameKind": "live"
             },
             {
               "id": "v5-20261127-nl-partner-step-3",
-              "label": "Stap 3",
+              "label": "",
               "title": "Wij draaien het",
               "text": "Edge-hosting, SSL, beveiliging en CMS-updates, en uitrol naar alle sites op de engine.",
               "frameKind": "cms"
@@ -1538,7 +2206,7 @@
         },
         {
           "id": "6b087147bb5dd40a0f68afed",
-          "eyebrow": "Rekenen",
+          "eyebrow": "",
           "title": "Wat zou jij eraan verdienen?",
           "intro": "Kies een pakket, schuif het aantal klanten en vink aan wat je zou oppakken. Het tarief en je aandeel rekenen mee.",
           "footnote": "Dit is een indicatie, geen aanbod.",
@@ -1549,7 +2217,7 @@
         {
           "id": "6b087147bb5dd40a0f68afef",
           "kind": "invoicingRoutes",
-          "eyebrow": "Twee routes",
+          "eyebrow": "",
           "title": "Wie stuurt welke factuur",
           "caption": "Opzet A: Rinsly factureert de eindklant de lijstprijs en betaalt de commissie uit zodra die factuur betaald is. Opzet B: de partner factureert de eigen klant en koopt in tegen de lijstprijs min het ladderpercentage. De overeenkomst loopt in beide gevallen tussen Rinsly en de eindklant.",
           "anchor": null,
@@ -1606,8 +2274,8 @@
           ],
           "blockType": "accordion",
           "header": {
-            "eyebrow": "Veelgestelde vragen",
-            "title": "Eerlijk antwoord",
+            "eyebrow": "",
+            "title": "Veelgestelde vragen",
             "subtitle": null,
             "intro": null
           }
@@ -1637,7 +2305,7 @@
         "image": null,
         "noindex": false
       },
-      "updatedAt": "2026-12-03T18:13:04.554Z",
+      "updatedAt": "2026-12-13T13:34:14.189Z",
       "createdAt": "2026-08-05T21:56:50.764Z",
       "_status": "published"
     },
@@ -1713,7 +2381,7 @@
       "layout": [
         {
           "id": "v5-20261127-nl-home-hero",
-          "eyebrow": "Bouw en hosting van websites, voor ontwerpstudio’s en bedrijven",
+          "eyebrow": "",
           "title": "Wij bouwen en hosten uw website.",
           "sub": "Een website die wij bouwen en onderhouden. Alleen voor zakelijke opdrachtgevers.",
           "variant": "split",
@@ -1743,7 +2411,7 @@
           ],
           "blockType": "productHero",
           "priceChip": {
-            "amount": "€49",
+            "amount": "Hosting vanaf €19,95",
             "suffix": "per maand, excl. btw"
           },
           "showcase": {
@@ -1758,6 +2426,16 @@
           }
         },
         {
+          "id": "6b1ea02629477c41d6b31fce",
+          "eyebrow": "Gratis prijsvraag van Rinsly uit Woerden",
+          "title": "Wie heeft de ouderwetste bedrijfswebsite?",
+          "detail": "Drie winnaars krijgen het eerste contractjaar van het pakket Care gratis, bij een overeenkomst voor 36 maanden. De inschrijving opent binnenkort.",
+          "buttonLabel": "Lees meer",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "contestBar"
+        },
+        {
           "id": "v5-20261127-nl-home-doors",
           "eyebrow": null,
           "title": null,
@@ -1766,11 +2444,11 @@
           "doors": [
             {
               "id": "v5-20261127-nl-home-door-1",
-              "label": "Deur 1",
+              "label": "",
               "title": "Voor ontwerpstudio’s",
               "price": "10%",
               "priceNote": "basis van het aandeel",
-              "howLine": "Hoe het werkt",
+              "howLine": "",
               "finePrint": null,
               "bullets": [
                 {
@@ -1798,11 +2476,11 @@
             },
             {
               "id": "v5-20261127-nl-home-door-2",
-              "label": "Deur 2",
+              "label": "",
               "title": "Website laten maken",
-              "price": "€49",
+              "price": "Hosting vanaf €19,95",
               "priceNote": "per maand, excl. btw",
-              "howLine": "Hoe het werkt",
+              "howLine": "",
               "finePrint": "Heeft u nog geen ontwerp, dan kunnen we u in contact brengen met een ontwerpstudio: u kiest zelf.",
               "bullets": [
                 {
@@ -1837,21 +2515,21 @@
           "steps": [
             {
               "id": "v5-20261127-nl-home-step-1",
-              "label": "Stap 1",
+              "label": "",
               "title": "U vertelt wat u nodig heeft.",
               "text": null,
               "frameKind": "wireframe"
             },
             {
               "id": "v5-20261127-nl-home-step-2",
-              "label": "Stap 2",
+              "label": "",
               "title": "Wij bouwen het en zetten het live.",
               "text": null,
               "frameKind": "live"
             },
             {
               "id": "v5-20261127-nl-home-step-3",
-              "label": "Stap 3",
+              "label": "",
               "title": "Wij draaien het",
               "text": "Teksten en foto’s beheert u zelf in het CMS.",
               "frameKind": "cms"
@@ -1924,14 +2602,23 @@
         }
       ],
       "meta": {
-        "title": "Websites bouwen en hosten voor ontwerpstudio’s · Rinsly",
-        "description": "Rinsly bouwt en host websites voor ontwerpstudio’s en bedrijven. Het ontwerp komt van jullie, wij bouwen het als een echte applicatie en houden het draaiend.",
+        "title": "Websites bouwen en hosten voor bedrijven · Rinsly",
+        "description": "Wij bouwen en hosten zakelijke websites, voor bedrijven en ontwerpstudio’s. Hosting vanaf €19,95 per maand, excl. btw.",
         "image": null,
         "noindex": false
       },
-      "updatedAt": "2026-12-03T18:13:04.514Z",
+      "updatedAt": "2026-12-18T16:32:59.574Z",
       "createdAt": "2026-07-23T18:19:19.391Z",
       "_status": "published"
     }
-  ]
+  ],
+  "hasNextPage": false,
+  "hasPrevPage": false,
+  "limit": 100,
+  "nextPage": null,
+  "page": 1,
+  "pagingCounter": 1,
+  "prevPage": null,
+  "totalDocs": 17,
+  "totalPages": 1
 }

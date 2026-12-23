@@ -130,6 +130,9 @@ describe('T-03 redirects', () => {
     expect(lines).toContain('/:a/:b/    /:a/:b    308')
     // The specific /check rules come before the generic trailing-slash rules.
     expect(lines.indexOf('/nl/check/*    /check/:splat    301')).toBeLessThan(lines.indexOf('/:a/:b/    /:a/:b    308'))
+    for (const l of ['nl', 'en']) {
+      expect(lines.indexOf(`/${l}/check/    /${l}/check    308`)).toBeLessThan(lines.indexOf(`/${l}/check/*    /check/:splat    301`))
+    }
     expect(lines.join('\n')).not.toMatch(/^\/\s+\/nl\s+302$/m)
     expect(read('scripts/build-static.mjs')).toContain('staticRedirectLines(DEFAULT_LOCALE, LOCALES)')
   })
@@ -141,10 +144,20 @@ describe('T-03 redirects', () => {
 
 describe('K-03 robots.txt and /check chrome', () => {
   it('has no Disallow for /check and no Host line', () => {
-    const r = robots()
-    expect(r.rules).toEqual({ userAgent: '*', allow: '/' })
-    expect(r).not.toHaveProperty('host')
-    expect(r.sitemap).toBe(`${siteConfig.url}/sitemap.xml`)
+    const previousBuildStatic = process.env.BUILD_STATIC
+    process.env.BUILD_STATIC = 'true'
+    try {
+      const r = robots()
+      expect(r.rules).toEqual({ userAgent: '*', allow: '/' })
+      expect(r).not.toHaveProperty('host')
+      expect(r.sitemap).toBe(`${siteConfig.url}/sitemap.xml`)
+    } finally {
+      if (previousBuildStatic === undefined) {
+        delete process.env.BUILD_STATIC
+      } else {
+        process.env.BUILD_STATIC = previousBuildStatic
+      }
+    }
   })
 
   it('keeps /check noindex and uses the site layout with social tags', () => {

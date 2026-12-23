@@ -27,11 +27,13 @@ export const CONTEST_WOERDEN_KEY = 'ouderwetste-website-woerden'
 
 /**
  * Version label of the actievoorwaarden the entrant agreed to with box 1, stored
- * per row (spec §2), like offertes.consent_version. '2026-12-13' = the text
- * Lawyer gave GO on 13 Dec 2026 (owners only, the winners' announcement as a
- * condition of entry). Bump it whenever the published actievoorwaarden change.
+ * per row (spec §2), like offertes.consent_version. '2026-12-15' = the terms after
+ * Lawyer's go-live fix list of 15 Dec 2026 (G5 to G12 and K8/K9: the announcement
+ * as a condition of entry with the standard sentence, "start van de inschrijving",
+ * owners only, the e-mail domain comparison); the 13 Dec text was owners only plus the
+ * announcement as a condition of entry. Bump it whenever the published actievoorwaarden change.
  */
-export const CONTEST_WOERDEN_TERMS_VERSION = '2026-12-13'
+export const CONTEST_WOERDEN_TERMS_VERSION = '2026-12-15'
 
 /**
  * Version label of the box 2 wording (Lawyer F1: an acknowledgement, not consent;
@@ -75,6 +77,21 @@ export function contestFlagOn(name: string, env?: unknown): boolean {
     if (typeof raw === 'string') return parseFlag(raw)
   }
   return parseFlag(process.env[name])
+}
+
+/**
+ * THE one switch for the contest entries (Yaron 15 Dec 2026 17:37: an env var, not a CMS box).
+ * Unset, empty or anything but a true value = CLOSED. Three readers, one answer:
+ * - the API (POST /api/actie-inzending: 404 `closed` when off), with the Worker env;
+ * - the hero button label ("Opent binnenkort" / "Opens soon" while off);
+ * - the entry dialog (the "not yet open" notice, no form, while off).
+ * The page readers run on the server and have no Worker env, so they read process.env: at request
+ * time on the accp Worker (nodejs_compat fills process.env from the Worker vars and secrets),
+ * at build time for the prod static export (a build variable, like the page flag). The result is
+ * handed to the client component as a prop; no NEXT_PUBLIC_ mirror exists or is needed.
+ */
+export function contestEntriesOpen(env?: unknown): boolean {
+  return contestFlagOn(CONTEST_WOERDEN_ENTRIES_FLAG, env)
 }
 
 /**

@@ -7,11 +7,14 @@ import { Turnstile, type TurnstileHandle } from '@rinsly-com/site-core/ui'
 
 import { B2bConfirmCheckbox } from '@/components/B2bConfirmCheckbox'
 import { EmailConsentCheckbox } from '@/components/EmailConsentCheckbox'
+import { OfferteStepBar } from '@/components/OfferteStepBar'
 import { b2bQuoteRequiredText, KVK_FIELD_LABEL, normalizeKvk } from '@/lib/b2bConfirmation'
-import { publicString } from '@/lib/env'
+import { CALLBACK_WINDOWS, type CallbackWindow } from '@/lib/callbackRequest'
+import { publicString } from '@/lib/publicEnv'
 import { turnstileHeaderRecord } from '@/lib/turnstileHeaders'
 import { formAckSchema, readJsonResponse } from '@/lib/json'
 import { logCaught } from '@/lib/logCaught'
+import { configuratorTierToOfferteSubscription, parseConfiguratorParams } from '@/lib/pricingConfigurator'
 import { Button } from '@rinsly-com/ui/button'
 import { Checkbox } from '@rinsly-com/ui/checkbox'
 import { Field } from '@rinsly-com/ui/field'
@@ -32,6 +35,9 @@ type Data = {
   subscription: string
   additions: string[]
   additionsOther: string
+  callbackRequested: boolean
+  callbackPhone: string
+  callbackWindow: CallbackWindow
   // Partner path
   domein: string
   telefoon: string
@@ -64,6 +70,15 @@ const COPY = {
     naam: 'Contactpersoon',
     email: 'E-mail',
     telefoon: 'Telefoon (optioneel)',
+    callbackToggle: 'Bel mij terug',
+    callbackPhone: 'Telefoonnummer (optioneel)',
+    callbackWindowLabel: 'Voorkeurstijd (optioneel)',
+    callbackWindows: {
+      any: 'Geen voorkeur',
+      morning: 'Ochtend (09:00–12:00)',
+      afternoon: 'Middag (13:00–17:00)',
+    },
+    callbackSummary: 'Terugbelverzoek',
     domein: 'Je eigen website',
     additionsHint: 'Wat wilt u nog meer? (optioneel)',
     other: 'Anders, namelijk…',
@@ -101,6 +116,15 @@ const COPY = {
     naam: 'Contact person',
     email: 'Email',
     telefoon: 'Phone (optional)',
+    callbackToggle: 'Request a callback',
+    callbackPhone: 'Phone number (optional)',
+    callbackWindowLabel: 'Preferred time (optional)',
+    callbackWindows: {
+      any: 'No preference',
+      morning: 'Morning (09:00–12:00)',
+      afternoon: 'Afternoon (13:00–17:00)',
+    },
+    callbackSummary: 'Callback request',
     domein: 'Your own website',
     additionsHint: 'Anything else you need? (optional)',
     other: 'Other, namely…',
@@ -131,6 +155,11 @@ const COPY = {
 // track the tier names. `partner` is displayed as **Growth** — "Partner" now means
 // a design studio, never a subscription tier. Renaming the stored value needs a
 // migration; see FACILITATOR-MIGRATION.md in the repo root.
+const CONTRACT36_NOTE: Record<Locale, string> = {
+  nl: 'Voorkeur: 36-maandencontract (€0 Rinsly-bouw)',
+  en: 'Preference: 36-month hosting term (€0 Rinsly build)',
+}
+
 const SUBSCRIPTIONS = [
   // Pricelist v2 (Yaron, 9 Dec 2026): One-pager added, Managed (`beheerd`) no longer offered,
   // Care recommended, Op maat without a price.
@@ -225,6 +254,9 @@ const EMPTY: Data = {
   subscription: '',
   additions: [],
   additionsOther: '',
+  callbackRequested: false,
+  callbackPhone: '',
+  callbackWindow: 'any',
   domein: '',
   telefoon: '',
   bouwtZelf: false,
@@ -280,6 +312,32 @@ export function OfferteForm({
   /** Picking an audience is itself the first step's answer, so advance with it. */
   const choose = (next: Audience) => {
     setAudience(next)
+    if (next !== 'client') {
+      setData((prev) => (prev.bericht === CONTRACT36_NOTE[locale] ? { ...prev, bericht: '' } : prev))
+    }
+    if (next === 'client' && typeof window !== 'undefined') {
+      const parsed = parseConfiguratorParams(new URLSearchParams(window.location.search))
+      if (parsed.tier || parsed.designMode || parsed.buildPaymentMode) {
+        setData((prev) => {
+          const nextSubscription =
+            !prev.subscription && parsed.tier
+              ? configuratorTierToOfferteSubscription(parsed.tier)
+              : prev.subscription
+          const nextAdditions =
+            parsed.designMode === 'partner' && !prev.additions.includes('design')
+              ? [...prev.additions, 'design']
+              : prev.additions
+          const buildNote = parsed.buildPaymentMode === 'contract36' ? CONTRACT36_NOTE[locale] : ''
+          const nextBericht = !prev.bericht && buildNote ? buildNote : prev.bericht
+          return {
+            ...prev,
+            subscription: nextSubscription,
+            additions: nextAdditions,
+            bericht: nextBericht,
+          }
+        })
+      }
+    }
     setStep(1)
   }
 
@@ -342,6 +400,13 @@ export function OfferteForm({
           additions: data.additions,
           additionsOther: data.additionsOther,
           bericht: data.bericht,
+          callbackRequested: data.callbackRequested,
+          ...(data.callbackRequested
+            ? {
+                callbackPhone: data.callbackPhone,
+                callbackWindow: data.callbackWindow,
+              }
+            : {}),
           emailConsent: data.emailConsent,
           b2bConfirmed: data.b2bConfirmed,
           ...(kvkCollectionEnabled ? { kvkNummer: data.kvkNummer } : {}),
@@ -401,21 +466,7 @@ export function OfferteForm({
 
   return (
     <div className="shadow-card rounded-2xl border border-hair bg-card p-6">
-      {/* Step indicator */}
-      <ol className="mb-6 flex items-center gap-2">
-        {steps.map((label, i) => (
-          <li key={label} className="flex flex-1 flex-col gap-1.5">
-            <span
-              className={['h-1 rounded-full transition-colors', i <= step ? 'bg-accent' : 'bg-hair'].join(' ')}
-            />
-            <span
-              className={['text-[11px] font-semibold', i === step ? 'text-accent' : 'text-muted'].join(' ')}
-            >
-              {i + 1}. {label}
-            </span>
-          </li>
-        ))}
-      </ol>
+      <OfferteStepBar steps={steps} currentStep={step} />
 
       {/* Honeypot. Sent as `website` for the client path and `honeypot` for the
           partner path, because on the partner form a website is a real answer. */}
@@ -534,6 +585,42 @@ export function OfferteForm({
             type="email"
             autoComplete="email"
           />
+          <Check
+            id="offerte-callback"
+            label={c.callbackToggle}
+            checked={data.callbackRequested}
+            onChange={(checked) => { set('callbackRequested', checked); }}
+          />
+          {data.callbackRequested && (
+            <div className="flex flex-col gap-3 rounded-xl border border-hair bg-paper p-3.5">
+              <TextField
+                id="offerte-callback-phone"
+                label={c.callbackPhone}
+                value={data.callbackPhone}
+                onValue={(v) => { set('callbackPhone', v); }}
+                type="tel"
+                autoComplete="tel"
+              />
+              <label htmlFor="offerte-callback-window" className="flex flex-col gap-1 text-xs font-medium text-muted">
+                <span>{c.callbackWindowLabel}</span>
+                <select
+                  id="offerte-callback-window"
+                  value={data.callbackWindow}
+                  onChange={(e) => {
+                    const next = CALLBACK_WINDOWS.find((w) => w === e.target.value)
+                    if (next) set('callbackWindow', next)
+                  }}
+                  className={inputClass}
+                >
+                  {CALLBACK_WINDOWS.map((w) => (
+                    <option key={w} value={w}>
+                      {c.callbackWindows[w]}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+          )}
         </div>
       )}
 
@@ -609,6 +696,15 @@ export function OfferteForm({
             <Row label={c.bedrijf} value={data.bedrijf} />
             <Row label={c.naam} value={data.naam} />
             <Row label={c.email} value={data.email} />
+            {data.callbackRequested && (
+              <Row
+                label={c.callbackSummary}
+                value={[
+                  data.callbackPhone.trim() || c.yes,
+                  c.callbackWindows[data.callbackWindow],
+                ].join(' · ')}
+              />
+            )}
             <Row label={steps[2]} value={subLabel(data.subscription)} />
             <Row
               label={steps[3]}

@@ -97,6 +97,8 @@ const DYNAMIC_ROUTES = [
   'src/app/(frontend)/[locale]/contest/privacy/page.tsx',
   'src/app/(frontend)/[locale]/contest/confirm/page.tsx',
   // /check renders the site header/footer (CMS globals) since plan 003 K-03.
+  'src/app/(frontend)/[locale]/check/page.tsx',
+  'src/app/(frontend)/[locale]/modules/page.tsx',
   'src/app/(frontend)/check/page.tsx',
   // sitemap.xml is force-dynamic on accp; static export reads the snapshot.
   'src/app/sitemap.ts',
@@ -218,6 +220,8 @@ try {
       // Inlined into the client offerte form so it posts to the accp API
       // (cross-origin from rinsly.com; accp allows it via CORS).
       NEXT_PUBLIC_API_URL: env.NEXT_PUBLIC_API_URL || API_URL,
+      // Route CMS media URLs to https://cdn.rinsly.com/rinsly/* in static builds.
+      NEXT_PUBLIC_MEDIA_CDN_SITE: process.env.NEXT_PUBLIC_MEDIA_CDN_SITE ?? 'rinsly',
       // Same heap headroom as package.json's `build` script: page-data
       // collection for the full page set can exceed node's default heap.
       NODE_OPTIONS: `${env.NODE_OPTIONS ?? ''} --no-deprecation --max-old-space-size=8000`.trim(),

@@ -2,6 +2,7 @@
 
 ;(globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true
 
+import { readFileSync } from 'node:fs'
 import { act, type ReactElement } from 'react'
 import { hydrateRoot, type Root } from 'react-dom/client'
 import { renderToString } from 'react-dom/server'
@@ -10,6 +11,9 @@ import { fireEvent, screen, waitFor } from '@testing-library/react'
 
 import type { ContestEntryBlock } from '@/payload-types'
 import { ContestEntryForm } from '@/components/contest/ContestEntryForm'
+import { ContestEnterButton } from '@/components/contest/ContestEnterButton'
+import { ContestEntriesFlagProvider } from '@/components/contest/ContestEntriesFlag'
+import { contestRenderers } from '@/components/contest/renderers'
 import { CONTEST_ENTRY_EVENT } from '@/components/contest/contestEntryOpen'
 
 const turnstile = vi.hoisted(() => ({
@@ -29,6 +33,7 @@ vi.mock('@rinsly-com/site-core/ui', () => ({
 const P = '[PLACEHOLDER]'
 const block = {
   blockType: 'contestEntry',
+  entriesOpen: true,
   title: `${P} titel`,
   labels: {
     email: `${P} email`,
@@ -63,7 +68,11 @@ const block = {
     missing: `${P} ontbreekt`,
     successTitle: `${P} ontvangen`,
     successText: `${P} bedankt`,
-    verifySent: { title: `${P} kijk in uw e-mail`, text: `${P} we stuurden een link`, noMail: `${P} geen mail? contact@rinsly.com` },
+    verifySent: {
+      title: `${P} kijk in uw e-mail`,
+      text: `${P} we stuurden een link`,
+      noMail: `${P} geen mail? contact@rinsly.com`,
+    },
     verified: { title: `${P} bevestigd`, text: `${P} dank u` },
     verifyExpired: { title: `${P} niet geldig`, text: `${P} verlopen` },
     verifyConfirm: { title: `${P} bevestigen`, text: `${P} klik`, confirmLabel: `${P} knop` },
@@ -72,9 +81,16 @@ const block = {
     closed: `${P} gesloten`,
     rateLimited: `${P} te vaak`,
   },
-  share: { title: `${P} tip een bedrijf`, text: `${P} deel`, buttonLabel: `${P} deel de link`, shareText: `${P} doe mee`, copyLabel: `${P} kopieer`, copiedLabel: `${P} gekopieerd` },
+  share: {
+    title: `${P} tip een bedrijf`,
+    text: `${P} deel`,
+    buttonLabel: `${P} deel de link`,
+    shareText: `${P} doe mee`,
+    copyLabel: `${P} kopieer`,
+    copiedLabel: `${P} gekopieerd`,
+  },
   organiser: `${P} organisator`,
-} as unknown as ContestEntryBlock
+} as unknown as ContestEntryBlock & { entriesOpen?: boolean }
 
 const roots: Root[] = []
 function hydrate(ui: ReactElement) {
@@ -133,6 +149,56 @@ const finishLastStep = () => {
   fireEvent.click(screen.getByRole('button', { name: P + ' doe mee' }))
 }
 
+describe('admin live preview gets the entries flag as a boolean from the server (Bugbot 4933247118)', () => {
+  // PreviewShell is a client module and spreads the same contestRenderers: no env there, so the
+  // flag arrives through ContestEntriesFlagProvider (template.tsx), like the KvK flag.
+  const preview = (open: boolean | undefined) => {
+    const { entriesOpen: _fromBlock, ...cmsBlock } = block
+    const node = contestRenderers['contestEntry'](cmsBlock, 'nl')
+    return open === undefined ? (
+      <>{node}</>
+    ) : (
+      <ContestEntriesFlagProvider open={open}>{node}</ContestEntriesFlagProvider>
+    )
+  }
+
+  it('server value true: the preview dialog is open for entries (the wizard, not the closed view)', () => {
+    hydrate(preview(true))
+    openDialog()
+    expect(screen.getByRole('heading', { name: 'Wat is je e-mailadres?' })).toBeTruthy()
+    expect(screen.queryByTestId('contest-closed')).toBeNull()
+  })
+
+  it.each([
+    ['server value false', false],
+    ['no provider (unset)', undefined],
+  ])('%s: the preview dialog shows the closed view, no fields', (_name, open) => {
+    hydrate(preview(open))
+    openDialog()
+    expect(screen.getByTestId('contest-closed').getAttribute('data-gate')).toBe('soon')
+    expect(document.getElementById('contest-email')).toBeNull()
+  })
+
+  it('the client ignores process.env: the env says true, there is no provider, it stays closed', () => {
+    vi.stubEnv('RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED', 'true')
+    hydrate(preview(undefined))
+    openDialog()
+    expect(screen.getByTestId('contest-closed')).toBeTruthy()
+    vi.unstubAllEnvs()
+  })
+
+  it('wiring: the renderer reads no env, template.tsx hands the boolean down, PreviewShell uses the shared renderers', () => {
+    const renderers = readFileSync('src/components/contest/renderers.tsx', 'utf8')
+    expect(renderers).not.toMatch(/contestWoerden|process\.env|contestEntriesOpen/)
+    const template = readFileSync('src/app/(frontend)/[locale]/template.tsx', 'utf8')
+    expect(template).toContain('<ContestEntriesFlagProvider open={contestEntriesOpen()}>')
+    expect(readFileSync('src/components/PreviewShell.tsx', 'utf8')).toContain('...contestRenderers')
+    expect(readFileSync('src/components/contest/ContestEntriesFlag.tsx', 'utf8')).not.toMatch(
+      /process\.env|NEXT_PUBLIC/,
+    )
+  })
+})
+
 describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
   it('stays closed on the page, then walks e-mail, KvK, and the website with two unticked boxes', () => {
     hydrate(<ContestEntryForm {...block} locale="nl" />)
@@ -141,7 +207,9 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
 
     openDialog()
     expect(screen.getByRole('heading', { name: 'Wat is je e-mailadres?' })).toBeTruthy()
-    expect(document.getElementById('contest-email')?.getAttribute('placeholder')).toBe('naam@jouwbedrijf.nl')
+    expect(document.getElementById('contest-email')?.getAttribute('placeholder')).toBe(
+      'naam@jouwbedrijf.nl',
+    )
     expect(document.getElementById('contest-kvkNummer')).toBeNull()
 
     fill('contest-email', 'ada@bakkerij.nl')
@@ -154,7 +222,9 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     fill('contest-kvkNummer', '12345678')
     next()
     expect(screen.getByRole('heading', { name: 'Bijna klaar.' })).toBeTruthy()
-    expect(document.getElementById('contest-website')?.getAttribute('placeholder')).toBe('https://www.jouwbedrijf.nl')
+    expect(document.getElementById('contest-website')?.getAttribute('placeholder')).toBe(
+      'https://www.jouwbedrijf.nl',
+    )
     const boxes = screen.getAllByRole('checkbox')
     expect(boxes).toHaveLength(2)
     expect(boxes.map((box) => box.id)).toEqual(['contest-terms', 'contest-publicityAcknowledged'])
@@ -169,7 +239,9 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     expect(document.querySelector('textarea')).toBeNull()
     expect(document.querySelector('input[type="tel"]')).toBeNull()
     // Business name and contact name are not asked (#183, Yaron 00:08).
-    expect(document.querySelector('[name="bedrijfsnaam"], [name="contactNaam"], [name="getoond"]')).toBeNull()
+    expect(
+      document.querySelector('[name="bedrijfsnaam"], [name="contactNaam"], [name="getoond"]'),
+    ).toBeNull()
   })
 
   it('box texts are the CMS copy (owners only), never a hard-coded "gemachtigd" text', () => {
@@ -193,7 +265,9 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     next()
     fill('contest-kvkNummer', '12345678')
     next()
-    expect(screen.getByTestId('turnstile-widget').getAttribute('data-action')).toBe('actie-inzending')
+    expect(screen.getByTestId('turnstile-widget').getAttribute('data-action')).toBe(
+      'actie-inzending',
+    )
     act(() => {
       turnstile.props?.onToken('tok-1')
     })
@@ -215,16 +289,26 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
   it('puts the box links inline at {link} (terms page) and the privacy-line link on the privacy page', () => {
     hydrate(<ContestEntryForm {...block} locale="nl" />)
     toLastStep('nl')
-    expect(screen.getByRole('link', { name: 'voorwaarden-link' }).getAttribute('href')).toBe('/nl/prijsvraag/actievoorwaarden')
-    expect(screen.getByRole('link', { name: 'publiciteit-link' }).getAttribute('href')).toBe('/nl/prijsvraag/actievoorwaarden')
-    expect(screen.getByRole('link', { name: 'privacy-link' }).getAttribute('href')).toBe('/nl/prijsvraag/privacy')
+    expect(screen.getByRole('link', { name: 'voorwaarden-link' }).getAttribute('href')).toBe(
+      '/nl/prijsvraag/actievoorwaarden',
+    )
+    expect(screen.getByRole('link', { name: 'publiciteit-link' }).getAttribute('href')).toBe(
+      '/nl/prijsvraag/actievoorwaarden',
+    )
+    expect(screen.getByRole('link', { name: 'privacy-link' }).getAttribute('href')).toBe(
+      '/nl/prijsvraag/privacy',
+    )
   })
 
   it('the EN wizard links to the EN terms and privacy pages', () => {
     hydrate(<ContestEntryForm {...block} locale="en" />)
     toLastStep('en')
-    expect(screen.getByRole('link', { name: 'voorwaarden-link' }).getAttribute('href')).toBe('/en/contest/terms')
-    expect(screen.getByRole('link', { name: 'privacy-link' }).getAttribute('href')).toBe('/en/contest/privacy')
+    expect(screen.getByRole('link', { name: 'voorwaarden-link' }).getAttribute('href')).toBe(
+      '/en/contest/terms',
+    )
+    expect(screen.getByRole('link', { name: 'privacy-link' }).getAttribute('href')).toBe(
+      '/en/contest/privacy',
+    )
   })
 
   it('Volgende checks only the step: the CMS error shows at the field, linked with aria-describedby', () => {
@@ -232,7 +316,9 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     openDialog()
     next()
     expect(screen.getByTestId('contest-email-error').textContent).toBe(P + ' vul je e-mail in')
-    expect(document.getElementById('contest-email')?.getAttribute('aria-describedby')).toContain('contest-email-error')
+    expect(document.getElementById('contest-email')?.getAttribute('aria-describedby')).toContain(
+      'contest-email-error',
+    )
     expect(screen.getByRole('alert').textContent).toBe(P + ' ontbreekt')
     fill('contest-email', 'geen-mail')
     next()
@@ -250,7 +336,12 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
       vi.fn(() =>
         Promise.resolve(
           new Response(
-            JSON.stringify({ ok: false, error: 'validation', fields: ['email'], errors: { email: 'emailInvalid' } }),
+            JSON.stringify({
+              ok: false,
+              error: 'validation',
+              fields: ['email'],
+              errors: { email: 'emailInvalid' },
+            }),
             { status: 422 },
           ),
         ),
@@ -324,7 +415,9 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     expect(opener.hasAttribute('inert')).toBe(true)
     expect(container.hasAttribute('inert')).toBe(true)
     expect(dialog.closest('[inert]')).toBeNull()
-    const focusables = Array.from(dialog.querySelectorAll<HTMLElement>('button, input:not([tabindex="-1"])'))
+    const focusables = Array.from(
+      dialog.querySelectorAll<HTMLElement>('button, input:not([tabindex="-1"])'),
+    )
     const last = focusables.at(-1)
     const first = focusables.at(0)
     last?.focus()
@@ -354,6 +447,84 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     expect(document.body.textContent).not.toContain(P + ' opent op [datum uit CMS]')
   })
 
+  describe('entries not open (the entries flag is off or unset, the server passes entriesOpen false or nothing; Lawyer K4)', () => {
+    const closedBlocks = [
+      ['flag off', { ...block, entriesOpen: false }],
+      ['flag unset', (({ entriesOpen: _omit, ...rest }) => rest)(block)],
+    ] as const
+
+    it.each(closedBlocks)(
+      '%s: the dialog shows messages.notYetOpen and the terms link, no fields, no fetch, no share button',
+      (_name, closed) => {
+        const fetchMock = vi.fn()
+        vi.stubGlobal('fetch', fetchMock)
+        hydrate(<ContestEntryForm {...(closed as unknown as ContestEntryBlock)} locale="nl" />)
+        openDialog()
+        const view = screen.getByTestId('contest-closed')
+        expect(view.textContent).toContain(P + ' opent op [datum uit CMS]')
+        expect(view.textContent).not.toContain(P + ' gesloten')
+        expect(view.querySelector('a')?.getAttribute('href')).toContain('actievoorwaarden')
+        expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(
+          'Inschrijven kan nu niet',
+        )
+        expect(screen.queryByTestId('contest-form')).toBeNull()
+        expect(document.querySelectorAll('input, textarea')).toHaveLength(0)
+        expect(screen.queryByText(P + ' deel de link')).toBeNull()
+        expect(screen.queryByText(P + ' tip een bedrijf')).toBeNull()
+        expect(fetchMock).not.toHaveBeenCalled()
+      },
+    )
+
+    it('the EN dialog says the same, with the EN heading', () => {
+      hydrate(
+        <ContestEntryForm
+          {...({ ...block, entriesOpen: false } as unknown as ContestEntryBlock)}
+          locale="en"
+        />,
+      )
+      openDialog()
+      expect(screen.getByTestId('contest-closed')).toBeTruthy()
+      expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(
+        "Entries aren't open right now",
+      )
+      expect(screen.queryByTestId('contest-form')).toBeNull()
+    })
+
+    it('the page itself renders nothing, closed or open: the form lives in the dialog only', () => {
+      const closed = hydrate(
+        <ContestEntryForm {...({ ...block, entriesOpen: false } as typeof block)} locale="nl" />,
+      )
+      expect(closed.innerHTML).toBe('')
+      const open = hydrate(<ContestEntryForm {...block} locale="nl" />)
+      expect(open.innerHTML).toBe('')
+    })
+
+    it('the hero button turns to "Closed" on the visitor clock after the close, whatever the server rendered (Bugbot on #193)', () => {
+      vi.setSystemTime(new Date('2027-04-12T15:00:00.000Z'))
+      const labels = { open: 'Doe mee', soon: 'Opent binnenkort', closed: 'Gesloten' }
+      for (const entriesOpen of [false, true]) {
+        document.body.innerHTML = ''
+        const container = hydrate(
+          <ContestEnterButton entriesOpen={entriesOpen} labels={labels} serverClosed={false} />,
+        )
+        expect(container.textContent).toBe('Gesloten')
+      }
+      vi.setSystemTime(new Date('2027-02-01T10:00:00.000Z'))
+      document.body.innerHTML = ''
+      expect(
+        hydrate(<ContestEnterButton entriesOpen={false} labels={labels} serverClosed={false} />)
+          .textContent,
+      ).toBe('Opent binnenkort')
+    })
+
+    it('the window close wins: after 12 Apr 17:00 even with the flag on the dialog shows messages.closed', () => {
+      vi.setSystemTime(new Date('2027-04-12T15:00:00.000Z'))
+      hydrate(<ContestEntryForm {...block} locale="nl" />)
+      openDialog()
+      expect(screen.getByTestId('contest-closed').textContent).toContain(P + ' gesloten')
+    })
+  })
+
   it('after the window: the dialog shows the CMS closed text', () => {
     vi.setSystemTime(new Date('2027-04-12T15:00:00.000Z'))
     hydrate(<ContestEntryForm {...block} locale="nl" />)
@@ -370,7 +541,9 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     hydrate(<ContestEntryForm {...block} locale="en" />)
     openDialog()
     expect(screen.getByTestId('contest-closed')).toBeTruthy()
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe("Entries aren't open right now")
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(
+      "Entries aren't open right now",
+    )
     expect(screen.queryByRole('heading', { name: 'Almost there.' })).toBeNull()
   })
 
@@ -382,8 +555,12 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     fireEvent.click(screen.getByRole('button', { name: P + ' doe mee' }))
     expect(fetchMock).not.toHaveBeenCalled()
     expect(screen.getByRole('alert').textContent).toBe(P + ' ontbreekt')
-    expect(screen.getByTestId('contest-terms-error').textContent).toBe(P + ' vink de voorwaarden aan')
-    expect(screen.getByTestId('contest-publicityAcknowledged-error').textContent).toBe(P + ' vink vakje 2 aan')
+    expect(screen.getByTestId('contest-terms-error').textContent).toBe(
+      P + ' vink de voorwaarden aan',
+    )
+    expect(screen.getByTestId('contest-publicityAcknowledged-error').textContent).toBe(
+      P + ' vink vakje 2 aan',
+    )
   })
 
   it('posts the #183 body with the locale and shows the done screen', async () => {
@@ -398,7 +575,9 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
       expect(screen.getByText("You're all set.")).toBeTruthy()
     })
     expect(screen.getByText(P + ' kijk in uw e-mail')).toBeTruthy()
-    expect(screen.getByTestId('contest-no-mail').textContent).toBe(P + ' geen mail? contact@rinsly.com')
+    expect(screen.getByTestId('contest-no-mail').textContent).toBe(
+      P + ' geen mail? contact@rinsly.com',
+    )
     expect(fetchMock).toHaveBeenCalledTimes(1)
     const [url, init] = fetchMock.mock.calls[0]
     expect(url).toBe('/api/actie-inzending')
@@ -420,7 +599,10 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     )
     const empty = {
       ...block,
-      messages: { ...block.messages, verifySent: { title: P + ' kijk in uw e-mail', text: P + ' we stuurden een link' } },
+      messages: {
+        ...block.messages,
+        verifySent: { title: P + ' kijk in uw e-mail', text: P + ' we stuurden een link' },
+      },
     } as unknown as ContestEntryBlock
     hydrate(<ContestEntryForm {...empty} locale="nl" />)
     toLastStep('nl')
@@ -435,7 +617,9 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(() =>
-        Promise.resolve(new Response(JSON.stringify({ ok: false, error: 'closed' }), { status: 404 })),
+        Promise.resolve(
+          new Response(JSON.stringify({ ok: false, error: 'closed' }), { status: 404 }),
+        ),
       ),
     )
     hydrate(<ContestEntryForm {...block} locale="nl" />)
@@ -453,7 +637,9 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(() =>
-        Promise.resolve(new Response(JSON.stringify({ ok: false, error: 'closed' }), { status: 404 })),
+        Promise.resolve(
+          new Response(JSON.stringify({ ok: false, error: 'closed' }), { status: 404 }),
+        ),
       ),
     )
     hydrate(<ContestEntryForm {...block} locale="en" />)
@@ -462,7 +648,9 @@ describe('ContestEntryForm (wizard #182 on the #183 backend)', () => {
     await waitFor(() => {
       expect(screen.getByTestId('contest-closed')).toBeTruthy()
     })
-    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe("Entries aren't open right now")
+    expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(
+      "Entries aren't open right now",
+    )
   })
 
   it('no second POST while the first is in flight: Terug is disabled, and going back and forward keeps the submitting guard (Security B1 / Bugbot)', async () => {

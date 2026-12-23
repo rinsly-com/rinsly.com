@@ -34,8 +34,9 @@
  * access, including on a local seed. In production the seed also skips
  * orphan-version repair and oldest-user admin promotion.
  *
- * noindex: the placeholder-noindex helper is applied only to a page row created
- * by this run. A seed rerun never flips meta.noindex on an existing page; for
+ * noindex: the placeholder-noindex helper is applied to a page row created by
+ * this run, and to an existing placeholder stub with no noindex stored yet. A
+ * seed rerun never flips a stored meta.noindex on an existing page; for
  * /cases and the Woerden page, dropping noindex goes through the content
  * endpoint or the admin.
  *
@@ -62,28 +63,14 @@ import {
   recreateLinkWarning,
   unrelinkedPaths,
   type GlobalLinks,
+  placeholderNoindexMeta,
+  seedNoindexMeta,
   type PageSeedAction,
 } from './seedLock'
-import { PLACEHOLDER_NOINDEX_SLUGS, SITEMAP_EXCLUDED_SLUGS } from '../src/lib/sitemapSlugs'
 
 type PayloadInstance = Awaited<ReturnType<typeof getPayload>>
 type Block = Record<string, unknown>
 type Locale = 'nl' | 'en'
-
-/**
- * Placeholder pages are noindex. Every other indexable slug writes false:
- * Payload updates deep-merge, so omitting the field leaves a former placeholder
- * noindexed after it leaves PLACEHOLDER_NOINDEX_SLUGS and the sitemap lists it.
- * Privacy and voorwaarden stay excluded and keep the noindex stored in admin.
- */
-const placeholderNoindexMeta = (
-  slug: string,
-): { meta: { noindex: boolean } } | Record<string, never> => {
-  if (PLACEHOLDER_NOINDEX_SLUGS.has(slug)) return { meta: { noindex: true } }
-  if (SITEMAP_EXCLUDED_SLUGS.has(slug)) return {}
-  return { meta: { noindex: false } }
-}
-
 
 const t = <T,>(locale: Locale, nl: T, en: T): T => (locale === 'nl' ? nl : en)
 
@@ -254,8 +241,8 @@ const homeLayout = (locale: Locale, ids: PageIds): Block[] => [
     ),
     t(
       locale,
-      'Rinsly is de bouw- en beheerafdeling die ontwerpstudio’s niet hebben. Jullie leveren het design system aan, wij bouwen het als een echte applicatie en draaien het daarna: hosting, updates en dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up). Elke keer dat de klant betaalt, gaat er een deel naar jullie.',
-      'Rinsly is the build-and-run department design studios don’t have. You deliver the design system, we build it as a real application and run it from there: hosting, updates and daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup). Every time the client pays, a share of it comes to you.',
+      'Rinsly is de bouw- en beheerafdeling die ontwerpstudio’s niet hebben. Jullie leveren het ontwerp aan, wij bouwen de site en houden hem draaiend: snelle hosting, updates en dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s en bestanden). Bouw vanaf €500 excl. btw, hosting vanaf €19,95 per maand excl. btw. Elke keer dat de klant betaalt, gaat er een deel naar jullie.',
+      'Rinsly is the build-and-run department design studios don’t have. You deliver the design, we build the site and keep it running: fast hosting, updates and daily backups (restore content to an earlier moment and a nightly backup of your photos and files). Build from €500 excl. VAT, hosting from €19.95 a month excl. VAT. Every time the client pays, a share of it comes to you.',
     ),
     [
       pageLink(t(locale, 'Word partner', 'Become a partner'), ids, SLUG.partner, { variant: 'primary' }),
@@ -303,15 +290,15 @@ const homeLayout = (locale: Locale, ids: PageIds): Block[] => [
       },
       {
         icon: 'IconServer2',
-        title: t(locale, 'Draaien aan de edge', 'Running at the edge'),
+        title: t(locale, 'Snel en veilig online', 'Fast and secure online'),
         description: t(
           locale,
-          'Eén omgeving per site, aan de edge, met limieten die we gewoon opschrijven.',
-          'One environment per site, at the edge, with limits we simply write down.',
+          'Eén eigen omgeving per site, met duidelijke grenzen die we gewoon opschrijven.',
+          'One dedicated environment per site, with clear limits we simply write down.',
         ),
         features: [
-          feature(t(locale, 'Edge-hosting & SSL', 'Edge hosting & SSL')),
-          feature(t(locale, 'Dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up)', 'Daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup)')),
+          feature(t(locale, 'Snelle hosting en veilig slotje (HTTPS)', 'Fast hosting and secure padlock (HTTPS)')),
+          feature(t(locale, 'Dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s en bestanden)', 'Daily backups (restore content to an earlier moment and a nightly backup of your photos and files)')),
         ],
       },
     ],
@@ -339,7 +326,7 @@ const homeLayout = (locale: Locale, ids: PageIds): Block[] => [
       locale === 'nl'
         ? [
             { p: '**Ontwerpstudio’s en freelance ontwerpers.** Jullie ontwerpen, wij bouwen en hosten, en van de doorlopende hostingomzet gaat een deel naar jullie, zolang die klant blijft. Eén ontwerp dat blijft betalen, in plaats van één keer factureren en klaar. Dit is waar onze aandacht naartoe gaat.' },
-            { p: '**Bedrijven die zelf een site willen.** Dat kan gewoon, op precies dezelfde voorwaarden en voor dezelfde prijs. Zoekt u nog een ontwerper, dan brengen we u in contact met een van onze partners. Wij verkopen zelf geen ontwerp.' },
+            { p: '**Bedrijven die zelf een site willen.** Dat kan gewoon, op precies dezelfde voorwaarden en voor dezelfde prijs. Zoek je nog een ontwerper, dan brengen we je in contact met een van onze partners. Wij verkopen zelf geen ontwerp.' },
           ]
         : [
             { p: '**Design studios and freelance designers.** You design, we build and host, and a share of the recurring hosting revenue comes to you for as long as that client stays. One design that keeps paying, instead of invoicing once and moving on. This is where our attention goes.' },
@@ -469,8 +456,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         title: t(locale, 'Operatie met harde cijfers', 'Operations in hard numbers'),
         description: t(
           locale,
-          'Limieten in gigabytes en requests, dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up). Geen "ruime opslag", geen kleine letters.',
-          'Limits in gigabytes and requests, daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup). No "generous storage", no fine print.',
+          'Limieten in gigabytes en requests, elke nacht een kopie van je site en terugzetten naar een eerder moment. Geen "ruime opslag", geen kleine letters.',
+          'Limits in gigabytes and requests, nightly backup of your site and restore to an earlier point in time. No "generous storage", no fine print.',
         ),
         features: [
           feature(t(locale, 'Staging bij elke site', 'Staging on every site')),
@@ -567,12 +554,12 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         title: t(locale, '3. Wij draaien het', '3. We run it'),
         description: t(
           locale,
-          'Edge-hosting, SSL, uptime-monitoring, dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up), beveiliging en CMS-updates, en uitrol over alle sites.',
-          'Edge hosting, SSL, uptime monitoring, daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup), security and CMS updates, and rollout across every site.',
+          'Edge-hosting, SSL, uptime-monitoring, elke nacht een kopie van je site en terugzetten naar een eerder moment, beveiliging en CMS-updates, en uitrol over alle sites.',
+          'Edge hosting, SSL, uptime monitoring, nightly backup of your site and restore to an earlier point in time, security and CMS updates, and rollout across every site.',
         ),
         features: [
           feature(t(locale, 'Aandeel van de doorlopende abonnementsomzet', 'A share of the recurring subscription revenue')),
-          feature(t(locale, 'Bouwkosten en meerwerk worden niet gedeeld', 'Build fees and meerwerk are not shared')),
+          feature(t(locale, 'Doorverwijsvergoeding op de bouw: 5–10% (geen vaste Partner One-pager)', 'Build referral fee: 5–10% (no fixed-scope Partner One-pager)')),
         ],
       },
     ],
@@ -583,8 +570,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
     t(locale, 'Drie stappen, en maar één ervan is van jou', 'Three steps, and only one of them is yours'),
     t(
       locale,
-      'Jullie leveren het design system aan. Rinsly bouwt het als een echte applicatie op de gedeelde engine en zet het live, en draait daarna edge-hosting, SSL, uptime-monitoring, dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up), beveiliging en CMS-updates.',
-      'You deliver the design system. Rinsly builds it as a real application on the shared engine and takes it live, then runs edge hosting, SSL, uptime monitoring, daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup), security and CMS updates.',
+      'Jullie leveren het design system aan. Rinsly bouwt het als een echte applicatie op de gedeelde engine en zet het live, en draait daarna edge-hosting, SSL, uptime-monitoring, elke nacht een kopie van je site en terugzetten naar een eerder moment, beveiliging en CMS-updates.',
+      'You deliver the design system. Rinsly builds it as a real application on the shared engine and takes it live, then runs edge hosting, SSL, uptime monitoring, nightly backup of your site and restore to an earlier point in time, security and CMS updates.',
     ),
   ),
   {
@@ -673,8 +660,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         body: richBody(
           t(
             locale,
-            'De basis van het aandeel is 0%. Partners leveren een design system aan; de tool is aan jullie, en dat verandert het percentage niet. Eenmalige bouwkosten en meerwerk worden niet gedeeld.',
-            'The base of the share is 0%. Partners deliver a design system; the tool is up to you, and it does not change the percentage. One-off build fees and meerwerk are not shared.',
+            'De basis van het aandeel is 0%. Partners leveren een design system aan; de tool is aan jullie, en dat verandert het percentage niet. Eenmalige bouwkosten en meerwerk vallen buiten het aandeel; voor aangebrachte bouwprojecten geldt alleen de eenmalige doorverwijsvergoeding van 5–10%.',
+            'The base of the share is 0%. Partners deliver a design system; the tool is up to you, and it does not change the percentage. One-off build fees and meerwerk fall outside the share; referred builds earn only the one-off 5–10% build referral fee.',
           ),
         ),
       },
@@ -745,16 +732,16 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
       },
       {
         icon: 'IconServer2',
-        title: t(locale, 'Eén platform, aan de edge', 'One platform, at the edge'),
+        title: t(locale, 'Eén betrouwbaar platform', 'One reliable platform'),
         description: t(
           locale,
-          'Eén omgeving per site, met de database en de media op hetzelfde platform. Geen server die van u is en waar u wakker van ligt.',
-          'One environment per site, with the database and the media on the same platform. No server of your own to lie awake about.',
+          'Eén eigen omgeving per site, met je pagina’s en foto’s op hetzelfde platform. Geen eigen server waar je wakker van ligt.',
+          'One dedicated environment per site, with your pages and photos on the same platform. No server of your own to lie awake about.',
         ),
         features: [
-          feature(t(locale, 'SSL, aan de edge', 'SSL, at the edge')),
-          feature(t(locale, 'Dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up)', 'Daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup)')),
-          feature(t(locale, 'Vaste opslag- en verkeerslimieten', 'Stated storage and traffic limits')),
+          feature(t(locale, 'Snelle hosting met veilig slotje (HTTPS)', 'Fast hosting with a secure padlock (HTTPS)')),
+          feature(t(locale, 'Dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s en bestanden)', 'Daily backups (restore content to an earlier moment and a nightly backup of your photos and files)')),
+          feature(t(locale, 'Duidelijke ruimte voor foto’s en bezoekers', 'Clear room for photos and visitors')),
         ],
       },
     ],
@@ -782,8 +769,8 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
         body: richBody(
           t(
             locale,
-            'Elke site heeft een volwaardig CMS (Rinsly CMS): u beheert teksten, pagina’s en media zelf. Daarnaast krijgt elke site een staging-omgeving op een apart subdomein, zodat u wijzigingen kunt bekijken vóór ze live gaan. De live site draait aan de edge; publicatie is een bewuste stap, geen automatische sync.',
-            'Every site has a full CMS (Rinsly CMS): you manage words, pages and media yourself. Each site also gets a staging environment on a separate subdomain, so you can review changes before they go live. The live site runs at the edge; publishing is a deliberate step, not an automatic sync.',
+            'Elke site heeft een eigen beheerscherm: je past teksten, pagina’s en foto’s zelf aan. Daarnaast krijgt elke site een eigen voorbeeldomgeving op een apart adres, zodat je wijzigingen kunt bekijken vóór ze live gaan. Publiceren is een bewuste stap, geen automatische sync.',
+            'Every site has its own admin panel: you update text, pages and photos yourself. Each site also gets a preview environment on a separate address, so you can review changes before they go live. Publishing is a deliberate step, not an automatic sync.',
           ),
         ),
       },
@@ -802,8 +789,8 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
         body: richBody(
           t(
             locale,
-            'Dagelijkse back-ups horen bij elk pakket, vanaf Care, zonder onderscheid: doorlopend puntherstel van de database (Cloudflare D1 Time Travel) en een nachtelijke mediaback-up. Mediabestanden (afbeeldingen, uploads) worden elke nacht naar aparte opslag geback-upt; verwijderde en overschreven bestanden blijven herstelbaar. We draaien op een wereldwijd edge-netwerk en spannen ons in voor goede beschikbaarheid. Externe uptime-monitoring controleert uw site dag en nacht en waarschuwt ons als die onbereikbaar is. Dat is geen belofte van een reactie- of hersteltijd. Een gegarandeerde ononderbroken beschikbaarheid bestaat sowieso niet, en wie dat belooft moet u niet vertrouwen. Wilt u wél harde reactietijden op papier, dan is dat een SLA bij Op maat.',
-            'Daily backups come with every plan, from Care up, with no distinction: continuous point-in-time database restore (Cloudflare D1 Time Travel) and a nightly media backup. Media files (images, uploads) are backed up nightly to separate storage; deleted and overwritten files remain recoverable. We run on a global edge network and work hard for good availability. External uptime monitoring checks your site around the clock and alerts us when it goes down. That is not a promised response or fix time. A guaranteed uninterrupted availability does not exist regardless, and anyone promising it should not be trusted. If you do want hard response times on paper, that is an SLA on the Custom plan.',
+            'Dagelijkse back-ups horen bij elk pakket, ook bij One-pager, zonder onderscheid: we kunnen de inhoud van je site terugzetten naar een eerder moment en maken elke nacht een kopie van je foto’s en bestanden. Afbeeldingen en uploads gaan elke nacht naar aparte opslag, zodat verwijderde of overschreven bestanden herstelbaar blijven. We hosten je site op een snel, wereldwijd netwerk en spannen ons in voor goede bereikbaarheid. Externe controle kijkt dag en nacht of je site online is en waarschuwt ons als er iets misgaat. Dat is geen belofte van een reactie- of hersteltijd. Een gegarandeerde ononderbroken beschikbaarheid bestaat sowieso niet, en wie dat belooft moet je niet vertrouwen. Wil je wél vaste afspraken over reactietijden op papier, dan kan dat bij Op maat.',
+            'Daily backups come with every plan, including One-pager, with no distinction: we can restore your site’s content to an earlier moment and make a nightly backup of your photos and files. Images and uploads are copied every night to separate storage so deleted or overwritten files stay recoverable. We host your site on a fast global network and work hard for good availability. External monitoring checks around the clock whether your site is online and alerts us if it goes down. That is not a promised response or fix time. Guaranteed uninterrupted availability does not exist regardless, and anyone promising it should not be trusted. If you do want written response-time agreements, that is available on the Custom plan.',
           ),
         ),
       },
@@ -884,8 +871,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
       title: t(locale, 'Twee routes', 'Two routes'),
       intro: t(
         locale,
-        'Route 1: geen bouwkosten bij 36 maanden hosting¹. Route 2: betaal de bouw, vanaf €2.500 excl. btw; het abonnement is dan maandelijks opzegbaar met een opzegtermijn van één maand.',
-        'Route 1: no build fee on 36 months of hosting¹. Route 2: pay for the build, from €2,500 excl. VAT; the subscription is then cancellable monthly with one month’s notice.',
+        'Route 1: geen bouwkosten bij 36 maanden hosting¹. Route 2: betaal de bouw, vanaf €500 excl. btw; het abonnement is dan maandelijks opzegbaar met een opzegtermijn van één maand.',
+        'Route 1: no build fee on 36 months of hosting¹. Route 2: pay for the build, from €500 excl. VAT; the subscription is then cancellable monthly with one month’s notice.',
       ),
     },
   },
@@ -893,8 +880,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
     blockType: 'note',
     text: t(
       locale,
-      'Of betaal de bouw: vanaf €2.500, daarna doorlopend en maandelijks opzegbaar met een opzegtermijn van één maand. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar. Alle prijzen exclusief 21% btw. Een betaalde bouw schaalt met de complexiteit.',
-      'Or pay for the build: from €2,500, then ongoing and cancellable monthly with one month’s notice. A paid build can, by arrangement, be spread over the first year. All prices exclude 21% VAT. A paid build scales with complexity.',
+      'Of betaal de bouw: vanaf €500, daarna doorlopend en maandelijks opzegbaar met een opzegtermijn van één maand. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar. Alle prijzen exclusief 21% btw. Een betaalde bouw schaalt met de complexiteit.',
+      'Or pay for the build: from €500, then ongoing and cancellable monthly with one month’s notice. A paid build can, by arrangement, be spread over the first year. All prices exclude 21% VAT. A paid build scales with complexity.',
     ),
   },
   {
@@ -919,39 +906,37 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
     },
     tiers: [
       {
+        name: 'One-pager',
+        for: t(locale, 'Voor een sterke enkelpagina-site', 'For a focused one-page site'),
+        price: t(locale, '€19,95', '€19.95'),
+        per: t(locale, '/ mnd', '/ mo'),
+        priceNote: t(locale, 'of €219,45 per jaar (1 maand gratis)', 'or €219.45 per year (1 month free)'),
+        recommended: false,
+        features: [
+          feature(t(locale, 'Hosting & monitoring', 'Hosting & monitoring')),
+          feature(t(locale, 'Beveiligings- & CMS-updates', 'Security & CMS updates')),
+          feature(t(locale, 'Dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s en bestanden)', 'Daily backups (restore content to an earlier moment and a nightly backup of your photos and files)')),
+          feature(t(locale, 'Ticketondersteuning', 'Ticket support')),
+        ],
+      },
+      {
         name: 'Care',
         for: t(locale, 'Voor sites die wij bouwden', 'For sites we built'),
         price: '€49',
         per: t(locale, '/ mnd', '/ mo'),
         priceNote: t(locale, 'of €539 per jaar (1 maand gratis)', 'or €539 per year (1 month free)'),
-        recommended: false,
-        features: [
-          feature(t(locale, 'Tot 5 GB media', 'Up to 5 GB media')),
-          feature(t(locale, 'Tot 250 MB database', 'Up to 250 MB database')),
-          feature(t(locale, 'Tot 1 miljoen requests per maand', 'Up to 1 million requests a month')),
-          feature(t(locale, 'Edge-hosting & SSL', 'Edge hosting & SSL')),
-          feature(t(locale, 'Beveiligings- & CMS-updates', 'Security & CMS updates')),
-          feature(t(locale, 'Dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up)', 'Daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup)')),
-          feature(t(locale, 'E-mailantwoord op vragen binnen een week', 'Email reply to questions within a week')),
-          feature(t(locale, 'Staging-omgeving', 'Staging environment')),
-          feature(t(locale, 'Wijzigingen inbegrepen', 'Changes included'), false),
-        ],
-      },
-      {
-        name: 'Managed',
-        for: t(locale, 'Volledig ontzorgd', 'Everything taken care of'),
-        price: '€99',
-        per: t(locale, '/ mnd', '/ mo'),
-        priceNote: t(locale, 'of €1.089 per jaar (1 maand gratis)', 'or €1,089 per year (1 month free)'),
         recommended: true,
         badge: t(locale, 'Aanbevolen', 'Recommended'),
         features: [
-          feature(t(locale, 'Tot 25 GB media', 'Up to 25 GB media')),
-          feature(t(locale, 'Tot 1 GB database', 'Up to 1 GB database')),
-          feature(t(locale, 'Tot 5 miljoen requests per maand', 'Up to 5 million requests a month')),
-          feature(t(locale, 'Alles uit Care', 'Everything in Care')),
-          feature(t(locale, 'Tot 1 uur/mnd wijzigingen', 'Up to 1 hr/mo changes')),
-          feature(t(locale, 'Eén vast aanspreekpunt', 'One dedicated point of contact')),
+          feature(t(locale, 'Ruimte voor foto’s en bestanden (tot 5 GB)', 'Space for photos and files (up to 5 GB)')),
+          feature(t(locale, 'Ruimte voor teksten en pagina’s (tot 250 MB)', 'Space for text and pages (up to 250 MB)')),
+          feature(t(locale, 'Ruimte voor bezoekers (tot 1 miljoen aanvragen/mnd)', 'Room for visitors (up to 1 million hits/mo)')),
+          feature(t(locale, 'Snelle hosting en veilig slotje (HTTPS)', 'Fast hosting and secure padlock (HTTPS)')),
+          feature(t(locale, 'Beveiligings- en software-updates inbegrepen', 'Security and software updates included')),
+          feature(t(locale, 'Dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s en bestanden)', 'Daily backups (restore content to an earlier moment and a nightly backup of your photos and files)')),
+          feature(t(locale, 'E-mailantwoord op vragen binnen een week', 'Email reply to questions within a week')),
+          feature(t(locale, 'Staging-omgeving', 'Staging environment')),
+          feature(t(locale, 'Wijzigingen inbegrepen', 'Changes included'), false),
         ],
       },
       {
@@ -962,10 +947,12 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
         priceNote: t(locale, 'of €2.490 per jaar (2 maanden gratis)', 'or €2,490 per year (2 months free)'),
         recommended: false,
         features: [
-          feature(t(locale, 'Tot 100 GB media', 'Up to 100 GB media')),
-          feature(t(locale, 'Tot 5 GB database', 'Up to 5 GB database')),
-          feature(t(locale, 'Tot 25 miljoen requests per maand', 'Up to 25 million requests a month')),
-          feature(t(locale, 'Alles uit Managed', 'Everything in Managed')),
+          feature(t(locale, 'Ruimte voor foto’s en bestanden (tot 100 GB)', 'Space for photos and files (up to 100 GB)')),
+          feature(t(locale, 'Ruimte voor teksten en pagina’s (tot 5 GB)', 'Space for text and pages (up to 5 GB)')),
+          feature(t(locale, 'Ruimte voor bezoekers (tot 25 miljoen aanvragen/mnd)', 'Room for visitors (up to 25 million hits/mo)')),
+          feature(t(locale, 'Alles uit Care', 'Everything in Care')),
+          feature(t(locale, 'Tot 1 uur/mnd wijzigingen', 'Up to 1 hr/mo changes')),
+          feature(t(locale, 'Eén vast aanspreekpunt', 'One dedicated point of contact')),
           feature(t(locale, 'Tot 4 uur/mnd doorontwikkeling', 'Up to 4 hrs/mo development')),
           feature(t(locale, 'SEO- & performance-optimalisatie', 'SEO & performance optimisation')),
           feature(t(locale, 'Kwartaalreview & roadmap', 'Quarterly review & roadmap')),
@@ -991,8 +978,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
     blockType: 'note',
     text: t(
       locale,
-      'Over een limiet? Dan melden we dat en kiest u: bijbetalen per eenheid (€1 per extra GB media, €5 per extra GB database, €2 per extra miljoen requests per maand) of een pakket omhoog. We knijpen uw site nooit stilletjes af.',
-      'Over a limit? We tell you, and you choose: pay per unit (€1 per extra GB of media, €5 per extra GB of database, €2 per extra million requests a month) or move up a plan. We never throttle your site quietly.',
+      'Groei je over de ruimte van je pakket heen? Dan melden we dat vooraf en kies je: bijbetalen per extra eenheid (€1 per extra GB voor foto’s en bestanden, €5 per extra GB voor teksten en pagina’s, €2 per extra miljoen aanvragen per maand) of overstappen naar een groter pakket. We knijpen je site nooit stilletjes af. Alle prijzen zijn exclusief 21% btw; zakelijke klanten in de EU buiten Nederland met een geldig btw-nummer betalen 0% btw (btw verlegd).',
+      'Outgrowing your plan’s space? We tell you in advance and you choose: pay per extra unit (€1 per extra GB for photos and files, €5 per extra GB for text and pages, €2 per extra million hits a month) or move up a plan. We never throttle your site quietly. All prices exclude 21% VAT; EU business clients outside the Netherlands with a valid VAT number pay 0% VAT (reverse charge).',
     ),
   },
   {
@@ -1013,8 +1000,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
           ),
           t(
             locale,
-            '**Betaal de bouw:** vanaf €2.500 (excl. btw). De prijs schaalt met de complexiteit. Het hostingabonnement is doorlopend en maandelijks opzegbaar met een opzegtermijn van één maand. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar.',
-            '**Pay the build:** from €2,500 (excl. VAT). The price scales with complexity. The hosting subscription is ongoing and cancellable monthly with one month’s notice. A paid build can, by arrangement, be spread over the first year.',
+            '**Betaal de bouw:** vanaf €500 (excl. btw). De prijs schaalt met de complexiteit. Het hostingabonnement is doorlopend en maandelijks opzegbaar met een opzegtermijn van één maand. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar.',
+            '**Pay the build:** from €500 (excl. VAT). The price scales with complexity. The hosting subscription is ongoing and cancellable monthly with one month’s notice. A paid build can, by arrangement, be spread over the first year.',
           ),
           t(
             locale,
@@ -1048,8 +1035,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
         body: richBody(
           t(
             locale,
-            'Bij **Managed** en **Growth** zit een vast aantal uren per maand voor klein layout- en bugfixwerk door ons. Teksten, foto’s en pagina’s beheert u zelf in het CMS; dat is de bedoeling. Wilt u dat wij content aanpassen, dan kan dat binnen die uren, maar het komt uit dezelfde pot. Ongebruikte uren vervallen aan het eind van de maand. Bij **Care** zit geen inbegrepen tijd: u doet content zelf, en technisch werk offreren we apart.',
-            'On **Managed** and **Growth**, a fixed number of hours each month covers small layout and bugfix work by us. Words, pictures and pages you manage yourself in the CMS; that is the design. If you want us to change content, we can do that within those hours, but it draws from the same pool. Unused hours expire at the end of the month. **Care** has no included time: you handle content yourself, and we quote technical work separately.',
+            'Bij **Growth** zit een vast aantal uren per maand voor klein layout- en bugfixwerk door ons. Teksten, foto’s en pagina’s beheert u zelf in het CMS; dat is de bedoeling. Wilt u dat wij content aanpassen, dan kan dat binnen die uren, maar het komt uit dezelfde pot. Ongebruikte uren vervallen aan het eind van de maand. Bij **Care** zit geen inbegrepen tijd: u doet content zelf, en technisch werk offreren we apart.',
+            'On **Growth**, a fixed number of hours each month covers small layout and bugfix work by us. Words, pictures and pages you manage yourself in the CMS; that is the design. If you want us to change content, we can do that within those hours, but it draws from the same pool. Unused hours expire at the end of the month. **Care** has no included time: you handle content yourself, and we quote technical work separately.',
           ),
         ),
       },
@@ -1099,7 +1086,7 @@ const websiteLayout = (locale: Locale, ids: PageIds): Block[] => [
     t(locale, 'Een website bij ons, zonder tussenpersoon? Dat kan gewoon.', 'A website from us, without a middleman? That works fine.'),
     t(
       locale,
-      'Rinsly werkt vooral samen met ontwerpstudio’s, maar u kunt net zo goed zelf aankloppen. U krijgt dezelfde engine, dezelfde limieten en dezelfde prijzen: er verandert niets aan de dienst omdat u er direct om vraagt.',
+      'Rinsly werkt vooral samen met ontwerpstudio’s, maar je kunt net zo goed zelf aankloppen. Je krijgt dezelfde techniek, dezelfde duidelijke afspraken en dezelfde prijzen: er verandert niets aan de dienst omdat je er direct om vraagt.',
       'Rinsly mostly works with design studios, but you are just as welcome to come to us directly. You get the same engine, the same limits and the same prices: nothing about the service changes because you asked for it yourself.',
     ),
     [pageLink(t(locale, 'Vraag een offerte aan', 'Request a quote'), ids, SLUG.contact, { variant: 'primary' })],
@@ -1108,7 +1095,7 @@ const websiteLayout = (locale: Locale, ids: PageIds): Block[] => [
     blockType: 'services',
     anchor: 'wat',
     header: {
-      eyebrow: t(locale, 'Wat u krijgt', 'What you get'),
+      eyebrow: t(locale, 'Wat je krijgt', 'What you get'),
       title: t(locale, 'Een site die blijft werken', 'A site that keeps working'),
     },
     cards: [
@@ -1117,7 +1104,7 @@ const websiteLayout = (locale: Locale, ids: PageIds): Block[] => [
         title: t(locale, 'Gebouwd, niet in elkaar geklikt', 'Built, not clicked together'),
         description: t(
           locale,
-          'Uw site wordt een echte applicatie op ons platform: geen thema met twintig plug-ins die elkaar in de weg zitten.',
+          'Je site wordt op maat gebouwd op ons platform: geen thema met twintig plug-ins die elkaar in de weg zitten.',
           'Your site becomes a real application on our platform: not a theme with twenty plugins tripping over each other.',
         ),
         features: [
@@ -1130,8 +1117,8 @@ const websiteLayout = (locale: Locale, ids: PageIds): Block[] => [
         title: t(locale, 'Hosting en onderhoud inbegrepen', 'Hosting and maintenance included'),
         description: t(
           locale,
-          'Eén maandbedrag voor hosting, SSL, dagelijkse back-ups (doorlopend puntherstel van de database via Cloudflare D1 Time Travel en een nachtelijke mediaback-up) en updates. Geen losse rekeningen voor een plugin-update.',
-          'One monthly fee for hosting, SSL, daily backups (continuous point-in-time database restore via Cloudflare D1 Time Travel and a nightly media backup) and updates. No separate bills for a plugin update.',
+          'Eén maandbedrag voor snelle hosting, veilig slotje (HTTPS), dagelijkse back-ups (inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto’s en bestanden) en updates. Geen losse rekeningen voor een plugin-update.',
+          'One monthly fee for fast hosting, secure padlock (HTTPS), daily backups (restore content to an earlier moment and a nightly backup of your photos and files) and updates. No separate bills for a plugin update.',
         ),
         features: [
           feature(t(locale, 'Vaste limieten, vooraf bekend', 'Stated limits, known up front')),
@@ -1143,12 +1130,12 @@ const websiteLayout = (locale: Locale, ids: PageIds): Block[] => [
         title: t(locale, 'Nog geen ontwerper?', 'No designer yet?'),
         description: t(
           locale,
-          'Wij ontwerpen zelf niet. Heeft u geen ontwerper, dan brengen we u in contact met een van onze partners: daar kiest u zelf uit.',
+          'Wij ontwerpen zelf niet. Heb je geen ontwerper, dan brengen we je in contact met een van onze partners: daar kies je zelf uit.',
           'We don’t design ourselves. If you have no designer, we’ll introduce you to one of our partners, and you choose.',
         ),
         features: [
           feature(t(locale, 'Vrijblijvend doorverwezen', 'Introduced with no obligation')),
-          feature(t(locale, 'Of lever uw eigen ontwerp aan', 'Or supply your own design')),
+          feature(t(locale, 'Of lever je eigen ontwerp aan', 'Or supply your own design')),
         ],
       },
     ],
@@ -1165,15 +1152,15 @@ const websiteLayout = (locale: Locale, ids: PageIds): Block[] => [
       locale === 'nl'
         ? [
             { ol: [
-              'U vertelt wat u nodig heeft. Wij zeggen wat het kost: de bouw vanaf €2.500 (excl. btw) met maandelijks opzegbare hosting (opzegtermijn van één maand), of geen bouwkosten bij 36 maanden hosting. Zie Prijzen voor de voorwaarden en het uitstapbedrag.',
-              'Er komt een ontwerp: van uw eigen ontwerper, van een partner van ons, of op basis van wat u aanlevert.',
+              'Je vertelt wat je nodig hebt. Wij zeggen wat het kost: de bouw vanaf €500 (excl. btw) met maandelijks opzegbare hosting (opzegtermijn van één maand), of geen bouwkosten bij 36 maanden hosting. Zie Prijzen voor de voorwaarden en het uitstapbedrag.',
+              'Er komt een ontwerp: van je eigen ontwerper, van een partner van ons, of op basis van wat je aanlevert.',
               'Wij bouwen het en zetten het live, inclusief domein en e-mailrouting.',
-              'Daarna draaien wij het. U beheert de teksten en foto’s zelf in het CMS; het technische deel hoeft u nooit aan te raken.',
+              'Daarna draaien wij het. Je past teksten en foto’s zelf aan in je beheerscherm; het technische deel hoef je nooit aan te raken.',
             ] },
           ]
         : [
             { ol: [
-              'You tell us what you need. We tell you what it costs: the build from €2,500 (excl. VAT) with monthly-cancellable hosting (one month’s notice), or no build fee with 36 months of hosting. See Pricing for the terms and the exit amount.',
+              'You tell us what you need. We tell you what it costs: the build from €500 (excl. VAT) with monthly-cancellable hosting (one month’s notice), or no build fee with 36 months of hosting. See Pricing for the terms and the exit amount.',
               'A design appears: from your own designer, from one of our partners, or based on what you supply.',
               'We build it and take it live, domain and email routing included.',
               'After that we run it. You manage the words and pictures yourself in the CMS; you never have to touch the technical part.',
@@ -1196,7 +1183,7 @@ const websiteLayout = (locale: Locale, ids: PageIds): Block[] => [
     t(locale, 'Klaar om online te gaan?', 'Ready to go live?'),
     t(
       locale,
-      'Vertel ons over uw project: u krijgt snel een helder antwoord.',
+      'Vertel ons over je project: je krijgt snel een helder antwoord.',
       'Tell us about your project: you’ll get a clear answer quickly.',
     ),
   ),
@@ -2141,6 +2128,7 @@ async function run() {
   const ids: PageIds = {}
   const created = new Set<string>()
   const finish = new Map<string, PageSeedAction>()
+  const storedNoindex = new Map<string, unknown>()
   const readPageLocale = async (pageId: number, locale: Locale, draft: boolean) => {
     const found = await payload.find({
       collection: 'pages',
@@ -2151,7 +2139,9 @@ async function run() {
       limit: 1,
       depth: 0,
     })
-    return found.docs[0] as { layout?: unknown; _status?: unknown; updatedAt?: unknown } | undefined
+    return found.docs[0] as
+      | { layout?: unknown; _status?: unknown; updatedAt?: unknown; meta?: { noindex?: unknown } }
+      | undefined
   }
   for (const page of sitePages) {
     const existing = await payload.find({
@@ -2184,6 +2174,9 @@ async function run() {
       nl: await readPageLocale(pageId, 'nl', false),
       en: await readPageLocale(pageId, 'en', false),
     }
+    // Pass 2 writes the published page, so gate noindex on the published value,
+    // not on a newer draft that may disagree with it.
+    if (found !== undefined) storedNoindex.set(page.slug, published.nl?.meta?.noindex)
     const drafts = {
       nl: await readPageLocale(pageId, 'nl', true),
       en: await readPageLocale(pageId, 'en', true),
@@ -2227,17 +2220,14 @@ async function run() {
           title: page.title(locale),
           layout: page.layout(locale, ids),
           // Localized meta (title/description) is written with the locale it
-          // completes. `noindex` is document-level, so it is only seeded for a
-          // page row created in this run; completing a locale on an existing
-          // page must not touch an editor's noindex choice.
-          ...(page.meta || created.has(page.slug)
-            ? {
-                meta: {
-                  ...(page.meta ? page.meta(locale) : {}),
-                  ...(created.has(page.slug) ? placeholderNoindexMeta(page.slug).meta : {}),
-                },
-              }
-            : {}),
+          // completes. noindex is document-level: see seedNoindexMeta for why
+          // an existing page only gets it when nothing is stored yet.
+          ...(() => {
+            const noindex = seedNoindexMeta(page.slug, created.has(page.slug), storedNoindex.get(page.slug))
+            return page.meta || noindex.meta
+              ? { meta: { ...(page.meta ? page.meta(locale) : {}), ...noindex.meta } }
+              : {}
+          })(),
           _status: 'published',
         } as never,
         user,

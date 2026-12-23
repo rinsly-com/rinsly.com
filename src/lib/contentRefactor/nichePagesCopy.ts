@@ -10,7 +10,7 @@
  */
 import type { Locale } from './pages'
 
-export type NicheCopy = {
+type NicheCopy = {
   metaTitle: string
   metaDescription: string
   eyebrow: string

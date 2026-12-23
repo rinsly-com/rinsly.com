@@ -1,6 +1,670 @@
 {
   "docs": [
     {
+      "id": 18,
+      "title": "For design studios",
+      "generateSlug": false,
+      "slug": "voor-ontwerpstudios",
+      "layout": [
+        {
+          "id": "v1-20261212-en-ontwerpstudios-hero",
+          "variant": "quiet",
+          "anchor": null,
+          "blockName": null,
+          "buttons": [
+            {
+              "id": "v1-20261212-en-ontwerpstudios-hero-btn-1",
+              "label": "Request a partner conversation",
+              "variant": "primary",
+              "type": "internal",
+              "page": 9,
+              "url": null,
+              "anchor": null,
+              "newTab": false
+            },
+            {
+              "id": "v1-20261212-en-ontwerpstudios-hero-btn-2",
+              "label": "See the partner programme",
+              "variant": "secondary",
+              "type": "internal",
+              "page": 4,
+              "url": null,
+              "anchor": null,
+              "newTab": false
+            }
+          ],
+          "blockType": "hero",
+          "header": {
+            "eyebrow": "",
+            "title": "You design. We build and host your client’s website.",
+            "intro": "Does a client ask who builds and hosts the website? Then you do not have to find a developer or arrange hosting. You supply the design or design system, Rinsly builds it as an application and runs it afterwards: hosting, security and CMS updates. You can earn a share of the subscription, under the partner terms."
+          }
+        },
+        {
+          "id": "v1-20261212-en-ontwerpstudios-services",
+          "anchor": null,
+          "blockName": null,
+          "cards": [
+            {
+              "id": "v1-20261212-en-ontwerpstudios-card-1",
+              "icon": null,
+              "title": "You keep designing",
+              "description": "Build, hosting and updates are our job. You do not have to find a developer or arrange hosting or updates yourself.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-ontwerpstudios-card-2",
+              "icon": null,
+              "title": "From design system to production",
+              "description": "We build from your design system. Type scale, spacing, responsive behaviour and motion live in the engine, so the design survives the build.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-ontwerpstudios-card-3",
+              "icon": null,
+              "title": "One engine, no plug-ins",
+              "description": "Every site is an application on the same versioned engine, not a theme with plug-ins. We make a security fix once and roll it out to all sites on the engine.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-ontwerpstudios-card-4",
+              "icon": null,
+              "title": "You choose who invoices the client",
+              "description": "Either Rinsly invoices, or you do: your choice. Reselling and your own branding are allowed. The agreement for build and hosting is between Rinsly and the end client. The share and the terms are on the partner page.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-ontwerpstudios-card-5",
+              "icon": null,
+              "title": "Prices in numbers, known up front",
+              "description": "Your client pays for hosting from €19.95 a month (One-pager), €39.95 (Care) or €99.95 (Growth), excl. VAT. The build costs from €2,500 excl. VAT. If the client chooses the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in the quote in advance. Limits are written in gigabytes and requests, not in adjectives.",
+              "features": []
+            }
+          ],
+          "blockType": "services",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-en-ontwerpstudios-note",
+          "text": "¹ If the client stops within the 36 months (counted from the start date in the quote), the client pays the subscription fee of the plan for each remaining month of the minimum term (article 9(2) of the general terms). The client keeps the website. The client always receives the data. See the general terms and the quote.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "note"
+        },
+        {
+          "id": "v1-20261212-en-ontwerpstudios-faq",
+          "anchor": null,
+          "blockName": null,
+          "items": [
+            {
+              "id": "v1-20261212-en-ontwerpstudios-faq-1",
+              "title": "Does Rinsly take over my client?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-en-ontwerpstudios-faq-2",
+              "title": "What do I have to supply?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-en-ontwerpstudios-faq-3",
+              "title": "What does my client pay?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-en-ontwerpstudios-faq-4",
+              "title": "What does my client receive if it stops?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            }
+          ],
+          "blockType": "accordion",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "subtitle": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-en-ontwerpstudios-cta",
+          "eyebrow": "",
+          "title": "Shall we just talk it through?",
+          "text": "Tell us what you make and how you deliver it today. If it doesn’t fit, we’ll say so. Do you build websites yourself and want to keep doing that? Then, honestly, this is less for you.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "cta",
+          "button": {
+            "label": "Request a partner conversation",
+            "variant": "primary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        }
+      ],
+      "meta": {
+        "title": "Build and hosting for design studios and designers · Rinsly",
+        "description": "You design, Rinsly builds the design as an application and hosts it. You can earn a share of the subscription, under the partner terms.",
+        "image": null,
+        "noindex": true
+      },
+      "updatedAt": "2026-12-13T13:34:50.913Z",
+      "createdAt": "2026-12-13T10:38:19.519Z",
+      "_status": "published"
+    },
+    {
+      "id": 17,
+      "title": "Website for firms",
+      "generateSlug": false,
+      "slug": "website-voor-kantoren",
+      "layout": [
+        {
+          "id": "v1-20261212-en-kantoren-hero",
+          "variant": "quiet",
+          "anchor": null,
+          "blockName": null,
+          "buttons": [
+            {
+              "id": "v1-20261212-en-kantoren-hero-btn-1",
+              "label": "Request a quote",
+              "variant": "primary",
+              "type": "internal",
+              "page": 9,
+              "url": null,
+              "anchor": null,
+              "newTab": false
+            },
+            {
+              "id": "v1-20261212-en-kantoren-hero-btn-2",
+              "label": "Free website check",
+              "variant": "secondary",
+              "type": "external",
+              "page": null,
+              "url": "/check",
+              "anchor": null,
+              "newTab": false
+            }
+          ],
+          "blockType": "hero",
+          "header": {
+            "eyebrow": "",
+            "title": "Your firm’s website, built and maintained by one party.",
+            "intro": "Your website is your calling card with new clients, but nobody in-house wants to look after the technology. Rinsly builds the site from your own design, hosts it and maintains it, for a monthly fee stated in your quote. No design yet? We can introduce you to a design studio: you choose. For business clients only."
+          }
+        },
+        {
+          "id": "v1-20261212-en-kantoren-services",
+          "anchor": null,
+          "blockName": null,
+          "cards": [
+            {
+              "id": "v1-20261212-en-kantoren-card-1",
+              "icon": null,
+              "title": "One party, one monthly fee",
+              "description": "Hosting, SSL and updates are in one monthly fee, from €19.95 a month excl. VAT. Engine updates are in the monthly fee. Work outside the plan is extra work, agreed in advance. The limits are stated up front in gigabytes and requests.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-kantoren-card-2",
+              "icon": null,
+              "title": "No WordPress plug-ins",
+              "description": "Our sites do not run on WordPress and use no WordPress plug-ins. Vulnerabilities in such plug-ins therefore do not apply to your site. A website with no risk at all does not exist: our own engine also receives security updates. In 2025 Patchstack counted 11,334 new vulnerabilities in the WordPress ecosystem, 91% of them in plug-ins. We make a security fix once and roll it out to all sites on the engine. (Source: Patchstack, State of WordPress Security in 2026, updated 25 February 2026, patchstack.com/whitepaper/state-of-wordpress-security-in-2026/.)",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-kantoren-card-3",
+              "icon": null,
+              "title": "Edit your texts yourself, before you go live",
+              "description": "Your site has a full CMS: you manage texts, pages and media yourself. Every site gets a staging environment, so you can review changes before they go live.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-kantoren-card-4",
+              "icon": null,
+              "title": "Changes: in the plan or by the hour",
+              "description": "Growth (€99.95 a month excl. VAT) includes up to 1 hour of changes a month and one dedicated point of contact. Other work is billed as extra work at €95 an hour excl. VAT, agreed in advance.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-kantoren-card-5",
+              "icon": null,
+              "title": "Your data is yours",
+              "description": "You always receive your data. You receive the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and your quote.",
+              "features": []
+            }
+          ],
+          "blockType": "services",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-en-kantoren-note",
+          "text": "¹ If you stop within the 36 months (counted from the start date in your quote), you pay the subscription fee of your plan for each remaining month of the minimum term (article 9(2) of the general terms). You keep the website. You always receive your data. See the general terms and your quote.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "note"
+        },
+        {
+          "id": "v1-20261212-en-kantoren-faq",
+          "anchor": null,
+          "blockName": null,
+          "items": [
+            {
+              "id": "v1-20261212-en-kantoren-faq-1",
+              "title": "Isn’t 36 months long?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-en-kantoren-faq-2",
+              "title": "What do I get for €39.95, and what for €99.95?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-en-kantoren-faq-3",
+              "title": "Am I locked in to Rinsly?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-en-kantoren-faq-4",
+              "title": "Can we sign a data processing agreement?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            }
+          ],
+          "blockType": "accordion",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "subtitle": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-en-kantoren-cta",
+          "eyebrow": "",
+          "title": "A clear quote, no surprises later",
+          "text": "Tell us what you need and we will come back with a quote that states the costs and terms. Want to know first how your current site is doing? Have it measured for free.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "cta",
+          "button": {
+            "label": "Request a quote",
+            "variant": "primary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        }
+      ],
+      "meta": {
+        "title": "Website for firms and advisory practices · Rinsly",
+        "description": "Rinsly builds and hosts the website of your firm or advisory practice, for a monthly fee stated in your quote. For business clients only.",
+        "image": null,
+        "noindex": true
+      },
+      "updatedAt": "2026-12-13T13:34:50.921Z",
+      "createdAt": "2026-12-13T10:38:14.827Z",
+      "_status": "published"
+    },
+    {
+      "id": 16,
+      "title": "Website for practices",
+      "generateSlug": false,
+      "slug": "website-voor-praktijken",
+      "layout": [
+        {
+          "id": "v1-20261212-en-praktijken-hero",
+          "variant": "quiet",
+          "anchor": null,
+          "blockName": null,
+          "buttons": [
+            {
+              "id": "v1-20261212-en-praktijken-hero-btn-1",
+              "label": "Request a quote",
+              "variant": "primary",
+              "type": "internal",
+              "page": 9,
+              "url": null,
+              "anchor": null,
+              "newTab": false
+            },
+            {
+              "id": "v1-20261212-en-praktijken-hero-btn-2",
+              "label": "See the pricing",
+              "variant": "secondary",
+              "type": "internal",
+              "page": 6,
+              "url": null,
+              "anchor": null,
+              "newTab": false
+            }
+          ],
+          "blockType": "hero",
+          "header": {
+            "eyebrow": "",
+            "title": "Your practice’s website, built, hosted and maintained.",
+            "intro": "Patients search, compare and book an appointment. Your website is often their first contact with your practice. Rinsly builds the site from your own design, hosts it and looks after the technology, so you can focus on your practice. No design yet? We can introduce you to a design studio: you choose. For business clients only."
+          }
+        },
+        {
+          "id": "v1-20261212-en-praktijken-services",
+          "anchor": null,
+          "blockName": null,
+          "cards": [
+            {
+              "id": "v1-20261212-en-praktijken-card-1",
+              "icon": null,
+              "title": "You focus on your practice, we on the technology",
+              "description": "Hosting, SSL, security and CMS updates are in one monthly fee, from €19.95 a month excl. VAT. Engine updates are in the monthly fee. Work outside the plan is extra work, agreed in advance.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-praktijken-card-2",
+              "icon": null,
+              "title": "Edit texts, rates and team yourself",
+              "description": "A new practitioner, a new location or different opening hours? You manage texts, pages and media yourself in the CMS. You review changes in the staging environment first, before they go live.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-praktijken-card-3",
+              "icon": null,
+              "title": "The design stays as it was conceived",
+              "description": "We build from your design. Type scale, spacing and responsive behaviour live in the engine, so the design survives the build.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-praktijken-card-4",
+              "icon": null,
+              "title": "Help with changes, if you want it",
+              "description": "Growth (€99.95 a month excl. VAT) includes up to 1 hour of changes a month and one dedicated point of contact. Other work is billed as extra work at €95 an hour excl. VAT, agreed in advance.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-praktijken-card-5",
+              "icon": null,
+              "title": "Prices in numbers, known up front",
+              "description": "The build costs from €2,500 excl. VAT. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. The plan does not follow the number of pages, but how much the site stores and how much traffic it draws.",
+              "features": []
+            }
+          ],
+          "blockType": "services",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-en-praktijken-note",
+          "text": "¹ If you stop within the 36 months (counted from the start date in your quote), you pay the subscription fee of your plan for each remaining month of the minimum term (article 9(2) of the general terms). You keep the website. You always receive your data. See the general terms and your quote.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "note"
+        },
+        {
+          "id": "v1-20261212-en-praktijken-faq",
+          "anchor": null,
+          "blockName": null,
+          "items": [
+            {
+              "id": "v1-20261212-en-praktijken-faq-1",
+              "title": "What does a website for a practice cost?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-en-praktijken-faq-2",
+              "title": "Can you connect an appointment module or booking system?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-en-praktijken-faq-3",
+              "title": "Can the website handle patient data?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-en-praktijken-faq-4",
+              "title": "Do I need a design of my own?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            }
+          ],
+          "blockType": "accordion",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "subtitle": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-en-praktijken-cta",
+          "eyebrow": "",
+          "title": "A clear quote, no surprises later",
+          "text": "Tell us what your practice needs and we will come back with a quote that states the costs and terms.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "cta",
+          "button": {
+            "label": "Request a quote",
+            "variant": "primary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        }
+      ],
+      "meta": {
+        "title": "Website for your practice · Rinsly",
+        "description": "Rinsly builds and hosts your practice’s website and looks after the technology, from your own design. Prices in numbers. For business clients only.",
+        "image": null,
+        "noindex": true
+      },
+      "updatedAt": "2026-12-13T13:34:50.907Z",
+      "createdAt": "2026-12-13T10:38:10.222Z",
+      "_status": "published"
+    },
+    {
+      "id": 15,
+      "title": "Website for culture",
+      "generateSlug": false,
+      "slug": "website-voor-cultuur",
+      "layout": [
+        {
+          "id": "v1-20261212-en-cultuur-hero",
+          "variant": "quiet",
+          "anchor": null,
+          "blockName": null,
+          "buttons": [
+            {
+              "id": "v1-20261212-en-cultuur-hero-btn-1",
+              "label": "Request a quote",
+              "variant": "primary",
+              "type": "internal",
+              "page": 9,
+              "url": null,
+              "anchor": null,
+              "newTab": false
+            },
+            {
+              "id": "v1-20261212-en-cultuur-hero-btn-2",
+              "label": "See the pricing",
+              "variant": "secondary",
+              "type": "internal",
+              "page": 6,
+              "url": null,
+              "anchor": null,
+              "newTab": false
+            }
+          ],
+          "blockType": "hero",
+          "header": {
+            "eyebrow": "",
+            "title": "A website that moves with your programme.",
+            "intro": "A new season, a new edition, a new visual identity: the website has to follow. Rinsly builds the site from your designer’s design, hosts it and looks after the technology. Your team edits texts, pages and images itself in the CMS. For business clients only."
+          }
+        },
+        {
+          "id": "v1-20261212-en-cultuur-services",
+          "anchor": null,
+          "blockName": null,
+          "cards": [
+            {
+              "id": "v1-20261212-en-cultuur-card-1",
+              "icon": null,
+              "title": "The design stays as it was conceived",
+              "description": "We build from your designer’s design system. Type scale, spacing, responsive behaviour and motion live in the engine, so the design survives the build.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-cultuur-card-2",
+              "icon": null,
+              "title": "Manage texts, pages and images yourself",
+              "description": "You manage texts, pages and media yourself in a full CMS. You review changes in the staging environment first, before they go live.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-cultuur-card-3",
+              "icon": null,
+              "title": "Costs in numbers, in the quote up front",
+              "description": "Hosting from €19.95 a month excl. VAT, with limits in gigabytes and requests. The build costs from €2,500 excl. VAT and can be spread over the first year by arrangement. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-cultuur-card-4",
+              "icon": null,
+              "title": "Your own designer can stay",
+              "description": "Do you work with a designer or a studio? Then we build their design. They can work with us as a partner. The agreement for build and hosting is between Rinsly and your organisation.",
+              "features": []
+            },
+            {
+              "id": "v1-20261212-en-cultuur-card-5",
+              "icon": null,
+              "title": "One engine, no plug-ins",
+              "description": "Every site is an application on the same versioned engine, not a theme with plug-ins. We make a security fix once and roll it out to all sites on the engine.",
+              "features": []
+            }
+          ],
+          "blockType": "services",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-en-cultuur-note",
+          "text": "¹ If you stop within the 36 months (counted from the start date in your quote), you pay the subscription fee of your plan for each remaining month of the minimum term (article 9(2) of the general terms). You keep the website. You always receive your data. See the general terms and your quote.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "note"
+        },
+        {
+          "id": "v1-20261212-en-cultuur-faq",
+          "anchor": null,
+          "blockName": null,
+          "items": [
+            {
+              "id": "v1-20261212-en-cultuur-faq-1",
+              "title": "What does it cost, and can we spread the build?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-en-cultuur-faq-2",
+              "title": "Can several people maintain the site?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-en-cultuur-faq-3",
+              "title": "We already have a designer. Can you build that?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "v1-20261212-en-cultuur-faq-4",
+              "title": "What do we receive if we stop?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            }
+          ],
+          "blockType": "accordion",
+          "header": {
+            "eyebrow": null,
+            "title": null,
+            "subtitle": null,
+            "intro": null
+          }
+        },
+        {
+          "id": "v1-20261212-en-cultuur-cta",
+          "eyebrow": "",
+          "title": "A clear quote, no surprises later",
+          "text": "Tell us what your organisation needs and who makes the design, and we will come back with a quote that states the costs and terms.",
+          "anchor": null,
+          "blockName": null,
+          "blockType": "cta",
+          "button": {
+            "label": "Request a quote",
+            "variant": "primary",
+            "type": "internal",
+            "page": 9,
+            "url": null,
+            "anchor": null,
+            "newTab": false
+          }
+        }
+      ],
+      "meta": {
+        "title": "Website for venues, festivals and ensembles · Rinsly",
+        "description": "Rinsly builds and hosts your organisation’s website from your designer’s design. You edit texts and media yourself. Prices in numbers.",
+        "image": null,
+        "noindex": true
+      },
+      "updatedAt": "2026-12-13T13:34:50.921Z",
+      "createdAt": "2026-12-13T10:38:05.574Z",
+      "_status": "published"
+    },
+    {
       "id": 14,
       "title": "Privacy notice for the ‘Most old-fashioned business website’ contest",
       "generateSlug": false,
@@ -24,11 +688,11 @@
       ],
       "meta": {
         "title": null,
-        "description": null,
+        "description": "Privacy notice for the ‘Most old-fashioned business website’ contest by Rinsly.",
         "image": null,
         "noindex": true
       },
-      "updatedAt": "2026-12-03T18:12:14.656Z",
+      "updatedAt": "2026-12-13T13:34:14.202Z",
       "createdAt": "2026-12-03T08:09:25.361Z",
       "_status": "published"
     },
@@ -56,11 +720,11 @@
       ],
       "meta": {
         "title": null,
-        "description": null,
+        "description": "Terms of the ‘Most old-fashioned business website’ contest by Rinsly.",
         "image": null,
         "noindex": true
       },
-      "updatedAt": "2026-12-03T18:12:01.909Z",
+      "updatedAt": "2026-12-18T16:32:40.004Z",
       "createdAt": "2026-12-03T08:09:16.750Z",
       "_status": "published"
     },
@@ -80,7 +744,7 @@
           "header": {
             "eyebrow": "A contest by Rinsly from Woerden.",
             "title": "Most old-fashioned business website",
-            "intro": "Know a business website that looks dated? Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. The winner receives a new website plus 12 months of the Managed plan, at no cost to the winner. Additional work outside the plan, and usage above the limits, is charged at the then-current normal rates. The contest terms describe the prize.\n\nThis is an action by Rinsly, to make ourselves known locally. Rinsly builds and hosts websites. Only businesses may enter."
+            "intro": "Know a business website that looks dated? Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. There are three winners. The prize is the first contract year of the Care plan (yearly subscription) free, under an agreement for 36 months. A participant who does not win and orders by 31 May 2027 pays, for that year, 70% of the list price of the yearly Care subscription with the participant discount; the winner pays nothing for that year. In years 2 and 3 you pay the then-current price of Care. Building the website is free, as it is for every client who signs up for 36 months; that build is not part of the prize. You are not obliged to accept the prize. Separately from the prize, everyone with a confirmed entry can receive a 30% participant discount on the subscription of all plans, for the first contract year of the subscription, for an order by 31 May 2027; that is not a prize. Additional work outside the plan, and usage above the limits, is charged at the then-current normal rates. The contest terms describe the prize and the participant discount.\n\nThis is an action by Rinsly, to make ourselves known locally. Rinsly builds and hosts websites. Only businesses may enter."
           }
         },
         {
@@ -201,14 +865,14 @@
             },
             {
               "id": "6b1123a835427b093bc4e8d6",
-              "title": "What does the winner receive?",
+              "title": "What do the winners receive?",
               "body": {
                 "root": "<rich text omitted>"
               }
             },
             {
               "id": "6b1123a835427b093bc4e8d7",
-              "title": "Does the winner have to take part in publicity?",
+              "title": "What does the announcement mean for winners?",
               "body": {
                 "root": "<rich text omitted>"
               }
@@ -222,7 +886,7 @@
             },
             {
               "id": "6b1123a835427b093bc4e8d9",
-              "title": "How is the winner chosen?",
+              "title": "How are the three winners chosen?",
               "body": {
                 "root": "<rich text omitted>"
               }
@@ -243,7 +907,14 @@
             },
             {
               "id": "6b1123a835427b093bc4e8dc",
-              "title": "What happens after the 12 months?",
+              "title": "What happens after the first contract year?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "0e1352a2c57f1d02d4c36ea8",
+              "title": "Do I get something as a participant too?",
               "body": {
                 "root": "<rich text omitted>"
               }
@@ -261,36 +932,36 @@
           "id": "6b1123a835427b093bc4e8de",
           "eyebrow": null,
           "title": "Enter",
-          "intro": "Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. A foundation or association may enter only if it runs a business. The campaign in and around Woerden is not a condition of entry. The following may not enter: consumers, hobby sites, web agencies and freelance site builders; Rinsly, the jury members and their direct blood or in-law relatives; Up2Brand and Buro J.A.Z.Z., and their employees and owners; businesses that, on the opening date of the action, are clients of Rinsly or Up2Brand; and profiles on third-party platforms. One entry per business. Entry is free.",
-          "privacyNotice": "Personal data.\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com, is the controller for the data you enter on the entry form.\n\nWhat we collect.. Business name, Chamber of Commerce (KvK) number, website address, contact person’s name, e-mail address, and, if you add one, a short note. For judging, Rinsly may make internal screenshots of the entered website; there is no public use without a separate written OK. We do not ask for a phone number and we do not offer a newsletter sign-up on this form.\n\nPurpose.. Running and judging this contest, confirming your e-mail address, contacting you about your entry, and contacting the winner about the prize. Entering is not a contract to build a website.\n\nLegal basis.. Performance of your entry (Article 6(1)(b) GDPR). The winner is named only if they voluntarily approve the exact wording. Cooperation with publicity is voluntary and is not a condition of the prize.\n\nRecipients.. The jury sees your entry in order to judge it. The jury is Yaron (Rinsly) and Sven de Boer (Up2Brand, a Rinsly partner). Entries are shared with Sven only after a data-processing agreement and an NDA (Sven/Up2Brand would then be Rinsly’s processor). We do not give the data to other third parties, except to our processors for hosting and e-mail, under a data-processing agreement. The confirmation e-mail is sent through Cloudflare (Cloudflare Email Sending), from noreply@rinsly.com; Cloudflare is our processor for this. Cloudflare may process data outside the EEA; this happens under the safeguards in Cloudflare’s data processing addendum (EU standard contractual clauses and/or the EU-US Data Privacy Framework).\n\nRetention.. An unconfirmed entry is deleted, as a rule, after 7 days, or earlier if the entry window has already closed. If the confirmation e-mail could not be sent because of send limits, the entry stays unconfirmed until the close, Monday 12 April 2027, 17:00 (Europe/Amsterdam), so that we can still send you a confirmation link, or you can confirm by e-mailing contact@rinsly.com from the address you gave. After that we delete the data if the entry is still unconfirmed. Entries that do not win are deleted 3 months after the result is announced. The winner’s data is kept under the prize agreement.\n\nYour rights.. You have the right of access, rectification, erasure, restriction and portability. You may complain to the Dutch Data Protection Authority (Autoriteit Persoonsgegevens). Write to contact@rinsly.com.\n\nThe confirmation e-mail is a service message, not marketing. We do not use this data for a newsletter or other marketing, unless you later ask us to.",
+          "intro": "Only an undertaking with a registration and Chamber of Commerce (KvK) number in the Dutch Commercial Register (Handelsregister) may enter. A foundation or association may enter only if it runs a business. The campaign in and around Woerden is not a condition of entry. The following may not enter: consumers, hobby sites, web agencies and freelance site builders; Rinsly, the jury members and their direct blood or in-law relatives; Up2Brand and Buro J.A.Z.Z., and their employees and owners; businesses that, when entries open, are clients of Rinsly or Up2Brand; and profiles on third-party platforms. One entry per business. Entry is free.",
+          "privacyLine": "We use your data only for this contest, including the prize and the participant discount. Read how in the {link}.",
+          "privacyLineLinkLabel": "privacy notice for this contest",
           "declineNote": "We may decline an entry that does not meet the terms.",
-          "submitLabel": "Submit",
+          "submitLabel": "Enter",
           "organiser": "Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, contact@rinsly.com",
           "anchor": null,
           "blockName": null,
           "blockType": "contestEntry",
           "labels": {
-            "bedrijfsnaam": "Business name",
-            "kvkNummer": "Chamber of Commerce (KvK) number / Dutch Commercial Register (Handelsregister)",
-            "website": "Website URL",
-            "contactNaam": "Contact name",
             "email": "E-mail address",
-            "motivatie": "Short note (why this site)",
-            "motivatieHint": "Optional, maximum about 500 characters. You may explain why this current website may qualify, for example on look, discoverability (SEO), speed, quality/technique or story. The jury assesses the entrant’s live website. This field is not about Rinsly."
+            "emailPlaceholder": "you@yourbusiness.com",
+            "kvkNummer": "Chamber of Commerce (KvK) number",
+            "kvkNummerPlaceholder": "8 digits",
+            "kvkNummerHelper": "The KvK number of your own business, 8 digits.",
+            "website": "Participating website",
+            "websitePlaceholder": "https://www.yourbusiness.com"
           },
           "boxes": {
-            "bevoegd": "I am authorised to enter this website on behalf of this business and to show it to the jury.",
-            "voorwaarden": "I have read the {link} and I agree to them. Entering is not a contract to build a website.",
-            "voorwaardenLinkLabel": "contest terms",
-            "privacy": "I have read the {link}.",
-            "privacyLinkLabel": "privacy notice for this contest"
+            "terms": "I am the owner of this business and I agree to the {link}.",
+            "termsLinkLabel": "contest terms",
+            "publicity": "I understand that the participating website and the company name are shown publicly if I am one of the three winners (see the {link}).",
+            "publicityLinkLabel": "contest terms"
           },
           "messages": {
             "missing": "Not all required fields have been completed (or are valid). Please check the marked fields and the declarations, and try again.",
             "successTitle": "Check your e-mail to confirm",
             "successText": "Thank you. We are sending an e-mail to the address you gave. Your entry counts only after you confirm it via the link in the e-mail. The link is valid for 7 days, and at the latest until the close.",
             "error": "Sending was not successful. Please try again later. If it still does not work, you can write to contact@rinsly.com.",
-            "notYetOpen": "Entries are not yet open. You may enter from Tuesday 12 January 2027, 09:00 (Europe/Amsterdam).",
+            "notYetOpen": "Entries open soon. We will announce the opening on this page. Read the contest terms in the meantime.",
             "closed": "Entries are closed. New entries are no longer accepted.",
             "rateLimited": "This could not be completed just now. Please try again later, or mail contact@rinsly.com.",
             "verifySent": {
@@ -300,7 +971,7 @@
             },
             "verified": {
               "title": "Your entry has been confirmed",
-              "text": "Thank you. Your entry has been confirmed. If you win the contest, we will contact you by e-mail."
+              "text": "Thank you. Your entry has been confirmed. If you win the contest, we will contact you by e-mail. All participants with a confirmed entry can receive a 30% discount on the subscription of all plans, for the first contract year of the subscription, for an order by 31 May 2027; see the contest terms. We do not send you a separate promotional e-mail."
             },
             "verifyExpired": {
               "title": "This link is not valid",
@@ -312,14 +983,26 @@
               "confirmLabel": "Confirm entry"
             }
           },
+          "errors": {
+            "emailRequired": "Enter your e-mail address.",
+            "emailInvalid": "This does not look like a valid e-mail address. Please check it, for example you@yourbusiness.com.",
+            "kvkRequired": "Enter your KvK number.",
+            "kvkFormat": "A KvK number has 8 digits. Please check the number.",
+            "websiteRequired": "Enter the address of the participating website.",
+            "websiteInvalid": "This does not look like a valid website address. Enter the full address, for example https://www.yourbusiness.com.",
+            "termsRequired": "Please tick that you are the owner and agree to the contest terms.",
+            "publicityRequired": "Please tick that you understand the website and company name of the winners are shown publicly."
+          },
           "verifyEmail": {
             "subject": "Confirm your entry for the ‘Most old-fashioned business website’ contest",
             "body": "Hello,\n\nYou are receiving this e-mail because an entry was made for Rinsly’s ‘Most old-fashioned business website’ contest, using this e-mail address. Your entry counts only after you confirm it via the button or the link below. You have 7 days to do so, and at the latest until entries close.\n\nDid you not enter? Then you can ignore this message. Without confirmation we delete the data.",
             "outro": "This is a service message about your entry, not marketing.\n\nQuestions? Mail contact@rinsly.com.\n\nKind regards,\nRinsly\n\nRinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835"
           },
           "share": {
-            "title": "Know a business that may qualify?",
-            "text": "Know a business whose website may qualify? Send the link to this page yourself. Rinsly does not store your tip and will not make contact.",
+            "title": "Tip a business",
+            "text": "Know a business owner whose website may qualify? Share the link to this page. Only the business owner can enter their own business. Rinsly stores nothing when the link is shared and will not make contact.",
+            "buttonLabel": "Tip a business",
+            "shareText": "Have a look at Rinsly’s ‘Most old-fashioned business website’ contest:",
             "copyLabel": "Copy the link",
             "copiedLabel": "Link copied"
           }
@@ -327,11 +1010,11 @@
       ],
       "meta": {
         "title": null,
-        "description": null,
+        "description": "A contest by Rinsly from Woerden: 3 winners get the first year of Care free, under a 36-month agreement. Only for undertakings with a KvK number.",
         "image": null,
         "noindex": true
       },
-      "updatedAt": "2026-12-03T18:12:37.533Z",
+      "updatedAt": "2026-12-18T16:32:51.085Z",
       "createdAt": "2026-12-03T08:09:06.063Z",
       "_status": "published"
     },
@@ -360,7 +1043,7 @@
           ],
           "blockType": "hero",
           "header": {
-            "eyebrow": "From Woerden",
+            "eyebrow": "",
             "title": "Building and hosting websites, remotely from Woerden",
             "intro": "Rinsly is based in Woerden. For design studios in the province of Utrecht we work remotely: an intro by phone or video, building and managing without anyone having to travel."
           }
@@ -394,7 +1077,7 @@
           ],
           "blockType": "services",
           "header": {
-            "eyebrow": "Remote",
+            "eyebrow": "",
             "title": "How we work together",
             "intro": "We work remotely. That keeps it simple, whether your studio is in the city of Utrecht or elsewhere in the province."
           }
@@ -409,7 +1092,7 @@
           "blockName": null,
           "blockType": "richText",
           "header": {
-            "eyebrow": "Region",
+            "eyebrow": "",
             "title": "For design studios in the province of Utrecht",
             "intro": null
           }
@@ -436,15 +1119,15 @@
           ],
           "blockType": "accordion",
           "header": {
-            "eyebrow": "FAQ",
-            "title": "Practicalities",
+            "eyebrow": "",
+            "title": "FAQ",
             "subtitle": null,
             "intro": null
           }
         },
         {
           "id": "6b08719fbb5dd40a0f68b125",
-          "eyebrow": "Contact",
+          "eyebrow": "",
           "title": "Let’s talk",
           "text": "Send a message and we schedule a remote call.",
           "anchor": null,
@@ -467,7 +1150,7 @@
         "image": null,
         "noindex": true
       },
-      "updatedAt": "2026-11-27T11:34:11.899Z",
+      "updatedAt": "2026-12-13T01:36:41.422Z",
       "createdAt": "2026-11-26T17:49:41.055Z",
       "_status": "published"
     },
@@ -485,7 +1168,7 @@
           "buttons": [],
           "blockType": "hero",
           "header": {
-            "eyebrow": "Contact",
+            "eyebrow": "",
             "title": "What can we help with?",
             "intro": "A design studio curious about the partner programme, or a business with a site in mind? Choose below who you are and we ask the right questions."
           }
@@ -523,7 +1206,7 @@
           ],
           "blockType": "contact",
           "header": {
-            "eyebrow": "Send a message",
+            "eyebrow": "",
             "title": "Tell us what you need",
             "intro": null
           }
@@ -535,7 +1218,7 @@
         "image": null,
         "noindex": false
       },
-      "updatedAt": "2026-12-03T18:13:04.514Z",
+      "updatedAt": "2026-12-13T13:34:14.167Z",
       "createdAt": "2026-08-05T21:56:56.454Z",
       "_status": "published"
     },
@@ -553,7 +1236,7 @@
           "buttons": [],
           "blockType": "hero",
           "header": {
-            "eyebrow": "About Rinsly",
+            "eyebrow": "",
             "title": "A technical company, not a website maker",
             "intro": "Rinsly is the build-and-run department design studios don’t have. We don’t sell design: our partners do that. We take their design system and turn it into an application that we then keep running."
           }
@@ -568,7 +1251,7 @@
           "blockName": null,
           "blockType": "richText",
           "header": {
-            "eyebrow": "How we work",
+            "eyebrow": "",
             "title": "Short lines, hard numbers",
             "intro": null
           }
@@ -647,7 +1330,7 @@
           ],
           "blockType": "contact",
           "header": {
-            "eyebrow": "Details",
+            "eyebrow": "",
             "title": "Company details",
             "intro": "Rinsly: Rinse Yaron Schaeffer, web development & hosting. Based in Woerden, the Netherlands."
           }
@@ -659,7 +1342,7 @@
         "image": null,
         "noindex": false
       },
-      "updatedAt": "2026-11-27T12:03:47.183Z",
+      "updatedAt": "2026-12-13T13:34:14.202Z",
       "createdAt": "2026-08-05T21:56:55.308Z",
       "_status": "published"
     },
@@ -688,7 +1371,7 @@
           ],
           "blockType": "hero",
           "header": {
-            "eyebrow": "Directly from Rinsly",
+            "eyebrow": "",
             "title": "A website for your business, built and maintained by Rinsly",
             "intro": "Rinsly builds and hosts websites for business clients. Directly with us you get the same engine and the same limits as clients of a design studio, at the prices on the pricing page. For business clients only."
           }
@@ -726,7 +1409,7 @@
                 },
                 {
                   "id": "6b087175bb5dd40a0f68b0cd",
-                  "text": "Staging before every go-live"
+                  "text": "Staging before every go-live (from Care)"
                 }
               ]
             },
@@ -749,7 +1432,7 @@
           ],
           "blockType": "services",
           "header": {
-            "eyebrow": "What you get",
+            "eyebrow": "",
             "title": "A site that keeps working",
             "intro": null
           }
@@ -764,7 +1447,7 @@
           "blockName": null,
           "blockType": "richText",
           "header": {
-            "eyebrow": "How it goes",
+            "eyebrow": "",
             "title": "From first conversation to live",
             "intro": null
           }
@@ -800,7 +1483,7 @@
         },
         {
           "id": "6b087175bb5dd40a0f68b0d7",
-          "eyebrow": "Get started",
+          "eyebrow": "",
           "title": "Ready to go live?",
           "text": "Tell us about your project and we will tell you honestly whether and how it fits.",
           "anchor": null,
@@ -823,7 +1506,7 @@
         "image": null,
         "noindex": false
       },
-      "updatedAt": "2026-11-27T12:03:18.480Z",
+      "updatedAt": "2026-12-13T13:34:14.202Z",
       "createdAt": "2026-08-05T21:56:54.210Z",
       "_status": "published"
     },
@@ -835,8 +1518,8 @@
       "layout": [
         {
           "id": "v5-20261127-en-prijzen-hero",
-          "eyebrow": "Pricing",
-          "title": "Pricing: hosting from €49 a month",
+          "eyebrow": "Plans and limits",
+          "title": "Pricing: hosting from €19.95 a month",
           "sub": "Four plans, excl. 21% VAT. The build fee and the term are in the quote.",
           "variant": "split",
           "anchor": null,
@@ -861,7 +1544,7 @@
           "showcase": {
             "kind": "environments",
             "url": "example.com",
-            "badge": "Managed · Recommended €99 / mo, excl. VAT",
+            "badge": "One-pager · €19.95 / mo, excl. VAT",
             "caption": "Example layout",
             "showPhone": false,
             "saveLabel": null,
@@ -880,58 +1563,48 @@
           "plans": [
             {
               "id": "v5-20261127-en-prijzen-plan-1",
-              "title": "Care",
+              "title": "One-pager",
               "tag": null,
-              "tagline": "For sites we built",
-              "price": "€49",
+              "tagline": "A one-page website",
+              "price": "€19.95",
               "period": "/ mo, excl. VAT",
-              "priceNote": "or €539 per year (1 month free)",
+              "priceNote": "or €219.45 per year",
               "featured": false,
               "features": [
                 {
                   "id": "v5-20261127-en-prijzen-plan-1-f1",
-                  "text": "Up to 5 GB media",
+                  "text": "Up to 1 GB media",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-1-f2",
-                  "text": "Up to 250 MB database",
+                  "text": "Up to 50 MB database",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-1-f3",
-                  "text": "Up to 1 million requests a month",
+                  "text": "Up to 250,000 requests a month",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-1-f4",
-                  "text": "Edge hosting & SSL",
+                  "text": "Hosting & monitoring",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-1-f5",
-                  "text": "Security & CMS updates",
+                  "text": "Updates",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-1-f6",
-                  "text": "One environment per site, at the edge",
+                  "text": "Continuous point-in-time database restore (D1 Time Travel) and nightly media backup",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-1-f7",
-                  "text": "Email support for questions",
+                  "text": "Ticket support",
                   "included": true
-                },
-                {
-                  "id": "v5-20261127-en-prijzen-plan-1-f8",
-                  "text": "Staging environment",
-                  "included": true
-                },
-                {
-                  "id": "v5-20261127-en-prijzen-plan-1-f9",
-                  "text": "Changes not included",
-                  "included": false
                 }
               ],
               "button": {
@@ -946,42 +1619,42 @@
             },
             {
               "id": "v5-20261127-en-prijzen-plan-2",
-              "title": "Managed",
+              "title": "Care",
               "tag": "Recommended",
-              "tagline": "Taken care of, including 1 hour of changes per month",
-              "price": "€99",
+              "tagline": "Hosting, monitoring and updates",
+              "price": "€39.95",
               "period": "/ mo, excl. VAT",
-              "priceNote": "or €1,089 per year (1 month free)",
+              "priceNote": "or €439.45 per year",
               "featured": true,
               "features": [
                 {
                   "id": "v5-20261127-en-prijzen-plan-2-f1",
-                  "text": "Up to 25 GB media",
+                  "text": "Up to 5 GB media",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-2-f2",
-                  "text": "Up to 1 GB database",
+                  "text": "Up to 250 MB database",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-2-f3",
-                  "text": "Up to 5 million requests a month",
+                  "text": "Up to 1 million requests a month",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-2-f4",
-                  "text": "Everything in Care",
+                  "text": "Updates",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-2-f5",
-                  "text": "Up to 1 hr/mo changes",
+                  "text": "Continuous point-in-time database restore (D1 Time Travel) and nightly media backup",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-2-f6",
-                  "text": "One dedicated point of contact",
+                  "text": "Ticket support",
                   "included": true
                 }
               ],
@@ -999,45 +1672,40 @@
               "id": "v5-20261127-en-prijzen-plan-3",
               "title": "Growth",
               "tag": null,
-              "tagline": "For sites that need to grow",
-              "price": "€249",
+              "tagline": "Taken care of, including 1 hour of changes per month",
+              "price": "€99.95",
               "period": "/ mo, excl. VAT",
-              "priceNote": "or €2,490 per year (2 months free)",
+              "priceNote": "or €1,099.45 per year",
               "featured": false,
               "features": [
                 {
                   "id": "v5-20261127-en-prijzen-plan-3-f1",
-                  "text": "Up to 100 GB media",
+                  "text": "Up to 25 GB media",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-3-f2",
-                  "text": "Up to 5 GB database",
+                  "text": "Up to 1 GB database",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-3-f3",
-                  "text": "Up to 25 million requests a month",
+                  "text": "Up to 5 million requests a month",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-3-f4",
-                  "text": "Everything in Managed",
+                  "text": "Everything in Care",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-3-f5",
-                  "text": "Up to 4 hrs/mo development",
+                  "text": "Up to 1 hr/mo changes",
                   "included": true
                 },
                 {
                   "id": "v5-20261127-en-prijzen-plan-3-f6",
-                  "text": "SEO & performance optimisation",
-                  "included": true
-                },
-                {
-                  "id": "v5-20261127-en-prijzen-plan-3-f7",
-                  "text": "Quarterly review & roadmap",
+                  "text": "One dedicated point of contact",
                   "included": true
                 }
               ],
@@ -1056,8 +1724,8 @@
               "title": "Custom",
               "tag": null,
               "tagline": "Larger organisations",
-              "price": "from €499",
-              "period": "/ mo, excl. VAT",
+              "price": "",
+              "period": "",
               "priceNote": "storage and traffic to volume",
               "featured": false,
               "features": [
@@ -1078,7 +1746,7 @@
                 }
               ],
               "button": {
-                "label": "Request a quote",
+                "label": "Get in contact",
                 "variant": "secondary",
                 "type": "internal",
                 "page": 9,
@@ -1099,7 +1767,7 @@
         },
         {
           "id": "v5-20261127-en-prijzen-showcase",
-          "eyebrow": "What the client pays",
+          "eyebrow": "",
           "title": "Four plans",
           "sub": "This is the subscription the end client takes with Rinsly: including when a partner designed the site.",
           "layout": "copyLeft",
@@ -1109,23 +1777,23 @@
           "invoiceRows": [
             {
               "id": "v5-20261127-en-prijzen-row-1",
-              "label": "Care",
-              "amount": "€49"
+              "label": "One-pager",
+              "amount": "€19.95"
             },
             {
               "id": "v5-20261127-en-prijzen-row-2",
-              "label": "Managed",
-              "amount": "€99"
+              "label": "Care",
+              "amount": "€39.95"
             },
             {
               "id": "v5-20261127-en-prijzen-row-3",
               "label": "Growth",
-              "amount": "€249"
+              "amount": "€99.95"
             },
             {
               "id": "v5-20261127-en-prijzen-row-4",
               "label": "Custom",
-              "amount": "from €499"
+              "amount": "Get in contact"
             }
           ],
           "blockType": "productShowcase",
@@ -1158,7 +1826,7 @@
             },
             {
               "id": "6b087167bb5dd40a0f68b0b3",
-              "title": "What does email support on Care include?",
+              "title": "What does ticket support on Care include?",
               "body": {
                 "root": "<rich text omitted>"
               }
@@ -1194,7 +1862,7 @@
           ],
           "blockType": "accordion",
           "header": {
-            "eyebrow": "FAQ",
+            "eyebrow": "",
             "title": "On price and term",
             "subtitle": null,
             "intro": null
@@ -1220,12 +1888,12 @@
         }
       ],
       "meta": {
-        "title": "Hosting from €49 a month excl. VAT · Rinsly",
-        "description": "Hosting from €49 per month. Limits in gigabytes and requests, not in adjectives.",
+        "title": "Hosting from €19.95 a month excl. VAT · Rinsly",
+        "description": "Hosting from €19.95 per month. Limits in gigabytes and requests, not in adjectives.",
         "image": null,
         "noindex": false
       },
-      "updatedAt": "2026-12-03T18:13:04.551Z",
+      "updatedAt": "2026-12-13T13:34:14.202Z",
       "createdAt": "2026-08-05T21:56:53.043Z",
       "_status": "published"
     },
@@ -1243,7 +1911,7 @@
           "buttons": [],
           "blockType": "hero",
           "header": {
-            "eyebrow": "The platform",
+            "eyebrow": "",
             "title": "One engine, every site, one monthly fee",
             "intro": "Every site we build is an application on the same versioned engine. That is not a technical preference but the reason we can maintain many sites at once without maintenance running away from us."
           }
@@ -1316,7 +1984,7 @@
           ],
           "blockType": "services",
           "header": {
-            "eyebrow": "The stack",
+            "eyebrow": "",
             "title": "What it runs on",
             "intro": null
           }
@@ -1324,7 +1992,7 @@
         {
           "id": "6b08715bbb5dd40a0f68b057",
           "kind": "oneEngineFleet",
-          "eyebrow": "Every site",
+          "eyebrow": "",
           "title": "One release for all sites on the engine",
           "caption": "Every site shares one engine and keeps its own design. A security fix is made once and rolled out to every site.",
           "anchor": null,
@@ -1381,7 +2049,7 @@
           ],
           "blockType": "accordion",
           "header": {
-            "eyebrow": "Good to know",
+            "eyebrow": "",
             "title": "The technical part, plainly",
             "subtitle": null,
             "intro": null
@@ -1389,7 +2057,7 @@
         },
         {
           "id": "6b08715bbb5dd40a0f68b05f",
-          "eyebrow": "Measure",
+          "eyebrow": "",
           "title": "Five grades in half a minute",
           "text": "Try our measurement on any URL. Free, without an account.",
           "anchor": null,
@@ -1412,7 +2080,7 @@
         "image": null,
         "noindex": false
       },
-      "updatedAt": "2026-11-27T11:59:06.650Z",
+      "updatedAt": "2026-12-13T13:34:14.202Z",
       "createdAt": "2026-08-05T21:56:51.908Z",
       "_status": "published"
     },
@@ -1424,7 +2092,7 @@
       "layout": [
         {
           "id": "v5-20261127-en-partner-hero",
-          "eyebrow": "For design studios",
+          "eyebrow": "",
           "title": "You design. Rinsly builds and hosts.",
           "sub": "You can earn a share of the recurring subscription revenue, under the partner terms.",
           "variant": "split",
@@ -1470,7 +2138,7 @@
         },
         {
           "id": "v5-20261127-en-partner-ladder",
-          "eyebrow": "Revenue share",
+          "eyebrow": "",
           "title": "The share: a fixed ladder",
           "intro": null,
           "footnote": "The percentages apply to recurring subscription revenue excl. VAT, under the partner terms. First line and sales are added only while that rung applies. Volume counts from five paying attributed end clients. The maximum of all rungs together is 35%.",
@@ -1506,7 +2174,7 @@
         },
         {
           "id": "v5-20261127-en-partner-steps",
-          "eyebrow": "How it works",
+          "eyebrow": "",
           "title": "How the partnership works",
           "intro": null,
           "anchor": "hoe",
@@ -1514,21 +2182,21 @@
           "steps": [
             {
               "id": "v5-20261127-en-partner-step-1",
-              "label": "Step 1",
+              "label": "",
               "title": "You design",
               "text": "We don’t sell design. Our partners do.",
               "frameKind": "wireframe"
             },
             {
               "id": "v5-20261127-en-partner-step-2",
-              "label": "Step 2",
+              "label": "",
               "title": "We build and launch",
               "text": "We turn it into a real application on our engine and take it live. The client’s agreement is with Rinsly.",
               "frameKind": "live"
             },
             {
               "id": "v5-20261127-en-partner-step-3",
-              "label": "Step 3",
+              "label": "",
               "title": "We run it",
               "text": "Edge hosting, SSL, security and CMS updates, and rollout to all sites on the engine.",
               "frameKind": "cms"
@@ -1538,7 +2206,7 @@
         },
         {
           "id": "6b08714bbb5dd40a0f68b027",
-          "eyebrow": "Do the maths",
+          "eyebrow": "",
           "title": "What would you earn from it?",
           "intro": "Pick a plan, drag the number of clients and tick what you would take on. The rate and your share follow along.",
           "footnote": "This is an indication, not an offer.",
@@ -1549,7 +2217,7 @@
         {
           "id": "6b08714bbb5dd40a0f68b029",
           "kind": "invoicingRoutes",
-          "eyebrow": "Two routes",
+          "eyebrow": "",
           "title": "Who sends which invoice",
           "caption": "Setup A: Rinsly invoices the end client at list and pays the commission once that invoice is settled. Setup B: the partner invoices their own client and buys at list minus their ladder percentage. Either way the agreement runs between Rinsly and the end client.",
           "anchor": null,
@@ -1606,8 +2274,8 @@
           ],
           "blockType": "accordion",
           "header": {
-            "eyebrow": "FAQ",
-            "title": "Straight answers",
+            "eyebrow": "",
+            "title": "FAQ",
             "subtitle": null,
             "intro": null
           }
@@ -1637,7 +2305,7 @@
         "image": null,
         "noindex": false
       },
-      "updatedAt": "2026-12-03T18:13:04.554Z",
+      "updatedAt": "2026-12-13T13:34:14.189Z",
       "createdAt": "2026-08-05T21:56:50.764Z",
       "_status": "published"
     },
@@ -1713,7 +2381,7 @@
       "layout": [
         {
           "id": "v5-20261127-en-home-hero",
-          "eyebrow": "Website build and hosting, for design studios and businesses",
+          "eyebrow": "",
           "title": "We build and host your website.",
           "sub": "A website we build and maintain. Business clients only.",
           "variant": "split",
@@ -1743,7 +2411,7 @@
           ],
           "blockType": "productHero",
           "priceChip": {
-            "amount": "€49",
+            "amount": "€19.95",
             "suffix": "a month, excl. VAT"
           },
           "showcase": {
@@ -1766,11 +2434,11 @@
           "doors": [
             {
               "id": "v5-20261127-en-home-door-1",
-              "label": "Door 1",
+              "label": "",
               "title": "For design studios",
               "price": "10%",
               "priceNote": "base share",
-              "howLine": "How it works",
+              "howLine": "",
               "finePrint": null,
               "bullets": [
                 {
@@ -1798,11 +2466,11 @@
             },
             {
               "id": "v5-20261127-en-home-door-2",
-              "label": "Door 2",
+              "label": "",
               "title": "Get a website built",
-              "price": "€49",
+              "price": "€19.95",
               "priceNote": "a month, excl. VAT",
-              "howLine": "How it works",
+              "howLine": "",
               "finePrint": "No design yet? We can introduce you to a design studio: you choose.",
               "bullets": [
                 {
@@ -1837,21 +2505,21 @@
           "steps": [
             {
               "id": "v5-20261127-en-home-step-1",
-              "label": "Step 1",
+              "label": "",
               "title": "You tell us what you need.",
               "text": null,
               "frameKind": "wireframe"
             },
             {
               "id": "v5-20261127-en-home-step-2",
-              "label": "Step 2",
+              "label": "",
               "title": "We build it and take it live.",
               "text": null,
               "frameKind": "live"
             },
             {
               "id": "v5-20261127-en-home-step-3",
-              "label": "Step 3",
+              "label": "",
               "title": "We run it",
               "text": "You manage words and photos yourself in the CMS.",
               "frameKind": "cms"
@@ -1924,14 +2592,23 @@
         }
       ],
       "meta": {
-        "title": "Websites built and hosted for design studios · Rinsly",
-        "description": "Rinsly builds and hosts websites for design studios and businesses. The design comes from you; we build it as a real application and keep it running.",
+        "title": "Websites built and hosted for businesses · Rinsly",
+        "description": "We build and host business websites, for companies and design studios.",
         "image": null,
         "noindex": false
       },
-      "updatedAt": "2026-12-03T18:13:04.514Z",
+      "updatedAt": "2026-12-18T16:32:59.574Z",
       "createdAt": "2026-07-23T18:19:19.391Z",
       "_status": "published"
     }
-  ]
+  ],
+  "hasNextPage": false,
+  "hasPrevPage": false,
+  "limit": 100,
+  "nextPage": null,
+  "page": 1,
+  "pagingCounter": 1,
+  "prevPage": null,
+  "totalDocs": 17,
+  "totalPages": 1
 }

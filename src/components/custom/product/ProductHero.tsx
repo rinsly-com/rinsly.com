@@ -161,16 +161,18 @@ export function ProductHero({ eyebrow, title, sub, priceChip, buttons, variant, 
               {sub}
             </p>
             {priceChip?.amount && (
-              <p
+              <div
                 data-hero-el
                 style={{ animationDelay: '0.2s' }}
-                className="mt-4 inline-flex items-baseline gap-2 rounded-pill border border-accent/20 bg-accent-soft py-1.5 pr-3.5 pl-3"
+                className="mt-4 flex flex-wrap items-center gap-2"
               >
-                <strong data-count className="inline-block min-w-[3ch] text-base font-extrabold tracking-[-0.02em] text-accent-strong tabular-nums">
-                  {priceChip.amount}
-                </strong>
-                {priceChip.suffix && <span className="text-[13px] font-medium text-muted">{priceChip.suffix}</span>}
-              </p>
+                <p className="inline-flex items-baseline gap-2 rounded-pill border border-accent/20 bg-accent-soft py-1.5 pr-3.5 pl-3">
+                  <strong data-count className="inline-block min-w-[3ch] text-base font-extrabold tracking-[-0.02em] text-accent-strong tabular-nums">
+                    {priceChip.amount}
+                  </strong>
+                  {priceChip.suffix && <span className="text-[13px] font-medium text-muted">{priceChip.suffix}</span>}
+                </p>
+              </div>
             )}
             {first && (
               <div

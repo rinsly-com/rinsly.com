@@ -8,7 +8,7 @@
  *     Eerste lijn +10% and Verkoop +10% while that rung applies; Volume +5%
  *     from five paying attributed end clients; maximum 35%. Base = recurring
  *     subscription revenue excl. VAT that Rinsly actually received per paid
- *     invoice; build fees and extra work are not shared. The public calculator
+ *     invoice; build fees and extra work fall outside the share (only a 5–10% build referral fee applies). The public calculator
  *     on /partnerprogramma uses this model.
  *
  *     The invite-only /partner form asks for the two choice rungs (Eerste lijn,
@@ -24,6 +24,24 @@
 import { PARTNER } from './contentRefactor/copy'
 
 /** Terms v3.3 art. 5. Keep in step with Ledger tenantRate.ts and the contract generator. */
+export const PARTNER_BUILD_REFERRAL = {
+  minPct: 5,
+  maxPct: 10,
+} as const
+
+export function partnerBuildReferralCopy(locale: LadderLocale): { title: string; body: string } {
+  if (locale === 'en') {
+    return {
+      title: 'Build referral fee: 5–10%',
+      body: 'Referred builds earn a 5–10% one-off build referral fee alongside your recurring subscription share. There is no fixed-scope Partner One-pager.',
+    }
+  }
+  return {
+    title: 'Doorverwijsvergoeding bouw: 5–10%',
+    body: 'Voor aangebrachte bouwprojecten geldt een eenmalige doorverwijsvergoeding van 5–10% op de bouwkosten, naast je aandeel in het doorlopende abonnement. Er is geen vaste Partner One-pager.',
+  }
+}
+
 export const LADDER_V33 = {
   basePct: 10,
   firstLinePct: 10,
@@ -241,16 +259,16 @@ export function partnerProgrammeCopy(locale: LadderLocale): PartnerProgrammeCopy
   const money = (amount: number) => `€${euroGroup(amount)}`
 
   const formIntro = nl
-    ? `De basis is ${PARTNER_BASE_PCT}%. Het aandeel wordt niet per partner onderhandeld. De keuzes zijn exclusiviteit +${DUTY_PCT.exclusive}%, relatiebeheer +${DUTY_PCT.relation}% en marketing +${DUTY_PCT.marketing}%. De omzetniveaus zijn cumulatief, elk +${VOLUME_STEP_PCT}%: portfolio boven ${money(first)}, boven ${money(second)} en boven ${money(third)} per maand. De ladder eindigt op ${PARTNER_MAX_PCT}% van de doorlopende abonnementsomzet exclusief btw, per betaalde factuur. Eenmalige bouwkosten en meerwerk worden niet gedeeld.`
-    : `The base is ${PARTNER_BASE_PCT}%. The share is not negotiated per partner. The choices are exclusivity +${DUTY_PCT.exclusive}%, relationship management +${DUTY_PCT.relation}% and marketing +${DUTY_PCT.marketing}%. The volume levels are cumulative, each +${VOLUME_STEP_PCT}%: portfolio above ${money(first)}, above ${money(second)} and above ${money(third)} a month. The ladder tops out at ${PARTNER_MAX_PCT}% of the recurring subscription revenue excluding VAT, per settled invoice. One-off build fees and meerwerk are not shared.`
+    ? `De basis is ${PARTNER_BASE_PCT}%. Het aandeel wordt niet per partner onderhandeld. De keuzes zijn exclusiviteit +${DUTY_PCT.exclusive}%, relatiebeheer +${DUTY_PCT.relation}% en marketing +${DUTY_PCT.marketing}%. De omzetniveaus zijn cumulatief, elk +${VOLUME_STEP_PCT}%: portfolio boven ${money(first)}, boven ${money(second)} en boven ${money(third)} per maand. De ladder eindigt op ${PARTNER_MAX_PCT}% van de doorlopende abonnementsomzet exclusief btw, per betaalde factuur. Eenmalige bouwkosten en meerwerk vallen buiten het aandeel; voor aangebrachte bouwprojecten geldt alleen de eenmalige doorverwijsvergoeding van 5–10%.`
+    : `The base is ${PARTNER_BASE_PCT}%. The share is not negotiated per partner. The choices are exclusivity +${DUTY_PCT.exclusive}%, relationship management +${DUTY_PCT.relation}% and marketing +${DUTY_PCT.marketing}%. The volume levels are cumulative, each +${VOLUME_STEP_PCT}%: portfolio above ${money(first)}, above ${money(second)} and above ${money(third)} a month. The ladder tops out at ${PARTNER_MAX_PCT}% of the recurring subscription revenue excluding VAT, per settled invoice. One-off build fees and meerwerk fall outside the share; referred builds earn only the one-off 5–10% build referral fee.`
 
   const asideBase = nl
     ? `De basis is ${PARTNER_BASE_PCT}%. Dat is bewust: het percentage betaalt voor werk dat elke maand doorgaat, niet voor een introductie die één keer gedaan wordt.`
     : `The base is ${PARTNER_BASE_PCT}%. That is deliberate: the percentage pays for work that continues every month, not for an introduction made once.`
 
   const asideCumulative = nl
-    ? `De omzetniveaus zijn cumulatief, elk +${VOLUME_STEP_PCT}%. De ladder eindigt op ${PARTNER_MAX_PCT}% van de doorlopende abonnementsomzet exclusief btw, per betaalde factuur. Eenmalige bouwkosten en meerwerk vallen erbuiten.`
-    : `The volume levels are cumulative, each +${VOLUME_STEP_PCT}%. The ladder tops out at ${PARTNER_MAX_PCT}% of the recurring subscription revenue excluding VAT, per settled invoice. One-off build fees and meerwerk are not shared.`
+    ? `De omzetniveaus zijn cumulatief, elk +${VOLUME_STEP_PCT}%. De ladder eindigt op ${PARTNER_MAX_PCT}% van de doorlopende abonnementsomzet exclusief btw, per betaalde factuur. Eenmalige bouwkosten en meerwerk vallen erbuiten, behalve de eenmalige doorverwijsvergoeding van 5–10% op aangebrachte bouwprojecten.`
+    : `The volume levels are cumulative, each +${VOLUME_STEP_PCT}%. The ladder tops out at ${PARTNER_MAX_PCT}% of the recurring subscription revenue excluding VAT, per settled invoice. One-off build fees and meerwerk fall outside the share; referred builds earn only the one-off 5–10% build referral fee.`
 
   const asideFigma = nl
     ? 'Partners leveren een design system aan; de tool is aan jullie. Dat verandert het percentage niet.'
@@ -293,13 +311,13 @@ export function partnerProgrammeCopy(locale: LadderLocale): PartnerProgrammeCopy
       paragraphs: nl
         ? [
             `De basis is ${PARTNER_BASE_PCT}%. Een partner die geen verantwoordelijkheden draagt, verdient niets. Dat is bewust: het percentage betaalt voor werk dat elke maand doorgaat, niet voor een introductie die één keer gedaan wordt. Het wordt daarom per factuur betaald: elke factuur die de klant betaalt, zolang die klant blijft en de partner de plicht draagt.`,
-            'De basis is de doorlopende abonnementsomzet exclusief btw, per factuur die betaald is. Eenmalige bouwkosten en meerwerk worden niet gedeeld.',
+            'De basis is de doorlopende abonnementsomzet exclusief btw, per factuur die betaald is. Eenmalige bouwkosten en meerwerk vallen buiten het aandeel; voor aangebrachte bouwprojecten geldt alleen de eenmalige doorverwijsvergoeding van 5–10%.',
             'Gemeten per maand op actieve abonnementen. Een jaarplan telt als een twaalfde. Een niveau dat bereikt is, geldt meteen. Een niveau gaat pas verloren na twee metingen achter elkaar onder de drempel: één maand respijt.',
             asideFigma,
           ]
         : [
             `The base is ${PARTNER_BASE_PCT}%. A partner who carries no responsibilities earns nothing. That is deliberate: the percentage pays for work that continues every month, not for an introduction made once. It is therefore paid per invoice: every invoice the client settles, for as long as they stay and the partner carries the duty.`,
-            'The base is the recurring subscription revenue excluding VAT, per invoice settled. One-off build fees and meerwerk are not shared.',
+            'The base is the recurring subscription revenue excluding VAT, per invoice settled. One-off build fees and meerwerk fall outside the share; referred builds earn only the one-off 5–10% build referral fee.',
             'Measured monthly on active subscriptions. A yearly plan counts as a twelfth. A level reached applies at once. A level is lost only after two consecutive measurements below the threshold: one grace month.',
             asideFigma,
           ],
@@ -323,7 +341,7 @@ export function partnerProgrammeCopy(locale: LadderLocale): PartnerProgrammeCopy
               ul: [
                 'De ladder wordt in beide opzetten gemeten op de lijstprijs, dus de factuurroute verandert niet hoe snel een portfolio de omzetniveaus beklimt.',
                 'In opzet B wordt geen commissie geboekt. Het percentage is al van het gefactureerde bedrag af. Beide betalen zou twee keer betalen zijn.',
-                'Overschrijdingen van de quota krijgen dezelfde korting. De bouwkosten niet: eenmalige bouwkosten en meerwerk worden nooit gedeeld, dus een bouw die de partner factureert wordt tegen de lijstprijs ingekocht.',
+                'Overschrijdingen van de quota krijgen dezelfde korting. De bouwkosten niet: eenmalige bouwkosten en meerwerk vallen buiten de korting, dus een bouw die de partner factureert wordt tegen de lijstprijs ingekocht.',
               ],
             },
             {
@@ -351,7 +369,7 @@ export function partnerProgrammeCopy(locale: LadderLocale): PartnerProgrammeCopy
               ul: [
                 'Ladder progression is measured at list in both setups, so the invoice route never changes how fast a portfolio climbs the volume levels.',
                 'In setup B no commission is booked. The percentage was already taken off what the partner was charged. Paying both would be paying twice.',
-                'Quota overages follow the same discount. The build fee does not: one-off build fees and meerwerk are never shared, so a partner-billed build is bought at list.',
+                'Quota overages follow the same discount. The build fee does not: one-off build fees and meerwerk fall outside the discount, so a partner-billed build is bought at list.',
               ],
             },
             {
@@ -366,8 +384,8 @@ export function partnerProgrammeCopy(locale: LadderLocale): PartnerProgrammeCopy
           ],
     },
     calculatorFootnote: nl
-      ? `Elk omzetniveau is +${VOLUME_STEP_PCT}% en de niveaus zijn cumulatief, dus de ladder eindigt op ${PARTNER_MAX_PCT}% van de doorlopende abonnementsomzet exclusief btw, per betaalde factuur. Eenmalige bouwkosten en meerwerk vallen erbuiten. Commissie ontstaat als de factuur betaald is, niet als die verstuurd is, en wordt uitbetaald op het factuurritme van die klant. Dit is een indicatie, geen aanbod.`
-      : `Each volume level is +${VOLUME_STEP_PCT}% and the levels are cumulative, so the ladder tops out at ${PARTNER_MAX_PCT}% of the recurring subscription revenue excluding VAT, per settled invoice. One-off build fees and meerwerk are not shared. Commission accrues when the invoice is settled, not when it is issued, and is paid on that client’s billing interval. This is an indication, not an offer.`,
+      ? `Elk omzetniveau is +${VOLUME_STEP_PCT}% en de niveaus zijn cumulatief, dus de ladder eindigt op ${PARTNER_MAX_PCT}% van de doorlopende abonnementsomzet exclusief btw, per betaalde factuur. Eenmalige bouwkosten en meerwerk vallen erbuiten, behalve de eenmalige doorverwijsvergoeding van 5–10% op aangebrachte bouwprojecten. Commissie ontstaat als de factuur betaald is, niet als die verstuurd is, en wordt uitbetaald op het factuurritme van die klant. Dit is een indicatie, geen aanbod.`
+      : `Each volume level is +${VOLUME_STEP_PCT}% and the levels are cumulative, so the ladder tops out at ${PARTNER_MAX_PCT}% of the recurring subscription revenue excluding VAT, per settled invoice. One-off build fees and meerwerk fall outside the share; referred builds earn only the one-off 5–10% build referral fee. Commission accrues when the invoice is settled, not when it is issued, and is paid on that client’s billing interval. This is an indication, not an offer.`,
     formIntro,
     formZero: asideBase,
     asideBase,

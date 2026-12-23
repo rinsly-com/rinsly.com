@@ -337,7 +337,7 @@ async function postEntry(origin) {
 async function run() {
   for (const entriesEnabled of [false, true]) {
     console.log(
-      `======= built worker (entries flag ${entriesEnabled ? 'on' : 'off'}, window ${contestWindowState(new Date())}; ${CONTEST_WINDOW.opensAt} .. ${CONTEST_WINDOW.closesAt}) =======`,
+      `======= built worker (entries flag ${entriesEnabled ? 'on' : 'off'}, window ${contestWindowState(new Date())}; closes ${CONTEST_WINDOW.closesAt}) =======`,
     )
     await withWorker({ entriesEnabled }, async (origin, ctx) => {
       const res = await postEntry(origin)

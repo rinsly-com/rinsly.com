@@ -120,31 +120,48 @@ export function hasOwnLocaleLayout(localized: LocalePage, dutch: LocalePage): bo
 }
 
 /**
- * Entry window (Yaron, 2 Dec 2026, 14:13; exact times from Marketeer):
- * opens Tue 12 Jan 2027 09:00 CET, closes Mon 12 Apr 2027 17:00 CEST
- * (Europe/Amsterdam). Explicit offsets, so the instants do not depend on the
- * server or browser time zone. Since Yaron 13 Dec 2026 01:49 ("Accept signups
- * right away, before 12 Jan") the opening instant no longer gates anything:
- * entries are open from now until closesAt. opensAt stays as the campaign's
- * announced opening date only. The server enforces the close (POST
- * /api/actie-inzending answers 403 `ended`); the form only mirrors it.
- * Visible date texts come from the CMS, not from here.
- */
-/**
  * Announcement date (Yaron 2 Dec 14:48, "dates a, firm"): Friday 7 May 2027.
  * Non-winning entries become deletable 3 calendar months later, from
  * 2027-08-07. The retention script stays dry-run by default.
  */
 export const CONTEST_ANNOUNCED_AT = '2027-05-07'
 
+/**
+ * Entry window (Yaron, 2 Dec 2026, 14:13; exact times from Marketeer):
+ * closes Mon 12 Apr 2027 17:00 CEST (Europe/Amsterdam). Explicit offset, so the
+ * instant does not depend on the server or browser time zone. No opening date is
+ * announced: since Yaron's go-live answers of 15 Dec 2026 (G13, wait for Johan's KSB
+ * opinion) opening is a switch, not a date: the one flag RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED
+ * (contestEntriesOpen in contestWoerden.ts: API, hero label and dialog all follow it).
+ * The server enforces the close (POST /api/actie-inzending answers 403 `ended`);
+ * the form only mirrors it. Visible date texts come from the CMS, not from here.
+ */
 export const CONTEST_WINDOW = {
-  opensAt: '2027-01-12T09:00:00+01:00',
   closesAt: '2027-04-12T17:00:00+02:00',
 } as const
 
 export type ContestWindowState = 'open' | 'closed'
 
-/** Open until closesAt; there is no "not yet open" state (Yaron 13 Dec 01:49). */
+/**
+ * What the entry dialog shows (Lawyer closed-state list K3/K4, 15 Dec 2026):
+ * - 'closed': after closesAt, or the API answered closed/ended (messages.closed)
+ * - 'soon': entries are not open yet, the flag RINSLY_CONTEST_WOERDEN_ENTRIES_ENABLED is off or
+ *   unset (messages.notYetOpen); unset counts as closed on purpose
+ * - 'open': the form
+ * Closed wins over soon: after the close the text must say closed, whatever the box says.
+ */
+export type ContestEntryGate = 'open' | 'soon' | 'closed'
+
+export function contestEntryGate(input: {
+  entriesOpen: boolean | null | undefined
+  windowState: ContestWindowState
+  apiClosed: boolean
+}): ContestEntryGate {
+  if (input.apiClosed || input.windowState === 'closed') return 'closed'
+  return input.entriesOpen === true ? 'open' : 'soon'
+}
+
+/** Open until closesAt; the dialog itself shows the form only while the entries flag is on (see above). */
 export function contestWindowState(
   now: Date,
   window: { closesAt: string } = CONTEST_WINDOW,

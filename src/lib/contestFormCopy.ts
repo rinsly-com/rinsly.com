@@ -13,7 +13,7 @@ import { stripEditorialMarkers } from './contestForm'
  */
 export type ContestFormLocale = 'nl' | 'en'
 
-export type ContestFormV1213Copy = {
+type ContestFormV1213Copy = {
   labels: {
     email: string
     emailPlaceholder: string

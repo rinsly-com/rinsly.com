@@ -19,9 +19,8 @@ import {
   CONTEST_MAIL_CAP_PER_RECIPIENT,
   CONTEST_RATE_LIMIT,
   CONTEST_RATE_WINDOW_MS,
-  CONTEST_WOERDEN_ENTRIES_FLAG,
   CONTEST_WOERDEN_KEY,
-  contestFlagOn,
+  contestEntriesOpen,
   contestWindowState,
   validateContestEntry,
 } from '../lib/contestWoerden'
@@ -121,7 +120,7 @@ function logStoreError(req: PayloadRequest, err: unknown, kind: 'unique' | 'stor
  */
 export const actieInzendingHandler: PayloadHandler = async (req: PayloadRequest) => {
   const { env, waitUntil } = await getRuntime()
-  if (!contestFlagOn(CONTEST_WOERDEN_ENTRIES_FLAG, env)) {
+  if (!contestEntriesOpen(env)) {
     return json({ ok: false, error: 'closed' }, 404)
   }
 

@@ -5,7 +5,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
-export const EDITOR_STATIC_FORBIDDEN_MARKERS = ['RINSLY_EDITOR_OVERLAY_CHUNK', '/api/editor/']
+const EDITOR_STATIC_FORBIDDEN_MARKERS = ['RINSLY_EDITOR_OVERLAY_CHUNK', '/api/editor/']
 
 /** Files under outDir/_next that contain an editor marker, as `relative/path: marker`. */
 export function editorMarkersInNext(outDir) {
