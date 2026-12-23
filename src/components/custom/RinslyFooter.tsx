@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { getFooter } from '@rinsly-com/site-core/lib/globals'
 
 import type { Footer } from '@/payload-types'
-import { siteConfig } from '@/site.config'
+import { RINSLY_LOGO_KEY, staticCdnSrc, staticCdnSrcSet } from '@/lib/staticCdn'
 
 type Item = { label?: string | null; url?: string | null; id?: string | null }
 
@@ -41,7 +41,15 @@ export async function RinslyFooter({ locale }: { locale: string }) {
       <div className="mx-auto w-full max-w-[1080px] px-5 py-12 sm:px-8">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-sm">
-            <img src={siteConfig.logo} alt="" width={36} height={36} className="size-9 rounded-lg" />
+            <img
+              src={staticCdnSrc(RINSLY_LOGO_KEY, 640)}
+              srcSet={staticCdnSrcSet(RINSLY_LOGO_KEY, [24, 640])}
+              sizes="36px"
+              alt=""
+              width={36}
+              height={36}
+              className="size-9 rounded-lg"
+            />
             {footer.tagline && <p className="mt-4 text-sm leading-relaxed text-muted">{footer.tagline}</p>}
             {footer.address && <p className="mt-3 text-sm text-ink">{footer.address}</p>}
             {footer.email && (
