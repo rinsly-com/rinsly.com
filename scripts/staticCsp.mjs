@@ -9,14 +9,25 @@
  * "Issues were logged in the Issues panel" (rinsly.com 2026-08-31).
  *
  * `apiOrigin` is the Payload worker (accp) for CMS images + forms.
+ * `mediaCdnOrigin` is the shared Media CDN origin (defaults to https://cdn.rinsly.com;
+ * pass `null` to omit).
+ *
+ * @param {string} apiOrigin
+ * @param {{ mediaCdnOrigin?: string | null }} [options]
  */
-export function staticContentSecurityPolicy(apiOrigin) {
+export function staticContentSecurityPolicy(
+  apiOrigin,
+  { mediaCdnOrigin = 'https://cdn.rinsly.com' } = {},
+) {
   const origin = new URL(apiOrigin).origin
+  const cdnOrigin = mediaCdnOrigin ? new URL(mediaCdnOrigin).origin : null
+  const imgSources = ["'self'", 'data:', origin]
+  if (cdnOrigin && cdnOrigin !== origin) imgSources.push(cdnOrigin)
   return [
     "default-src 'self'",
     "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://challenges.cloudflare.com",
     "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' data: ${origin}`,
+    `img-src ${imgSources.join(' ')}`,
     "font-src 'self' data:",
     `connect-src 'self' ${origin} https://cloudflareinsights.com https://challenges.cloudflare.com`,
     "frame-src https://challenges.cloudflare.com",
