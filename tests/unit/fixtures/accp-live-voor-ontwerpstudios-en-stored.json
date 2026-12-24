@@ -1,0 +1,273 @@
+{
+ "title": "For design studios",
+ "layout": null,
+ "meta": {
+  "title": "Build and hosting for design studios and designers · Rinsly",
+  "description": "You design, Rinsly builds the design as an application and hosts it. You can earn a share of the subscription, under the partner terms.",
+  "image": null,
+  "noindex": true
+ },
+ "nlLayout": [
+  {
+   "id": "v1-20261212-nl-ontwerpstudios-hero",
+   "variant": "quiet",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [
+    {
+     "id": "v1-20261212-nl-ontwerpstudios-hero-btn-1",
+     "label": "Vraag een partnergesprek aan",
+     "variant": "primary",
+     "type": "internal",
+     "page": 9,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    },
+    {
+     "id": "v1-20261212-nl-ontwerpstudios-hero-btn-2",
+     "label": "Bekijk het partnerprogramma",
+     "variant": "secondary",
+     "type": "internal",
+     "page": 4,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "hero",
+   "header": {
+    "eyebrow": "",
+    "title": "Jij ontwerpt. Wij bouwen en hosten de website van je klant.",
+    "intro": "Vraagt een klant wie de website bouwt en host? Dan hoef jij geen developer te zoeken en geen hosting te regelen. Jij levert het ontwerp of design system aan, Rinsly bouwt het als applicatie en draait het daarna: hosting, beveiligings- en CMS-updates. Jij kunt meeverdienen aan het abonnement, volgens de partnervoorwaarden."
+   }
+  },
+  {
+   "id": "v1-20261212-nl-ontwerpstudios-services",
+   "anchor": null,
+   "blockName": null,
+   "cards": [
+    {
+     "id": "v1-20261212-nl-ontwerpstudios-card-1",
+     "icon": null,
+     "title": "Jij blijft ontwerpen",
+     "description": "Bouw, hosting en updates zijn ons werk. Je hoeft geen developer te zoeken en geen hosting of updates zelf te regelen.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-ontwerpstudios-card-2",
+     "icon": null,
+     "title": "Van design system naar productie",
+     "description": "Wij bouwen vanuit je design system. Lettergroottes, witruimte en gedrag op mobiel liggen vast in onze basis, dus het ontwerp overleeft de bouw.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-ontwerpstudios-card-3",
+     "icon": null,
+     "title": "Eén engine, geen plug-ins",
+     "description": "Elke site is een applicatie op dezelfde geversioneerde engine, geen thema met plug-ins. Een beveiligingsfix maken we één keer en rollen we uit naar alle sites op de engine.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-ontwerpstudios-card-4",
+     "icon": null,
+     "title": "Rinsly factureert je klant rechtstreeks",
+     "description": "Rinsly factureert je klant altijd rechtstreeks en betaalt jouw aandeel uit zodra die factuur betaald is. De overeenkomst voor bouw en hosting loopt tussen Rinsly en de eindklant. Het aandeel en de voorwaarden staan op de partnerpagina.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-ontwerpstudios-card-5",
+     "icon": null,
+     "title": "Prijzen in getallen, vooraf bekend",
+     "description": "Je klant betaalt voor hosting vanaf €19,95 per maand (One-pager), €39,95 (Care) of €99,95 (Growth), excl. btw. De bouw kost vanaf €500 excl. btw. Kiest de klant het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in de offerte. Limieten staan in gigabytes en requests, niet in bijvoeglijke naamwoorden.",
+     "features": []
+    }
+   ],
+   "blockType": "services",
+   "header": {
+    "eyebrow": null,
+    "title": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v1-20261212-nl-ontwerpstudios-note",
+   "text": "¹ Stopt de klant binnen de 36 maanden (gerekend vanaf de startdatum in de offerte), dan betaalt de klant een uitstapbedrag: de bouwwaarde uit de offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). De klant behoudt de website. De gegevens krijgt de klant altijd mee. Zie de algemene voorwaarden en de offerte.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "note"
+  },
+  {
+   "id": "v1-20261212-nl-ontwerpstudios-faq",
+   "anchor": null,
+   "blockName": null,
+   "items": [
+    {
+     "id": "v1-20261212-nl-ontwerpstudios-faq-1",
+     "title": "Neemt Rinsly mijn klant over?",
+     "body": {
+      "root": {
+       "type": "root",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "text": "Nee. Rinsly ontwerpt niet en verkoopt geen ontwerp. In de partnervoorwaarden staat dat Rinsly de klanten van een partner niet buiten de partner om benadert voor ontwerpwerk. De overeenkomst voor bouw en hosting loopt tussen Rinsly en de eindklant. Dat is de standaard.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-nl-ontwerpstudios-faq-2",
+     "title": "Wat moet ik aanleveren?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Jullie leveren het ontwerp of design system aan. Welke bestanden en formaten we aankunnen, bespreken we in het eerste gesprek.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-nl-ontwerpstudios-faq-3",
+     "title": "Wat betaalt mijn klant?",
+     "body": {
+      "root": {
+       "type": "root",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "text": "Hosting vanaf €19,95 per maand (excl. btw). De bouw kost vanaf €500 excl. btw; het abonnement is dan maandelijks opzegbaar met een opzegtermijn van één maand. Kiest de klant het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in de offerte. Wijzigingen buiten de inbegrepen uren zijn meerwerk tegen €95 per uur (excl. btw), vooraf afgestemd.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-nl-ontwerpstudios-faq-4",
+     "title": "Wat krijgt mijn klant mee als het stopt?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "De klant krijgt de gegevens altijd mee. De website en de broncode krijgt de klant mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en de offerte.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "blockType": "accordion",
+   "header": {
+    "eyebrow": null,
+    "title": null,
+    "subtitle": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v1-20261212-nl-ontwerpstudios-cta",
+   "eyebrow": "",
+   "title": "Zullen we het gewoon bespreken?",
+   "text": "Vertel wat je maakt en hoe je het nu oplevert. Past het niet, dan zeggen we dat. Bouw je zelf websites en wil je dat blijven doen? Dan is dit eerlijk gezegd minder iets voor jou.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "cta",
+   "button": {
+    "label": "Vraag een partnergesprek aan",
+    "variant": "primary",
+    "type": "internal",
+    "page": 9,
+    "url": null,
+    "anchor": null,
+    "newTab": false
+   }
+  }
+ ]
+}
