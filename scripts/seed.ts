@@ -384,7 +384,7 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
     },
     cards: partner.ladder.rungs.map((rung, index) => ({
       icon: ladderIcons[index],
-      title: `+${rung.pct}% ${rung.title}`,
+      title: `${rung.kind === 'base' ? '' : '+'}${rung.pct}% ${rung.title}`,
       description: rung.detail,
       features: [feature(partner.ladder.kindLabel[rung.kind])],
     })),
@@ -649,8 +649,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         body: richBody(
           t(
             locale,
-            'Ja. Doorverkoop en eigen branding zijn toegestaan, en je mag Rinsly noemen zoals je Cloudflare noemt: hosting bij Rinsly. Rinsly factureert de eindklant. De overeenkomst blijft tussen Rinsly en de eindklant.',
-            'Yes. Reselling and your own branding are allowed, and you may name Rinsly the way anyone names Cloudflare: hosting at Rinsly. Rinsly invoices the end client. The agreement stays between Rinsly and the end client.',
+            'Ja. Je mag je eigen naam en branding gebruiken. Rinsly factureert de eindklant.',
+            'Yes. You can use your own name and branding. Rinsly invoices the end client.',
           ),
         ),
       },
@@ -659,8 +659,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         body: richBody(
           t(
             locale,
-            'De basis van het aandeel is 0%. Partners leveren een design system aan; de tool is aan jullie, en dat verandert het percentage niet. Eenmalige bouwkosten en meerwerk vallen buiten het aandeel.',
-            'The base of the share is 0%. Partners deliver a design system; the tool is up to you, and it does not change the percentage. One-off build fees and meerwerk fall outside the share.',
+            'De basis van het aandeel is 10%. Eenmalige bouwkosten en meerwerk worden niet gedeeld.',
+            'The base of the share is 10%. One-off build fees and extra work are not shared.',
           ),
         ),
       },
@@ -803,8 +803,8 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
           ),
           t(
             locale,
-            'Heeft een ontwerpstudio de site ontworpen of gefactureerd, dan verandert dat niets: de studio wordt daarmee geen eigenaar van de site of van de data van haar klant. Bij beëindiging helpen we de klant met de overdracht van site, data en domein.',
-            'If a design studio designed or invoiced the site, that changes nothing: it does not make the studio the owner of the site or of their client’s data. On termination we help the client transfer the site, data and domain.',
+            'Heeft een ontwerpstudio de site ontworpen, dan verandert dat niets: de studio wordt daarmee geen eigenaar van de site of van de data van haar klant. Bij beëindiging helpen we de klant met de overdracht van site, data en domein.',
+            'If a design studio designed the site, that changes nothing: it does not make the studio the owner of the site or of their client’s data. On termination we help the client transfer the site, data and domain.',
           ),
         ),
       },
@@ -921,9 +921,9 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
       {
         name: 'Care',
         for: t(locale, 'Voor sites die wij bouwden', 'For sites we built'),
-        price: '€49',
+        price: t(locale, '€39,95', '€39.95'),
         per: t(locale, '/ mnd', '/ mo'),
-        priceNote: t(locale, 'of €539 per jaar (1 maand gratis)', 'or €539 per year (1 month free)'),
+        priceNote: t(locale, 'of €439,45 per jaar (1 maand gratis)', 'or €439.45 per year (1 month free)'),
         recommended: true,
         badge: t(locale, 'Aanbevolen', 'Recommended'),
         features: [
@@ -941,9 +941,9 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
       {
         name: 'Growth',
         for: t(locale, 'Voor sites die moeten groeien', 'For sites that need to grow'),
-        price: '€249',
+        price: t(locale, '€99,95', '€99.95'),
         per: t(locale, '/ mnd', '/ mo'),
-        priceNote: t(locale, 'of €2.490 per jaar (2 maanden gratis)', 'or €2,490 per year (2 months free)'),
+        priceNote: t(locale, 'of €1.099,45 per jaar (1 maand gratis)', 'or €1,099.45 per year (1 month free)'),
         recommended: false,
         features: [
           feature(t(locale, 'Ruimte voor foto’s en bestanden (tot 100 GB)', 'Space for photos and files (up to 100 GB)')),
@@ -1382,7 +1382,6 @@ const contactLayout = (locale: Locale): Block[] => [
     showForm: true,
     items: [
       { kind: 'email', label: 'E-mail', value: 'contact@rinsly.com' },
-      { kind: 'phone', label: t(locale, 'Telefoon', 'Phone'), value: '+31 6 24118912' },
     ],
     buttons: [
       { label: t(locale, 'Mail ons direct', 'Email us directly'), variant: 'secondary', type: 'external', url: 'mailto:contact@rinsly.com' },
@@ -1697,7 +1696,7 @@ const privacyNodes: Record<Locale, ProseNode[]> = {
     { p: '**Grondslag.** Ons gerechtvaardigd belang om bedrijven over onze diensten te informeren en ontwerpstudio\u2019s voor ons partnerprogramma te benaderen (art. 6 lid 1 sub f AVG), en voor e-mail of telefoon waar de wet dat vraagt: uw toestemming (art. 6 lid 1 sub a AVG en art. 11.7 Telecommunicatiewet). U kunt uw toestemming op elk moment intrekken. Wij respecteren de KVK-aanduiding dat uw adres niet voor reclamepost gebruikt mag worden.' },
     { p: '**Hoe lang.** Gegevens van bedrijven die geen klant worden verwijderen wij 12 maanden na ons laatste contact. Als u zich afmeldt, bewaren wij alleen wat nodig is om u niet opnieuw te benaderen. Een gegeven toestemming en het bewijs daarvan bewaren wij tot 5 jaar na ons laatste bericht.' },
     { p: '**Met wie.** Alleen met partijen die in onze opdracht werken (verwerkers), zoals onze e-mail- en hostingprovider en de AI- en opslagdiensten die wij gebruiken. Zij mogen de gegevens alleen voor ons gebruiken. Wij verkopen uw gegevens niet. Sommige verwerkers zijn gevestigd buiten de Europese Economische Ruimte. De waarborgen daarvoor, en hoe u een kopie daarvan kunt krijgen, staan in artikel 10.' },
-    { p: '**Afmelden en uw rechten.** U heeft te allen tijde het recht om bezwaar te maken tegen het gebruik van uw gegevens voor direct marketing (art. 21 lid 2 AVG); wij stoppen dan direct, via alle kanalen. Afmelden: mail \u201cafmelden\u201d naar contact@rinsly.com, bel 06 24118912, of antwoord op ons bericht. U kunt ook inzage, correctie of verwijdering vragen; wij reageren binnen een maand (zie ook artikel 11). Een klacht over uw gegevens kunt u indienen bij de Autoriteit Persoonsgegevens. Over ongevraagde commerci\u00eble berichten kunt u ook klagen bij de ACM.' },
+    { p: '**Afmelden en uw rechten.** U heeft te allen tijde het recht om bezwaar te maken tegen het gebruik van uw gegevens voor direct marketing (art. 21 lid 2 AVG); wij stoppen dan direct, via alle kanalen. Afmelden: mail \u201cafmelden\u201d naar contact@rinsly.com, of antwoord op ons bericht. U kunt ook inzage, correctie of verwijdering vragen; wij reageren binnen een maand (zie ook artikel 11). Een klacht over uw gegevens kunt u indienen bij de Autoriteit Persoonsgegevens. Over ongevraagde commerci\u00eble berichten kunt u ook klagen bij de ACM.' },
     { h: '10. Doorgifte buiten de EER' },
     { p: 'Sommige van onze verwerkers zijn gevestigd in de Verenigde Staten. Dat geldt voor Cloudflare, Inc. (hosting en werking van de website, en onze voorzieningen voor zakelijke benadering) en voor Anthropic, PBC (alleen de websitebeoordelingen van artikel 7). Voor zover de AI- en opslagdiensten van artikel 9 persoonsgegevens buiten de Europese Economische Ruimte verwerken, geldt hetzelfde. Die doorgifte vindt plaats op basis van een adequaatheidsbesluit van de Europese Commissie (het EU-VS Data Privacy Framework), voor zover de betreffende verwerker daarvoor is gecertificeerd, en anders op basis van de modelcontractbepalingen (SCC\u2019s) van de Europese Commissie (artikel 46 AVG). Een kopie van de gebruikte waarborgen kunt u opvragen via contact@rinsly.com.' },
     { h: '11. Uw rechten' },
@@ -1757,7 +1756,7 @@ const privacyNodes: Record<Locale, ProseNode[]> = {
     { p: '**Basis.** Our legitimate interest in informing businesses about our services and approaching design studios about our partner programme (GDPR art. 6(1)(f)); where the law requires it for e-mail or phone, your consent (GDPR art. 6(1)(a) and Dutch Telecommunications Act art. 11.7). You can withdraw consent at any time. We respect the KVK no-advertising-mail flag.' },
     { p: '**Retention.** Businesses that do not become clients are deleted 12 months after our last contact. If you opt out, we keep only what is needed to honour it. Consent and its proof are kept for up to 5 years after our last message.' },
     { p: '**Sharing.** Only with parties working on our instructions (processors), such as our e-mail and hosting provider and the AI and storage services we use. They may use the data only for us. We don\u2019t sell your data. Some processors are established outside the European Economic Area. The safeguards, and how you can obtain a copy of them, are set out in section 10.' },
-    { p: '**Opt out and your rights.** You have the right to object at any time to the use of your data for direct marketing (GDPR art. 21(2)); we then stop at once on all channels. E-mail \u201cunsubscribe\u201d to contact@rinsly.com, call +31 6 24118912, or reply to our message. Access, correction and erasure on request within one month (see also section 11). Data complaints: Autoriteit Persoonsgegevens; complaints about unsolicited commercial messages: ACM.' },
+    { p: '**Opt out and your rights.** You have the right to object at any time to the use of your data for direct marketing (GDPR art. 21(2)); we then stop at once on all channels. E-mail \u201cunsubscribe\u201d to contact@rinsly.com, or reply to our message. Access, correction and erasure on request within one month (see also section 11). Data complaints: Autoriteit Persoonsgegevens; complaints about unsolicited commercial messages: ACM.' },
     { h: '10. Transfers outside the EEA' },
     { p: 'Some of our processors are established in the United States. That applies to Cloudflare, Inc. (hosting and operation of the website, and our business-outreach facilities) and to Anthropic, PBC (only the website assessments in section 7). Where the AI and storage services in section 9 process personal data outside the European Economic Area, the same applies. Such transfers take place on the basis of an adequacy decision of the European Commission (the EU-US Data Privacy Framework), to the extent the relevant processor is certified under it, and otherwise on the basis of the European Commission\u2019s Standard Contractual Clauses (SCCs) (GDPR Article 46). You can obtain a copy of the safeguards used by e-mailing contact@rinsly.com.' },
     { h: '11. Your rights' },

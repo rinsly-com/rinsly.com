@@ -2,7 +2,7 @@
  * Site-wide structured data that rinsly.com adds on top of site-core.
  *
  * ProfessionalService (refactor plan 003 T-01, Lawyer §17.1): only the fields
- * Lawyer cleared — name Rinsly, address, telephone, vatID, KvK as identifier,
+ * Lawyer cleared — name Rinsly, address, vatID, KvK as identifier,
  * areaServed NL and the per-locale description. `legalName` and `founder` are
  * on HOLD (KvK extract) and must not be added here.
  *
@@ -39,7 +39,6 @@ export function buildProfessionalServiceJsonLd(
     name: 'Rinsly',
     url: root,
     description: DESCRIPTION[locale],
-    telephone: '+31624118912',
     vatID: 'NL004117041B25',
     identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: '85578835' },
     address: {

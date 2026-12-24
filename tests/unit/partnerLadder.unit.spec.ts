@@ -71,22 +71,19 @@ describe('partner programme copy', () => {
     expect(partnerProgrammeCopy('en').hero.intro).toContain('hosting at Rinsly')
   })
 
-  it('publishes each volume rung as +5%, and the base as settled recurring revenue ex VAT', () => {
+  it('publishes the v3.3 ladder: base 10%, first line +10%, sales +10%, volume +5% from five clients, max 35%', () => {
     for (const locale of ['nl', 'en'] as const) {
       const copy = partnerProgrammeCopy(locale)
-      expect(copy.ladder.rungs.map((rung) => rung.pct)).toEqual([10, 5, 5, 5, 5, 5])
-      expect(copy.ladder.rungs.filter((rung) => rung.kind === 'measured').map((rung) => rung.pct)).toEqual([
-        5, 5, 5,
-      ])
+      expect(copy.ladder.rungs.map((rung) => rung.id)).toEqual(['base', 'firstLine', 'sales', 'volume'])
+      expect(copy.ladder.rungs.map((rung) => rung.pct)).toEqual([10, 10, 10, 5])
+      expect(copy.ladder.rungs.map((rung) => rung.title)).toEqual(
+        locale === 'nl' ? ['Basis', 'Eerste lijn', 'Verkoop', 'Volume'] : ['Base', 'First line', 'Sales', 'Volume'],
+      )
       const blob = JSON.stringify(copy)
-      expect(blob).toContain('€1.000')
-      expect(blob).toContain('€5.000')
-      expect(blob).toContain('€25.000')
+      expect(blob).not.toMatch(/(^|[^0-9])0%|€1\.000|€5\.000|€25\.000|[Ee]xclusiv|[Rr]elatiebeheer|[Rr]elationship management/)
+      expect(blob).toContain(locale === 'nl' ? 'van 10% tot 35%' : 'from 10% to 35%')
+      expect(blob).toContain(locale === 'nl' ? 'De ladder, van 10% tot 35%' : 'The ladder, from 10% to 35%')
       expect(blob).toContain(locale === 'nl' ? '€31,96' : '€31.96')
-      expect(blob).not.toContain('€5.000 +10%')
-      expect(blob).not.toContain('€25.000 +15%')
-      expect(blob).not.toContain('+15%, niet +5%')
-      expect(blob).not.toContain('+15%, not +5%')
       expect(blob).not.toContain('—')
       expect(blob).not.toContain('hostingcontract')
       expect(blob).not.toContain('binnen een week')
@@ -95,14 +92,14 @@ describe('partner programme copy', () => {
 
     const nl = partnerProgrammeCopy('nl').rules.paragraphs.join('\n')
     const en = partnerProgrammeCopy('en').rules.paragraphs.join('\n')
-    expect(nl).toContain('doorlopende abonnementsomzet exclusief btw, per factuur die betaald is')
-    expect(nl).toContain('Eenmalige bouwkosten en meerwerk vallen buiten het aandeel')
-    expect(nl).toContain('Een jaarplan telt als een twaalfde')
-    expect(nl).toContain('één maand respijt')
-    expect(en).toContain('recurring subscription revenue excluding VAT, per invoice settled')
-    expect(en).toContain('One-off build fees and meerwerk fall outside the share')
-    expect(en).toContain('A yearly plan counts as a twelfth')
-    expect(en).toContain('one grace month')
+    expect(nl).toContain('De basis is 10% van de doorlopende abonnementsomzet exclusief btw')
+    expect(nl).toContain('na aftrek van de kosten van de betaaldienstverlener')
+    expect(nl).toContain('Eenmalige bouwkosten, meerwerk en uitkoopbedragen vallen buiten het aandeel')
+    expect(nl).toContain('Volume telt vanaf vijf betalende toegeschreven eindklanten.')
+    expect(en).toContain('The base is 10% of recurring subscription revenue excl. VAT')
+    expect(en).toContain('after payment-provider fees')
+    expect(en).toContain('One-off build fees, extra work and buy-outs fall outside the share')
+    expect(en).toContain('Volume counts from five paying attributed end clients.')
   })
 
   it('is what the CMS seed writes onto /partnerprogramma', () => {
@@ -175,5 +172,41 @@ describe('partner programme seed copy, single invoicing model', () => {
     expect(seed).toContain(
       'Rinsly invoices the end client at list and pays the commission once that invoice is settled. The agreement runs between Rinsly and the end client.',
     )
+  })
+})
+
+describe('Phase 1 audit seed fixes (24 Dec 2026)', () => {
+  const seed = readFileSync(new URL('../../scripts/seed.ts', import.meta.url), 'utf8')
+
+  it('drops "Doorverkoop" from the /partnerprogramma reselling FAQ (SM-C03 / B-05)', () => {
+    expect(seed).toContain("'Ja. Je mag je eigen naam en branding gebruiken. Rinsly factureert de eindklant.'")
+    expect(seed).toContain("'Yes. You can use your own name and branding. Rinsly invoices the end client.'")
+    expect(seed).not.toContain('Doorverkoop en eigen branding zijn toegestaan, en je mag')
+    expect(seed).not.toContain('Reselling and your own branding are allowed, and you may')
+  })
+
+  it('seeds the 10% base in the /partnerprogramma FAQ "Wat kost het mij?" (SM-C06)', () => {
+    expect(seed).toContain("'De basis van het aandeel is 10%. Eenmalige bouwkosten en meerwerk worden niet gedeeld.'")
+    expect(seed).toContain("'The base of the share is 10%. One-off build fees and extra work are not shared.'")
+    expect(seed).not.toMatch(/aandeel is 0%|share is 0%/)
+  })
+
+  it('seeds the pricelist v2 Care and Growth prices (SM-C10)', () => {
+    expect(seed).toContain("price: t(locale, '€39,95', '€39.95')")
+    expect(seed).toContain("'of €439,45 per jaar (1 maand gratis)', 'or €439.45 per year (1 month free)'")
+    expect(seed).toContain("price: t(locale, '€99,95', '€99.95')")
+    expect(seed).toContain("'of €1.099,45 per jaar (1 maand gratis)', 'or €1,099.45 per year (1 month free)'")
+    expect(seed).not.toMatch(/€49'|€539|€249'|€2\.490|2 maanden gratis|2 months free/)
+  })
+
+  it('drops "of gefactureerd" from the /platform ownership FAQ seed (SM-M03)', () => {
+    expect(seed).toContain('Heeft een ontwerpstudio de site ontworpen, dan verandert dat niets')
+    expect(seed).toContain('If a design studio designed the site, that changes nothing')
+    expect(seed).not.toMatch(/ontworpen of gefactureerd|designed or invoiced/)
+  })
+
+  it('seeds no phone contact item (SM-C08)', () => {
+    expect(seed).not.toContain("kind: 'phone'")
+    expect(seed).not.toContain('24118912')
   })
 })
