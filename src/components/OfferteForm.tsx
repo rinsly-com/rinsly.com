@@ -57,8 +57,7 @@ const API_BASE = publicString(process.env.NEXT_PUBLIC_API_URL).replace(/\/+$/, '
 
 const COPY = {
   nl: {
-    // C-01 (plan 003, Lawyer X8): u-form, no "geen enkele overbodige".
-    who: 'Waarvoor neemt u contact op?',
+    who: 'Waarvoor neem je contact op?',
     clientCard: 'Ik wil een website',
     clientCardSub: 'Een bedrijf dat een site wil laten bouwen en hosten.',
     partnerCard: 'Ik ben een ontwerpstudio',
@@ -80,7 +79,7 @@ const COPY = {
     },
     callbackSummary: 'Terugbelverzoek',
     domein: 'Je eigen website',
-    additionsHint: 'Wat wilt u nog meer? (optioneel)',
+    additionsHint: 'Wat wil je nog meer? (optioneel)',
     other: 'Anders, namelijk…',
     bericht: 'Aanvullende toelichting (optioneel)',
     partnerBericht: 'Waar werk je aan, en wat wil je weten? (optioneel)',
@@ -95,11 +94,11 @@ const COPY = {
     next: 'Volgende',
     submit: 'Aanvraag versturen',
     sending: 'Versturen…',
-    summary: 'Controleer uw aanvraag',
+    summary: 'Controleer je aanvraag',
     none: 'Geen',
     yes: 'Ja',
     no: 'Nee',
-    success: 'Bedankt! We hebben uw aanvraag ontvangen en nemen zo snel mogelijk contact met u op.',
+    success: 'Bedankt! We hebben je aanvraag ontvangen en nemen zo snel mogelijk contact met je op.',
     partnerSuccess: 'Bedankt! We hebben je aanmelding ontvangen en nemen snel contact op: meestal binnen een paar werkdagen.',
     error: 'Er ging iets mis. Probeer het later opnieuw of mail ons direct.',
   },

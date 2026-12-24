@@ -70,7 +70,7 @@ describe.each([
   it('states retention, opt-out and complaint routes', () => {
     const s8 = section8(slice)
     expect(s8).toContain('contact@rinsly.com')
-    expect(s8).toMatch(/6 ?24118912/)
+    expect(s8).not.toMatch(/24118912/)
     expect(s8).toMatch(/12 (maanden|months)/)
     expect(s8).toMatch(/5 (jaar|years)/)
     expect(s8).toContain('art. 21')

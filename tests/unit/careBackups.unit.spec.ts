@@ -46,7 +46,7 @@ describe('Care daily backups', () => {
     expect(care).toContain(PITR_EN)
     expect(care).toContain(MEDIA_NL)
     expect(care).toContain(MEDIA_EN)
-    expect(care).toContain("price: '€49'")
+    expect(care).toContain("t(locale, '€39,95', '€39.95')")
     expect(care).not.toContain('Wekelijkse')
     expect(care).not.toContain('Weekly')
   })

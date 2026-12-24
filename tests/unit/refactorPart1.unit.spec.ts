@@ -26,7 +26,6 @@ describe('T-01 ProfessionalService JSON-LD', () => {
       name: 'Rinsly',
       url: 'https://rinsly.com',
       description: 'Rinsly bouwt en host websites voor zakelijke opdrachtgevers.',
-      telephone: '+31624118912',
       vatID: 'NL004117041B25',
       identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: '85578835' },
       address: {
@@ -49,6 +48,13 @@ describe('T-01 ProfessionalService JSON-LD', () => {
       expect(json).not.toMatch(/legalName|founder|Schaeffer|Yaron/)
     }
     expect(read('src/lib/siteJsonLd.ts')).not.toMatch(/legalName:|founder:/)
+  })
+
+  it('publishes no phone number (audit L-12 / SM-C09)', () => {
+    for (const locale of ['nl', 'en'] as const) {
+      expect(buildProfessionalServiceJsonLd('https://rinsly.com', locale)).not.toHaveProperty('telephone')
+    }
+    expect(read('src/lib/siteJsonLd.ts')).not.toContain('telephone')
   })
 
   it('is rendered by the locale layout and the /check layout', () => {
@@ -119,6 +125,19 @@ describe('T-02 BreadcrumbList, x-default, lastmod, og:locale', () => {
     expect(i18n.htmlLang('en')).toBe(resolveI18n(null).htmlLang('en'))
     // Same Payload localization as the engine default: no schema change, no migration.
     expect(payloadLocalizationFromI18n(siteConfig)).toEqual(payloadLocalizationFromI18n(null))
+  })
+})
+
+describe('L-24 bare legal paths', () => {
+  it('sends /voorwaarden and /privacy to the Dutch pages with 308 on accp and static prod', () => {
+    const nextConfig = read('next.config.ts')
+    const lines = staticRedirectLines('nl', ['nl', 'en'])
+    for (const slug of ['voorwaarden', 'privacy']) {
+      expect(nextConfig).toContain(`{ source: '/${slug}', destination: '/nl/${slug}', permanent: true }`)
+      const rule = `/${slug}    /nl/${slug}    308`
+      expect(lines).toContain(rule)
+      expect(lines.indexOf(rule)).toBeLessThan(lines.indexOf('/:a/    /:a    308'))
+    }
   })
 })
 
