@@ -44,6 +44,9 @@ export function staticRedirectLines(defaultLocale, locales) {
     // default locale, so an invite link without one still lands on the form.
     `/partner    /${defaultLocale}/partner    302`,
     `/modules    /${defaultLocale}/modules    308`,
+    // Bare legal paths cited in older mails and PDFs (audit L-24).
+    `/voorwaarden    /${defaultLocale}/voorwaarden    308`,
+    `/privacy    /${defaultLocale}/privacy    308`,
     // Same idea as /partner: a typable shortcut. The locale route itself is
     // not in this export (it is stashed and zone-routed to rinsly-accp).
     `/afmelden    /${defaultLocale}/afmelden    302`,

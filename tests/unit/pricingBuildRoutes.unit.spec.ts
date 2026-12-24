@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest'
  * The pricing page leads with the "no build fee on 36 months of hosting" route
  * (Legal-safe wording, 27 Nov 2026: no "gratis", no "afkoop") and keeps the
  * paid build as the later, secondary route, using blocks that already exist.
- * Figures: 36 months minimum, then monthly cancellable; or from €500,
- * ongoing, cancel monthly with one month's notice.
+ * Figures: 36 months minimum; or from €500. Monthly billing is cancellable
+ * monthly with one month's notice; yearly billing is a one-year term.
  */
 const seed = readFileSync(new URL('../../scripts/seed.ts', import.meta.url), 'utf8')
 
@@ -35,11 +35,11 @@ describe('pricing page build routes', () => {
   it('states the build terms from the commercial table', () => {
     expect(layout).toContain('Route 1: geen bouwkosten bij 36 maanden hosting¹.')
     expect(layout).toContain('Route 1: no build fee on 36 months of hosting¹.')
-    expect(layout).toContain('Daarna is het abonnement maandelijks opzegbaar, met een opzegtermijn van één maand.')
+    expect(layout).toContain('Daarna is het abonnement bij maandelijkse facturatie maandelijks opzegbaar, met een opzegtermijn van één maand; bij jaarlijkse facturatie geldt een looptijd van één jaar en wordt het telkens stilzwijgend met één jaar verlengd, tenzij uiterlijk één maand vóór de verlenging schriftelijk is opgezegd.')
     expect(layout).toContain('Alleen voor zakelijke opdrachtgevers.')
     expect(layout).toContain('from €500')
-    expect(layout).toContain('daarna doorlopend en maandelijks opzegbaar met een opzegtermijn van één maand')
-    expect(layout).toContain('then ongoing and cancellable monthly with one month’s notice')
+    expect(layout).toContain('daarna bij maandelijkse facturatie doorlopend en maandelijks opzegbaar met een opzegtermijn van één maand; bij jaarlijkse facturatie geldt een looptijd van één jaar en wordt het telkens stilzwijgend met één jaar verlengd, tenzij uiterlijk één maand vóór de verlenging schriftelijk is opgezegd.')
+    expect(layout).toContain('then, if billed monthly, ongoing and cancellable monthly with one month’s notice; if billed yearly, the term is one year and it is tacitly renewed for one year each time, unless cancelled in writing at least one month before renewal.')
     expect(layout).toContain('Alle prijzen exclusief 21% btw.')
     expect(layout).toContain('All prices exclude 21% VAT.')
   })

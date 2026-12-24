@@ -39,7 +39,7 @@ import { RevenueCalculator } from '@/components/custom/RevenueCalculator'
 import { OfferteForm } from '@/components/OfferteForm'
 import { offerteHandler } from '@/endpoints/offerte'
 import { appendCallbackNote, formatCallbackNote } from '@/lib/callbackRequest'
-import { PARTNER_BUILD_REFERRAL, partnerBuildReferralCopy } from '@/lib/partnerLadder'
+import { partnerFormCopyV33 } from '@/lib/partnerLadder'
 
 afterEach(() => {
   cleanup()
@@ -229,33 +229,42 @@ describe('Policy 2: callback request option and zero raw Rinsly phone number', (
   })
 })
 
-describe('Policy 3: partner offer — 5–10% build referral fee only, no Partner One-pager', () => {
-  it('exposes 5–10% build referral bounds and NL/EN copy excluding Partner One-pager', () => {
-    expect(PARTNER_BUILD_REFERRAL).toEqual({ minPct: 5, maxPct: 10 })
+describe('Partner offer: no build referral fee (Yaron, 24 Dec 2026)', () => {
+  const referral = /5[–-]10%|doorverwijsvergoeding|referral/i
+  const setupB =
+    /eigen factuur en koopt|own invoice and buy|Je kiest ook hoe het gefactureerd wordt|You also choose how it is invoiced/i
+
+  it.each(['nl', 'en'] as const)('RevenueCalculator shows no build referral fee note (%s)', (locale) => {
+    const html = renderToStaticMarkup(<RevenueCalculator locale={locale} title="Calc" />)
+    expect(html).not.toMatch(referral)
+    expect(html).not.toMatch(/Partner One-pager/i)
+  })
+
+  it('the /partner aside keeps the v3.3 ladder and the design-tool note, without the referral fee', () => {
     for (const locale of ['nl', 'en'] as const) {
-      const copy = partnerBuildReferralCopy(locale)
-      expect(copy.title).toContain('5–10%')
-      expect(copy.body).toContain('5–10%')
-      expect(copy.body).toMatch(/Partner One-pager/i)
-      expect(copy.body).toMatch(/geen|no fixed-scope/i)
+      const copy = JSON.stringify(partnerFormCopyV33(locale))
+      expect(copy).not.toMatch(referral)
+      expect(copy).toContain(locale === 'nl' ? 'Basis 10%' : 'Base 10%')
+      expect(copy).toContain(locale === 'nl' ? 'tool is aan jullie' : 'tool is up to you')
     }
   })
 
-  it.each(['nl', 'en'] as const)('RevenueCalculator displays 5–10% build referral fee note (%s)', (locale) => {
-    const html = renderToStaticMarkup(
-      <RevenueCalculator locale={locale} title="Calc" />,
-    )
-    expect(html).toContain('5–10%')
-    expect(html).toMatch(/Partner One-pager/i)
+  it('/partner and /en/partner render no referral block and say Rinsly invoices the client', () => {
+    const page = readFileSync(resolve(process.cwd(), 'src/app/(frontend)/[locale]/partner/page.tsx'), 'utf8')
+    expect(page).not.toMatch(referral)
+    expect(page).not.toMatch(setupB)
+    expect(page).toContain('Wij factureren de klant en betalen jou uit zodra die betaald heeft, op zijn eigen factuurritme.')
+    expect(page).toContain('We bill the client and pay you once they have paid, on their own billing rhythm.')
   })
 
-  it('scripts/seed.ts partner copy reflects 5–10% build referral fee and no Partner One-pager', () => {
+  it('scripts/seed.ts partner copy has no build referral fee', () => {
     const seed = readFileSync(resolve(process.cwd(), 'scripts/seed.ts'), 'utf8')
-    expect(seed).toContain('5–10%')
+    expect(seed).not.toMatch(referral)
     expect(seed).not.toContain('Bouwkosten en meerwerk worden niet gedeeld')
     expect(seed).not.toContain('Build fees and meerwerk are not shared')
-    expect(seed).not.toContain('worden niet gedeeld')
-    expect(seed).not.toContain('are not shared')
+    // The /partnerprogramma FAQ "Wat kost het mij?" uses the live wording (audit SM-C06).
+    expect(seed.replace('Eenmalige bouwkosten en meerwerk worden niet gedeeld.', '')).not.toContain('worden niet gedeeld')
+    expect(seed.replace('One-off build fees and extra work are not shared.', '')).not.toContain('are not shared')
     expect(seed).toContain("'Vier pakketten', 'Four plans'")
   })
 })

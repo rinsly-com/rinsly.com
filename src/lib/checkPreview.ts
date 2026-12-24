@@ -195,7 +195,7 @@ const PLATFORM_FEATURES: Record<CheckPreviewLocale, PlatformFeature[]> = {
     },
     {
       id: 'staging',
-      title: 'Eigen staging-subdomein',
+      title: 'Eigen staging-subdomein (vanaf Care)',
       detail: 'U bekijkt en keurt wijzigingen eerst rustig goed op een aparte testomgeving voordat iets live gaat.',
     },
   ],
@@ -217,7 +217,7 @@ const PLATFORM_FEATURES: Record<CheckPreviewLocale, PlatformFeature[]> = {
     },
     {
       id: 'staging',
-      title: 'Dedicated staging subdomain',
+      title: 'Dedicated staging subdomain (from Care)',
       detail: 'Review and approve every update on a private staging subdomain before anything goes live.',
     },
   ],
