@@ -19,6 +19,9 @@ import type { Payload, PayloadRequest } from 'payload'
 
 import { type Json, type Obj, sameValue } from './edit'
 import type { Locale, PageDoc } from './pages'
+
+/** layout + meta, plus the localized title that a whole-page restore also writes back. */
+type RestoreDoc = PageDoc & { title?: string | null }
 import { pageIds } from './run'
 import data from './phase1LegalG5Data.json'
 
@@ -39,6 +42,16 @@ type G5Entry = {
 
 const LEGAL = data.legal as unknown as Record<string, Record<Locale, LegalEntry>>
 const G5 = data.g5 as unknown as G5Entry[]
+
+type RestoreEntry = {
+  slug: string
+  locale: Locale
+  writes: string[]
+  before: RestoreDoc
+  damaged: RestoreDoc
+  restored: RestoreDoc
+}
+const RESTORE = data.restore as unknown as RestoreEntry[]
 
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T
 const isObj = (value: unknown): value is Obj =>
@@ -118,17 +131,49 @@ function editContactPhone(doc: PageDoc, notes: string[]): Outcome {
   return removed > 0 ? 'applied' : 'done'
 }
 
+/**
+ * Race damage on accp (24 Dec 2026, two concurrent content runs): NL /prijzen lost 4 of its 6
+ * blocks and EN /voor-ontwerpstudios got the NL layout. Both are replaced by the 12:01 CET pre-batch
+ * snapshot with that page's Phase 1 writes applied. Only the two known states (damaged accp, or the
+ * untouched pre-batch snapshot, e.g. prod) are replaced; the restored page, with or without the G5
+ * footnote that runs after this, is done; anything else is a hand edit and is skipped.
+ */
+function editRestore(doc: RestoreDoc, entry: RestoreEntry, notes: string[]): Outcome {
+  const content = (d: RestoreDoc) => ({ title: d.title ?? null, layout: d.layout, meta: d.meta })
+  const current = content(doc)
+  if (sameValue(current, content(entry.restored))) return 'done'
+  const g5Applied = clone(entry.restored)
+  const g5Notes: string[] = []
+  for (const g5 of G5.filter((e) => e.slug === entry.slug && e.locale === entry.locale)) {
+    editG5(g5Applied, g5, g5Notes)
+  }
+  if (sameValue(current, content(g5Applied))) return 'done'
+  if (!sameValue(current, content(entry.before)) && !sameValue(current, content(entry.damaged))) {
+    notes.push(
+      `neither the pre-batch snapshot, the damaged accp state nor the restored page`,
+    )
+    return 'conflict'
+  }
+  const restored = clone(entry.restored)
+  doc.layout = restored.layout
+  doc.meta = restored.meta
+  doc.title = restored.title
+  return 'applied'
+}
+
 export type PageEdit = { changed: boolean; conflicts: string[]; notes: string[] }
 
 /** Pure edit of one page + locale. Any conflict leaves the document unchanged. */
 export function editPhase1Page(
   slug: string,
   locale: Locale,
-  doc: PageDoc,
-): { doc: PageDoc; edit: PageEdit } {
+  doc: RestoreDoc,
+): { doc: RestoreDoc; edit: PageEdit } {
   const next = clone(doc)
   const outcomes: Outcome[] = []
   const notes: string[] = []
+  const restore = RESTORE.find((r) => r.slug === slug && r.locale === locale)
+  if (restore) outcomes.push(editRestore(next, restore, notes))
   if (Object.hasOwn(LEGAL, slug)) outcomes.push(editLegal(next, LEGAL[slug][locale], notes))
   for (const entry of G5.filter((e) => e.slug === slug && e.locale === locale)) {
     outcomes.push(editG5(next, entry, notes))
@@ -140,7 +185,12 @@ export function editPhase1Page(
 }
 
 export const PHASE1_SLUGS: readonly string[] = [
-  ...new Set([...Object.keys(LEGAL), ...G5.map((e) => e.slug), 'contact']),
+  ...new Set([
+    ...Object.keys(LEGAL),
+    ...G5.map((e) => e.slug),
+    'contact',
+    ...RESTORE.map((r) => r.slug),
+  ]),
 ]
 
 export type Phase1Report = { written: string[]; unchanged: string[]; skipped: string[] }
@@ -185,7 +235,11 @@ export async function runPhase1LegalG5({
         })) as unknown as RawPage
       const published = await read(false)
       const latest = await read(true)
-      const content = (raw: RawPage): PageDoc => ({ layout: raw.layout ?? [], meta: raw.meta ?? {} })
+      const content = (raw: RawPage): RestoreDoc => ({
+        layout: raw.layout ?? [],
+        meta: raw.meta ?? {},
+        title: (raw['title'] ?? null) as string | null,
+      })
       if (!sameValue(comparable(published), comparable(latest))) {
         report.skipped.push(
           `${where}: latest draft differs from the published version, not publishing it`,
@@ -215,7 +269,12 @@ export async function runPhase1LegalG5({
             publishAllLocales: false,
             publishSpecificLocale: locale,
             req,
-            data: { layout: doc.layout, meta: doc.meta, _status: 'published' } as never,
+            data: {
+              layout: doc.layout,
+              meta: doc.meta,
+              ...(doc.title === undefined ? {} : { title: doc.title }),
+              _status: 'published',
+            } as never,
           }),
       })
     }

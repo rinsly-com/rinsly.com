@@ -16582,5 +16582,2316 @@
     }
    }
   }
+ ],
+ "restore": [
+  {
+   "slug": "prijzen",
+   "locale": "nl",
+   "writes": [
+    "G2-nl",
+    "G8-T09-01",
+    "G8-T09-02",
+    "G8-T09-03",
+    "G8-T09-04",
+    "G10-prijzen-nl"
+   ],
+   "before": {
+    "title": "Prijzen",
+    "layout": [
+     {
+      "id": "v5-20261127-nl-prijzen-hero",
+      "eyebrow": "",
+      "title": "Prijzen: hosting vanaf €19,95 per maand",
+      "sub": "Vier pakketten, excl. 21% btw. De bouwkosten en de looptijd staan in de offerte.",
+      "variant": "split",
+      "anchor": null,
+      "blockName": null,
+      "buttons": [
+       {
+        "id": "v5-20261127-nl-prijzen-hero-b1",
+        "label": "Vraag een offerte aan",
+        "variant": "primary",
+        "type": "internal",
+        "page": 9,
+        "url": null,
+        "anchor": null,
+        "newTab": false
+       }
+      ],
+      "blockType": "productHero",
+      "priceChip": {
+       "amount": null,
+       "suffix": null
+      },
+      "showcase": {
+       "kind": "environments",
+       "url": "example.nl",
+       "badge": "One-pager · €19,95 / mnd, excl. btw",
+       "caption": "Voorbeeldindeling",
+       "showPhone": false,
+       "saveLabel": null,
+       "liveLabel": "Live",
+       "stagingLabel": "Staging"
+      }
+     },
+     {
+      "id": "v5-20261127-nl-prijzen-plans",
+      "eyebrow": null,
+      "title": null,
+      "sharedLine": "Verwerkersovereenkomst (AVG) bij elk pakket · Alleen voor zakelijke opdrachtgevers",
+      "limitsNote": "Over een limiet? Dan melden we dat vooraf en kiest u: bijbetalen per eenheid (€1 per extra GB media, €5 per extra GB database, €2 per extra miljoen requests per maand) of een pakket omhoog.",
+      "anchor": "pakketten",
+      "blockName": null,
+      "plans": [
+       {
+        "id": "v5-20261127-nl-prijzen-plan-1",
+        "title": "One-pager",
+        "tag": null,
+        "tagline": "Website van één pagina",
+        "price": "€19,95",
+        "period": "/ mnd, excl. btw",
+        "priceNote": "of €219,45 per jaar",
+        "featured": false,
+        "features": [
+         {
+          "id": "v5-20261127-nl-prijzen-plan-1-f1",
+          "text": "Tot 1 GB media",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-1-f2",
+          "text": "Ruimte voor teksten en pagina's (tot 50 MB)",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-1-f3",
+          "text": "Ruimte voor bezoekers (tot 250.000 pagina-aanvragen/mnd)",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-1-f4",
+          "text": "Hosting & monitoring",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-1-f5",
+          "text": "Updates",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-1-f6",
+          "text": "Inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto's en bestanden",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-1-f7",
+          "text": "Ticketondersteuning",
+          "included": true
+         }
+        ],
+        "button": {
+         "label": "Vraag een offerte aan",
+         "variant": "secondary",
+         "type": "internal",
+         "page": 9,
+         "url": null,
+         "anchor": null,
+         "newTab": false
+        }
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-plan-2",
+        "title": "Care",
+        "tag": "Aanbevolen",
+        "tagline": "Hosting, monitoring en updates",
+        "price": "€39,95",
+        "period": "/ mnd, excl. btw",
+        "priceNote": "of €439,45 per jaar",
+        "featured": true,
+        "features": [
+         {
+          "id": "v5-20261127-nl-prijzen-plan-2-f1",
+          "text": "Tot 5 GB media",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-2-f2",
+          "text": "Ruimte voor teksten en pagina's (tot 250 MB)",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-2-f3",
+          "text": "Ruimte voor bezoekers (tot 1 miljoen aanvragen/mnd)",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-2-f4",
+          "text": "Updates",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-2-f5",
+          "text": "Inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto's en bestanden",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-2-f6",
+          "text": "Ticketondersteuning",
+          "included": true
+         }
+        ],
+        "button": {
+         "label": "Vraag een offerte aan",
+         "variant": "primary",
+         "type": "internal",
+         "page": 9,
+         "url": null,
+         "anchor": null,
+         "newTab": false
+        }
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-plan-3",
+        "title": "Growth",
+        "tag": null,
+        "tagline": "Ontzorgd, inclusief 1 uur wijzigingen per maand",
+        "price": "€99,95",
+        "period": "/ mnd, excl. btw",
+        "priceNote": "of €1.099,45 per jaar",
+        "featured": false,
+        "features": [
+         {
+          "id": "v5-20261127-nl-prijzen-plan-3-f1",
+          "text": "Tot 25 GB media",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-3-f2",
+          "text": "Ruimte voor teksten en pagina's (tot 1 GB)",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-3-f3",
+          "text": "Ruimte voor bezoekers (tot 5 miljoen aanvragen/mnd)",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-3-f4",
+          "text": "Alles uit Care",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-3-f5",
+          "text": "Tot 1 uur/mnd wijzigingen",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-3-f6",
+          "text": "Eén vast aanspreekpunt",
+          "included": true
+         }
+        ],
+        "button": {
+         "label": "Vraag een offerte aan",
+         "variant": "secondary",
+         "type": "internal",
+         "page": 9,
+         "url": null,
+         "anchor": null,
+         "newTab": false
+        }
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-plan-4",
+        "title": "Op maat",
+        "tag": null,
+        "tagline": "Grotere organisaties",
+        "price": "",
+        "period": "",
+        "priceNote": "opslag en verkeer naar volume",
+        "featured": false,
+        "features": [
+         {
+          "id": "v5-20261127-nl-prijzen-plan-4-f1",
+          "text": "Ruimte voor foto's, pagina's en bezoekers op maat",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-4-f2",
+          "text": "Alles uit Growth",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-4-f3",
+          "text": "Vaste afspraken over reactietijden (SLA), als we dat schriftelijk vastleggen",
+          "included": true
+         }
+        ],
+        "button": {
+         "label": "Neem contact op",
+         "variant": "secondary",
+         "type": "internal",
+         "page": 9,
+         "url": null,
+         "anchor": null,
+         "newTab": false
+        }
+       }
+      ],
+      "blockType": "pricingCards"
+     },
+     {
+      "id": "6b087164bb5dd40a0f68b062",
+      "text": "De bouw kost vanaf €500 excl. btw. Daarna betaal je voor hosting per maand of per jaar, maandelijks opzegbaar met één maand opzegtermijn. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar. Alle prijzen exclusief 21% btw. Een betaalde bouw schaalt met de complexiteit.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "note"
+     },
+     {
+      "id": "v5-20261127-nl-prijzen-showcase",
+      "eyebrow": "",
+      "title": "Vier pakketten",
+      "sub": "Dit is het abonnement dat de eindklant bij Rinsly afsluit: ook als een partner de site heeft ontworpen.",
+      "layout": "copyLeft",
+      "anchor": "wat-de-klant-betaalt",
+      "blockName": null,
+      "bullets": [],
+      "invoiceRows": [
+       {
+        "id": "v5-20261127-nl-prijzen-row-1",
+        "label": "One-pager",
+        "amount": "€19,95"
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-row-2",
+        "label": "Care",
+        "amount": "€39,95"
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-row-3",
+        "label": "Growth",
+        "amount": "€99,95"
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-row-4",
+        "label": "Op maat",
+        "amount": "Neem contact op"
+       }
+      ],
+      "blockType": "productShowcase",
+      "frame": {
+       "kind": "invoice",
+       "url": "rinsly.com/prijzen",
+       "title": "Maandelijks, excl. 21% btw"
+      },
+      "button": {
+       "label": null,
+       "variant": "primary",
+       "type": "internal",
+       "page": null,
+       "url": null,
+       "anchor": null,
+       "newTab": false
+      }
+     },
+     {
+      "id": "6b087164bb5dd40a0f68b089",
+      "anchor": "faq",
+      "blockName": null,
+      "items": [
+       {
+        "id": "refactor-20261127-nl-prijzen-faq-dpa",
+        "title": "Is er een verwerkersovereenkomst?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Ja. Bij elk pakket sluiten we een verwerkersovereenkomst, zoals de AVG vereist.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "6b087164bb5dd40a0f68b088",
+        "title": "Wat houdt ticketondersteuning bij Care in?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Bij One-pager en Care beantwoorden we gewone vragen via een ticket. Voor storingen is geen vaste reactietijd afgesproken. Een SLA met vastgelegde reactietijden is alleen mogelijk bij Op maat, en alleen als die is overeengekomen.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "6b087164bb5dd40a0f68b086",
+        "title": "Wat valt onder de inbegrepen wijzigingen?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Bij ",
+              "type": "text",
+              "version": 1
+             },
+             {
+              "detail": 0,
+              "format": 1,
+              "mode": "normal",
+              "style": "",
+              "text": "Growth",
+              "type": "text",
+              "version": 1
+             },
+             {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": " zit 1 uur per maand voor klein layout- en bugfixwerk door ons. Teksten, foto’s en pagina’s beheert u zelf in het CMS; dat is de bedoeling. Wilt u dat wij content aanpassen, dan kan dat binnen dat uur, maar het komt uit dezelfde pot. Ongebruikte uren vervallen aan het eind van de maand. Bij ",
+              "type": "text",
+              "version": 1
+             },
+             {
+              "detail": 0,
+              "format": 1,
+              "mode": "normal",
+              "style": "",
+              "text": "One-pager",
+              "type": "text",
+              "version": 1
+             },
+             {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": " en ",
+              "type": "text",
+              "version": 1
+             },
+             {
+              "detail": 0,
+              "format": 1,
+              "mode": "normal",
+              "style": "",
+              "text": "Care",
+              "type": "text",
+              "version": 1
+             },
+             {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": " zit geen inbegrepen tijd: u doet content zelf, en technisch werk offreren we apart.",
+              "type": "text",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "6b087164bb5dd40a0f68b087",
+        "title": "Wat kost werk buiten het abonnement?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Alles buiten de inbegrepen uren, en al het werk op ",
+              "version": 1
+             },
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "One-pager en ",
+              "version": 1
+             },
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 1,
+              "mode": "normal",
+              "style": "",
+              "text": "Care",
+              "version": 1
+             },
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": ", is ",
+              "version": 1
+             },
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 1,
+              "mode": "normal",
+              "style": "",
+              "text": "meerwerk",
+              "version": 1
+             },
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": " tegen ",
+              "version": 1
+             },
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 1,
+              "mode": "normal",
+              "style": "",
+              "text": "€95 per uur",
+              "version": 1
+             },
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": " (excl. btw), vooraf afgestemd. Grote uitbreidingen of nieuwe functionaliteit offreren we apart, met een heldere scope.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "6b087164bb5dd40a0f68b085",
+        "title": "Van wie krijgen we de factuur?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Van Rinsly, of van de ontwerpstudio die uw site maakte. Dat kiest de studio. Factureert de studio zelf, dan spreekt u de prijs met haar af. Uw overeenkomst over de website loopt in beide gevallen via Rinsly. Stopt de studio ermee, dan gaat uw site bij ons verder; we zorgen dat de overgang soepel verloopt.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-faq-indexation",
+        "title": "Worden de prijzen geïndexeerd?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Rinsly mag de vergoeding jaarlijks per 1 januari aanpassen aan de consumentenprijsindex (CBS). Een verdergaande verhoging kondigen we ten minste één maand van tevoren aan; bent u het daarmee niet eens, dan kunt u opzeggen tegen de ingangsdatum. Zie de algemene voorwaarden.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       }
+      ],
+      "blockType": "accordion",
+      "header": {
+       "eyebrow": "",
+       "title": "Over prijs en looptijd",
+       "subtitle": null,
+       "intro": null
+      }
+     },
+     {
+      "id": "6b087164bb5dd40a0f68b08a",
+      "eyebrow": null,
+      "title": "Vraag een offerte aan",
+      "text": "Vier pakketten, excl. 21% btw. De bouwkosten en de looptijd staan in de offerte.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "cta",
+      "button": {
+       "label": "Vraag een offerte aan",
+       "variant": "primary",
+       "type": "internal",
+       "page": 9,
+       "url": null,
+       "anchor": null,
+       "newTab": false
+      }
+     }
+    ],
+    "meta": {
+     "title": "Hosting vanaf €19,95 per maand excl. btw · Rinsly",
+     "description": "Hosting voor je bedrijfswebsite vanaf €19,95 per maand, excl. btw. Duidelijke pakketten zonder verrassingen: One-pager, Care, Growth en Op maat.",
+     "image": null,
+     "noindex": false
+    }
+   },
+   "damaged": {
+    "title": "Prijzen",
+    "layout": [
+     {
+      "id": "v5-20261127-nl-prijzen-hero",
+      "eyebrow": "",
+      "title": "Prijzen: hosting vanaf €19,95 per maand",
+      "sub": "Vier pakketten, excl. 21% btw. De bouwkosten en de looptijd staan in de offerte.",
+      "variant": "split",
+      "anchor": null,
+      "blockName": null,
+      "buttons": [
+       {
+        "id": "v5-20261127-nl-prijzen-hero-b1",
+        "label": "Vraag een offerte aan",
+        "variant": "primary",
+        "type": "internal",
+        "page": 9,
+        "url": null,
+        "anchor": null,
+        "newTab": false
+       }
+      ],
+      "blockType": "productHero",
+      "priceChip": {
+       "amount": null,
+       "suffix": null
+      },
+      "showcase": {
+       "kind": "environments",
+       "url": "example.nl",
+       "badge": "One-pager · €19,95 / mnd, excl. btw",
+       "caption": "Voorbeeldindeling",
+       "showPhone": false,
+       "saveLabel": null,
+       "liveLabel": "Live",
+       "stagingLabel": "Voorvertoning"
+      }
+     },
+     {
+      "id": "v5-20261127-nl-prijzen-plans",
+      "eyebrow": null,
+      "title": null,
+      "sharedLine": "Verwerkersovereenkomst (AVG) bij elk pakket · Alleen voor zakelijke opdrachtgevers",
+      "limitsNote": "Over een limiet? Dan melden we dat vooraf en kies je: bijbetalen per eenheid (€1 per extra GB media, €5 per extra GB database, €2 per extra miljoen requests per maand) of een pakket omhoog.",
+      "anchor": "pakketten",
+      "blockName": null,
+      "plans": [
+       {
+        "id": "v5-20261127-nl-prijzen-plan-1",
+        "title": "One-pager",
+        "tag": null,
+        "tagline": "Website van één pagina",
+        "price": "€19,95",
+        "period": "/ mnd, excl. btw",
+        "priceNote": "of €219,45 per jaar",
+        "featured": false,
+        "features": [],
+        "button": {
+         "label": "Vraag een offerte aan",
+         "variant": "secondary",
+         "type": "internal",
+         "page": 9,
+         "url": null,
+         "anchor": null,
+         "newTab": false
+        }
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-plan-2",
+        "title": "Care",
+        "tag": "Aanbevolen",
+        "tagline": "Hosting, monitoring en updates",
+        "price": "€39,95",
+        "period": "/ mnd, excl. btw",
+        "priceNote": "of €439,45 per jaar",
+        "featured": true,
+        "features": [],
+        "button": {
+         "label": "Vraag een offerte aan",
+         "variant": "primary",
+         "type": "internal",
+         "page": 9,
+         "url": null,
+         "anchor": null,
+         "newTab": false
+        }
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-plan-3",
+        "title": "Growth",
+        "tag": null,
+        "tagline": "Ontzorgd, inclusief 1 uur wijzigingen per maand",
+        "price": "€99,95",
+        "period": "/ mnd, excl. btw",
+        "priceNote": "of €1.099,45 per jaar",
+        "featured": false,
+        "features": [],
+        "button": {
+         "label": "Vraag een offerte aan",
+         "variant": "secondary",
+         "type": "internal",
+         "page": 9,
+         "url": null,
+         "anchor": null,
+         "newTab": false
+        }
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-plan-4",
+        "title": "Op maat",
+        "tag": null,
+        "tagline": "Grotere organisaties",
+        "price": "",
+        "period": "",
+        "priceNote": "opslag en verkeer naar volume",
+        "featured": false,
+        "features": [],
+        "button": {
+         "label": "Neem contact op",
+         "variant": "secondary",
+         "type": "internal",
+         "page": 9,
+         "url": null,
+         "anchor": null,
+         "newTab": false
+        }
+       }
+      ],
+      "blockType": "pricingCards"
+     }
+    ],
+    "meta": {
+     "title": "Hosting vanaf €19,95 per maand excl. btw · Rinsly",
+     "description": "Hosting voor je bedrijfswebsite vanaf €19,95 per maand, excl. btw. Duidelijke pakketten zonder verrassingen: One-pager, Care, Growth en Op maat.",
+     "image": null,
+     "noindex": false
+    }
+   },
+   "restored": {
+    "title": "Prijzen",
+    "layout": [
+     {
+      "id": "v5-20261127-nl-prijzen-hero",
+      "eyebrow": "",
+      "title": "Prijzen: hosting vanaf €19,95 per maand",
+      "sub": "Vier pakketten, excl. 21% btw. De bouwkosten en de looptijd staan in de offerte.",
+      "variant": "split",
+      "anchor": null,
+      "blockName": null,
+      "buttons": [
+       {
+        "id": "v5-20261127-nl-prijzen-hero-b1",
+        "label": "Vraag een offerte aan",
+        "variant": "primary",
+        "type": "internal",
+        "page": 9,
+        "url": null,
+        "anchor": null,
+        "newTab": false
+       }
+      ],
+      "blockType": "productHero",
+      "priceChip": {
+       "amount": null,
+       "suffix": null
+      },
+      "showcase": {
+       "kind": "environments",
+       "url": "example.nl",
+       "badge": "One-pager · €19,95 / mnd, excl. btw",
+       "caption": "Voorbeeldindeling",
+       "showPhone": false,
+       "saveLabel": null,
+       "liveLabel": "Live",
+       "stagingLabel": "Voorvertoning"
+      }
+     },
+     {
+      "id": "v5-20261127-nl-prijzen-plans",
+      "eyebrow": null,
+      "title": null,
+      "sharedLine": "Verwerkersovereenkomst (AVG) bij elk pakket · Alleen voor zakelijke opdrachtgevers",
+      "limitsNote": "Over een limiet? Dan melden we dat vooraf en kies je: bijbetalen per eenheid (€1 per extra GB media, €5 per extra GB database, €2 per extra miljoen requests per maand) of een pakket omhoog.",
+      "anchor": "pakketten",
+      "blockName": null,
+      "plans": [
+       {
+        "id": "v5-20261127-nl-prijzen-plan-1",
+        "title": "One-pager",
+        "tag": null,
+        "tagline": "Website van één pagina",
+        "price": "€19,95",
+        "period": "/ mnd, excl. btw",
+        "priceNote": "of €219,45 per jaar",
+        "featured": false,
+        "features": [
+         {
+          "id": "v5-20261127-nl-prijzen-plan-1-f1",
+          "text": "Tot 1 GB media",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-1-f2",
+          "text": "Ruimte voor teksten en pagina's (tot 50 MB)",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-1-f3",
+          "text": "Ruimte voor bezoekers (tot 250.000 pagina-aanvragen/mnd)",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-1-f4",
+          "text": "Hosting & monitoring",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-1-f5",
+          "text": "Updates",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-1-f6",
+          "text": "Inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto's en bestanden",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-1-f7",
+          "text": "Ticketondersteuning",
+          "included": true
+         }
+        ],
+        "button": {
+         "label": "Vraag een offerte aan",
+         "variant": "secondary",
+         "type": "internal",
+         "page": 9,
+         "url": null,
+         "anchor": null,
+         "newTab": false
+        }
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-plan-2",
+        "title": "Care",
+        "tag": "Aanbevolen",
+        "tagline": "Hosting, monitoring en updates",
+        "price": "€39,95",
+        "period": "/ mnd, excl. btw",
+        "priceNote": "of €439,45 per jaar",
+        "featured": true,
+        "features": [
+         {
+          "id": "v5-20261127-nl-prijzen-plan-2-f1",
+          "text": "Tot 5 GB media",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-2-f2",
+          "text": "Ruimte voor teksten en pagina's (tot 250 MB)",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-2-f3",
+          "text": "Ruimte voor bezoekers (tot 1 miljoen aanvragen/mnd)",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-2-f4",
+          "text": "Updates",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-2-f5",
+          "text": "Inhoud terugzetten naar een eerder moment en elke nacht een kopie van je foto's en bestanden",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-2-f6",
+          "text": "Ticketondersteuning",
+          "included": true
+         }
+        ],
+        "button": {
+         "label": "Vraag een offerte aan",
+         "variant": "primary",
+         "type": "internal",
+         "page": 9,
+         "url": null,
+         "anchor": null,
+         "newTab": false
+        }
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-plan-3",
+        "title": "Growth",
+        "tag": null,
+        "tagline": "Ontzorgd, inclusief 1 uur wijzigingen per maand",
+        "price": "€99,95",
+        "period": "/ mnd, excl. btw",
+        "priceNote": "of €1.099,45 per jaar",
+        "featured": false,
+        "features": [
+         {
+          "id": "v5-20261127-nl-prijzen-plan-3-f1",
+          "text": "Tot 25 GB media",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-3-f2",
+          "text": "Ruimte voor teksten en pagina's (tot 1 GB)",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-3-f3",
+          "text": "Ruimte voor bezoekers (tot 5 miljoen aanvragen/mnd)",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-3-f4",
+          "text": "Alles uit Care",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-3-f5",
+          "text": "Tot 1 uur/mnd wijzigingen",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-3-f6",
+          "text": "Eén vast aanspreekpunt",
+          "included": true
+         }
+        ],
+        "button": {
+         "label": "Vraag een offerte aan",
+         "variant": "secondary",
+         "type": "internal",
+         "page": 9,
+         "url": null,
+         "anchor": null,
+         "newTab": false
+        }
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-plan-4",
+        "title": "Op maat",
+        "tag": null,
+        "tagline": "Grotere organisaties",
+        "price": "",
+        "period": "",
+        "priceNote": "opslag en verkeer naar volume",
+        "featured": false,
+        "features": [
+         {
+          "id": "v5-20261127-nl-prijzen-plan-4-f1",
+          "text": "Ruimte voor foto's, pagina's en bezoekers op maat",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-4-f2",
+          "text": "Alles uit Growth",
+          "included": true
+         },
+         {
+          "id": "v5-20261127-nl-prijzen-plan-4-f3",
+          "text": "Vaste afspraken over reactietijden (SLA), als we dat schriftelijk vastleggen",
+          "included": true
+         }
+        ],
+        "button": {
+         "label": "Neem contact op",
+         "variant": "secondary",
+         "type": "internal",
+         "page": 9,
+         "url": null,
+         "anchor": null,
+         "newTab": false
+        }
+       }
+      ],
+      "blockType": "pricingCards"
+     },
+     {
+      "id": "6b087164bb5dd40a0f68b062",
+      "text": "De bouw kost vanaf €500 excl. btw. Daarna betaal je voor hosting per maand of per jaar. Betaal je per maand, dan is het abonnement maandelijks opzegbaar met één maand opzegtermijn. Betaal je per jaar, dan geldt een looptijd van één jaar en zeg je uiterlijk één maand voor de verlenging op. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar. Alle prijzen exclusief 21% btw. Een betaalde bouw schaalt met de complexiteit.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "note"
+     },
+     {
+      "id": "v5-20261127-nl-prijzen-showcase",
+      "eyebrow": "",
+      "title": "Vier pakketten",
+      "sub": "Dit is het abonnement dat de eindklant bij Rinsly afsluit: ook als een partner de site heeft ontworpen.",
+      "layout": "copyLeft",
+      "anchor": "wat-de-klant-betaalt",
+      "blockName": null,
+      "bullets": [],
+      "invoiceRows": [
+       {
+        "id": "v5-20261127-nl-prijzen-row-1",
+        "label": "One-pager",
+        "amount": "€19,95"
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-row-2",
+        "label": "Care",
+        "amount": "€39,95"
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-row-3",
+        "label": "Growth",
+        "amount": "€99,95"
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-row-4",
+        "label": "Op maat",
+        "amount": "Neem contact op"
+       }
+      ],
+      "blockType": "productShowcase",
+      "frame": {
+       "kind": "invoice",
+       "url": "rinsly.com/prijzen",
+       "title": "Maandelijks, excl. 21% btw"
+      },
+      "button": {
+       "label": null,
+       "variant": "primary",
+       "type": "internal",
+       "page": null,
+       "url": null,
+       "anchor": null,
+       "newTab": false
+      }
+     },
+     {
+      "id": "6b087164bb5dd40a0f68b089",
+      "anchor": "faq",
+      "blockName": null,
+      "items": [
+       {
+        "id": "refactor-20261127-nl-prijzen-faq-dpa",
+        "title": "Is er een verwerkersovereenkomst?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Ja. Bij elk pakket sluiten we een verwerkersovereenkomst, zoals de AVG vereist.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "6b087164bb5dd40a0f68b088",
+        "title": "Wat houdt ticketondersteuning bij Care in?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Bij One-pager en Care beantwoorden we gewone vragen via een ticket. Voor storingen is geen vaste reactietijd afgesproken. Een SLA met vastgelegde reactietijden is alleen mogelijk bij Op maat, en alleen als die is overeengekomen.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "6b087164bb5dd40a0f68b086",
+        "title": "Wat valt onder de inbegrepen wijzigingen?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Bij ",
+              "type": "text",
+              "version": 1
+             },
+             {
+              "detail": 0,
+              "format": 1,
+              "mode": "normal",
+              "style": "",
+              "text": "Growth",
+              "type": "text",
+              "version": 1
+             },
+             {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": " zit 1 uur per maand voor klein layout- en bugfixwerk door ons. Teksten, foto’s en pagina’s beheer je zelf in je beheerscherm; dat is de bedoeling. Wil je dat wij content aanpassen, dan kan dat binnen dat uur, maar het komt uit dezelfde pot. Ongebruikte uren vervallen aan het eind van de maand. Bij ",
+              "type": "text",
+              "version": 1
+             },
+             {
+              "detail": 0,
+              "format": 1,
+              "mode": "normal",
+              "style": "",
+              "text": "One-pager",
+              "type": "text",
+              "version": 1
+             },
+             {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": " en ",
+              "type": "text",
+              "version": 1
+             },
+             {
+              "detail": 0,
+              "format": 1,
+              "mode": "normal",
+              "style": "",
+              "text": "Care",
+              "type": "text",
+              "version": 1
+             },
+             {
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": " zit geen inbegrepen tijd: je doet content zelf, en technisch werk offreren we apart.",
+              "type": "text",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "6b087164bb5dd40a0f68b087",
+        "title": "Wat kost werk buiten het abonnement?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Alles buiten de inbegrepen uren, en al het werk op ",
+              "version": 1
+             },
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "One-pager en ",
+              "version": 1
+             },
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 1,
+              "mode": "normal",
+              "style": "",
+              "text": "Care",
+              "version": 1
+             },
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": ", is ",
+              "version": 1
+             },
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 1,
+              "mode": "normal",
+              "style": "",
+              "text": "meerwerk",
+              "version": 1
+             },
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": " tegen ",
+              "version": 1
+             },
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 1,
+              "mode": "normal",
+              "style": "",
+              "text": "€95 per uur",
+              "version": 1
+             },
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": " (excl. btw), vooraf afgestemd. Grote uitbreidingen of nieuwe functionaliteit offreren we apart, met een heldere scope.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "6b087164bb5dd40a0f68b085",
+        "title": "Van wie krijgen we de factuur?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Van Rinsly. Rinsly factureert je altijd rechtstreeks. Je overeenkomst over de website loopt via Rinsly. Stopt de studio ermee, dan gaat je site bij ons verder; we zorgen dat de overgang soepel verloopt.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "v5-20261127-nl-prijzen-faq-indexation",
+        "title": "Worden de prijzen geïndexeerd?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Rinsly mag de vergoeding jaarlijks per 1 januari aanpassen aan de consumentenprijsindex (CBS). Een verdergaande verhoging kondigen we ten minste één maand van tevoren aan; ben je het daarmee niet eens, dan kun je opzeggen tegen de ingangsdatum. Zie de algemene voorwaarden.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       }
+      ],
+      "blockType": "accordion",
+      "header": {
+       "eyebrow": "",
+       "title": "Over prijs en looptijd",
+       "subtitle": null,
+       "intro": null
+      }
+     },
+     {
+      "id": "6b087164bb5dd40a0f68b08a",
+      "eyebrow": null,
+      "title": "Vraag een offerte aan",
+      "text": "Vier pakketten, excl. 21% btw. De bouwkosten en de looptijd staan in de offerte.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "cta",
+      "button": {
+       "label": "Vraag een offerte aan",
+       "variant": "primary",
+       "type": "internal",
+       "page": 9,
+       "url": null,
+       "anchor": null,
+       "newTab": false
+      }
+     }
+    ],
+    "meta": {
+     "title": "Hosting vanaf €19,95 per maand excl. btw · Rinsly",
+     "description": "Hosting voor je bedrijfswebsite vanaf €19,95 per maand, excl. btw. Duidelijke pakketten zonder verrassingen: One-pager, Care, Growth en Op maat.",
+     "image": null,
+     "noindex": false
+    }
+   }
+  },
+  {
+   "slug": "voor-ontwerpstudios",
+   "locale": "en",
+   "writes": [
+    "G1-en-title",
+    "G1-en-desc",
+    "G8-T11-ontwerpstudios-en",
+    "G8-T12-en"
+   ],
+   "before": {
+    "title": "For design studios",
+    "layout": [
+     {
+      "id": "v1-20261212-en-ontwerpstudios-hero",
+      "variant": "quiet",
+      "anchor": null,
+      "blockName": null,
+      "buttons": [
+       {
+        "id": "v1-20261212-en-ontwerpstudios-hero-btn-1",
+        "label": "Request a partner conversation",
+        "variant": "primary",
+        "type": "internal",
+        "page": 9,
+        "url": null,
+        "anchor": null,
+        "newTab": false
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-hero-btn-2",
+        "label": "See the partner programme",
+        "variant": "secondary",
+        "type": "internal",
+        "page": 4,
+        "url": null,
+        "anchor": null,
+        "newTab": false
+       }
+      ],
+      "blockType": "hero",
+      "header": {
+       "eyebrow": "",
+       "title": "You design. We build and host your client’s website.",
+       "intro": "Does a client ask who builds and hosts the website? Then you do not have to find a developer or arrange hosting. You supply the design or design system, Rinsly builds it as an application and runs it afterwards: hosting, security and CMS updates. You can earn a share of the subscription, under the partner terms."
+      }
+     },
+     {
+      "id": "v1-20261212-en-ontwerpstudios-services",
+      "anchor": null,
+      "blockName": null,
+      "cards": [
+       {
+        "id": "v1-20261212-en-ontwerpstudios-card-1",
+        "icon": null,
+        "title": "You keep designing",
+        "description": "Build, hosting and updates are our job. You do not have to find a developer or arrange hosting or updates yourself.",
+        "features": []
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-card-2",
+        "icon": null,
+        "title": "From design system to production",
+        "description": "We build from your design system. Type scale, spacing, responsive behaviour and motion live in the engine, so the design survives the build.",
+        "features": []
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-card-3",
+        "icon": null,
+        "title": "One engine, no plug-ins",
+        "description": "Every site is an application on the same versioned engine, not a theme with plug-ins. We make a security fix once and roll it out to all sites on the engine.",
+        "features": []
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-card-4",
+        "icon": null,
+        "title": "You choose who invoices the client",
+        "description": "Either Rinsly invoices, or you do: your choice. Reselling and your own branding are allowed. The agreement for build and hosting is between Rinsly and the end client. The share and the terms are on the partner page.",
+        "features": []
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-card-5",
+        "icon": null,
+        "title": "Prices in numbers, known up front",
+        "description": "Your client pays for hosting from €19.95 a month (One-pager), €39.95 (Care) or €99.95 (Growth), excl. VAT. The build costs from €500 excl. VAT. If the client chooses the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in the quote in advance. Limits are written in gigabytes and requests, not in adjectives.",
+        "features": []
+       }
+      ],
+      "blockType": "services",
+      "header": {
+       "eyebrow": null,
+       "title": null,
+       "intro": null
+      }
+     },
+     {
+      "id": "v1-20261212-en-ontwerpstudios-note",
+      "text": "¹ If the client stops within the 36 months (counted from the start date in the quote), the client pays the subscription fee of the plan for each remaining month of the minimum term (article 9(2) of the general terms). The client keeps the website. The client always receives the data. See the general terms and the quote.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "note"
+     },
+     {
+      "id": "v1-20261212-en-ontwerpstudios-faq",
+      "anchor": null,
+      "blockName": null,
+      "items": [
+       {
+        "id": "v1-20261212-en-ontwerpstudios-faq-1",
+        "title": "Does Rinsly take over my client?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "No. Rinsly does not design and does not sell design. The partner terms say Rinsly does not approach a partner's clients behind his back for design work. The agreement for build and hosting is between Rinsly and the end client. That is the standard.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-faq-2",
+        "title": "What do I have to supply?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "You supply the design or design system. We go through which files and formats we can work with in the first conversation.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-faq-3",
+        "title": "What does my client pay?",
+        "body": {
+         "root": {
+          "type": "root",
+          "version": 1,
+          "format": "",
+          "indent": 0,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "version": 1,
+            "format": "",
+            "indent": 0,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "text": "Hosting from €19.95 a month (excl. VAT). The build costs from €500 excl. VAT; the subscription is then cancellable monthly, with one month's notice. If the client chooses the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in the quote in advance. Changes beyond the included hours are billed as extra work at €95 an hour (excl. VAT), agreed in advance.",
+              "version": 1,
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": ""
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-faq-4",
+        "title": "What does my client receive if it stops?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "The client always receives the data. The client receives the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and the quote.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       }
+      ],
+      "blockType": "accordion",
+      "header": {
+       "eyebrow": null,
+       "title": null,
+       "subtitle": null,
+       "intro": null
+      }
+     },
+     {
+      "id": "v1-20261212-en-ontwerpstudios-cta",
+      "eyebrow": "",
+      "title": "Shall we just talk it through?",
+      "text": "Tell us what you make and how you deliver it today. If it doesn’t fit, we’ll say so. Do you build websites yourself and want to keep doing that? Then, honestly, this is less for you.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "cta",
+      "button": {
+       "label": "Request a partner conversation",
+       "variant": "primary",
+       "type": "internal",
+       "page": 9,
+       "url": null,
+       "anchor": null,
+       "newTab": false
+      }
+     }
+    ],
+    "meta": {
+     "title": "Build and hosting for design studios and designers · Rinsly",
+     "description": "You design, Rinsly builds the design as an application and hosts it. You can earn a share of the subscription, under the partner terms.",
+     "image": null,
+     "noindex": true
+    }
+   },
+   "damaged": {
+    "title": "For design studios",
+    "layout": [
+     {
+      "id": "v1-20261212-nl-ontwerpstudios-hero",
+      "variant": "quiet",
+      "anchor": null,
+      "blockName": null,
+      "buttons": [
+       {
+        "id": "v1-20261212-nl-ontwerpstudios-hero-btn-1",
+        "label": "Vraag een partnergesprek aan",
+        "variant": "primary",
+        "type": "internal",
+        "page": 9,
+        "url": null,
+        "anchor": null,
+        "newTab": false
+       },
+       {
+        "id": "v1-20261212-nl-ontwerpstudios-hero-btn-2",
+        "label": "Bekijk het partnerprogramma",
+        "variant": "secondary",
+        "type": "internal",
+        "page": 4,
+        "url": null,
+        "anchor": null,
+        "newTab": false
+       }
+      ],
+      "blockType": "hero",
+      "header": {
+       "eyebrow": "",
+       "title": "Jij ontwerpt. Wij bouwen en hosten de website van je klant.",
+       "intro": "Vraagt een klant wie de website bouwt en host? Dan hoef jij geen developer te zoeken en geen hosting te regelen. Jij levert het ontwerp of design system aan, Rinsly bouwt het als applicatie en draait het daarna: hosting, beveiligings- en CMS-updates. Jij kunt meeverdienen aan het abonnement, volgens de partnervoorwaarden."
+      }
+     },
+     {
+      "id": "v1-20261212-nl-ontwerpstudios-services",
+      "anchor": null,
+      "blockName": null,
+      "cards": [
+       {
+        "id": "v1-20261212-nl-ontwerpstudios-card-1",
+        "icon": null,
+        "title": "Jij blijft ontwerpen",
+        "description": "Bouw, hosting en updates zijn ons werk. Je hoeft geen developer te zoeken en geen hosting of updates zelf te regelen.",
+        "features": []
+       },
+       {
+        "id": "v1-20261212-nl-ontwerpstudios-card-2",
+        "icon": null,
+        "title": "Van design system naar productie",
+        "description": "Wij bouwen vanuit je design system. Lettergroottes, witruimte en gedrag op mobiel liggen vast in onze basis, dus het ontwerp overleeft de bouw.",
+        "features": []
+       },
+       {
+        "id": "v1-20261212-nl-ontwerpstudios-card-3",
+        "icon": null,
+        "title": "Eén engine, geen plug-ins",
+        "description": "Elke site is een applicatie op dezelfde geversioneerde engine, geen thema met plug-ins. Een beveiligingsfix maken we één keer en rollen we uit naar alle sites op de engine.",
+        "features": []
+       },
+       {
+        "id": "v1-20261212-nl-ontwerpstudios-card-4",
+        "icon": null,
+        "title": "Rinsly factureert je klant rechtstreeks",
+        "description": "Rinsly factureert je klant altijd rechtstreeks en betaalt jouw aandeel uit zodra die factuur betaald is. De overeenkomst voor bouw en hosting loopt tussen Rinsly en de eindklant. Het aandeel en de voorwaarden staan op de partnerpagina.",
+        "features": []
+       },
+       {
+        "id": "v1-20261212-nl-ontwerpstudios-card-5",
+        "icon": null,
+        "title": "Prijzen in getallen, vooraf bekend",
+        "description": "Je klant betaalt voor hosting vanaf €19,95 per maand (One-pager), €39,95 (Care) of €99,95 (Growth), excl. btw. De bouw kost vanaf €500 excl. btw. Kiest de klant het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in de offerte. Limieten staan in gigabytes en requests, niet in bijvoeglijke naamwoorden.",
+        "features": []
+       }
+      ],
+      "blockType": "services",
+      "header": {
+       "eyebrow": null,
+       "title": null,
+       "intro": null
+      }
+     },
+     {
+      "id": "v1-20261212-nl-ontwerpstudios-note",
+      "text": "¹ Stopt de klant binnen de 36 maanden (gerekend vanaf de startdatum in de offerte), dan betaalt de klant de abonnementsvergoeding van het pakket voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden). De klant behoudt de website. De gegevens krijgt de klant altijd mee. Zie de algemene voorwaarden en de offerte.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "note"
+     },
+     {
+      "id": "v1-20261212-nl-ontwerpstudios-faq",
+      "anchor": null,
+      "blockName": null,
+      "items": [
+       {
+        "id": "v1-20261212-nl-ontwerpstudios-faq-1",
+        "title": "Neemt Rinsly mijn klant over?",
+        "body": {
+         "root": {
+          "type": "root",
+          "version": 1,
+          "format": "",
+          "indent": 0,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "version": 1,
+            "format": "",
+            "indent": 0,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "text": "Nee. Rinsly ontwerpt niet en verkoopt geen ontwerp. In de partnervoorwaarden staat dat Rinsly de klanten van een partner niet buiten de partner om benadert voor ontwerpwerk. De overeenkomst voor bouw en hosting loopt tussen Rinsly en de eindklant. Dat is de standaard.",
+              "version": 1,
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": ""
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "v1-20261212-nl-ontwerpstudios-faq-2",
+        "title": "Wat moet ik aanleveren?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "Jullie leveren het ontwerp of design system aan. Welke bestanden en formaten we aankunnen, bespreken we in het eerste gesprek.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "v1-20261212-nl-ontwerpstudios-faq-3",
+        "title": "Wat betaalt mijn klant?",
+        "body": {
+         "root": {
+          "type": "root",
+          "version": 1,
+          "format": "",
+          "indent": 0,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "version": 1,
+            "format": "",
+            "indent": 0,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "text": "Hosting vanaf €19,95 per maand (excl. btw). De bouw kost vanaf €500 excl. btw; het abonnement is dan maandelijks opzegbaar met een opzegtermijn van één maand. Kiest de klant het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in de offerte. Wijzigingen buiten de inbegrepen uren zijn meerwerk tegen €95 per uur (excl. btw), vooraf afgestemd.",
+              "version": 1,
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": ""
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "v1-20261212-nl-ontwerpstudios-faq-4",
+        "title": "Wat krijgt mijn klant mee als het stopt?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "De klant krijgt de gegevens altijd mee. De website en de broncode krijgt de klant mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en de offerte.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       }
+      ],
+      "blockType": "accordion",
+      "header": {
+       "eyebrow": null,
+       "title": null,
+       "subtitle": null,
+       "intro": null
+      }
+     },
+     {
+      "id": "v1-20261212-nl-ontwerpstudios-cta",
+      "eyebrow": "",
+      "title": "Zullen we het gewoon bespreken?",
+      "text": "Vertel wat je maakt en hoe je het nu oplevert. Past het niet, dan zeggen we dat. Bouw je zelf websites en wil je dat blijven doen? Dan is dit eerlijk gezegd minder iets voor jou.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "cta",
+      "button": {
+       "label": "Vraag een partnergesprek aan",
+       "variant": "primary",
+       "type": "internal",
+       "page": 9,
+       "url": null,
+       "anchor": null,
+       "newTab": false
+      }
+     }
+    ],
+    "meta": {
+     "title": "Build and hosting for design studios and designers · Rinsly",
+     "description": "You design, Rinsly builds the design as an application and hosts it. You can earn a share of the subscription, under the partner terms.",
+     "image": null,
+     "noindex": true
+    }
+   },
+   "restored": {
+    "title": "For design studios",
+    "layout": [
+     {
+      "id": "v1-20261212-en-ontwerpstudios-hero",
+      "variant": "quiet",
+      "anchor": null,
+      "blockName": null,
+      "buttons": [
+       {
+        "id": "v1-20261212-en-ontwerpstudios-hero-btn-1",
+        "label": "Request a partner conversation",
+        "variant": "primary",
+        "type": "internal",
+        "page": 9,
+        "url": null,
+        "anchor": null,
+        "newTab": false
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-hero-btn-2",
+        "label": "See the partner programme",
+        "variant": "secondary",
+        "type": "internal",
+        "page": 4,
+        "url": null,
+        "anchor": null,
+        "newTab": false
+       }
+      ],
+      "blockType": "hero",
+      "header": {
+       "eyebrow": "",
+       "title": "You design. We build and host your client’s website.",
+       "intro": "Does a client ask who builds and hosts the website? Then you do not have to find a developer or arrange hosting. You supply the design or design system, Rinsly builds it as an application and runs it afterwards: hosting, security and CMS updates. You can earn a share of the subscription, under the partner terms."
+      }
+     },
+     {
+      "id": "v1-20261212-en-ontwerpstudios-services",
+      "anchor": null,
+      "blockName": null,
+      "cards": [
+       {
+        "id": "v1-20261212-en-ontwerpstudios-card-1",
+        "icon": null,
+        "title": "You keep designing",
+        "description": "Build, hosting and updates are our job. You do not have to find a developer or arrange hosting or updates yourself.",
+        "features": []
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-card-2",
+        "icon": null,
+        "title": "From design system to production",
+        "description": "We build from your design system. Font sizes, spacing and behaviour on mobile are fixed in our foundation, so the design survives the build.",
+        "features": []
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-card-3",
+        "icon": null,
+        "title": "One engine, no plug-ins",
+        "description": "Every site is an application on the same versioned engine, not a theme with plug-ins. We make a security fix once and roll it out to all sites on the engine.",
+        "features": []
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-card-4",
+        "icon": null,
+        "title": "Rinsly invoices your client directly",
+        "description": "Rinsly always invoices your client directly and pays your share once that invoice is settled. The agreement for build and hosting is between Rinsly and the end client. The share and the terms are on the partner page.",
+        "features": []
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-card-5",
+        "icon": null,
+        "title": "Prices in numbers, known up front",
+        "description": "Your client pays for hosting from €19.95 a month (One-pager), €39.95 (Care) or €99.95 (Growth), excl. VAT. The build costs from €500 excl. VAT. If the client chooses the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in the quote in advance. Limits are written in gigabytes and requests, not in adjectives.",
+        "features": []
+       }
+      ],
+      "blockType": "services",
+      "header": {
+       "eyebrow": null,
+       "title": null,
+       "intro": null
+      }
+     },
+     {
+      "id": "v1-20261212-en-ontwerpstudios-note",
+      "text": "¹ If the client stops within the 36 months (counted from the start date in the quote), the client pays the subscription fee of the plan for each remaining month of the minimum term (article 9(2) of the general terms). The client keeps the website. The client always receives the data. See the general terms and the quote.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "note"
+     },
+     {
+      "id": "v1-20261212-en-ontwerpstudios-faq",
+      "anchor": null,
+      "blockName": null,
+      "items": [
+       {
+        "id": "v1-20261212-en-ontwerpstudios-faq-1",
+        "title": "Does Rinsly take over my client?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "No. Rinsly does not design and does not sell design. The partner terms say Rinsly does not approach a partner's clients behind their back for design work. The agreement for build and hosting is between Rinsly and the end client. That is the standard.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-faq-2",
+        "title": "What do I have to supply?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "You supply the design or design system. We go through which files and formats we can work with in the first conversation.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-faq-3",
+        "title": "What does my client pay?",
+        "body": {
+         "root": {
+          "type": "root",
+          "version": 1,
+          "format": "",
+          "indent": 0,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "version": 1,
+            "format": "",
+            "indent": 0,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "text": "Hosting from €19.95 a month (excl. VAT). The build costs from €500 excl. VAT; the subscription is then cancellable monthly, with one month's notice. If the client chooses the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in the quote in advance. Changes beyond the included hours are billed as extra work at €95 an hour (excl. VAT), agreed in advance.",
+              "version": 1,
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": ""
+             }
+            ]
+           }
+          ]
+         }
+        }
+       },
+       {
+        "id": "v1-20261212-en-ontwerpstudios-faq-4",
+        "title": "What does my client receive if it stops?",
+        "body": {
+         "root": {
+          "type": "root",
+          "format": "",
+          "indent": 0,
+          "version": 1,
+          "direction": "ltr",
+          "children": [
+           {
+            "type": "paragraph",
+            "format": "",
+            "indent": 0,
+            "version": 1,
+            "direction": "ltr",
+            "textFormat": 0,
+            "textStyle": "",
+            "children": [
+             {
+              "type": "text",
+              "detail": 0,
+              "format": 0,
+              "mode": "normal",
+              "style": "",
+              "text": "The client always receives the data. The client receives the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and the quote.",
+              "version": 1
+             }
+            ]
+           }
+          ]
+         }
+        }
+       }
+      ],
+      "blockType": "accordion",
+      "header": {
+       "eyebrow": null,
+       "title": null,
+       "subtitle": null,
+       "intro": null
+      }
+     },
+     {
+      "id": "v1-20261212-en-ontwerpstudios-cta",
+      "eyebrow": "",
+      "title": "Shall we just talk it through?",
+      "text": "Tell us what you make and how you deliver it today. If it doesn’t fit, we’ll say so. Do you build websites yourself and want to keep doing that? Then, honestly, this is less for you.",
+      "anchor": null,
+      "blockName": null,
+      "blockType": "cta",
+      "button": {
+       "label": "Request a partner conversation",
+       "variant": "primary",
+       "type": "internal",
+       "page": 9,
+       "url": null,
+       "anchor": null,
+       "newTab": false
+      }
+     }
+    ],
+    "meta": {
+     "title": "Build and hosting for design studios and designers · Rinsly",
+     "description": "You design, Rinsly builds the design as an application and hosts it. You can earn a share of the subscription, under the partner terms.",
+     "image": null,
+     "noindex": true
+    }
+   }
+  }
  ]
 }

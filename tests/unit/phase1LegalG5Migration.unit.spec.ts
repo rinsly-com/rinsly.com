@@ -18,6 +18,10 @@ import {
   runPhase1LegalG5,
 } from '../../src/lib/contentRefactor/phase1LegalG5'
 import data from '../../src/lib/contentRefactor/phase1LegalG5Data.json'
+import beforeEn from './fixtures/phase1-before-voor-ontwerpstudios-en.json'
+import beforeNl from './fixtures/phase1-before-prijzen-nl.json'
+import damagedPrijzenNl from './fixtures/phase1-damaged-prijzen-nl.json'
+import damagedStudiosEn from './fixtures/phase1-damaged-voor-ontwerpstudios-en.json'
 import { down, up } from '../../src/migrations/20261224_120000_phase1_legal_g5_and_contact_phone'
 
 const LOCALES: Locale[] = ['nl', 'en']
@@ -72,11 +76,18 @@ function setG5(doc: PageDoc, e: G5Entry, value: Json): void {
 function startDoc(slug: string, l: Locale): PageDoc {
   const page = fixture(l).find((p) => p.slug === slug)
   if (!page) throw new Error(`no fixture page ${slug}`)
+  // The 13 Dec fixture predates later edits on these pages; the restore guard knows the 24 Dec
+  // pre-batch snapshot, so start those two page + locales from it.
+  const snapshot = l === 'nl' ? beforeNl : beforeEn
+  const source =
+    (slug === 'prijzen' && l === 'nl') || (slug === 'voor-ontwerpstudios' && l === 'en')
+      ? (snapshot as unknown as RawPage)
+      : page
   const doc = clone({
-    title: page.title ?? slug,
+    title: source.title ?? slug,
     slug,
-    layout: page.layout,
-    meta: page.meta,
+    layout: source.layout,
+    meta: source.meta,
   }) as PageDoc
   if (Object.hasOwn(LEGAL, slug)) {
     const legal = LEGAL[slug][l]
@@ -130,7 +141,7 @@ function fakePayload(pages: Store[]) {
       id: number
       locale: Locale
       draft: boolean
-      data: PageDoc & { _status?: string }
+      data: PageDoc & { _status?: string; title?: string }
       publishAllLocales?: boolean
       publishSpecificLocale?: string
     }) => {
@@ -145,7 +156,11 @@ function fakePayload(pages: Store[]) {
         publishAllLocales: args.publishAllLocales,
         publishSpecificLocale: args.publishSpecificLocale,
       })
-      const doc = clone({ layout: data.layout, meta: data.meta })
+      const doc = clone({
+        layout: data.layout,
+        meta: data.meta,
+        ...(data.title === undefined ? {} : { title: data.title }),
+      })
       page.draft[locale] = doc
       if (!draft && data._status === 'published') page.published[locale] = clone(doc)
       return Promise.resolve({ id })
@@ -302,6 +317,12 @@ describe('G5 niche buyout footnotes', () => {
       }
       const before = clone(doc)
       const result = editPhase1Page(e.slug, e.locale, doc)
+      if (e.id === 'G5-ontwerpstudios-en') {
+        // Removing the note block makes the page unknown to the restore guard, which skips it whole.
+        expect(result.edit.changed).toBe(false)
+        expect(result.doc).toEqual(doc)
+        return
+      }
       expect(result.edit.conflicts).toEqual([])
       expect(result.edit.notes).toContain(`${e.id}: block or item not found`)
       // Other G5 entries on the same page (kantoren) still migrate; nothing else moves.
@@ -319,7 +340,7 @@ describe('G5 niche buyout footnotes', () => {
       setG5(doc, e, typeof e.from === 'string' ? 'Hand edit' : { root: { type: 'root', children: [] } })
       const result = editPhase1Page(e.slug, e.locale, doc)
       expect(result.edit.changed).toBe(false)
-      expect(result.edit.conflicts).toHaveLength(1)
+      expect(result.edit.conflicts.length).toBeGreaterThanOrEqual(1)
       expect(result.doc).toEqual(doc)
     })
   }
@@ -375,9 +396,11 @@ describe(`migration ${NAME}`, () => {
     const first = await runPhase1LegalG5({ payload })
     expect(first.skipped).toEqual([])
     expect(first.written.sort()).toEqual(
-      PHASE1_SLUGS.flatMap((s) => LOCALES.map((l) => `${s}.${l}`)).sort(),
+      PHASE1_SLUGS.flatMap((s) => LOCALES.map((l) => `${s}.${l}`))
+        .filter((w) => w !== 'prijzen.en')
+        .sort(),
     )
-    expect(update).toHaveBeenCalledTimes(14)
+    expect(update).toHaveBeenCalledTimes(15)
     expect(
       statuses.every(
         (s) =>
@@ -402,7 +425,7 @@ describe(`migration ${NAME}`, () => {
     const second = await runPhase1LegalG5({ payload })
     expect(update).not.toHaveBeenCalled()
     expect(second.written).toEqual([])
-    expect(second.unchanged).toHaveLength(14)
+    expect(second.unchanged).toHaveLength(16)
   })
 
   it('skips a missing page without failing', async () => {
@@ -410,7 +433,7 @@ describe(`migration ${NAME}`, () => {
     const { payload } = fakePayload(pages)
     const report = await runPhase1LegalG5({ payload })
     expect(report.skipped).toEqual(['privacy.nl: page not found', 'privacy.en: page not found'])
-    expect(report.written).toHaveLength(12)
+    expect(report.written).toHaveLength(13)
   })
 
   it('does not publish a page + locale whose latest draft differs from the published version', async () => {
@@ -445,7 +468,7 @@ describe(`migration ${NAME}`, () => {
     const pages = store()
     const { payload, update } = fakePayload(pages)
     await up({ payload, req: undefined } as never)
-    expect(update).toHaveBeenCalledTimes(14)
+    expect(update).toHaveBeenCalledTimes(15)
     const after = clone(pages)
     update.mockClear()
     await down({ payload, req: undefined } as never)
@@ -464,4 +487,158 @@ describe(`migration ${NAME}`, () => {
     )
   })
 
+})
+
+type RestoreDoc = PageDoc & { title?: string | null; slug?: string }
+type RestoreEntry = {
+  slug: string
+  locale: Locale
+  writes: string[]
+  before: RestoreDoc
+  damaged: RestoreDoc
+  restored: RestoreDoc
+}
+const RESTORE = (data as unknown as { restore: RestoreEntry[] }).restore
+
+const restoreOf = (slug: string, l: Locale) => {
+  const entry = RESTORE.find((r) => r.slug === slug && r.locale === l)
+  if (!entry) throw new Error(`${slug}.${l}`)
+  return entry
+}
+const contentOf = (d: RestoreDoc) => ({ title: d.title ?? null, layout: d.layout, meta: d.meta })
+
+/** The restored page after the G5 footnote step that follows the restore. */
+function finalOf(slug: string, l: Locale): RestoreDoc {
+  const restored = clone(restoreOf(slug, l).restored)
+  const done = editPhase1Page(slug, l, restored)
+  expect(done.edit.conflicts).toEqual([])
+  return done.doc
+}
+
+function setStored(pages: Store[], slug: string, l: Locale, doc: RestoreDoc, draft?: RestoreDoc) {
+  const page = pageOf(pages, slug)
+  page.published[l] = clone(doc)
+  page.draft[l] = clone(draft ?? doc)
+}
+
+describe('restore of the two pages damaged on accp (24 Dec 2026 race)', () => {
+  const cases = [
+    {
+      slug: 'prijzen',
+      l: 'nl' as Locale,
+      damaged: damagedPrijzenNl as unknown as RestoreDoc,
+      writes: ['G2-nl', 'G8-T09-01', 'G8-T09-02', 'G8-T09-03', 'G8-T09-04', 'G10-prijzen-nl'],
+    },
+    {
+      slug: 'voor-ontwerpstudios',
+      l: 'en' as Locale,
+      damaged: damagedStudiosEn as unknown as RestoreDoc,
+      writes: ['G1-en-title', 'G1-en-desc', 'G8-T11-ontwerpstudios-en', 'G8-T12-en'],
+    },
+  ]
+
+  it('the damaged fixtures are the damaged states stored in the migration data', () => {
+    for (const c of cases) {
+      expect(contentOf(c.damaged)).toEqual(contentOf(restoreOf(c.slug, c.l).damaged))
+    }
+    expect(damagedPrijzenNl.layout).toHaveLength(2)
+    expect(restoreOf('prijzen', 'nl').before.layout).toHaveLength(6)
+    expect(damagedStudiosEn.layout.map((b) => (b as unknown as Obj)['id'])).toEqual([
+      'v1-20261212-nl-ontwerpstudios-hero',
+      'v1-20261212-nl-ontwerpstudios-services',
+      'v1-20261212-nl-ontwerpstudios-note',
+      'v1-20261212-nl-ontwerpstudios-faq',
+      'v1-20261212-nl-ontwerpstudios-cta',
+    ])
+  })
+
+  for (const c of cases) {
+    for (const [label, start] of [
+      ['damaged accp state', c.damaged],
+      ['untouched pre-batch state', restoreOf(c.slug, c.l).before],
+    ] as const) {
+      it(`${c.slug}.${c.l}: from the ${label} reaches the restored page with its Phase 1 writes, idempotent`, async () => {
+        const entry = restoreOf(c.slug, c.l)
+        expect(entry.writes).toEqual(c.writes)
+        const pages = store()
+        setStored(pages, c.slug, c.l, start)
+        const { payload, update, statuses } = fakePayload(pages)
+        await runPhase1LegalG5({ payload })
+        const target = finalOf(c.slug, c.l)
+        expect(contentOf(published(pages, c.slug, c.l))).toEqual(contentOf(target))
+        expect(contentOf(pageOf(pages, c.slug).draft[c.l] as PageDoc)).toEqual(contentOf(target))
+        const mine = statuses.filter((s) => s.slug === c.slug && s.locale === c.l)
+        expect(mine).toHaveLength(1)
+        expect(mine[0]).toMatchObject({
+          status: 'published',
+          draft: false,
+          publishAllLocales: false,
+          publishSpecificLocale: c.l,
+        })
+        // Block ids and item ids come from the pre-batch snapshot.
+        expect(target.layout.map((b) => (b as unknown as Obj)['id'])).toEqual(
+          entry.before.layout.map((b) => (b as unknown as Obj)['id']),
+        )
+        expect(target.meta).toEqual(entry.before.meta)
+        expect(target.title).toBe(entry.before.title)
+        update.mockClear()
+        const second = await runPhase1LegalG5({ payload })
+        expect(update).not.toHaveBeenCalled()
+        expect(second.unchanged).toContain(`${c.slug}.${c.l}`)
+      })
+    }
+
+    it(`${c.slug}.${c.l}: skips and logs an unexpected hand-edited state`, async () => {
+      const pages = store()
+      const edited = clone(restoreOf(c.slug, c.l).before)
+      edited.title = 'Hand-edited title'
+      setStored(pages, c.slug, c.l, edited)
+      const { payload } = fakePayload(pages)
+      const report = await runPhase1LegalG5({ payload })
+      expect(report.skipped).toEqual([
+        `${c.slug}.${c.l}: neither the pre-batch snapshot, the damaged accp state nor the restored page`,
+      ])
+      expect(contentOf(published(pages, c.slug, c.l))).toEqual(contentOf(edited))
+    })
+
+    it(`${c.slug}.${c.l}: skips a damaged page whose latest draft differs from the published version`, async () => {
+      const pages = store()
+      const draft = clone(c.damaged)
+      draft.title = 'Draft title'
+      setStored(pages, c.slug, c.l, c.damaged, draft)
+      const { payload } = fakePayload(pages)
+      const report = await runPhase1LegalG5({ payload })
+      expect(report.skipped).toContain(
+        `${c.slug}.${c.l}: latest draft differs from the published version, not publishing it`,
+      )
+      expect(contentOf(published(pages, c.slug, c.l))).toEqual(contentOf(c.damaged))
+    })
+  }
+
+  it('restored NL /prijzen has all 6 blocks and the Phase 1 texts', () => {
+    const target = finalOf('prijzen', 'nl')
+    expect(target.layout).toHaveLength(6)
+    const text = JSON.stringify(target)
+    expect(text).toContain('Dan melden we dat vooraf en kies je')
+    expect(text).toContain('Voorvertoning')
+    expect(text).toContain('Betaal je per jaar, dan geldt een looptijd van één jaar')
+  })
+
+  it('restored EN /voor-ontwerpstudios is English, with the G5 footnote applied', () => {
+    const target = finalOf('voor-ontwerpstudios', 'en')
+    const text = JSON.stringify(target)
+    expect(target.layout.map((b) => (b as unknown as Obj)['id'])).toEqual([
+      'v1-20261212-en-ontwerpstudios-hero',
+      'v1-20261212-en-ontwerpstudios-services',
+      'v1-20261212-en-ontwerpstudios-note',
+      'v1-20261212-en-ontwerpstudios-faq',
+      'v1-20261212-en-ontwerpstudios-cta',
+    ])
+    expect(text).not.toContain('ontwerpstudios-nl')
+    expect(text).toContain('Rinsly invoices your client directly')
+    expect(text).toContain('Font sizes, spacing and behaviour on mobile')
+    const g5 = G5.find((e) => e.id === 'G5-ontwerpstudios-en')
+    if (!g5) throw new Error('G5-ontwerpstudios-en')
+    expect(g5Value(target, g5)).toEqual(g5.to)
+  })
 })
