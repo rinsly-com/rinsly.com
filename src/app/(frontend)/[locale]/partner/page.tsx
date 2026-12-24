@@ -4,7 +4,7 @@ import { Suspense } from 'react'
 import { Eyebrow, Section } from '@rinsly-com/site-core/ui'
 
 import { PartnerTokenGate } from '@/components/partner/PartnerTokenGate'
-import { partnerBuildReferralCopy, partnerFormCopyV33 } from '@/lib/partnerLadder'
+import { partnerFormCopyV33 } from '@/lib/partnerLadder'
 
 /**
  * /nl/partner and /en/partner — where a recruited studio configures itself.
@@ -38,7 +38,7 @@ const COPY = {
       'Stel samen wat je wilt oppakken en wat je daarvoor terugkrijgt van de doorlopende omzet.',
     eyebrow: 'Partnerprogramma',
     heading: 'Jullie ontwerpen. Wij bouwen het en houden het draaiend.',
-    lede: 'Jij levert het design system aan, wij bouwen het als applicatie op ons platform en draaien het daarna. Van de doorlopende hostingomzet gaat een deel naar jou, zolang die klant blijft: hoeveel bepaal je zelf, door te kiezen wat je op je neemt. Je kiest ook hoe het gefactureerd wordt. Wij factureren de klant en betalen jou uit zodra die betaald heeft, op zijn eigen factuurritme, of je zet de hosting op je eigen factuur en koopt bij ons in tegen de prijs min jouw percentage.',
+    lede: 'Jij levert het design system aan, wij bouwen het als applicatie op ons platform en draaien het daarna. Van de doorlopende hostingomzet gaat een deel naar jou, zolang die klant blijft: hoeveel bepaal je zelf, door te kiezen wat je op je neemt. Wij factureren de klant en betalen jou uit zodra die betaald heeft, op zijn eigen factuurritme.',
     checking: 'Even je link controleren…',
     asideTitle: 'Hoe het tarief werkt',
   },
@@ -48,7 +48,7 @@ const COPY = {
       'Choose what you want to take on, and see what it earns you from the recurring revenue.',
     eyebrow: 'Partner programme',
     heading: 'You design. We build it and keep it running.',
-    lede: 'You deliver the design system, we build it as an application on our platform and run it from there. A share of the recurring hosting revenue comes to you for as long as the client stays: how much is up to you, and follows from what you take on. You also choose how it is invoiced: we bill the client and pay you once they have paid, on their own billing rhythm, or you put the hosting on your own invoice and buy from us at list minus your percentage.',
+    lede: 'You deliver the design system, we build it as an application on our platform and run it from there. A share of the recurring hosting revenue comes to you for as long as the client stays: how much is up to you, and follows from what you take on. We bill the client and pay you once they have paid, on their own billing rhythm.',
     checking: 'Just checking your link…',
     asideTitle: 'How the rate works',
   },
@@ -78,7 +78,6 @@ export default async function PartnerPage({ params }: { params: Promise<Params> 
   const t = copyFor(locale)
   const ladderLocale = locale === 'en' ? 'en' : 'nl'
   const commercial = partnerFormCopyV33(ladderLocale)
-  const buildReferral = partnerBuildReferralCopy(ladderLocale)
 
   return (
     <>
@@ -140,10 +139,6 @@ export default async function PartnerPage({ params }: { params: Promise<Params> 
                 </li>
               ))}
             </ul>
-            <div className="rounded-xl border border-hair bg-card p-3.5 text-sm leading-relaxed text-muted">
-              <p className="font-bold text-ink">{buildReferral.title}</p>
-              <p className="mt-1">{buildReferral.body}</p>
-            </div>
             <p className="text-sm leading-relaxed text-muted">{commercial.caveat}</p>
             <p className="text-sm leading-relaxed text-muted">{commercial.asideFigma}</p>
           </aside>
