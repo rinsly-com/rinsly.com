@@ -262,8 +262,9 @@ describe('Partner offer: no build referral fee (Yaron, 24 Dec 2026)', () => {
     expect(seed).not.toMatch(referral)
     expect(seed).not.toContain('Bouwkosten en meerwerk worden niet gedeeld')
     expect(seed).not.toContain('Build fees and meerwerk are not shared')
-    expect(seed).not.toContain('worden niet gedeeld')
-    expect(seed).not.toContain('are not shared')
+    // The /partnerprogramma FAQ "Wat kost het mij?" uses the live wording (audit SM-C06).
+    expect(seed.replace('Eenmalige bouwkosten en meerwerk worden niet gedeeld.', '')).not.toContain('worden niet gedeeld')
+    expect(seed.replace('One-off build fees and extra work are not shared.', '')).not.toContain('are not shared')
     expect(seed).toContain("'Vier pakketten', 'Four plans'")
   })
 })

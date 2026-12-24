@@ -20,15 +20,12 @@ type Props = {
 type FigmaLabels = { a: string; aSub: string; b: string; bSub: string; c: string; cSub: string }
 type FleetLabels = { engine: string; fix: string; sites: string; release: string }
 type RouteLabels = {
-  a: string
-  b: string
+  heading: string
   client: string
   partner: string
   rinsly: string
   list: string
-  net: string
   share: string
-  own: string
   agreement: string
 }
 
@@ -37,15 +34,12 @@ const T: Record<'nl' | 'en', { figma: FigmaLabels; fleet: FleetLabels; routes: R
     figma: { a: 'Ontwerp', aSub: 'jullie leveren aan', b: 'Rinsly bouwt', bSub: 'op onze gedeelde basis', c: 'Live site', cSub: 'snelle hosting · eigen beheer' },
     fleet: { engine: 'Gedeelde Rinsly-basis', fix: 'één update', sites: 'elke klantsite', release: 'één uitrol' },
     routes: {
-      a: 'Rinsly factureert',
-      b: 'Partner factureert',
+      heading: 'Rinsly factureert',
       client: 'eindklant',
       partner: 'partner',
       rinsly: 'Rinsly',
       list: '€39,95 lijstprijs',
-      net: '€31,96 (min 20%)',
       share: '€7,99 aandeel',
-      own: 'eigen prijs',
       agreement: 'overeenkomst: altijd Rinsly ⟷ eindklant',
     },
   },
@@ -53,15 +47,12 @@ const T: Record<'nl' | 'en', { figma: FigmaLabels; fleet: FleetLabels; routes: R
     figma: { a: 'Design', aSub: 'you deliver', b: 'Rinsly builds', bSub: 'on our shared foundation', c: 'Live site', cSub: 'fast hosting · easy editing' },
     fleet: { engine: 'Shared Rinsly foundation', fix: 'one update', sites: 'every client site', release: 'one rollout' },
     routes: {
-      a: 'Rinsly invoices',
-      b: 'Partner invoices',
+      heading: 'Rinsly invoices',
       client: 'end client',
       partner: 'partner',
       rinsly: 'Rinsly',
       list: '€39.95 list',
-      net: '€31.96 (less 20%)',
       share: '€7.99 share',
-      own: 'their own price',
       agreement: 'agreement: always Rinsly ⟷ end client',
     },
   },
@@ -200,29 +191,11 @@ function OneEngineFleet({ t }: { t: FleetLabels }) {
   )
 }
 
-function DownArrow({ x, y1, y2, label }: { x: number; y1: number; y2: number; label: string }) {
-  return (
-    <g>
-      <line x1={x} y1={y1} x2={x} y2={y2 - 7} className="stroke-hair" strokeWidth={1.5} />
-      <path
-        d={`M${x - 4},${y2 - 7} L${x},${y2} L${x + 4},${y2 - 7}`}
-        className="fill-none stroke-hair"
-        strokeWidth={1.5}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <text x={x + 12} y={(y1 + y2) / 2 + 4} textAnchor="start" className="fill-muted text-[10.5px]">
-        {label}
-      </text>
-    </g>
-  )
-}
-
 function InvoicingRoutesMobile({ t }: { t: RouteLabels }) {
   return (
-    <svg viewBox="0 0 300 490" role="img" aria-hidden="true" className="block w-full sm:hidden">
+    <svg viewBox="0 0 300 214" role="img" aria-hidden="true" className="block w-full sm:hidden">
       <text x={0} y={14} className="fill-ink text-[11.5px] font-bold">
-        A · {t.a}
+        {t.heading}
       </text>
       <Node x={82} y={26} w={136} h={44} label={t.rinsly} accent />
       <path d="M112,70 C112,86 70,84 70,98" className="fill-none stroke-hair" strokeWidth={1.5} />
@@ -265,16 +238,7 @@ function InvoicingRoutesMobile({ t }: { t: RouteLabels }) {
       />
       <Node x={164} y={136} w={132} h={44} label={t.partner} />
 
-      <text x={0} y={216} className="fill-ink text-[11.5px] font-bold">
-        B · {t.b}
-      </text>
-      <Node x={75} y={228} w={150} h={44} label={t.rinsly} accent />
-      <DownArrow x={150} y1={274} y2={314} label={t.net} />
-      <Node x={75} y={316} w={150} h={44} label={t.partner} />
-      <DownArrow x={150} y1={362} y2={402} label={t.own} />
-      <Node x={75} y={404} w={150} h={44} label={t.client} />
-
-      <text x={0} y={478} className="fill-muted text-[10.5px] italic">
+      <text x={0} y={204} className="fill-muted text-[10.5px] italic">
         {t.agreement}
       </text>
     </svg>
@@ -285,10 +249,9 @@ function InvoicingRoutes({ t }: { t: RouteLabels }) {
   return (
     <>
       <InvoicingRoutesMobile t={t} />
-      <svg viewBox="0 0 660 250" role="img" aria-hidden="true" className="hidden w-full min-w-[580px] sm:block">
-      {/* Route A */}
+      <svg viewBox="0 0 660 130" role="img" aria-hidden="true" className="hidden w-full min-w-[580px] sm:block">
       <text x={0} y={12} className="fill-ink text-[11.5px] font-bold">
-        A · {t.a}
+        {t.heading}
       </text>
       <Node x={0} y={24} w={130} h={46} label={t.rinsly} accent />
       <Arrow x1={135} x2={250} y={47} label={t.list} />
@@ -311,18 +274,7 @@ function InvoicingRoutes({ t }: { t: RouteLabels }) {
         {t.share}
       </text>
 
-      {/* Route B */}
-      <text x={0} y={148} className="fill-ink text-[11.5px] font-bold">
-        B · {t.b}
-      </text>
-      <Node x={0} y={160} w={130} h={46} label={t.rinsly} accent />
-      <Arrow x1={135} x2={250} y={183} label={t.net} />
-      <Node x={255} y={160} w={130} h={46} label={t.partner} />
-      <Arrow x1={390} x2={505} y={183} label={t.own} />
-      <Node x={510} y={160} w={130} h={46} label={t.client} />
-
-      {/* what never moves */}
-      <text x={0} y={238} className="fill-muted text-[10.5px] italic">
+      <text x={0} y={126} className="fill-muted text-[10.5px] italic">
         {t.agreement}
       </text>
     </svg>
