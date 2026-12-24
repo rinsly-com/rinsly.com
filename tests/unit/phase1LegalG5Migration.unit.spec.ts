@@ -39,7 +39,7 @@ type G5Entry = {
 const LEGAL = data.legal as unknown as Record<string, Record<Locale, LegalEntry>>
 const G5 = data.g5 as unknown as G5Entry[]
 
-type RawPage = { id: number; slug: string; layout: Json[]; meta: Obj }
+type RawPage = { id: number; slug: string; title?: string; layout: Json[]; meta: Obj }
 const fixture = (l: Locale) =>
   (JSON.parse(readFileSync(`tests/unit/fixtures/accp-pages-${l}.json`, 'utf8')) as { docs: RawPage[] })
     .docs
@@ -72,7 +72,12 @@ function setG5(doc: PageDoc, e: G5Entry, value: Json): void {
 function startDoc(slug: string, l: Locale): PageDoc {
   const page = fixture(l).find((p) => p.slug === slug)
   if (!page) throw new Error(`no fixture page ${slug}`)
-  const doc: PageDoc = clone({ layout: page.layout, meta: page.meta })
+  const doc = clone({
+    title: page.title ?? slug,
+    slug,
+    layout: page.layout,
+    meta: page.meta,
+  }) as PageDoc
   if (Object.hasOwn(LEGAL, slug)) {
     const legal = LEGAL[slug][l]
     blockById(doc, legal.blockId)[legal.field] = clone(legal.knownEarlier[0])
@@ -121,34 +126,49 @@ function store(omit: string[] = []): Store[] {
 
 function fakePayload(pages: Store[]) {
   const update = vi.fn(
-    ({
-      id,
-      locale,
-      draft,
-      data,
-    }: {
+    (args: {
       id: number
       locale: Locale
       draft: boolean
       data: PageDoc & { _status?: string }
+      publishAllLocales?: boolean
+      publishSpecificLocale?: string
     }) => {
+      const { id, locale, draft, data } = args
       const page = pages.find((p) => p.id === id)
       if (!page) throw new Error(`no page ${id}`)
-      statuses.push({ slug: page.slug, locale, draft, status: data._status })
+      statuses.push({
+        slug: page.slug,
+        locale,
+        draft,
+        status: data._status,
+        publishAllLocales: args.publishAllLocales,
+        publishSpecificLocale: args.publishSpecificLocale,
+      })
       const doc = clone({ layout: data.layout, meta: data.meta })
       page.draft[locale] = doc
       if (!draft && data._status === 'published') page.published[locale] = clone(doc)
       return Promise.resolve({ id })
     },
   )
-  const statuses: { slug: string; locale: Locale; draft: boolean; status?: string }[] = []
+  const statuses: {
+    slug: string
+    locale: Locale
+    draft: boolean
+    status?: string
+    publishAllLocales?: boolean
+    publishSpecificLocale?: string
+  }[] = []
   const payload = {
     collections: { pages: { config: { flattenedFields: [{ name: 'slug' }, { name: 'layout' }] } } },
     find: vi.fn(() => Promise.resolve({ docs: pages.map((p) => ({ id: p.id, slug: p.slug })) })),
     findByID: vi.fn(({ id, locale, draft }: { id: number; locale: Locale; draft: boolean }) => {
       const page = pages.find((p) => p.id === id)
       if (!page) throw new Error(`no page ${id}`)
-      return Promise.resolve(clone((draft ? page.draft[locale] : page.published[locale]) ?? {}))
+      const stored = (draft ? page.draft[locale] : page.published[locale]) ?? {}
+      return Promise.resolve(
+        clone({ id: page.id, _status: draft ? 'draft' : 'published', updatedAt: draft ? 'b' : 'a', ...stored }),
+      )
     }),
     update,
     logger: { info: vi.fn(), warn: vi.fn() },
@@ -358,7 +378,15 @@ describe(`migration ${NAME}`, () => {
       PHASE1_SLUGS.flatMap((s) => LOCALES.map((l) => `${s}.${l}`)).sort(),
     )
     expect(update).toHaveBeenCalledTimes(14)
-    expect(statuses.every((s) => s.status === 'published' && !s.draft)).toBe(true)
+    expect(
+      statuses.every(
+        (s) =>
+          s.status === 'published' &&
+          !s.draft &&
+          s.publishAllLocales === false &&
+          s.publishSpecificLocale === s.locale,
+      ),
+    ).toBe(true)
     for (const l of LOCALES) {
       for (const slug of ['voorwaarden', 'privacy']) {
         const entry = LEGAL[slug][l]
@@ -399,6 +427,18 @@ describe(`migration ${NAME}`, () => {
     expect(contact.draft['nl']).toEqual(draft)
     expect(JSON.stringify(published(pages, 'contact', 'nl'))).toContain('24118912')
     expect(report.written).toContain('contact.en')
+  })
+
+  it('does not publish a page + locale whose latest draft only changes the title', async () => {
+    const pages = store()
+    const privacy = pageOf(pages, 'privacy')
+    privacy.draft['en'] = { ...clone(privacy.draft['en']), title: 'Draft title' } as PageDoc
+    const { payload } = fakePayload(pages)
+    const report = await runPhase1LegalG5({ payload })
+    expect(report.skipped).toEqual([
+      'privacy.en: latest draft differs from the published version, not publishing it',
+    ])
+    expect(report.written).toContain('privacy.nl')
   })
 
   it('up() runs the published rollout; down() is a no-op that never writes a page', async () => {

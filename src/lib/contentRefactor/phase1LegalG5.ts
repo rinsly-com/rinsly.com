@@ -147,6 +147,13 @@ export type Phase1Report = { written: string[]; unchanged: string[]; skipped: st
 
 type RawPage = Obj & { layout?: Json[]; meta?: Obj }
 
+const VOLATILE_KEYS = new Set(['updatedAt', 'createdAt', '_status'])
+
+/** Every stored field of the page in this locale, so an unpublished edit to e.g. the title counts. */
+function comparable(raw: RawPage): Obj {
+  return Object.fromEntries(Object.entries(raw).filter(([key]) => !VOLATILE_KEYS.has(key)))
+}
+
 export async function runPhase1LegalG5({
   payload,
   req,
@@ -179,7 +186,7 @@ export async function runPhase1LegalG5({
       const published = await read(false)
       const latest = await read(true)
       const content = (raw: RawPage): PageDoc => ({ layout: raw.layout ?? [], meta: raw.meta ?? {} })
-      if (!sameValue(content(published), content(latest))) {
+      if (!sameValue(comparable(published), comparable(latest))) {
         report.skipped.push(
           `${where}: latest draft differs from the published version, not publishing it`,
         )
@@ -203,6 +210,10 @@ export async function runPhase1LegalG5({
             locale,
             depth: 0,
             draft: false,
+            // _status is document-level: without these a published update publishes every locale,
+            // including one this runner skipped (see publish.ts).
+            publishAllLocales: false,
+            publishSpecificLocale: locale,
             req,
             data: { layout: doc.layout, meta: doc.meta, _status: 'published' } as never,
           }),
