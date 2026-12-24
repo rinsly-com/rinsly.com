@@ -1368,7 +1368,7 @@ const contactLayout = (locale: Locale): Block[] => [
     t(locale, 'Waar kunnen we mee helpen?', 'What can we help with?'),
     t(
       locale,
-      'Ontwerpstudio en nieuwsgierig naar het partnerprogramma, of ondernemer met een site in gedachten? Kies hieronder wie u bent, dan stellen we de juiste vragen en geen enkele overbodige.',
+      'Ontwerpstudio en nieuwsgierig naar het partnerprogramma, of ondernemer met een site in gedachten? Kies hieronder wie je bent, dan stellen we de juiste vragen en geen enkele overbodige.',
       'A design studio curious about the partner programme, or a business with a site in mind? Choose below who you are, then we ask the right questions and none of the pointless ones.',
     ),
   ),
@@ -1377,7 +1377,7 @@ const contactLayout = (locale: Locale): Block[] => [
     anchor: 'formulier',
     header: {
       eyebrow: t(locale, 'Stuur een bericht', 'Send a message'),
-      title: t(locale, 'Vertel wat u nodig heeft', 'Tell us what you need'),
+      title: t(locale, 'Vertel wat je nodig hebt', 'Tell us what you need'),
     },
     showForm: true,
     items: [
@@ -1647,7 +1647,7 @@ const legalLayout = (eyebrow: string, title: string, nodes: ProseNode[]): Block[
 
 const privacyNodes: Record<Locale, ProseNode[]> = {
   nl: [
-    { p: 'Laatst bijgewerkt: 1 december 2026.' },
+    { p: 'Laatst bijgewerkt: 24 december 2026.' },
     { p: 'Rinsly hecht veel waarde aan de bescherming van uw persoonsgegevens. In deze privacyverklaring leggen we uit welke gegevens we verwerken wanneer u onze website bezoekt of contact met ons opneemt, en ook wanneer wij de website van uw bedrijf hebben gemeten zonder dat u zich bij ons had gemeld (zie artikel 7), en ook wanneer wij uw bedrijf zakelijk benaderen (zie artikel 9), met welk doel en op welke grondslag, en welke rechten u heeft.' },
     { h: '1. Verwerkingsverantwoordelijke' },
     { p: 'Rinsly, Kazernestraat 6, 3441 BB Woerden. KvK 85578835. E-mail: contact@rinsly.com. Rinsly is de verwerkingsverantwoordelijke voor de in deze verklaring beschreven verwerkingen van persoonsgegevens.' },
@@ -1696,7 +1696,7 @@ const privacyNodes: Record<Locale, ProseNode[]> = {
     { p: '**Grondslag.** Ons gerechtvaardigd belang om bedrijven over onze diensten te informeren en ontwerpstudio\u2019s voor ons partnerprogramma te benaderen (art. 6 lid 1 sub f AVG), en voor e-mail of telefoon waar de wet dat vraagt: uw toestemming (art. 6 lid 1 sub a AVG en art. 11.7 Telecommunicatiewet). U kunt uw toestemming op elk moment intrekken. Wij respecteren de KVK-aanduiding dat uw adres niet voor reclamepost gebruikt mag worden.' },
     { p: '**Hoe lang.** Gegevens van bedrijven die geen klant worden verwijderen wij 12 maanden na ons laatste contact. Als u zich afmeldt, bewaren wij alleen wat nodig is om u niet opnieuw te benaderen. Een gegeven toestemming en het bewijs daarvan bewaren wij tot 5 jaar na ons laatste bericht.' },
     { p: '**Met wie.** Alleen met partijen die in onze opdracht werken (verwerkers), zoals onze e-mail- en hostingprovider en de AI- en opslagdiensten die wij gebruiken. Zij mogen de gegevens alleen voor ons gebruiken. Wij verkopen uw gegevens niet. Sommige verwerkers zijn gevestigd buiten de Europese Economische Ruimte. De waarborgen daarvoor, en hoe u een kopie daarvan kunt krijgen, staan in artikel 10.' },
-    { p: '**Afmelden en uw rechten.** U heeft te allen tijde het recht om bezwaar te maken tegen het gebruik van uw gegevens voor direct marketing (art. 21 lid 2 AVG); wij stoppen dan direct, via alle kanalen. Afmelden: mail \u201cafmelden\u201d naar contact@rinsly.com, of antwoord op ons bericht. U kunt ook inzage, correctie of verwijdering vragen; wij reageren binnen een maand (zie ook artikel 11). Een klacht over uw gegevens kunt u indienen bij de Autoriteit Persoonsgegevens. Over ongevraagde commerci\u00eble berichten kunt u ook klagen bij de ACM.' },
+    { p: '**Afmelden en uw rechten.** U heeft te allen tijde het recht om bezwaar te maken tegen het gebruik van uw gegevens voor direct marketing (art. 21 lid 2 AVG); wij stoppen dan direct, via alle kanalen. Afmelden: mail \u201cafmelden\u201d naar contact@rinsly.com, gebruik het contactformulier op rinsly.com/nl/contact, of antwoord op ons bericht. U kunt ook inzage, correctie of verwijdering vragen; wij reageren binnen een maand (zie ook artikel 11). Een klacht over uw gegevens kunt u indienen bij de Autoriteit Persoonsgegevens. Over ongevraagde commerci\u00eble berichten kunt u ook klagen bij de ACM.' },
     { h: '10. Doorgifte buiten de EER' },
     { p: 'Sommige van onze verwerkers zijn gevestigd in de Verenigde Staten. Dat geldt voor Cloudflare, Inc. (hosting en werking van de website, en onze voorzieningen voor zakelijke benadering) en voor Anthropic, PBC (alleen de websitebeoordelingen van artikel 7). Voor zover de AI- en opslagdiensten van artikel 9 persoonsgegevens buiten de Europese Economische Ruimte verwerken, geldt hetzelfde. Die doorgifte vindt plaats op basis van een adequaatheidsbesluit van de Europese Commissie (het EU-VS Data Privacy Framework), voor zover de betreffende verwerker daarvoor is gecertificeerd, en anders op basis van de modelcontractbepalingen (SCC\u2019s) van de Europese Commissie (artikel 46 AVG). Een kopie van de gebruikte waarborgen kunt u opvragen via contact@rinsly.com.' },
     { h: '11. Uw rechten' },
@@ -1707,7 +1707,7 @@ const privacyNodes: Record<Locale, ProseNode[]> = {
     { p: 'We kunnen deze privacyverklaring van tijd tot tijd aanpassen. De actuele versie staat altijd op deze pagina, met de datum van de laatste wijziging bovenaan.' },
   ],
   en: [
-    { p: 'Last updated: 1 December 2026.' },
+    { p: 'Last updated: 24 December 2026.' },
     { p: 'Rinsly takes the protection of your personal data seriously. This privacy policy explains which data we process when you visit our website or contact us, and also when we have measured your company’s website without you having contacted us (see section 7) or approach your business to offer our services (see section 9), for what purpose and on what legal basis, and what rights you have.' },
     { h: '1. Controller' },
     { p: 'Rinsly, Kazernestraat 6, 3441 BB Woerden, the Netherlands. Chamber of Commerce (KvK) 85578835. Email: contact@rinsly.com. Rinsly is the controller for the processing of personal data described in this policy.' },
@@ -1756,7 +1756,7 @@ const privacyNodes: Record<Locale, ProseNode[]> = {
     { p: '**Basis.** Our legitimate interest in informing businesses about our services and approaching design studios about our partner programme (GDPR art. 6(1)(f)); where the law requires it for e-mail or phone, your consent (GDPR art. 6(1)(a) and Dutch Telecommunications Act art. 11.7). You can withdraw consent at any time. We respect the KVK no-advertising-mail flag.' },
     { p: '**Retention.** Businesses that do not become clients are deleted 12 months after our last contact. If you opt out, we keep only what is needed to honour it. Consent and its proof are kept for up to 5 years after our last message.' },
     { p: '**Sharing.** Only with parties working on our instructions (processors), such as our e-mail and hosting provider and the AI and storage services we use. They may use the data only for us. We don\u2019t sell your data. Some processors are established outside the European Economic Area. The safeguards, and how you can obtain a copy of them, are set out in section 10.' },
-    { p: '**Opt out and your rights.** You have the right to object at any time to the use of your data for direct marketing (GDPR art. 21(2)); we then stop at once on all channels. E-mail \u201cunsubscribe\u201d to contact@rinsly.com, or reply to our message. Access, correction and erasure on request within one month (see also section 11). Data complaints: Autoriteit Persoonsgegevens; complaints about unsolicited commercial messages: ACM.' },
+    { p: '**Opt out and your rights.** You have the right to object at any time to the use of your data for direct marketing (GDPR art. 21(2)); we then stop at once on all channels. E-mail \u201cunsubscribe\u201d to contact@rinsly.com, use the contact form at rinsly.com/en/contact, or reply to our message. Access, correction and erasure on request within one month (see also section 11). Data complaints: Autoriteit Persoonsgegevens; complaints about unsolicited commercial messages: ACM.' },
     { h: '10. Transfers outside the EEA' },
     { p: 'Some of our processors are established in the United States. That applies to Cloudflare, Inc. (hosting and operation of the website, and our business-outreach facilities) and to Anthropic, PBC (only the website assessments in section 7). Where the AI and storage services in section 9 process personal data outside the European Economic Area, the same applies. Such transfers take place on the basis of an adequacy decision of the European Commission (the EU-US Data Privacy Framework), to the extent the relevant processor is certified under it, and otherwise on the basis of the European Commission\u2019s Standard Contractual Clauses (SCCs) (GDPR Article 46). You can obtain a copy of the safeguards used by e-mailing contact@rinsly.com.' },
     { h: '11. Your rights' },
@@ -1796,7 +1796,7 @@ const domeinnaamNodes: Record<Locale, ProseNode[]> = {
 
 const voorwaardenNodes: Record<Locale, ProseNode[]> = {
   nl: [
-    { p: 'Laatst bijgewerkt: 1 december 2026.' },
+    { p: 'Laatst bijgewerkt: 24 december 2026.' },
     { h: 'Artikel 1: Definities' },
     { ul: [
       '**Rinsly:** Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, gebruiker van deze algemene voorwaarden.',
@@ -1858,7 +1858,7 @@ const voorwaardenNodes: Record<Locale, ProseNode[]> = {
     ] },
     { h: 'Artikel 9: Looptijd en opzegging' },
     { ol: [
-      'Onderhouds- en hostingovereenkomsten worden aangegaan voor onbepaalde tijd en zijn maandelijks opzegbaar met een opzegtermijn van één maand.',
+      'Onderhouds- en hostingovereenkomsten met maandelijkse facturatie worden aangegaan voor onbepaalde tijd en zijn maandelijks opzegbaar met een opzegtermijn van één maand. Onderhouds- en hostingovereenkomsten met jaarlijkse facturatie worden aangegaan voor één jaar en worden telkens stilzwijgend met één jaar verlengd, tenzij uiterlijk één maand vóór de verlengingsdatum schriftelijk is opgezegd.',
       'Is de website zonder eenmalige bouwkosten opgeleverd omdat opdrachtgever zich voor een minimumlooptijd heeft verbonden, dan geldt die minimumlooptijd van 36 maanden, tenzij de offerte uitdrukkelijk een andere termijn vermeldt. De minimumlooptijd gaat in op de startdatum die in de offerte staat. De offerte vermeldt ook de bouwwaarde. Na afloop van de minimumlooptijd loopt de overeenkomst door voor onbepaalde tijd en geldt lid 1.',
       'Zegt opdrachtgever de overeenkomst op zodat zij eindigt vóór het einde van de minimumlooptijd, dan betaalt opdrachtgever een uitstapbedrag. Het uitstapbedrag is de bouwwaarde uit de offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de hostingvergoedingen voor die resterende maanden. Resterende maanden zijn de volledige en aangebroken maanden tussen de einddatum van de overeenkomst en het einde van de minimumlooptijd. Het uitstapbedrag is 14 dagen na factuurdatum verschuldigd en wordt gefactureerd bij de beëindiging.',
       'Het uitstapbedrag is niet verschuldigd (a) als de overeenkomst eindigt door ontbinding op grond van lid 6 wegens een tekortkoming van Rinsly, en (b) als opdrachtgever opzegt op grond van artikel 4 lid 4 tegen de ingangsdatum van een verdergaande prijsverhoging.',
@@ -1875,7 +1875,7 @@ const voorwaardenNodes: Record<Locale, ProseNode[]> = {
     ] },
     { h: 'Artikel 11: Verwerking van persoonsgegevens' },
     { ol: [
-      'Voor zover Rinsly bij de Diensten persoonsgegevens verwerkt in opdracht van opdrachtgever, geldt de tussen partijen gesloten verwerkersovereenkomst, die onderdeel uitmaakt van de overeenkomst.',
+      'Voor zover Rinsly bij de Diensten persoonsgegevens verwerkt in opdracht van opdrachtgever, geldt de tussen partijen gesloten verwerkersovereenkomst, die onderdeel uitmaakt van de overeenkomst. De standaard verwerkersovereenkomst van Rinsly staat op https://trust.rinsly.com/dpa/nl.',
     ] },
     { h: 'Artikel 12: Aansprakelijkheid' },
     { ol: [
@@ -1902,11 +1902,11 @@ const voorwaardenNodes: Record<Locale, ProseNode[]> = {
     { h: 'Artikel 17: Toepasselijk recht en geschillen' },
     { ol: [
       'Op alle overeenkomsten is Nederlands recht van toepassing.',
-      'Geschillen worden voorgelegd aan de bevoegde rechter in het arrondissement van de vestigingsplaats van Rinsly.',
+      'Geschillen worden voorgelegd aan de bevoegde rechter van de Rechtbank Midden-Nederland.',
     ] },
   ],
   en: [
-    { p: 'Last updated: 1 December 2026.' },
+    { p: 'Last updated: 24 December 2026.' },
     { h: 'Article 1: Definitions' },
     { ul: [
       '**Rinsly:** Rinsly, Kazernestraat 6, 3441 BB Woerden, the Netherlands, KvK 85578835, user of these terms.',
@@ -1968,7 +1968,7 @@ const voorwaardenNodes: Record<Locale, ProseNode[]> = {
     ] },
     { h: 'Article 9: Term and termination' },
     { ol: [
-      "Maintenance and hosting agreements are entered into for an indefinite term and are cancellable monthly with one month's notice.",
+      "Maintenance and hosting agreements billed monthly are entered into for an indefinite term and are cancellable monthly with one month's notice. Maintenance and hosting agreements billed yearly are entered into for one year and are each time tacitly renewed for one year, unless cancelled in writing at least one month before the renewal date.",
       'Where the website was delivered without a one-off build fee because the client committed to a minimum term, that minimum term of 36 months applies, unless the quote expressly states another period. The minimum term starts on the start date stated in the quote. The quote also states the build value. After the minimum term the agreement continues for an indefinite period and paragraph 1 applies.',
       'If the client terminates the agreement so that it ends before the end of the minimum term, the client pays an exit amount. The exit amount is the build value in the quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the hosting fees for those remaining months. Remaining months are the full and started months between the end date of the agreement and the end of the minimum term. The exit amount is due 14 days after the invoice date and is invoiced on termination.',
       'The exit amount is not due (a) if the agreement ends by dissolution under paragraph 6 because of a breach by Rinsly, and (b) if the client terminates under article 4 paragraph 4, effective on the date of a further price increase.',
@@ -1985,7 +1985,7 @@ const voorwaardenNodes: Record<Locale, ProseNode[]> = {
     ] },
     { h: 'Article 11: Processing of personal data' },
     { ol: [
-      "Where Rinsly processes personal data on the client's instructions as part of the Services, the data-processing agreement concluded between the parties applies and forms part of the agreement.",
+      "Where Rinsly processes personal data on the client's instructions as part of the Services, the data-processing agreement concluded between the parties applies and forms part of the agreement. Rinsly’s standard data processing agreement is available at https://trust.rinsly.com/dpa/en.",
     ] },
     { h: 'Article 12: Liability' },
     { ol: [
@@ -2012,7 +2012,7 @@ const voorwaardenNodes: Record<Locale, ProseNode[]> = {
     { h: 'Article 17: Governing law and disputes' },
     { ol: [
       'All agreements are governed by Dutch law.',
-      'Disputes are submitted to the competent court in the district where Rinsly is established.',
+      'Disputes are submitted to the competent court of the District Court of Midden-Nederland (Rechtbank Midden-Nederland).',
     ] },
   ],
 }
