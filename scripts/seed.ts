@@ -559,7 +559,6 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         ),
         features: [
           feature(t(locale, 'Aandeel van de doorlopende abonnementsomzet', 'A share of the recurring subscription revenue')),
-          feature(t(locale, 'Doorverwijsvergoeding op de bouw: 5–10% (geen vaste Partner One-pager)', 'Build referral fee: 5–10% (no fixed-scope Partner One-pager)')),
         ],
       },
     ],
@@ -660,8 +659,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         body: richBody(
           t(
             locale,
-            'De basis van het aandeel is 0%. Partners leveren een design system aan; de tool is aan jullie, en dat verandert het percentage niet. Eenmalige bouwkosten en meerwerk vallen buiten het aandeel; voor aangebrachte bouwprojecten geldt alleen de eenmalige doorverwijsvergoeding van 5–10%.',
-            'The base of the share is 0%. Partners deliver a design system; the tool is up to you, and it does not change the percentage. One-off build fees and meerwerk fall outside the share; referred builds earn only the one-off 5–10% build referral fee.',
+            'De basis van het aandeel is 0%. Partners leveren een design system aan; de tool is aan jullie, en dat verandert het percentage niet. Eenmalige bouwkosten en meerwerk vallen buiten het aandeel.',
+            'The base of the share is 0%. Partners deliver a design system; the tool is up to you, and it does not change the percentage. One-off build fees and meerwerk fall outside the share.',
           ),
         ),
       },
