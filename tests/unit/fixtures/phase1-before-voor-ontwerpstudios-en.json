@@ -1,0 +1,273 @@
+{
+ "title": "For design studios",
+ "slug": "voor-ontwerpstudios",
+ "layout": [
+  {
+   "id": "v1-20261212-en-ontwerpstudios-hero",
+   "variant": "quiet",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [
+    {
+     "id": "v1-20261212-en-ontwerpstudios-hero-btn-1",
+     "label": "Request a partner conversation",
+     "variant": "primary",
+     "type": "internal",
+     "page": 9,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    },
+    {
+     "id": "v1-20261212-en-ontwerpstudios-hero-btn-2",
+     "label": "See the partner programme",
+     "variant": "secondary",
+     "type": "internal",
+     "page": 4,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "hero",
+   "header": {
+    "eyebrow": "",
+    "title": "You design. We build and host your client’s website.",
+    "intro": "Does a client ask who builds and hosts the website? Then you do not have to find a developer or arrange hosting. You supply the design or design system, Rinsly builds it as an application and runs it afterwards: hosting, security and CMS updates. You can earn a share of the subscription, under the partner terms."
+   }
+  },
+  {
+   "id": "v1-20261212-en-ontwerpstudios-services",
+   "anchor": null,
+   "blockName": null,
+   "cards": [
+    {
+     "id": "v1-20261212-en-ontwerpstudios-card-1",
+     "icon": null,
+     "title": "You keep designing",
+     "description": "Build, hosting and updates are our job. You do not have to find a developer or arrange hosting or updates yourself.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-en-ontwerpstudios-card-2",
+     "icon": null,
+     "title": "From design system to production",
+     "description": "We build from your design system. Type scale, spacing, responsive behaviour and motion live in the engine, so the design survives the build.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-en-ontwerpstudios-card-3",
+     "icon": null,
+     "title": "One engine, no plug-ins",
+     "description": "Every site is an application on the same versioned engine, not a theme with plug-ins. We make a security fix once and roll it out to all sites on the engine.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-en-ontwerpstudios-card-4",
+     "icon": null,
+     "title": "You choose who invoices the client",
+     "description": "Either Rinsly invoices, or you do: your choice. Reselling and your own branding are allowed. The agreement for build and hosting is between Rinsly and the end client. The share and the terms are on the partner page.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-en-ontwerpstudios-card-5",
+     "icon": null,
+     "title": "Prices in numbers, known up front",
+     "description": "Your client pays for hosting from €19.95 a month (One-pager), €39.95 (Care) or €99.95 (Growth), excl. VAT. The build costs from €500 excl. VAT. If the client chooses the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in the quote in advance. Limits are written in gigabytes and requests, not in adjectives.",
+     "features": []
+    }
+   ],
+   "blockType": "services",
+   "header": {
+    "eyebrow": null,
+    "title": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v1-20261212-en-ontwerpstudios-note",
+   "text": "¹ If the client stops within the 36 months (counted from the start date in the quote), the client pays the subscription fee of the plan for each remaining month of the minimum term (article 9(2) of the general terms). The client keeps the website. The client always receives the data. See the general terms and the quote.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "note"
+  },
+  {
+   "id": "v1-20261212-en-ontwerpstudios-faq",
+   "anchor": null,
+   "blockName": null,
+   "items": [
+    {
+     "id": "v1-20261212-en-ontwerpstudios-faq-1",
+     "title": "Does Rinsly take over my client?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "No. Rinsly does not design and does not sell design. The partner terms say Rinsly does not approach a partner's clients behind his back for design work. The agreement for build and hosting is between Rinsly and the end client. That is the standard.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-en-ontwerpstudios-faq-2",
+     "title": "What do I have to supply?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "You supply the design or design system. We go through which files and formats we can work with in the first conversation.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-en-ontwerpstudios-faq-3",
+     "title": "What does my client pay?",
+     "body": {
+      "root": {
+       "type": "root",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "text": "Hosting from €19.95 a month (excl. VAT). The build costs from €500 excl. VAT; the subscription is then cancellable monthly, with one month's notice. If the client chooses the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in the quote in advance. Changes beyond the included hours are billed as extra work at €95 an hour (excl. VAT), agreed in advance.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-en-ontwerpstudios-faq-4",
+     "title": "What does my client receive if it stops?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "The client always receives the data. The client receives the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and the quote.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "blockType": "accordion",
+   "header": {
+    "eyebrow": null,
+    "title": null,
+    "subtitle": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v1-20261212-en-ontwerpstudios-cta",
+   "eyebrow": "",
+   "title": "Shall we just talk it through?",
+   "text": "Tell us what you make and how you deliver it today. If it doesn’t fit, we’ll say so. Do you build websites yourself and want to keep doing that? Then, honestly, this is less for you.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "cta",
+   "button": {
+    "label": "Request a partner conversation",
+    "variant": "primary",
+    "type": "internal",
+    "page": 9,
+    "url": null,
+    "anchor": null,
+    "newTab": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Build and hosting for design studios and designers · Rinsly",
+  "description": "You design, Rinsly builds the design as an application and hosts it. You can earn a share of the subscription, under the partner terms.",
+  "image": null,
+  "noindex": true
+ }
+}
