@@ -56,15 +56,15 @@ describe('partner ladder numbers', () => {
     expect(EXAMPLE_PLAN_MONTHLY_CENTS).toBe(3995)
     // 3995 cents * 80%, so the published €31,96 is the 20% case with no rounding.
     expect((EXAMPLE_PLAN_MONTHLY_CENTS * (100 - EXAMPLE_PARTNER_PCT)) / 100).toBe(EXAMPLE_RINSLY_KEEPS_CENTS)
-    expect(JSON.stringify(partnerProgrammeCopy('nl'))).toContain('houdt Rinsly €31,96 over van een Care-abonnement van €39,95')
+    expect(JSON.stringify(partnerProgrammeCopy('nl'))).toContain('Rinsly houdt €31,96 over van een Care-abonnement van €39,95')
     expect(JSON.stringify(partnerProgrammeCopy('en'))).toContain('Rinsly keeps €31.96 of a €39.95 Care subscription')
   })
 })
 
 describe('partner programme copy', () => {
-  it('makes reselling under your own invoice, price and brand the headline', () => {
-    expect(partnerProgrammeCopy('nl').hero.title).toBe('Jullie factuur, jullie prijs, jullie merk')
-    expect(partnerProgrammeCopy('en').hero.title).toBe('Your invoice, your price, your brand')
+  it('headlines the design partnership without promising the partner an invoice', () => {
+    expect(partnerProgrammeCopy('nl').hero.title).toBe('Jullie ontwerp, wij draaien de site.')
+    expect(partnerProgrammeCopy('en').hero.title).toBe('Your design, we run the site.')
     expect(partnerProgrammeCopy('nl').hero.intro).toContain('Doorverkoop en eigen branding zijn toegestaan')
     expect(partnerProgrammeCopy('en').hero.intro).toContain('Reselling and your own branding are allowed')
     expect(partnerProgrammeCopy('nl').hero.intro).toContain('hosting bij Rinsly')
@@ -157,6 +157,13 @@ describe('partner programme seed copy, single invoicing model', () => {
       locale === 'nl' ? 'Rinsly factureert de eindklant altijd zelf.' : 'Rinsly always invoices the end client directly.',
     )
     expect(copy.asideFigma).toContain(locale === 'nl' ? 'tool is aan jullie' : 'tool is up to you')
+    const handover = JSON.stringify(copy.invoicing)
+    expect(handover).not.toMatch(/facturatie en de supportlijn|invoicing and the support line/)
+    expect(handover).toContain(
+      locale === 'nl'
+        ? 'Rinsly neemt dan de supportlijn over; de facturatie blijft bij Rinsly, zoals daarvoor.'
+        : 'Rinsly then picks up the support line; invoicing stays with Rinsly, as before.',
+    )
   })
 
   it('the /partnerprogramma diagram caption and reselling FAQ in the seed describe only direct invoicing', () => {

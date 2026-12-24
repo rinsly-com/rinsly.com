@@ -256,19 +256,19 @@ export function partnerProgrammeCopy(locale: LadderLocale): PartnerProgrammeCopy
     : 'Partners deliver a design system; the tool is up to you. It does not change the percentage.'
 
   const example = nl
-    ? `Een partner op ${EXAMPLE_PARTNER_PCT}% krijgt ${EXAMPLE_PARTNER_PCT}% terug. houdt Rinsly €${exampleEuro(EXAMPLE_RINSLY_KEEPS_CENTS, true)} over van een ${EXAMPLE_PLAN_NAME}-abonnement van €${exampleEuro(EXAMPLE_PLAN_MONTHLY_CENTS, true)}. Er is geen aparte groothandelsprijslijst.`
+    ? `Een partner op ${EXAMPLE_PARTNER_PCT}% krijgt ${EXAMPLE_PARTNER_PCT}% terug. Rinsly houdt €${exampleEuro(EXAMPLE_RINSLY_KEEPS_CENTS, true)} over van een ${EXAMPLE_PLAN_NAME}-abonnement van €${exampleEuro(EXAMPLE_PLAN_MONTHLY_CENTS, true)}. Er is geen aparte groothandelsprijslijst.`
     : `A ${EXAMPLE_PARTNER_PCT}% partner receives ${EXAMPLE_PARTNER_PCT}% back. Rinsly keeps €${exampleEuro(EXAMPLE_RINSLY_KEEPS_CENTS, false)} of a €${exampleEuro(EXAMPLE_PLAN_MONTHLY_CENTS, false)} ${EXAMPLE_PLAN_NAME} subscription. There is no separate wholesale price list.`
 
   return {
     hero: nl
       ? {
           eyebrow: 'Partnerprogramma',
-          title: 'Jullie factuur, jullie prijs, jullie merk',
+          title: 'Jullie ontwerp, wij draaien de site.',
           intro: `Doorverkoop en eigen branding zijn toegestaan. Rinsly factureert de eindklant tegen de lijstprijs en betaalt jouw aandeel uit zodra die factuur betaald is. Rinsly noem je zoals je Cloudflare noemt: hosting bij Rinsly. Het percentage loopt van ${PARTNER_BASE_PCT}% tot ${PARTNER_MAX_PCT}% van de doorlopende abonnementsomzet exclusief btw, per betaalde factuur.`,
         }
       : {
           eyebrow: 'Partner programme',
-          title: 'Your invoice, your price, your brand',
+          title: 'Your design, we run the site.',
           intro: `Reselling and your own branding are allowed. Rinsly invoices the end client at list and pays your share once that invoice is settled. You may name Rinsly the way anyone names Cloudflare: hosting at Rinsly. The percentage runs from ${PARTNER_BASE_PCT}% to ${PARTNER_MAX_PCT}% of the recurring subscription revenue excluding VAT, per settled invoice.`,
         },
     ladder: {
@@ -329,7 +329,7 @@ export function partnerProgrammeCopy(locale: LadderLocale): PartnerProgrammeCopy
               p: 'Doorverkoop en eigen branding zijn toegestaan. Rinsly noem je zoals iemand Cloudflare noemt: hosting bij Rinsly.',
             },
             {
-              p: 'Wat niet meebeweegt is de overeenkomst. De eindklant contracteert met Rinsly. Een partner kan een klant teruggeven zonder dat de klant iets verliest: dezelfde site, dezelfde voorwaarden, dezelfde prijs. Rinsly neemt dan de facturatie en de supportlijn over. Rinsly verliest een klant niet omdat een partner vertrekt.',
+              p: 'Wat niet meebeweegt is de overeenkomst. De eindklant contracteert met Rinsly. Een partner kan een klant teruggeven zonder dat de klant iets verliest: dezelfde site, dezelfde voorwaarden, dezelfde prijs. Rinsly neemt dan de supportlijn over; de facturatie blijft bij Rinsly, zoals daarvoor. Rinsly verliest een klant niet omdat een partner vertrekt.',
             },
           ]
         : [
@@ -354,7 +354,7 @@ export function partnerProgrammeCopy(locale: LadderLocale): PartnerProgrammeCopy
               p: 'Reselling and own branding are allowed. A partner may name Rinsly the way anyone names Cloudflare: hosting at Rinsly.',
             },
             {
-              p: 'What does not move is the agreement. The end client contracts with Rinsly. A partner can hand a client back without the client losing anything: same site, same terms, same price. Rinsly then picks up the invoicing and the support line. Rinsly never loses a client because a partner left.',
+              p: 'What does not move is the agreement. The end client contracts with Rinsly. A partner can hand a client back without the client losing anything: same site, same terms, same price. Rinsly then picks up the support line; invoicing stays with Rinsly, as before. Rinsly never loses a client because a partner left.',
             },
           ],
     },
