@@ -65,8 +65,8 @@ describe('partner programme copy', () => {
   it('headlines the design partnership without promising the partner an invoice', () => {
     expect(partnerProgrammeCopy('nl').hero.title).toBe('Jullie ontwerp, wij draaien de site.')
     expect(partnerProgrammeCopy('en').hero.title).toBe('Your design, we run the site.')
-    expect(partnerProgrammeCopy('nl').hero.intro).toContain('Doorverkoop en eigen branding zijn toegestaan')
-    expect(partnerProgrammeCopy('en').hero.intro).toContain('Reselling and your own branding are allowed')
+    expect(partnerProgrammeCopy('nl').hero.intro).toContain('Eigen branding is toegestaan')
+    expect(partnerProgrammeCopy('en').hero.intro).toContain('Your own branding is allowed')
     expect(partnerProgrammeCopy('nl').hero.intro).toContain('hosting bij Rinsly')
     expect(partnerProgrammeCopy('en').hero.intro).toContain('hosting at Rinsly')
   })
@@ -197,6 +197,30 @@ describe('Phase 1 audit seed fixes (24 Dec 2026)', () => {
     expect(seed).toContain("price: t(locale, '€99,95', '€99.95')")
     expect(seed).toContain("'of €1.099,45 per jaar (1 maand gratis)', 'or €1,099.45 per year (1 month free)'")
     expect(seed).not.toMatch(/€49'|€539|€249'|€2\.490|2 maanden gratis|2 months free/)
+  })
+
+  it('keeps the /prijzen seed hero and pricing intro consistent with the Care and Growth prices', () => {
+    expect(seed).toContain('Care: 36 × €39,95 = €1.438,20 aan hostingkosten')
+    expect(seed).toContain('Care: 36 × €39.95 = €1,438.20 in hosting fees')
+    expect(seed).not.toMatch(/36 × €49|€1\.764|€1,764/)
+    expect(seed).toContain('bij jaarbetaling krijgt u een maand korting. Alle prijzen')
+    expect(seed).toContain('paying yearly gets you a month free. All prices')
+    expect(seed).not.toMatch(/bij Growth twee|two on Growth/)
+  })
+
+  it('drops "Doorverkoop" / "Reselling" from the seeded partner programme copy (B-05)', () => {
+    for (const locale of ['nl', 'en'] as const) {
+      const blob = JSON.stringify(partnerProgrammeCopy(locale))
+      expect(blob).not.toMatch(/Doorverkoop|[Rr]eselling|own branding are allowed/)
+    }
+    expect(partnerProgrammeCopy('nl').hero.intro).toContain('Eigen branding is toegestaan. Rinsly factureert de eindklant')
+    expect(partnerProgrammeCopy('en').hero.intro).toContain('Your own branding is allowed. Rinsly invoices the end client')
+  })
+
+  it('the /prijzen seed intro no longer offers a studio-invoiced price', () => {
+    expect(seed).not.toMatch(/factureert een ontwerpstudio u zelf|design studio invoices you/)
+    expect(seed).toContain('Dit is de prijs die u bij Rinsly betaalt.')
+    expect(seed).toContain('This is what you pay Rinsly.')
   })
 
   it('drops "of gefactureerd" from the /platform ownership FAQ seed (SM-M03)', () => {

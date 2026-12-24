@@ -61,8 +61,8 @@ describe('legal-safe claims', () => {
   })
 
   it('pins the pricing hero: u-form, and what the example amount is', () => {
-    expect(seed).toContain('Kiest u een hostingabonnement met een minimumlooptijd van 36 maanden (bijvoorbeeld Care: 36 × €49 = €1.764 aan hostingkosten, excl. btw, bij het huidige tarief), dan')
-    expect(seed).toContain('If you choose a hosting plan with a minimum term of 36 months (for example Care: 36 × €49 = €1,764 in hosting fees, excl. VAT, at the current rate), we charge')
+    expect(seed).toContain('Kiest u een hostingabonnement met een minimumlooptijd van 36 maanden (bijvoorbeeld Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief), dan')
+    expect(seed).toContain('If you choose a hosting plan with a minimum term of 36 months (for example Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate), we charge')
     expect(seed).not.toContain('Kies je een hostingabonnement')
   })
 

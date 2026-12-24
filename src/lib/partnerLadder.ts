@@ -243,12 +243,12 @@ export function partnerProgrammeCopy(locale: LadderLocale): PartnerProgrammeCopy
       ? {
           eyebrow: 'Partnerprogramma',
           title: 'Jullie ontwerp, wij draaien de site.',
-          intro: `Doorverkoop en eigen branding zijn toegestaan. Rinsly factureert de eindklant tegen de lijstprijs en betaalt jouw aandeel uit zodra die factuur betaald is. Rinsly noem je zoals je Cloudflare noemt: hosting bij Rinsly. Het percentage loopt van ${LADDER_V33.basePct}% tot ${LADDER_V33.maxPct}% van de doorlopende abonnementsomzet exclusief btw, per betaalde factuur.`,
+          intro: `Eigen branding is toegestaan. Rinsly factureert de eindklant tegen de lijstprijs en betaalt jouw aandeel uit zodra die factuur betaald is. Rinsly noem je zoals je Cloudflare noemt: hosting bij Rinsly. Het percentage loopt van ${LADDER_V33.basePct}% tot ${LADDER_V33.maxPct}% van de doorlopende abonnementsomzet exclusief btw, per betaalde factuur.`,
         }
       : {
           eyebrow: 'Partner programme',
           title: 'Your design, we run the site.',
-          intro: `Reselling and your own branding are allowed. Rinsly invoices the end client at list and pays your share once that invoice is settled. You may name Rinsly the way anyone names Cloudflare: hosting at Rinsly. The percentage runs from ${LADDER_V33.basePct}% to ${LADDER_V33.maxPct}% of the recurring subscription revenue excluding VAT, per settled invoice.`,
+          intro: `Your own branding is allowed. Rinsly invoices the end client at list and pays your share once that invoice is settled. You may name Rinsly the way anyone names Cloudflare: hosting at Rinsly. The percentage runs from ${LADDER_V33.basePct}% to ${LADDER_V33.maxPct}% of the recurring subscription revenue excluding VAT, per settled invoice.`,
         },
     ladder: {
       eyebrow: nl ? 'Omzetaandeel' : 'Revenue share',
@@ -305,7 +305,7 @@ export function partnerProgrammeCopy(locale: LadderLocale): PartnerProgrammeCopy
               p: 'Uitbetaling volgt het geld van de klant. Commissie ontstaat als de factuur van de klant betaald is, niet als die verstuurd is: Rinsly schiet niet voor. Uitbetaling gaat op het factuurritme van die klant. Een klant per maand betekent een uitbetaling per maand. Een klant die een jaar vooruit betaalt, keert het jaar in één keer uit. Per partner per periode opgeteld: elf maandklanten geven één afrekening, niet elf.',
             },
             {
-              p: 'Doorverkoop en eigen branding zijn toegestaan. Rinsly noem je zoals iemand Cloudflare noemt: hosting bij Rinsly.',
+              p: 'Eigen branding is toegestaan. Rinsly noem je zoals iemand Cloudflare noemt: hosting bij Rinsly.',
             },
             {
               p: 'Wat niet meebeweegt is de overeenkomst. De eindklant contracteert met Rinsly. Een partner kan een klant teruggeven zonder dat de klant iets verliest: dezelfde site, dezelfde voorwaarden, dezelfde prijs. Rinsly neemt dan de supportlijn over; de facturatie blijft bij Rinsly, zoals daarvoor. Rinsly verliest een klant niet omdat een partner vertrekt.',
@@ -330,7 +330,7 @@ export function partnerProgrammeCopy(locale: LadderLocale): PartnerProgrammeCopy
               p: 'Payout follows the client’s money. Commission accrues when the client’s invoice is settled, not when it is issued: Rinsly never fronts a payment. It is paid on that client’s own billing interval. A monthly client means a monthly payout. A client paying a year up front pays the partner out for the year at once. Aggregated per partner per period: a partner with eleven monthly clients gets one statement, not eleven.',
             },
             {
-              p: 'Reselling and own branding are allowed. A partner may name Rinsly the way anyone names Cloudflare: hosting at Rinsly.',
+              p: 'Own branding is allowed. A partner may name Rinsly the way anyone names Cloudflare: hosting at Rinsly.',
             },
             {
               p: 'What does not move is the agreement. The end client contracts with Rinsly. A partner can hand a client back without the client losing anything: same site, same terms, same price. Rinsly then picks up the support line; invoicing stays with Rinsly, as before. Rinsly never loses a client because a partner left.',
