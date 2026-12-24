@@ -476,11 +476,11 @@ describe(`migration ${NAME}`, () => {
     expect(pages).toEqual(after)
   })
 
-  it('is registered last, in filename order, with a snapshot copied from the previous migration', () => {
+  it('is registered in filename order, with a snapshot copied from the previous migration', () => {
     const index = readFileSync('src/migrations/index.ts', 'utf8')
     const names = [...index.matchAll(/name: '([^']+)'/g)].map((m) => m[1])
     expect(names).toEqual([...names].sort())
-    expect(names.at(-1)).toBe(NAME)
+    expect(names).toContain(NAME)
     expect(index).toContain(`from './${NAME}'`)
     expect(readFileSync(`src/migrations/${NAME}.json`, 'utf8')).toBe(
       readFileSync('src/migrations/20261215_170000_contest_golive_copy.json', 'utf8'),
