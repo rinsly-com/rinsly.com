@@ -597,12 +597,12 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
   },
   diagram(
     'invoicingRoutes',
-    t(locale, 'Twee routes', 'Two routes'),
+    '',
     t(locale, 'Wie stuurt welke factuur', 'Who sends which invoice'),
     t(
       locale,
-      'Opzet A: Rinsly factureert de eindklant de lijstprijs en betaalt de commissie uit zodra die factuur betaald is. Opzet B: de partner factureert de eigen klant en koopt in tegen de lijstprijs min het ladderpercentage. De overeenkomst loopt in beide gevallen tussen Rinsly en de eindklant.',
-      'Setup A: Rinsly invoices the end client at list and pays the commission once that invoice is settled. Setup B: the partner invoices their own client and buys at list minus their ladder percentage. Either way the agreement runs between Rinsly and the end client.',
+      'Rinsly factureert de eindklant de lijstprijs en betaalt de commissie uit zodra die factuur betaald is. De overeenkomst loopt tussen Rinsly en de eindklant.',
+      'Rinsly invoices the end client at list and pays the commission once that invoice is settled. The agreement runs between Rinsly and the end client.',
     ),
   ),
   partnerCheckCta(locale),
@@ -649,8 +649,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         body: richBody(
           t(
             locale,
-            'Ja. Doorverkoop en eigen branding zijn toegestaan. Factureer je zelf, dan bepaal je je eigen prijs en desgewenst je eigen abonnementsvorm, en je mag Rinsly noemen zoals je Cloudflare noemt: hosting bij Rinsly. De overeenkomst blijft tussen Rinsly en de eindklant.',
-            'Yes. Reselling and your own branding are allowed. If you invoice, you set your own price and your own tiers if you want, and you may name Rinsly the way anyone names Cloudflare: hosting at Rinsly. The agreement stays between Rinsly and the end client.',
+            'Ja. Doorverkoop en eigen branding zijn toegestaan, en je mag Rinsly noemen zoals je Cloudflare noemt: hosting bij Rinsly. Rinsly factureert de eindklant. De overeenkomst blijft tussen Rinsly en de eindklant.',
+            'Yes. Reselling and your own branding are allowed, and you may name Rinsly the way anyone names Cloudflare: hosting at Rinsly. Rinsly invoices the end client. The agreement stays between Rinsly and the end client.',
           ),
         ),
       },
@@ -1024,8 +1024,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
         body: richBody(
           t(
             locale,
-            'Van Rinsly, of van de ontwerpstudio die uw site maakte. Dat kiest de studio. Factureert de studio zelf, dan spreekt u de prijs met haar af. Uw overeenkomst over de website loopt in beide gevallen via Rinsly, en dat is precies wat u beschermt: stopt de studio ermee, dan gaat uw site zonder onderbreking bij ons verder.',
-            'From Rinsly, or from the design studio that made your site: the studio chooses. Where the studio invoices you, you agree the price with them. Your agreement about the website runs through Rinsly either way, which is what protects you: if the studio stops, your site carries on with us without interruption.',
+            'Van Rinsly. Uw overeenkomst over de website loopt via Rinsly, en dat is precies wat u beschermt: stopt de studio ermee, dan gaat uw site zonder onderbreking bij ons verder.',
+            'From Rinsly. Your agreement about the website runs through Rinsly, which is what protects you: if the studio stops, your site carries on with us without interruption.',
           ),
         ),
       },

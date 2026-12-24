@@ -145,3 +145,28 @@ describe('terms v3.3 art. 5 ladder (public calculator)', () => {
     expect(partnerRateV33({ firstLine: true, sales: true }, 0).total).toBe(0)
   })
 })
+
+describe('partner programme seed copy, single invoicing model', () => {
+  const setupB =
+    /Opzet [AB]|Setup [AB]|partner factureert de eigen|partner invoices their own|beide opzetten|both setups|factuurroute|invoice routes?|kiest wie|chooses who|zelf factureert|invoice the end client yourself|Factureer je zelf|If you invoice|eigen factuur|own invoice/i
+
+  it.each(['nl', 'en'] as const)('partnerProgrammeCopy has no Setup B copy (%s)', (locale) => {
+    const copy = partnerProgrammeCopy(locale)
+    expect(JSON.stringify(copy)).not.toMatch(setupB)
+    expect(JSON.stringify(copy.invoicing)).toContain(
+      locale === 'nl' ? 'Rinsly factureert de eindklant altijd zelf.' : 'Rinsly always invoices the end client directly.',
+    )
+    expect(copy.asideFigma).toContain(locale === 'nl' ? 'tool is aan jullie' : 'tool is up to you')
+  })
+
+  it('the /partnerprogramma diagram caption and reselling FAQ in the seed describe only direct invoicing', () => {
+    const seed = readFileSync(new URL('../../scripts/seed.ts', import.meta.url), 'utf8')
+    expect(seed).not.toMatch(setupB)
+    expect(seed).toContain(
+      'Rinsly factureert de eindklant de lijstprijs en betaalt de commissie uit zodra die factuur betaald is. De overeenkomst loopt tussen Rinsly en de eindklant.',
+    )
+    expect(seed).toContain(
+      'Rinsly invoices the end client at list and pays the commission once that invoice is settled. The agreement runs between Rinsly and the end client.',
+    )
+  })
+})
