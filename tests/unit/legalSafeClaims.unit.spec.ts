@@ -67,10 +67,10 @@ describe('legal-safe claims', () => {
   })
 
   it('names the one month notice in both FAQ answers and keeps continuation apart from early exit', () => {
-    expect(seed.match(/net zo goed maandelijks opzegbaar, met een opzegtermijn van één maand\. Stopt u binnen de 36 maanden/g)).toHaveLength(1)
-    expect(seed.match(/Na die 36 maanden is het maandelijks opzegbaar, met een opzegtermijn van één maand\. Stopt u binnen de 36 maanden/g)).toHaveLength(1)
-    expect(seed.match(/just as monthly-cancellable, with one month’s notice\. If you stop within the 36 months/g)).toHaveLength(1)
-    expect(seed.match(/After those 36 months it is monthly cancellable, with one month’s notice\. If you stop within the 36 months/g)).toHaveLength(1)
+    expect(seed.match(/loopt het abonnement door: bij maandelijkse facturatie is het dan maandelijks opzegbaar, met een opzegtermijn van één maand; bij jaarlijkse facturatie geldt een looptijd van één jaar en wordt het telkens stilzwijgend met één jaar verlengd, tenzij uiterlijk één maand vóór de verlenging schriftelijk is opgezegd\. Stopt u binnen de 36 maanden/g)).toHaveLength(1)
+    expect(seed.match(/Na die 36 maanden is het bij maandelijkse facturatie maandelijks opzegbaar, met een opzegtermijn van één maand; bij jaarlijkse facturatie geldt een looptijd van één jaar en wordt het telkens stilzwijgend met één jaar verlengd, tenzij uiterlijk één maand vóór de verlenging schriftelijk is opgezegd\. Stopt u binnen de 36 maanden/g)).toHaveLength(1)
+    expect(seed.match(/the subscription continues: if billed monthly, it is then cancellable monthly, with one month’s notice; if billed yearly, the term is one year and it is tacitly renewed for one year each time, unless cancelled in writing at least one month before renewal\. If you stop within the 36 months/g)).toHaveLength(1)
+    expect(seed.match(/After those 36 months, if billed monthly, it is cancellable monthly, with one month’s notice; if billed yearly, the term is one year and it is tacitly renewed for one year each time, unless cancelled in writing at least one month before renewal\. If you stop within the 36 months/g)).toHaveLength(1)
     expect(seed).not.toMatch(/Daarna loopt het abonnement door|After that the subscription continues/)
   })
 
@@ -80,7 +80,7 @@ describe('legal-safe claims', () => {
     expect(seed).toContain('or no build fee with 36 months of hosting. See Pricing for the terms and the exit amount.')
     expect(seed).not.toContain('bijvoorbeeld Care, €49 per maand')
     expect(seed).toContain('See Pricing for the terms and the exit amount.')
-    expect(seed).toContain('de bouw vanaf €500 (excl. btw) met maandelijks opzegbare hosting (opzegtermijn van één maand), of geen bouwkosten bij 36 maanden hosting')
+    expect(seed).toContain('de bouw vanaf €500 (excl. btw) met hosting die bij maandelijkse facturatie maandelijks opzegbaar is (opzegtermijn van één maand) en bij jaarlijkse facturatie een looptijd van één jaar heeft, of geen bouwkosten bij 36 maanden hosting')
   })
 
   it('does not put the SLA on every end-client agreement (partner ladder, Legal 7.2)', () => {
