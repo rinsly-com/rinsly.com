@@ -195,7 +195,7 @@ export function contestFormV1213DownRefusedMessage(count: number): string {
     ' row(s) with consent or publicity data in the 5 columns this rollback drops. Take the D1 backup first, then rerun ' +
     'the migrate with ' +
     CONTEST_V1213_BACKUP_ENV +
-    '=1. Nothing was changed.'
+    '=1. This migration changed nothing; downs of later migrations in the same rollback may already have run.'
   )
 }
 

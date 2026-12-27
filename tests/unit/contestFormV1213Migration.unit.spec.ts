@@ -226,7 +226,7 @@ describe('migration 20261213_010000_contest_form_v1213: down() backup guard (QC 
     db.exec('INSERT INTO `actie_inzendingen` (`id`, `' + column + '`) VALUES (1, ' + value + ')')
     const { statements, args } = sqliteDb(db)
     await expect(down(args)).rejects.toThrow(
-      /1 row\(s\).*RINSLY_CONTEST_V1213_BACKUP_CONFIRMED=1.*Nothing was changed/,
+      /1 row\(s\).*RINSLY_CONTEST_V1213_BACKUP_CONFIRMED=1.*This migration changed nothing/,
     )
     expect(statements.filter((s) => /ALTER TABLE/i.test(s))).toEqual([])
     expect(entryColumns(db)).toEqual(expect.arrayContaining([...CONTEST_V1213_DOWN_DROPPED_ENTRY_COLUMNS]))
@@ -254,7 +254,7 @@ describe('migration 20261213_010000_contest_form_v1213: down() backup guard (QC 
       "INSERT INTO `actie_inzendingen` (`id`, `terms_accepted`, `terms_accepted_at`) VALUES (1, 1, '2026-12-13T10:00:00.000Z')",
     )
     vi.stubEnv(CONTEST_V1213_BACKUP_ENV, 'yes')
-    await expect(down(sqliteDb(db).args)).rejects.toThrow(/Nothing was changed/)
+    await expect(down(sqliteDb(db).args)).rejects.toThrow(/This migration changed nothing/)
     vi.stubEnv(CONTEST_V1213_BACKUP_ENV, '1')
     await down(sqliteDb(db).args)
     expect(entryColumns(db)).not.toContain('terms_accepted_at')
