@@ -168,7 +168,59 @@ export async function up({ db, payload }: MigrateUpArgs): Promise<void> {
   await db.run(sql`ALTER TABLE \`actie_inzendingen\` DROP COLUMN \`privacy_at\`;`)
 }
 
-export async function down({ db }: MigrateDownArgs): Promise<void> {
+export const CONTEST_V1213_DOWN_DROPPED_ENTRY_COLUMNS = [
+  'terms_accepted',
+  'terms_accepted_at',
+  'publicity_acknowledged',
+  'publicity_acknowledged_at',
+  'publicity_text_version',
+] as const
+
+/**
+ * Rows holding a 13 Dec consent or publicity value, and all rows. The two checkbox columns are
+ * `integer DEFAULT false`, so every row carries 0 there; only a ticked box (1) counts as data.
+ */
+export const CONTEST_V1213_DOWN_COUNT_SQL =
+  'SELECT COUNT(*) AS total, COALESCE(SUM(CASE WHEN ' +
+  'COALESCE(terms_accepted, 0) <> 0 OR COALESCE(publicity_acknowledged, 0) <> 0 OR ' +
+  ['terms_accepted_at', 'publicity_acknowledged_at', 'publicity_text_version']
+    .map((col) => "COALESCE(" + col + ", '') <> ''")
+    .join(' OR ') +
+  ' THEN 1 ELSE 0 END), 0) AS n FROM actie_inzendingen'
+
+export function contestFormV1213DownRefusedMessage(count: number): string {
+  return (
+    '[contest-form-v1213] actie_inzendingen has ' +
+    String(count) +
+    ' row(s) with consent or publicity data in the 5 columns this rollback drops. Take the D1 backup first, then rerun ' +
+    'the migrate with ' +
+    CONTEST_V1213_BACKUP_ENV +
+    '=1. Nothing was changed.'
+  )
+}
+
+export function assertContestV1213DownBackupConfirmed(
+  rowCount: number,
+  env: Record<string, string | undefined> = process.env,
+): void {
+  if (rowCount === 0 || env[CONTEST_V1213_BACKUP_ENV] === '1') return
+  throw new Error(contestFormV1213DownRefusedMessage(rowCount))
+}
+
+export async function down({ db, payload }: MigrateDownArgs): Promise<void> {
+  const rows = (await db.all(sql.raw(CONTEST_V1213_DOWN_COUNT_SQL))) as Array<{
+    n?: number | string | null
+    total?: number | string | null
+  }>
+  const rowCount = Number(rows[0]?.n ?? 0)
+  payload.logger.info(
+    '[contest-form-v1213] actie_inzendingen rows with consent or publicity data in the 5 columns down() drops: ' +
+      String(rowCount) +
+      ' (of ' +
+      String(Number(rows[0]?.total ?? 0)) +
+      ' rows)',
+  )
+  assertContestV1213DownBackupConfirmed(rowCount)
   await db.run(sql`ALTER TABLE \`pages_blocks_contest\` ADD \`labels_bedrijfsnaam\` text;`)
   await db.run(sql`ALTER TABLE \`pages_blocks_contest\` ADD \`labels_contact_naam\` text;`)
   await db.run(sql`ALTER TABLE \`pages_blocks_contest\` ADD \`labels_motivatie\` text;`)
