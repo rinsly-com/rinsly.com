@@ -72,7 +72,38 @@ export async function up({ db }: MigrateUpArgs): Promise<void> {
   )
 }
 
+const GUARDED_EDITOR_TABLES = ['editor_versions', 'editor_draft_audit'] as const
+
+export function editorDraftsDownRefusedMessage(counts: Record<string, number>): string {
+  const parts = Object.entries(counts)
+    .filter(([, n]) => n > 0)
+    .map(([table, n]) => table + '=' + String(n))
+  return (
+    'Refusing to roll back editor_drafts: rows still exist (' +
+    parts.join(', ') +
+    '). Export the editor version history and the save audit log first. ' +
+    'down() would erase the snapshots behind editor revert and the record of who saved what.'
+  )
+}
+
 export async function down({ db }: MigrateDownArgs): Promise<void> {
+  const counts: Record<string, number> = {}
+  for (const table of GUARDED_EDITOR_TABLES) {
+    const present = (await db.all(
+      sql.raw("SELECT COUNT(*) AS n FROM sqlite_master WHERE type = 'table' AND name = '" + table + "'"),
+    )) as Array<{ n?: number | string | null }>
+    if (Number(present[0]?.n ?? 0) === 0) {
+      counts[table] = 0
+      continue
+    }
+    const rows = (await db.all(sql.raw('SELECT COUNT(*) AS n FROM ' + table))) as Array<{
+      n?: number | string | null
+    }>
+    counts[table] = Number(rows[0]?.n ?? 0)
+  }
+  if (Object.values(counts).some((n) => n > 0)) {
+    throw new Error(editorDraftsDownRefusedMessage(counts))
+  }
   await db.run(sql`DROP TABLE IF EXISTS \`editor_draft_audit\``)
   await db.run(sql`DROP TABLE IF EXISTS \`editor_rate_limits\``)
   await db.run(sql`DROP TABLE IF EXISTS \`editor_versions\``)
