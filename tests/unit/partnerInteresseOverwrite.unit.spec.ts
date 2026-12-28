@@ -29,13 +29,17 @@ function matches(row: Row, where: { and?: Condition[] } | undefined): boolean {
   )
 }
 
+// Payload sorts finds by -createdAt by default, so the newest row comes first.
 function memoryStore(seed: Row[] = []) {
   const rows: Row[] = seed.map((row) => ({ ...row }))
   let nextId = Math.max(0, ...rows.map((row) => row.id)) + 1
   return {
     rows,
     find: vi.fn(({ where, limit }: { where?: { and?: Condition[] }; limit?: number }) => {
-      const docs = rows.filter((row) => matches(row, where)).slice(0, limit ?? 10)
+      const docs = rows
+        .filter((row) => matches(row, where))
+        .sort((a, b) => b.id - a.id)
+        .slice(0, limit ?? 10)
       return Promise.resolve({ docs: docs.map((row) => ({ ...row })) })
     }),
     create: vi.fn(({ data }: { data: Record<string, unknown> }) => {
@@ -125,13 +129,16 @@ describe('POST /api/partner-interesse never overwrites an open partner-aanvragen
     expect(store.rows[1]).toMatchObject({ domein: 'studio.nl', email: 'attacker@example.com', status: 'new' })
   })
 
-  it('public interesse, then invite for the same domain: the invite is stored with only its own data', async () => {
+  it('public interesse, then invite for the same domain: the invite gets its own row and the public row is untouched', async () => {
     const store = memoryStore()
     expect((await partnerInteresseHandler(request(store, interesse()))).status).toBe(200)
     expect(store.rows).toHaveLength(1)
+    const publicBefore = structuredClone(store.rows[0])
 
     const res = await partnerAanvraagHandler(request(store, invite))
     expect(res.status).toBe(200)
+    expect(store.update).not.toHaveBeenCalled()
+    expect(store.rows[0]).toEqual(publicBefore)
 
     const invited = store.rows.filter((row) => row.email === 'jan@studio.nl')
     expect(invited).toHaveLength(1)
@@ -147,7 +154,46 @@ describe('POST /api/partner-interesse never overwrites an open partner-aanvragen
       opmerking: 'Graag volgende week bellen.',
       status: 'new',
     })
-    expect(String(invited[0].opmerking)).not.toContain('Zelf aangemeld')
+  })
+
+  it('invite, public interesse, invite again: the resubmit updates the invited row, not the newer public row', async () => {
+    const store = memoryStore()
+    expect((await partnerAanvraagHandler(request(store, invite))).status).toBe(200)
+    expect((await partnerInteresseHandler(request(store, interesse()))).status).toBe(200)
+    const publicBefore = structuredClone(store.rows[1])
+
+    const res = await partnerAanvraagHandler(
+      request(store, { ...invite, contactpersoon: 'Jan-Willem Janssens', telefoon: '0307654321' }),
+    )
+    expect(res.status).toBe(200)
+    expect(store.rows).toHaveLength(2)
+    expect(store.rows[0]).toMatchObject({
+      id: 1,
+      email: 'jan@studio.nl',
+      contactpersoon: 'Jan-Willem Janssens',
+      telefoon: '0307654321',
+    })
+    expect(store.rows[1]).toEqual(publicBefore)
+  })
+
+  it('an invited note that starts like a self-reported row is stored so it does not look self-reported', async () => {
+    const store = memoryStore()
+    const spoof = 'Zelf aangemeld via /contact. Graag bellen.'
+    expect((await partnerAanvraagHandler(request(store, { ...invite, opmerking: spoof }))).status).toBe(200)
+    expect(store.rows[0].opmerking).toBe(` ${spoof}`)
+
+    expect((await partnerInteresseHandler(request(store, interesse()))).status).toBe(200)
+    expect((await partnerAanvraagHandler(request(store, { ...invite, opmerking: spoof, telefoon: '0307654321' }))).status).toBe(200)
+    expect(store.rows).toHaveLength(2)
+    expect(store.rows[0]).toMatchObject({ id: 1, email: 'jan@studio.nl', telefoon: '0307654321' })
+  })
+
+  it('an invited resubmit still replaces the earlier invited answer when no public row exists', async () => {
+    const store = memoryStore()
+    expect((await partnerAanvraagHandler(request(store, invite))).status).toBe(200)
+    expect((await partnerAanvraagHandler(request(store, { ...invite, telefoon: '0307654321' }))).status).toBe(200)
+    expect(store.rows).toHaveLength(1)
+    expect(store.rows[0]).toMatchObject({ id: 1, telefoon: '0307654321' })
   })
 
   it('repeated public interesse for the same domain never overwrites the earlier open row', async () => {

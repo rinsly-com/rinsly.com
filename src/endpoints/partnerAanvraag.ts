@@ -65,6 +65,12 @@ const markSchema = z.object({
 
 const verifyTokenSchema = z.string().max(1024)
 
+const SELF_REPORTED_PREFIX = 'Zelf aangemeld via /contact.'
+
+function isSelfReported(opmerking: string | null | undefined): boolean {
+  return typeof opmerking === 'string' && opmerking.startsWith(SELF_REPORTED_PREFIX)
+}
+
 /** Loose e-mail check: something, an @, something with a dot. */
 function isEmail(value: string): boolean {
   return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)
@@ -150,6 +156,10 @@ export const partnerAanvraagHandler: PayloadHandler = async (req: PayloadRequest
     return json({ ok: false, error: 'validation' }, 422)
   }
 
+  // A note that starts like a self-reported row would make this invited row
+  // look self-reported, so it gets a leading space.
+  const opmerking = body.opmerking.startsWith(SELF_REPORTED_PREFIX) ? ` ${body.opmerking}` : body.opmerking
+
   const data = {
     // From the token, not the body — this is the anti-replay bit.
     domein: verified.payload.d,
@@ -168,29 +178,34 @@ export const partnerAanvraagHandler: PayloadHandler = async (req: PayloadRequest
     branches: slugList(body.branches),
     talen: slugList(body.talen, 8) || (verified.payload.l ?? 'nl'),
     landen: slugList(body.landen, 8) || (verified.payload.l ?? 'nl'),
-    opmerking: body.opmerking,
+    opmerking,
     status: 'new' as const,
   }
 
   try {
-    // One application per domain: re-submitting replaces the previous answer
-    // rather than filling the queue with drafts of the same studio.
+    // One invited application per domain: re-submitting replaces the previous
+    // answer rather than filling the queue with drafts of the same studio.
+    // Self-reported rows for the domain are left alone, so the invited data
+    // never lands on a public row and an earlier invited row never goes stale.
     const existing = await req.payload.find({
       collection: 'partner-aanvragen',
       where: { and: [{ domein: { equals: data.domein } }, { status: { equals: 'new' } }] },
-      limit: 1,
+      pagination: false,
       overrideAccess: true,
     })
-    const previous = existing.docs[0] as (typeof existing.docs)[number] | undefined
-    const row = previous === undefined ? undefined : partnerRowSchema.safeParse(previous)
-    if (row && !row.success) {
-      logCaught('[partner-aanvraag] stored application failed validation', row.error)
-      return json({ ok: false, error: 'server' }, 500)
+    let previousId: number | undefined
+    for (const doc of existing.docs) {
+      const row = partnerRowSchema.safeParse(doc)
+      if (!row.success) {
+        logCaught('[partner-aanvraag] stored application failed validation', row.error)
+        return json({ ok: false, error: 'server' }, 500)
+      }
+      if (previousId === undefined && !isSelfReported(row.data.opmerking)) previousId = row.data.id
     }
-    if (row?.success) {
+    if (previousId !== undefined) {
       await req.payload.update({
         collection: 'partner-aanvragen',
-        id: row.data.id,
+        id: previousId,
         data,
         overrideAccess: true,
       })
@@ -354,7 +369,7 @@ export const partnerInteresseHandler: PayloadHandler = async (req: PayloadReques
   // Until the collection has its own columns, the qualifying answers live in
   // the note — prefixed so they are impossible to miss in the review queue.
   const opmerking = [
-    'Zelf aangemeld via /contact.',
+    SELF_REPORTED_PREFIX,
     `Bouwt zelf websites: ${bouwtZelf ? 'JA' : 'nee'}.`,
     `Verkoopt zelf hosting: ${verkooptHosting ? 'JA' : 'nee'}.`,
     note && `\n${note}`,
