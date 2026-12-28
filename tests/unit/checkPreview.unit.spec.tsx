@@ -251,7 +251,7 @@ describe('CheckPreview component', () => {
       }),
     )
 
-    expect(screen.getByText('Zo kan uw site eruitzien op Rinsly')).toBeTruthy()
+    screen.getByText('Zo kan uw site eruitzien op Rinsly')
     const group = screen.getByRole('radiogroup', { name: /weergave/i })
     const desktopRadio = within(group).getByRole('radio', { name: /desktop/i })
     const mobileRadio = within(group).getByRole('radio', { name: /mobiel/i })
@@ -290,7 +290,7 @@ describe('CheckPreview component', () => {
       }),
     )
 
-    expect(screen.getByText('Rinsly Preview')).toBeTruthy()
+    screen.getByText('Rinsly Preview')
     expect(container.querySelector('iframe')).toBeNull()
     expect(container.querySelector('img[onerror]')).toBeNull()
     expect(container.textContent).toContain('<img src=x onerror=alert(1)>')
@@ -348,9 +348,9 @@ describe('CheckInteractiveFlow handoff', () => {
         await vi.advanceTimersByTimeAsync(2500)
       })
 
-      expect(screen.getByText('Based on your check results')).toBeTruthy()
-      expect(screen.getByText('Measured scores')).toBeTruthy()
-      expect(screen.getByText('45/100')).toBeTruthy()
+      screen.getByText('Based on your check results')
+      screen.getByText('Measured scores')
+      screen.getByText('45/100')
       expect(screen.getAllByText(/1420 ms/).length).toBeGreaterThan(0)
       expect(
         screen.getByRole('link', { name: /open full scorecard/i }).getAttribute('href'),

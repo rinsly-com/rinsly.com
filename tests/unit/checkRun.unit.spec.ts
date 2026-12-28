@@ -12,7 +12,7 @@ vi.mock('@/lib/siteCheck', async (importOriginal) => ({
 
 import { checkRunStartHandler } from '@/endpoints/checkRun'
 
-const create = vi.fn(() => Promise.resolve({}))
+const create = vi.fn<(args: { data: { domain: string } }) => Promise<object>>(() => Promise.resolve({}))
 
 function request(url: string): PayloadRequest {
   return {
@@ -31,7 +31,7 @@ function request(url: string): PayloadRequest {
 async function storedDomain(url: string): Promise<unknown> {
   const res = await checkRunStartHandler(request(url))
   expect(res.status).toBe(200)
-  const calls = create.mock.calls as unknown as [{ data: { domain: string } }][]
+  const calls = create.mock.calls
   return calls.at(-1)?.[0].data.domain
 }
 

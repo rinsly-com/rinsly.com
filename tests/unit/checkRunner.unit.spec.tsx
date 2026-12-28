@@ -164,7 +164,7 @@ describe('CheckRunner poll state machine', () => {
     expect(urlOf(fetchMock.mock.calls[0])).toBe('/api/check-run')
     expect(startInit?.method).toBe('POST')
     expect(JSON.parse(startInit?.body as string)).toEqual({ url: 'www.example.nl', bedrijfsnaam: '' })
-    expect(screen.getByText(/We testen www\.example\.nl/)).toBeTruthy()
+    screen.getByText(/We testen www\.example\.nl/)
 
     await tick(2500)
     expect(statusCalls(fetchMock)).toHaveLength(1)
@@ -204,7 +204,7 @@ describe('CheckRunner poll state machine', () => {
     await startCheck()
     await tick(2500)
     expect(statusCalls(fetchMock)).toHaveLength(1)
-    expect(screen.getByText(/We testen/)).toBeTruthy()
+    screen.getByText(/We testen/)
 
     await tick(2500)
     expect(statusCalls(fetchMock)).toHaveLength(2)
@@ -221,7 +221,7 @@ describe('CheckRunner poll state machine', () => {
     mount(createElement(CheckRunner))
     await startCheck()
     await tick(2500)
-    expect(screen.getByText(/We testen/)).toBeTruthy()
+    screen.getByText(/We testen/)
     await tick(2500)
     expect(screen.getByRole('link', { name: /open volledige scorecard/i }).getAttribute('href')).toBe(`/check/${TOKEN}`)
   })

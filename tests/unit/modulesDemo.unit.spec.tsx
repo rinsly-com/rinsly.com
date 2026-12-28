@@ -212,14 +212,14 @@ describe('ModulesPageView interactive UI', () => {
     })
     fireEvent.click(sandboxButton)
     expect(sandboxButton.getAttribute('aria-pressed')).toBe('true')
-    expect(within(bookingRegion).getByText(/sandboxed preview frame/i)).toBeTruthy()
+    within(bookingRegion).getByText(/sandboxed preview frame/i)
 
     const urlInput = within(bookingRegion).getByLabelText(/booking url/i)
     fireEvent.change(urlInput, { target: { value: 'javascript:alert(1)' } })
-    expect(within(bookingRegion).getByText('Blocked')).toBeTruthy()
+    within(bookingRegion).getByText('Blocked')
 
     fireEvent.change(urlInput, { target: { value: 'https://calendly.com/demo/intro' } })
-    expect(within(bookingRegion).getByText(/Accepted · Calendly/)).toBeTruthy()
+    within(bookingRegion).getByText(/Accepted · Calendly/)
   })
 
   it('walks through the 3-step quote calculator with Back/Next and live output', () => {
@@ -234,15 +234,15 @@ describe('ModulesPageView interactive UI', () => {
     fireEvent.click(within(calcRegion).getByRole('checkbox', { name: /multilingual/i }))
     fireEvent.click(within(calcRegion).getByRole('button', { name: /next/i }))
 
-    expect(within(calcRegion).getByText(/indicative estimate/i)).toBeTruthy()
+    within(calcRegion).getByText(/indicative estimate/i)
     expect(within(calcRegion).getAllByText(/€/).length).toBeGreaterThanOrEqual(2)
 
     fireEvent.click(within(calcRegion).getByRole('button', { name: /back/i }))
-    expect(within(calcRegion).getByLabelText(/extra pages/i)).toBeTruthy()
+    within(calcRegion).getByLabelText(/extra pages/i)
 
     const stepTwoTab = within(calcRegion).getByRole('tab', { name: /2\. options/i })
     fireEvent.keyDown(stepTwoTab, { key: 'ArrowRight' })
-    expect(within(calcRegion).getByText(/indicative estimate/i)).toBeTruthy()
+    within(calcRegion).getByText(/indicative estimate/i)
   })
 
   it('validates payment hosts and safely previews handoff without navigating', () => {
@@ -251,26 +251,26 @@ describe('ModulesPageView interactive UI', () => {
 
     const input = within(payRegion).getByLabelText(/test a checkout url/i)
     fireEvent.change(input, { target: { value: 'https://evil.example/pay' } })
-    expect(within(payRegion).getByText('Not on the allowlist')).toBeTruthy()
+    within(payRegion).getByText('Not on the allowlist')
 
     fireEvent.change(input, { target: { value: 'https://payment-link.mollie.com/payment/demo' } })
-    expect(within(payRegion).getByText(/Allowlisted host · mollie/)).toBeTruthy()
+    within(payRegion).getByText(/Allowlisted host · mollie/)
 
     const previewBtn = within(payRegion).getAllByRole('button', { name: /preview handoff/i })[0]
     fireEvent.click(previewBtn)
-    expect(within(payRegion).getByText(/simulated handoff preview/i)).toBeTruthy()
+    within(payRegion).getByText(/simulated handoff preview/i)
   })
 
   it('keeps HubSpot at 0 external requests until visitor grants consent and supports reset', () => {
     render(<ModulesPageView locale="en" />)
     const consentRegion = screen.getByRole('region', { name: /consent-aware/i })
 
-    expect(within(consentRegion).getByText(/0 external requests/i)).toBeTruthy()
+    within(consentRegion).getByText(/0 external requests/i)
 
     fireEvent.click(within(consentRegion).getByRole('button', { name: /allow hubspot demo/i }))
-    expect(within(consentRegion).getByText(/consent granted/i)).toBeTruthy()
+    within(consentRegion).getByText(/consent granted/i)
 
     fireEvent.click(within(consentRegion).getByRole('button', { name: /reset consent/i }))
-    expect(within(consentRegion).getByText(/0 external requests/i)).toBeTruthy()
+    within(consentRegion).getByText(/0 external requests/i)
   })
 })

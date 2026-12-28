@@ -38,6 +38,9 @@ permissions:
 
 jobs:
   deploy:
+    # A manual run deploys only from main. Push to main and repository_dispatch stay allowed:
+    # repository_dispatch runs on the default branch (develop), and checkout pins that event to main.
+    if: github.event_name != 'workflow_dispatch' || github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
