@@ -374,30 +374,10 @@ export const partnerInteresseHandler: PayloadHandler = async (req: PayloadReques
   }
 
   try {
-    // One open application per domain, same as the invited flow: a second
-    // submission replaces the first rather than filling the queue.
-    const existing = await req.payload.find({
-      collection: 'partner-aanvragen',
-      where: { and: [{ domein: { equals: domein } }, { status: { equals: 'new' } }] },
-      limit: 1,
-      overrideAccess: true,
-    })
-    const previous = existing.docs[0] as (typeof existing.docs)[number] | undefined
-    const row = previous === undefined ? undefined : partnerRowSchema.safeParse(previous)
-    if (row && !row.success) {
-      logCaught('[partner-interesse] stored application failed validation', row.error)
-      return json({ ok: false, error: 'server' }, 500)
-    }
-    if (row?.success) {
-      await req.payload.update({
-        collection: 'partner-aanvragen',
-        id: row.data.id,
-        data,
-        overrideAccess: true,
-      })
-    } else {
-      await req.payload.create({ collection: 'partner-aanvragen', data, overrideAccess: true })
-    }
+    // Always a new row, never an update by domain: `domein` here is
+    // self-reported, so matching an open row could overwrite an invited,
+    // token-verified application (or another visitor's lead) for that domain.
+    await req.payload.create({ collection: 'partner-aanvragen', data, overrideAccess: true })
   } catch (err) {
     req.payload.logger.error({ err }, 'partner-interesse: could not store application')
     return json({ ok: false, error: 'server' }, 500)
