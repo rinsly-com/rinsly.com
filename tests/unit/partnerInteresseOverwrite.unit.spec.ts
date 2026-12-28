@@ -207,6 +207,28 @@ describe('POST /api/partner-interesse never overwrites an open partner-aanvragen
     expect(store.rows.map((row) => row.email)).toEqual(['eerste@example.com', 'tweede@example.com'])
   })
 
+  it('public interesse past the per-domain cap of open self-reported rows is dropped without touching earlier rows', async () => {
+    const store = memoryStore([invitedRow])
+    for (const email of ['eerste@example.com', 'tweede@example.com', 'derde@example.com']) {
+      expect((await partnerInteresseHandler(request(store, interesse({ email })))).status).toBe(200)
+    }
+    expect(store.rows).toHaveLength(4)
+    const before = structuredClone(store.rows)
+
+    const res = await partnerInteresseHandler(request(store, interesse({ email: 'vierde@example.com' })))
+    expect(res.status).toBe(200)
+    expect(await res.json()).toEqual({ ok: true })
+    expect(store.rows).toEqual(before)
+    expect(store.update).not.toHaveBeenCalled()
+  })
+
+  it('the cap counts only self-reported rows, so an invited row does not block a public submission', async () => {
+    const store = memoryStore([invitedRow])
+    expect((await partnerInteresseHandler(request(store, interesse()))).status).toBe(200)
+    expect(store.rows).toHaveLength(2)
+    expect(store.rows[0]).toEqual(invitedRow)
+  })
+
   it('public interesse leaves an invited row that already sits next to a self-reported row unchanged', async () => {
     const store = memoryStore([invitedRow])
     await partnerInteresseHandler(request(store, interesse({ email: 'eerste@example.com' })))

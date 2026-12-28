@@ -67,6 +67,8 @@ const verifyTokenSchema = z.string().max(1024)
 
 const SELF_REPORTED_PREFIX = 'Zelf aangemeld via /contact.'
 
+const MAX_OPEN_SELF_REPORTED = 3
+
 function isSelfReported(opmerking: string | null | undefined): boolean {
   return typeof opmerking === 'string' && opmerking.startsWith(SELF_REPORTED_PREFIX)
 }
@@ -389,10 +391,27 @@ export const partnerInteresseHandler: PayloadHandler = async (req: PayloadReques
   }
 
   try {
-    // Always a new row, never an update by domain: `domein` here is
-    // self-reported, so matching an open row could overwrite an invited,
-    // token-verified application (or another visitor's lead) for that domain.
-    await req.payload.create({ collection: 'partner-aanvragen', data, overrideAccess: true })
+    // Never an update by domain: `domein` here is self-reported, so matching
+    // an open row could overwrite an invited, token-verified application (or
+    // another visitor's lead) for that domain.
+    //
+    // At most MAX_OPEN_SELF_REPORTED open self-reported rows per domain, so
+    // repeats cannot pile up in the review queue and push later applications
+    // past the pending pull's limit. A submission over the cap is dropped.
+    const existing = await req.payload.find({
+      collection: 'partner-aanvragen',
+      where: { and: [{ domein: { equals: domein } }, { status: { equals: 'new' } }] },
+      pagination: false,
+      overrideAccess: true,
+    })
+    let openSelfReported = 0
+    for (const doc of existing.docs) {
+      const row = partnerRowSchema.safeParse(doc)
+      if (row.success && isSelfReported(row.data.opmerking)) openSelfReported++
+    }
+    if (openSelfReported < MAX_OPEN_SELF_REPORTED) {
+      await req.payload.create({ collection: 'partner-aanvragen', data, overrideAccess: true })
+    }
   } catch (err) {
     req.payload.logger.error({ err }, 'partner-interesse: could not store application')
     return json({ ok: false, error: 'server' }, 500)
