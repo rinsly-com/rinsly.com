@@ -34,6 +34,9 @@ permissions:
 
 jobs:
   deploy:
+    # Only develop may deploy accp. A workflow_dispatch from any other ref is skipped,
+    # so a feature branch cannot run deploy:database against the accp D1.
+    if: github.ref == 'refs/heads/develop'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
