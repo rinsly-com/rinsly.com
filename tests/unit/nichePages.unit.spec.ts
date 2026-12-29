@@ -8,7 +8,6 @@ import type { Payload } from 'payload'
 import { describe, expect, it, vi } from 'vitest'
 
 import { contentAllowlist } from '@/contentAllowlist'
-import g5Data from '../../src/lib/contentRefactor/phase1LegalG5Data.json'
 import { type Json, plainText } from '../../src/lib/contentRefactor/edit'
 import {
   NICHE_LOCALES,
@@ -139,61 +138,33 @@ describe('niche pages: what the migration builds', () => {
     }
   })
 
-  it('footnote ¹ of cultuur, praktijken and ontwerpstudios is the monthly rule that G5 later replaces', () => {
-    for (const def of NICHE_PAGES.filter((p) => p.key !== 'kantoren')) {
-      const nl = def.copy.nl.note
-      const en = def.copy.en.note
-      expect(nl.startsWith('¹ ')).toBe(true)
-      expect(nl).toContain(
-        'voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden)',
-      )
-      expect(en).toContain(
-        'for each remaining month of the minimum term (article 9(2) of the general terms)',
-      )
-      for (const text of [JSON.stringify(def.copy.nl), JSON.stringify(def.copy.en)]) {
-        expect(text).not.toMatch(/uitstapbedrag|exit amount|÷ 36/)
-      }
+  it('footnotes carry the approved 29 Dec 2026 buyout wording', () => {
+    const clientNl =
+      '¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je een uitstapbedrag: de bouwwaarde uit je offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). We dragen de website en de code die we speciaal voor jou maakten aan je over zodra je alle openstaande facturen en het uitstapbedrag hebt betaald. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.'
+    const clientEn =
+      '¹ If you stop within the 36 months (counted from the start date in your quote), you pay an exit amount: the build value in your quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). We transfer the website and the code we made specifically for you once you have paid all outstanding invoices and the exit amount. You always receive your data. See the general terms and your quote.'
+    for (const key of ['cultuur', 'praktijken', 'kantoren'] as const) {
+      const def = NICHE_PAGES.find((p) => p.key === key)!
+      expect(def.copy.nl.note, key).toBe(clientNl)
+      expect(def.copy.en.note, key).toBe(clientEn)
     }
-    // Lawyer-approved je form on the three client pages; studios in the klant/client form.
-    for (const def of NICHE_PAGES.slice(0, 2)) {
-      expect(def.copy.nl.note).toBe(
-        '¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je de abonnementsvergoeding van je pakket voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.',
-      )
-    }
-    expect(NICHE_PAGES[3]?.copy.nl.note.startsWith('¹ Stopt de klant binnen de 36 maanden')).toBe(
-      true,
+    const studios = NICHE_PAGES.find((p) => p.key === 'ontwerpstudios')!
+    expect(studios.copy.nl.note).toBe(
+      '¹ Stopt de klant binnen de 36 maanden (gerekend vanaf de startdatum in de offerte), dan betaalt de klant een uitstapbedrag: de bouwwaarde uit de offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). We dragen de website en de code die we speciaal voor de klant maakten over zodra de klant alle openstaande facturen en het uitstapbedrag heeft betaald. De gegevens krijgt de klant altijd mee. Zie de algemene voorwaarden en de offerte.',
+    )
+    expect(studios.copy.en.note).toBe(
+      '¹ If the client stops within the 36 months (counted from the start date in the quote), the client pays an exit amount: the build value in the quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). We transfer the website and the code we made specifically for the client once the client has paid all outstanding invoices and the exit amount. The client always receives the data. See the general terms and the quote.',
     )
   })
 
-  it('kantoren carries the G5 buyout wording in FAQ 3 and its footnote, with the yearly-billing split', () => {
+  it('kantoren FAQ 3 carries the approved 29 Dec 2026 cancellation wording', () => {
     const def = NICHE_PAGES.find((p) => p.key === 'kantoren')!
-    const cases = {
-      nl: {
-        buyout:
-          'stop je eerder, dan betaal je een uitstapbedrag naar rato van de resterende maanden, met een maximum van de abonnementsvergoedingen voor die maanden (zie ¹).',
-        old: 'stop je eerder, dan betaal je de resterende maanden van de minimumlooptijd',
-        yearly:
-          'Betaal je de bouw, dan is het abonnement bij maandelijkse facturatie maandelijks opzegbaar, met een opzegtermijn van één maand; bij jaarlijkse facturatie geldt een looptijd van één jaar.',
-      },
-      en: {
-        buyout:
-          'if you stop earlier, you pay an exit amount in proportion to the remaining months, up to a maximum of the subscription fees for those months (see ¹).',
-        old: 'if you stop earlier, you pay the remaining months of the minimum term',
-        yearly:
-          "If you pay for the build, the subscription is, if billed monthly, cancellable monthly, with one month's notice; if billed yearly, the term is one year.",
-      },
-    } as const
-    for (const locale of ['nl', 'en'] as const) {
-      const answer = def.copy[locale].faq[2].a
-      expect(answer, locale).toContain(cases[locale].buyout)
-      expect(answer, locale).toContain(cases[locale].yearly)
-      expect(answer, locale).not.toContain(cases[locale].old)
-
-      const faq = g5Data.g5.find((g) => g.id === 'G5-kantoren-faq3-' + locale)!
-      expect(plainText(faq.to), locale).toContain(cases[locale].buyout)
-      const note = g5Data.g5.find((g) => g.id === 'G5-kantoren-' + locale)!
-      expect(def.copy[locale].note, locale).toBe(note.to)
-    }
+    expect(def.copy.nl.faq[2].a).toBe(
+      'Dat hangt af van je route. Kies je geen bouwkosten bij 36 maanden hosting, dan geldt een minimumlooptijd van 36 maanden; stop je eerder, dan betaal je een uitstapbedrag. Je betaalt een deel van de bouwwaarde uit je offerte, naar verhouding van de maanden die nog over zijn, en nooit meer dan de hosting voor die maanden (zie ¹). Betaal je voor de bouw en betaal je per maand, dan kun je opzeggen met één maand opzegtermijn. Betaal je per jaar, dan loopt je abonnement een jaar. Zeg je niet uiterlijk één maand voor de verlenging schriftelijk op, dan wordt het met een jaar verlengd. Je gegevens krijg je altijd mee. De website en de code die we speciaal voor jou maakten, dragen we aan je over zodra je alle openstaande facturen en een eventueel uitstapbedrag hebt betaald. Algemene onderdelen van Rinsly mag je daarna blijven gebruiken voor je website. Zie de algemene voorwaarden en je offerte.',
+    )
+    expect(def.copy.en.faq[2].a).toBe(
+      'That depends on your route. If you choose no build fee on 36 months of hosting, a minimum term of 36 months applies; if you stop earlier, you pay an exit amount. You pay part of the build value in your quote, in proportion to the months remaining, and never more than the hosting for those months (see ¹). If you pay for the build and pay monthly, you can cancel with one month’s notice. If you pay yearly, your subscription runs for one year. Unless you cancel in writing at least one month before renewal, it renews for another year. You always receive your data. We transfer the website and the code we made specifically for you once you have paid all outstanding invoices and any exit amount. You can then keep using Rinsly’s general components for your website. See the general terms and your quote.',
+    )
   })
 
   it('NL client copy uses je, never u/uw', () => {

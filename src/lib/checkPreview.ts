@@ -184,45 +184,45 @@ const PLATFORM_FEATURES: Record<CheckPreviewLocale, PlatformFeature[]> = {
   nl: [
     {
       id: 'edge',
-      title: 'Snelle statische edge-levering',
-      detail: 'Uw pagina’s worden wereldwijd dichtbij bezoekers uitgeleverd zonder trage database-queries.',
+      title: 'Een website die snel laadt',
+      detail: 'Uw pagina’s laden snel voor bezoekers, waar ze ook zijn.',
     },
     {
       id: 'cms',
-      title: 'Schoon visueel CMS',
-      detail: 'Pas zelf teksten en afbeeldingen aan zonder kwetsbare plug-ins of onderhoudszorgen.',
+      title: 'Uw eigen overzichtelijke beheerscherm',
+      detail: 'U past zelf teksten en afbeeldingen aan. Wij zorgen voor het onderhoud.',
     },
     {
       id: 'backups',
-      title: 'Nachtelijke back-ups + point-in-time restore',
-      detail: 'Elke nacht een automatische back-up met herstel naar een eerder moment wanneer dat nodig is.',
+      title: 'Kopieën van uw inhoud en foto’s',
+      detail: 'We kunnen de inhoud van uw website terugzetten naar een eerder moment. Uw foto’s en bestanden kopiëren we elke nacht.',
     },
     {
       id: 'staging',
-      title: 'Eigen staging-subdomein (vanaf Care)',
+      title: 'Een eigen testomgeving (vanaf Care)',
       detail: 'U bekijkt en keurt wijzigingen eerst rustig goed op een aparte testomgeving voordat iets live gaat.',
     },
   ],
   en: [
     {
       id: 'edge',
-      title: 'Fast static edge delivery',
-      detail: 'Your pages are served close to visitors from the edge without slow origin round-trips.',
+      title: 'A website that loads quickly',
+      detail: 'Your pages load quickly for visitors, wherever they are.',
     },
     {
       id: 'cms',
-      title: 'Clean visual CMS',
-      detail: 'Update copy and images yourself without fragile plug-ins or ongoing maintenance overhead.',
+      title: 'Your own clear dashboard',
+      detail: 'You edit text and images yourself. We take care of the maintenance.',
     },
     {
       id: 'backups',
-      title: 'Nightly backups + point-in-time restore',
-      detail: 'Automated nightly backups with point-in-time restore whenever you need to roll back safely.',
+      title: 'Copies of your content and photos',
+      detail: 'We can restore your website’s content to an earlier moment. We copy your photos and files every night.',
     },
     {
       id: 'staging',
-      title: 'Dedicated staging subdomain (from Care)',
-      detail: 'Review and approve every update on a private staging subdomain before anything goes live.',
+      title: 'Your own test environment (from Care)',
+      detail: 'Review and approve every update on a private test environment before anything goes live.',
     },
   ],
 }

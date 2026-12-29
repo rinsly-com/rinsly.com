@@ -232,8 +232,8 @@ describe('buildCheckPreviewModel', () => {
     const nl = buildCheckPreviewModel({ normalizedUrl: url, detected: SAMPLE_DETECTED, locale: 'nl' })
     const en = buildCheckPreviewModel({ normalizedUrl: url, detected: SAMPLE_DETECTED, locale: 'en' })
 
-    expect(nl.platformFeatures.map((f) => f.title).join(' ')).toMatch(/point-in-time restore/i)
-    expect(en.platformFeatures.map((f) => f.title).join(' ')).toMatch(/point-in-time restore/i)
+    expect(nl.platformFeatures.map((f) => f.title)).toContain('Kopieën van uw inhoud en foto’s')
+    expect(en.platformFeatures.map((f) => f.title)).toContain('Copies of your content and photos')
     expect(nl.platformFeatures.map((f) => f.detail).join(' ')).not.toMatch(/\b(je|jouw)\b/i)
     expect(en.improvements.some((item) => item.currentStatus.includes('HTTP'))).toBe(true)
   })
