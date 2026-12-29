@@ -243,10 +243,10 @@ export function collectNichePins() {
   return pins
 }
 
-// Payload ObjectIds (24 hex) and migration-written readable ids (vN/refactor-YYYYMMDD-locale-...).
+// Payload ObjectIds (24 hex) and migration-written readable ids (vN/refactor/copy-YYYYMMDD-locale-...).
 // Both fit site-core's row-id alphabet and cannot collide with numeric indexes or field names.
 export const ID_RE =
-  /^(?:[0-9a-f]{24}|(?=.{1,64}$)(?:v\d+|refactor)-\d{8}-(?:nl|en)(?:-[a-z0-9]+)+)$/
+  /^(?:[0-9a-f]{24}|(?=.{1,64}$)(?:v\d+|refactor|copy)-\d{8}-(?:nl|en)(?:-[a-z0-9]+)+)$/
 const FETCH_TIMEOUT_MS = 15_000
 const DEFAULT_URL = 'https://accp.rinsly.com'
 const OUTPUT = resolve(dirname(fileURLToPath(import.meta.url)), '../src/contentAllowlist.ts')

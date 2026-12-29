@@ -298,6 +298,46 @@ describe('src/contentAllowlist.ts', () => {
     expect(docAllowed('layout.6b0871afbb5dd40a0f68b128.content', 'pages', 'collection', pagesFields)).toBe(false)
   })
 
+  it('allows the new FAQ rows 15-20 and refuses the removed Op maat bullet', () => {
+    const addedTitles = [
+      'layout.v5-20261127-nl-home-faq.items.copy-20261229-nl-home-faq-cost.title',
+      'layout.v5-20261127-nl-home-faq.items.copy-20261229-nl-home-faq-included.title',
+      'layout.v5-20261127-nl-home-faq.items.copy-20261229-nl-home-faq-ownership.title',
+      'layout.6b087164bb5dd40a0f68b089.items.copy-20261229-nl-prijzen-faq-exit.title',
+      'layout.6b087164bb5dd40a0f68b089.items.copy-20261229-nl-prijzen-faq-hosting.title',
+      'layout.6b087164bb5dd40a0f68b089.items.copy-20261229-nl-prijzen-faq-term.title',
+      'layout.v5-20261127-en-home-faq.items.copy-20261229-en-home-faq-cost.title',
+      'layout.v5-20261127-en-home-faq.items.copy-20261229-en-home-faq-included.title',
+      'layout.v5-20261127-en-home-faq.items.copy-20261229-en-home-faq-ownership.title',
+      'layout.6b087167bb5dd40a0f68b0b4.items.copy-20261229-en-prijzen-faq-exit.title',
+      'layout.6b087167bb5dd40a0f68b0b4.items.copy-20261229-en-prijzen-faq-hosting.title',
+      'layout.6b087167bb5dd40a0f68b0b4.items.copy-20261229-en-prijzen-faq-term.title',
+    ]
+    const addedBodies = [
+      'layout.v5-20261127-nl-home-faq.items.copy-20261229-nl-home-faq-cost.body',
+      'layout.v5-20261127-nl-home-faq.items.copy-20261229-nl-home-faq-included.body',
+      'layout.v5-20261127-nl-home-faq.items.copy-20261229-nl-home-faq-ownership.body',
+      'layout.6b087164bb5dd40a0f68b089.items.copy-20261229-nl-prijzen-faq-exit.body',
+      'layout.6b087164bb5dd40a0f68b089.items.copy-20261229-nl-prijzen-faq-hosting.body',
+      'layout.6b087164bb5dd40a0f68b089.items.copy-20261229-nl-prijzen-faq-term.body',
+      'layout.v5-20261127-en-home-faq.items.copy-20261229-en-home-faq-cost.body',
+      'layout.v5-20261127-en-home-faq.items.copy-20261229-en-home-faq-included.body',
+      'layout.v5-20261127-en-home-faq.items.copy-20261229-en-home-faq-ownership.body',
+      'layout.6b087167bb5dd40a0f68b0b4.items.copy-20261229-en-prijzen-faq-exit.body',
+      'layout.6b087167bb5dd40a0f68b0b4.items.copy-20261229-en-prijzen-faq-hosting.body',
+      'layout.6b087167bb5dd40a0f68b0b4.items.copy-20261229-en-prijzen-faq-term.body',
+    ]
+    const removed = [
+      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.features.v5-20261127-nl-prijzen-plan-4-f2.text',
+      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.features.v5-20261127-en-prijzen-plan-4-f2.text',
+    ]
+    for (const path of addedTitles)
+      expect(allowed(path, 'pages', 'collection', pagesFields), path).toBe(true)
+    for (const path of addedBodies)
+      expect(docAllowed(path, 'pages', 'collection', pagesFields), path).toBe(true)
+    for (const path of removed)
+      expect(allowed(path, 'pages', 'collection', pagesFields), path).toBe(false)
+  })
   it('matches the output regenerated from the committed accp snapshots verbatim', () => {
     const snaps = loadAccpSnapshots()
     const expected = renderModule(

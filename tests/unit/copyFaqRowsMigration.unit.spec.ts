@@ -1,7 +1,9 @@
 /**
  * Content-only migration 20261229_170000: FAQ rows 15-20 and the Op maat bullet removal.
- * Start state: the accp pages fixtures (home FAQ has 1 row, pricing FAQ has 6, Op maat still
- * lists "Alles uit Growth" / "Everything in Growth").
+ * Start state: the home and prijzen pages backed up from accp on 29 Dec 2026 before this
+ * migration (tests/unit/fixtures/legal-copy-cms); other pages come from the accp pages fixtures.
+ * Home FAQ has 1 row, pricing FAQ has 6, and Op maat still lists
+ * "Alles uit Growth" / "Everything in Growth".
  */
 import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
@@ -20,7 +22,18 @@ const isObj = (v: unknown): v is Obj => typeof v === 'object' && v !== null && !
 type FixturePage = { id: number; slug: string; layout: PageDoc['layout']; meta?: Obj }
 
 function fixture(locale: Locale): FixturePage[] {
-  return (JSON.parse(readFileSync(`tests/unit/fixtures/accp-pages-${locale}.json`, 'utf8')) as { docs: FixturePage[] }).docs
+  const pages = (
+    JSON.parse(readFileSync(`tests/unit/fixtures/accp-pages-${locale}.json`, 'utf8')) as {
+      docs: FixturePage[]
+    }
+  ).docs
+  return pages.map((page) =>
+    page.slug === 'home' || page.slug === 'prijzen'
+      ? (JSON.parse(
+          readFileSync(`tests/unit/fixtures/legal-copy-cms/${page.slug}-${locale}.json`, 'utf8'),
+        ) as FixturePage)
+      : page,
+  )
 }
 
 function pageDoc(slug: string, locale: Locale): PageDoc {

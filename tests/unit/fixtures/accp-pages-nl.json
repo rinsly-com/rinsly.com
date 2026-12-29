@@ -1735,11 +1735,6 @@
                   "included": true
                 },
                 {
-                  "id": "v5-20261127-nl-prijzen-plan-4-f2",
-                  "text": "Alles uit Growth",
-                  "included": true
-                },
-                {
                   "id": "v5-20261127-nl-prijzen-plan-4-f3",
                   "text": "SLA met vastgelegde reactietijden, indien overeengekomen",
                   "included": true
@@ -1855,6 +1850,27 @@
             {
               "id": "v5-20261127-nl-prijzen-faq-indexation",
               "title": "Worden de prijzen geïndexeerd?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "copy-20261229-nl-prijzen-faq-hosting",
+              "title": "Wat zit er in je hosting?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "copy-20261229-nl-prijzen-faq-term",
+              "title": "Hoe lang zit je vast aan je abonnement?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "copy-20261229-nl-prijzen-faq-exit",
+              "title": "Wat als je eerder stopt met het abonnement van 36 maanden?",
               "body": {
                 "root": "<rich text omitted>"
               }
@@ -2569,6 +2585,27 @@
             {
               "id": "v5-20261127-nl-home-faq-dpa",
               "title": "Is er een verwerkersovereenkomst?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "copy-20261229-nl-home-faq-cost",
+              "title": "Wat kost het om je website te laten bouwen?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "copy-20261229-nl-home-faq-included",
+              "title": "Wat krijg je voor de bouwkosten?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "copy-20261229-nl-home-faq-ownership",
+              "title": "Van wie is je website?",
               "body": {
                 "root": "<rich text omitted>"
               }

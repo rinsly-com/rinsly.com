@@ -55,6 +55,9 @@ export const contentAllowlist = {
       'layout.v5-20261127-nl-home-faq.header.title', // nl /home accordion header.title
       'layout.v5-20261127-nl-home-faq.header.subtitle', // nl /home accordion header.subtitle
       'layout.v5-20261127-nl-home-faq.header.intro', // nl /home accordion header.intro
+      'layout.v5-20261127-nl-home-faq.items.copy-20261229-nl-home-faq-cost.title', // nl /home accordion items.*.title
+      'layout.v5-20261127-nl-home-faq.items.copy-20261229-nl-home-faq-included.title', // nl /home accordion items.*.title
+      'layout.v5-20261127-nl-home-faq.items.copy-20261229-nl-home-faq-ownership.title', // nl /home accordion items.*.title
       'layout.v5-20261127-nl-home-faq.items.v5-20261127-nl-home-faq-dpa.title', // nl /home accordion items.*.title
       'layout.v5-20261127-nl-home-hero.eyebrow', // nl /home productHero eyebrow
       'layout.v5-20261127-nl-home-hero.title', // nl /home productHero title
@@ -255,6 +258,9 @@ export const contentAllowlist = {
       'layout.6b087164bb5dd40a0f68b089.items.6b087164bb5dd40a0f68b086.title', // nl /prijzen accordion items.*.title
       'layout.6b087164bb5dd40a0f68b089.items.6b087164bb5dd40a0f68b087.title', // nl /prijzen accordion items.*.title
       'layout.6b087164bb5dd40a0f68b089.items.6b087164bb5dd40a0f68b088.title', // nl /prijzen accordion items.*.title
+      'layout.6b087164bb5dd40a0f68b089.items.copy-20261229-nl-prijzen-faq-exit.title', // nl /prijzen accordion items.*.title
+      'layout.6b087164bb5dd40a0f68b089.items.copy-20261229-nl-prijzen-faq-hosting.title', // nl /prijzen accordion items.*.title
+      'layout.6b087164bb5dd40a0f68b089.items.copy-20261229-nl-prijzen-faq-term.title', // nl /prijzen accordion items.*.title
       'layout.6b087164bb5dd40a0f68b089.items.refactor-20261127-nl-prijzen-faq-dpa.title', // nl /prijzen accordion items.*.title
       'layout.6b087164bb5dd40a0f68b089.items.v5-20261127-nl-prijzen-faq-indexation.title', // nl /prijzen accordion items.*.title
       'layout.6b087164bb5dd40a0f68b08a.eyebrow', // nl /prijzen cta eyebrow
@@ -318,7 +324,6 @@ export const contentAllowlist = {
       'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.features.v5-20261127-nl-prijzen-plan-3-f5.text', // nl /prijzen pricingCards plans.*.features.*.text
       'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-3.features.v5-20261127-nl-prijzen-plan-3-f6.text', // nl /prijzen pricingCards plans.*.features.*.text
       'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.features.v5-20261127-nl-prijzen-plan-4-f1.text', // nl /prijzen pricingCards plans.*.features.*.text
-      'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.features.v5-20261127-nl-prijzen-plan-4-f2.text', // nl /prijzen pricingCards plans.*.features.*.text
       'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-4.features.v5-20261127-nl-prijzen-plan-4-f3.text', // nl /prijzen pricingCards plans.*.features.*.text
       'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-1.button.label', // nl /prijzen pricingCards plans.*.button.label
       'layout.v5-20261127-nl-prijzen-plans.plans.v5-20261127-nl-prijzen-plan-2.button.label', // nl /prijzen pricingCards plans.*.button.label
@@ -555,6 +560,9 @@ export const contentAllowlist = {
       'layout.v5-20261127-en-home-faq.header.title', // en /home accordion header.title
       'layout.v5-20261127-en-home-faq.header.subtitle', // en /home accordion header.subtitle
       'layout.v5-20261127-en-home-faq.header.intro', // en /home accordion header.intro
+      'layout.v5-20261127-en-home-faq.items.copy-20261229-en-home-faq-cost.title', // en /home accordion items.*.title
+      'layout.v5-20261127-en-home-faq.items.copy-20261229-en-home-faq-included.title', // en /home accordion items.*.title
+      'layout.v5-20261127-en-home-faq.items.copy-20261229-en-home-faq-ownership.title', // en /home accordion items.*.title
       'layout.v5-20261127-en-home-faq.items.v5-20261127-en-home-faq-dpa.title', // en /home accordion items.*.title
       'layout.v5-20261127-en-home-hero.eyebrow', // en /home productHero eyebrow
       'layout.v5-20261127-en-home-hero.title', // en /home productHero title
@@ -755,6 +763,9 @@ export const contentAllowlist = {
       'layout.6b087167bb5dd40a0f68b0b4.items.6b087167bb5dd40a0f68b0b1.title', // en /prijzen accordion items.*.title
       'layout.6b087167bb5dd40a0f68b0b4.items.6b087167bb5dd40a0f68b0b2.title', // en /prijzen accordion items.*.title
       'layout.6b087167bb5dd40a0f68b0b4.items.6b087167bb5dd40a0f68b0b3.title', // en /prijzen accordion items.*.title
+      'layout.6b087167bb5dd40a0f68b0b4.items.copy-20261229-en-prijzen-faq-exit.title', // en /prijzen accordion items.*.title
+      'layout.6b087167bb5dd40a0f68b0b4.items.copy-20261229-en-prijzen-faq-hosting.title', // en /prijzen accordion items.*.title
+      'layout.6b087167bb5dd40a0f68b0b4.items.copy-20261229-en-prijzen-faq-term.title', // en /prijzen accordion items.*.title
       'layout.6b087167bb5dd40a0f68b0b4.items.v5-20261127-en-prijzen-faq-dpa.title', // en /prijzen accordion items.*.title
       'layout.6b087167bb5dd40a0f68b0b4.items.v5-20261127-en-prijzen-faq-indexation.title', // en /prijzen accordion items.*.title
       'layout.6b087167bb5dd40a0f68b0b5.eyebrow', // en /prijzen cta eyebrow
@@ -818,7 +829,6 @@ export const contentAllowlist = {
       'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.features.v5-20261127-en-prijzen-plan-3-f5.text', // en /prijzen pricingCards plans.*.features.*.text
       'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-3.features.v5-20261127-en-prijzen-plan-3-f6.text', // en /prijzen pricingCards plans.*.features.*.text
       'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.features.v5-20261127-en-prijzen-plan-4-f1.text', // en /prijzen pricingCards plans.*.features.*.text
-      'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.features.v5-20261127-en-prijzen-plan-4-f2.text', // en /prijzen pricingCards plans.*.features.*.text
       'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-4.features.v5-20261127-en-prijzen-plan-4-f3.text', // en /prijzen pricingCards plans.*.features.*.text
       'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-1.button.label', // en /prijzen pricingCards plans.*.button.label
       'layout.v5-20261127-en-prijzen-plans.plans.v5-20261127-en-prijzen-plan-2.button.label', // en /prijzen pricingCards plans.*.button.label
@@ -1059,6 +1069,9 @@ export const contentAllowlist = {
   documents: {
     collections: {
       pages: [
+        'layout.v5-20261127-nl-home-faq.items.copy-20261229-nl-home-faq-cost.body', // nl /home accordion items.*.body
+        'layout.v5-20261127-nl-home-faq.items.copy-20261229-nl-home-faq-included.body', // nl /home accordion items.*.body
+        'layout.v5-20261127-nl-home-faq.items.copy-20261229-nl-home-faq-ownership.body', // nl /home accordion items.*.body
         'layout.v5-20261127-nl-home-faq.items.v5-20261127-nl-home-faq-dpa.body', // nl /home accordion items.*.body
         'layout.6b087189bb5dd40a0f68b0f1.content', // nl /over richText content
         'layout.6b087147bb5dd40a0f68aff6.items.6b087147bb5dd40a0f68aff1.body', // nl /partnerprogramma accordion items.*.body
@@ -1094,6 +1107,9 @@ export const contentAllowlist = {
         'layout.6b087164bb5dd40a0f68b089.items.6b087164bb5dd40a0f68b086.body', // nl /prijzen accordion items.*.body
         'layout.6b087164bb5dd40a0f68b089.items.6b087164bb5dd40a0f68b087.body', // nl /prijzen accordion items.*.body
         'layout.6b087164bb5dd40a0f68b089.items.6b087164bb5dd40a0f68b088.body', // nl /prijzen accordion items.*.body
+        'layout.6b087164bb5dd40a0f68b089.items.copy-20261229-nl-prijzen-faq-exit.body', // nl /prijzen accordion items.*.body
+        'layout.6b087164bb5dd40a0f68b089.items.copy-20261229-nl-prijzen-faq-hosting.body', // nl /prijzen accordion items.*.body
+        'layout.6b087164bb5dd40a0f68b089.items.copy-20261229-nl-prijzen-faq-term.body', // nl /prijzen accordion items.*.body
         'layout.6b087164bb5dd40a0f68b089.items.refactor-20261127-nl-prijzen-faq-dpa.body', // nl /prijzen accordion items.*.body
         'layout.6b087164bb5dd40a0f68b089.items.v5-20261127-nl-prijzen-faq-indexation.body', // nl /prijzen accordion items.*.body
         'layout.v1-20261212-nl-ontwerpstudios-faq.items.v1-20261212-nl-ontwerpstudios-faq-1.body', // nl /voor-ontwerpstudios accordion items.*.body
@@ -1116,6 +1132,9 @@ export const contentAllowlist = {
         'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-2.body', // nl /website-voor-praktijken accordion items.*.body
         'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-3.body', // nl /website-voor-praktijken accordion items.*.body
         'layout.v1-20261212-nl-praktijken-faq.items.v1-20261212-nl-praktijken-faq-4.body', // nl /website-voor-praktijken accordion items.*.body
+        'layout.v5-20261127-en-home-faq.items.copy-20261229-en-home-faq-cost.body', // en /home accordion items.*.body
+        'layout.v5-20261127-en-home-faq.items.copy-20261229-en-home-faq-included.body', // en /home accordion items.*.body
+        'layout.v5-20261127-en-home-faq.items.copy-20261229-en-home-faq-ownership.body', // en /home accordion items.*.body
         'layout.v5-20261127-en-home-faq.items.v5-20261127-en-home-faq-dpa.body', // en /home accordion items.*.body
         'layout.6b08718bbb5dd40a0f68b0fc.content', // en /over richText content
         'layout.6b08714bbb5dd40a0f68b030.items.6b08714bbb5dd40a0f68b02b.body', // en /partnerprogramma accordion items.*.body
@@ -1151,6 +1170,9 @@ export const contentAllowlist = {
         'layout.6b087167bb5dd40a0f68b0b4.items.6b087167bb5dd40a0f68b0b1.body', // en /prijzen accordion items.*.body
         'layout.6b087167bb5dd40a0f68b0b4.items.6b087167bb5dd40a0f68b0b2.body', // en /prijzen accordion items.*.body
         'layout.6b087167bb5dd40a0f68b0b4.items.6b087167bb5dd40a0f68b0b3.body', // en /prijzen accordion items.*.body
+        'layout.6b087167bb5dd40a0f68b0b4.items.copy-20261229-en-prijzen-faq-exit.body', // en /prijzen accordion items.*.body
+        'layout.6b087167bb5dd40a0f68b0b4.items.copy-20261229-en-prijzen-faq-hosting.body', // en /prijzen accordion items.*.body
+        'layout.6b087167bb5dd40a0f68b0b4.items.copy-20261229-en-prijzen-faq-term.body', // en /prijzen accordion items.*.body
         'layout.6b087167bb5dd40a0f68b0b4.items.v5-20261127-en-prijzen-faq-dpa.body', // en /prijzen accordion items.*.body
         'layout.6b087167bb5dd40a0f68b0b4.items.v5-20261127-en-prijzen-faq-indexation.body', // en /prijzen accordion items.*.body
         'layout.v1-20261212-en-ontwerpstudios-faq.items.v1-20261212-en-ontwerpstudios-faq-1.body', // en /voor-ontwerpstudios accordion items.*.body
