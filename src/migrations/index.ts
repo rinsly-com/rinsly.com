@@ -37,6 +37,7 @@ import * as migration_20261215_170000_contest_golive_copy from './20261215_17000
 import * as migration_20261224_120000_phase1_legal_g5_and_contact_phone from './20261224_120000_phase1_legal_g5_and_contact_phone';
 import * as migration_20261224_130000_restore_en_voor_ontwerpstudios from './20261224_130000_restore_en_voor_ontwerpstudios';
 import * as migration_20261229_170000_copy_faq_rows_and_op_maat_bullet from './20261229_170000_copy_faq_rows_and_op_maat_bullet';
+import * as migration_20261229_220000_legal_and_copy_cms from './20261229_220000_legal_and_copy_cms';
 
 export const migrations = [
   {
@@ -233,5 +234,10 @@ export const migrations = [
     up: migration_20261229_170000_copy_faq_rows_and_op_maat_bullet.up,
     down: migration_20261229_170000_copy_faq_rows_and_op_maat_bullet.down,
     name: '20261229_170000_copy_faq_rows_and_op_maat_bullet',
+  },
+  {
+    up: migration_20261229_220000_legal_and_copy_cms.up,
+    down: migration_20261229_220000_legal_and_copy_cms.down,
+    name: '20261229_220000_legal_and_copy_cms',
   },
 ];

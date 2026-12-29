@@ -1,0 +1,391 @@
+{
+ "id": 4,
+ "slug": "partnerprogramma",
+ "title": "Partnerprogramma",
+ "layout": [
+  {
+   "id": "v5-20261127-nl-partner-hero",
+   "eyebrow": "",
+   "title": "Jullie ontwerpen. Rinsly bouwt en host.",
+   "sub": "Jullie kunnen meeverdienen aan de doorlopende abonnementsomzet, volgens de partnervoorwaarden.",
+   "variant": "split",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [
+    {
+     "id": "v5-20261127-nl-partner-hero-b1",
+     "label": "Plan een partnergesprek",
+     "variant": "primary",
+     "type": "internal",
+     "page": 9,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    },
+    {
+     "id": "v5-20261127-nl-partner-hero-b2",
+     "label": "Prijzen",
+     "variant": "secondary",
+     "type": "internal",
+     "page": 6,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "productHero",
+   "priceChip": {
+    "amount": "10%",
+    "suffix": "basis van het aandeel"
+   },
+   "showcase": {
+    "kind": "studio",
+    "url": "studio.example.com",
+    "badge": "Rinsly factureert je klant rechtstreeks.",
+    "caption": "Voorbeeldindeling",
+    "showPhone": false,
+    "saveLabel": null,
+    "liveLabel": null,
+    "stagingLabel": null
+   }
+  },
+  {
+   "id": "v5-20261127-nl-partner-ladder",
+   "eyebrow": "",
+   "title": "Het aandeel: een vaste ladder",
+   "intro": null,
+   "footnote": "De percentages gelden over de doorlopende abonnementsomzet exclusief btw, volgens de partnervoorwaarden. Eerste lijn en verkoop komen er alleen bij als die trede loopt. Volume telt vanaf vijf betalende toegeschreven eindklanten. Het maximum van alle treden samen is 35%.",
+   "anchor": "ladder",
+   "blockName": null,
+   "rungs": [
+    {
+     "id": "v5-20261127-nl-partner-rung-1",
+     "name": "Basis",
+     "percent": "10%",
+     "text": "Elke toegeschreven, betalende site."
+    },
+    {
+     "id": "v5-20261127-nl-partner-rung-2",
+     "name": "Eerste lijn",
+     "percent": "+10%",
+     "text": "Komt er alleen bij als die trede loopt."
+    },
+    {
+     "id": "v5-20261127-nl-partner-rung-3",
+     "name": "Verkoop",
+     "percent": "+10%",
+     "text": "Komt er alleen bij als die trede loopt."
+    },
+    {
+     "id": "v5-20261127-nl-partner-rung-4",
+     "name": "Volume",
+     "percent": "+5%",
+     "text": "Vanaf vijf betalende toegeschreven eindklanten."
+    }
+   ],
+   "blockType": "ladderSteps"
+  },
+  {
+   "id": "v5-20261127-nl-partner-steps",
+   "eyebrow": "",
+   "title": "Zo werkt de samenwerking",
+   "intro": null,
+   "anchor": "hoe",
+   "blockName": null,
+   "steps": [
+    {
+     "id": "v5-20261127-nl-partner-step-1",
+     "label": "",
+     "title": "Jullie ontwerpen",
+     "text": "Wij verkopen geen ontwerp. Dat doen onze partners.",
+     "frameKind": "wireframe"
+    },
+    {
+     "id": "v5-20261127-nl-partner-step-2",
+     "label": "",
+     "title": "Wij bouwen en zetten live",
+     "text": "Wij maken er een echte applicatie van op onze engine en zetten die live. De klant sluit de overeenkomst bij Rinsly.",
+     "frameKind": "live"
+    },
+    {
+     "id": "v5-20261127-nl-partner-step-3",
+     "label": "",
+     "title": "Wij draaien het",
+     "text": "Snelle, veilige hosting, beveiligings- en CMS-updates, en uitrol naar alle sites op de engine.",
+     "frameKind": "cms"
+    }
+   ],
+   "blockType": "stepsShowcase"
+  },
+  {
+   "id": "6b087147bb5dd40a0f68afed",
+   "eyebrow": "",
+   "title": "Wat zou jij eraan verdienen?",
+   "intro": "Kies een pakket, schuif het aantal klanten en vink aan wat je zou oppakken. Het tarief en je aandeel rekenen mee.",
+   "footnote": "Dit is een indicatie, geen aanbod.",
+   "anchor": "rekenen",
+   "blockName": null,
+   "blockType": "revenueCalculator"
+  },
+  {
+   "id": "6b087147bb5dd40a0f68afef",
+   "kind": "invoicingRoutes",
+   "eyebrow": "",
+   "title": "Zo loopt de facturatie",
+   "caption": "Rinsly factureert je klant rechtstreeks tegen de lijstprijs en betaalt jouw vergoeding uit zodra die factuur betaald is. De overeenkomst loopt altijd tussen Rinsly en je klant.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "diagram"
+  },
+  {
+   "id": "6b087147bb5dd40a0f68aff6",
+   "anchor": "faq",
+   "blockName": null,
+   "items": [
+    {
+     "id": "6b087147bb5dd40a0f68aff5",
+     "title": "Wat kost het mij?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "De basis van het aandeel is 10%. Eenmalige bouwkosten en meerwerk worden niet gedeeld.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v5-20261127-nl-partner-faq-basis",
+     "title": "Waarover wordt het percentage berekend?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "De basis is 10% van de doorlopende abonnementsomzet exclusief btw: het bedrag dat Rinsly daadwerkelijk heeft ontvangen op een betaalde factuur van een toegeschreven, betalende site, na aftrek van de kosten van de betaaldienstverlener. Eenmalige bouwkosten en meerwerk worden niet gedeeld.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "6b087147bb5dd40a0f68aff1",
+     "title": "Zijn jullie dan niet mijn concurrent?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Nee. Wij verkopen geen ontwerp. Komt er een klant bij ons die een ontwerper zoekt, dan verwijzen we door naar een partner. We hebben jullie nodig: een hostingbedrijf zonder iets om te hosten is niets.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "6b087147bb5dd40a0f68aff2",
+     "title": "Ik bouw zelf websites. Is dit dan iets voor mij?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Eerlijk gezegd minder. Dit werkt als bouwen niet is wat je wilt doen: als het het deel is dat je week opeet en niet betaalt zoals ontwerpen betaalt. Bouw je graag, blijf dan bouwen.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "6b087147bb5dd40a0f68aff3",
+     "title": "Wat als jullie omvallen?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "De klant is eigenaar van de site en de data. Dat is contractueel, geen belofte.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "6b087147bb5dd40a0f68aff4",
+     "title": "Mag ik het als mijn eigen dienst verkopen?",
+     "body": {
+      "root": {
+       "type": "root",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "text": "Standaard niet. Rinsly factureert je klant altijd rechtstreeks en de overeenkomst loopt tussen Rinsly en je klant. Een uitzondering kan alleen na juridische beoordeling.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "blockType": "accordion",
+   "header": {
+    "eyebrow": "",
+    "title": "Veelgestelde vragen",
+    "subtitle": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "6b087147bb5dd40a0f68aff7",
+   "eyebrow": null,
+   "title": "Plan een partnergesprek",
+   "text": "Vertel wat je maakt en hoe je het nu oplevert. Past het niet, dan zeggen we dat.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "cta",
+   "button": {
+    "label": "Plan een partnergesprek",
+    "variant": "primary",
+    "type": "internal",
+    "page": 9,
+    "url": null,
+    "anchor": null,
+    "newTab": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Partnerprogramma voor ontwerpstudio’s · Rinsly",
+  "description": "Jij ontwerpt, Rinsly bouwt en host de website van je klant. Je deelt mee in het abonnement vanaf 10%, volgens de partnervoorwaarden.",
+  "image": null,
+  "noindex": false
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:12:40.340Z"
+}

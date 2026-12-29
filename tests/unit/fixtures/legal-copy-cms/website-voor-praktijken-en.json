@@ -1,0 +1,276 @@
+{
+ "id": 16,
+ "slug": "website-voor-praktijken",
+ "title": "Website for practices",
+ "layout": [
+  {
+   "id": "v1-20261212-en-praktijken-hero",
+   "variant": "quiet",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [
+    {
+     "id": "v1-20261212-en-praktijken-hero-btn-1",
+     "label": "Request a quote",
+     "variant": "primary",
+     "type": "internal",
+     "page": 9,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    },
+    {
+     "id": "v1-20261212-en-praktijken-hero-btn-2",
+     "label": "See the pricing",
+     "variant": "secondary",
+     "type": "internal",
+     "page": 6,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "hero",
+   "header": {
+    "eyebrow": "",
+    "title": "Your practice’s website, built, hosted and maintained.",
+    "intro": "Patients search, compare and book an appointment. Your website is often their first contact with your practice. Rinsly builds the site from your own design, hosts it and looks after the technology, so you can focus on your practice. No design yet? We can introduce you to a design studio: you choose. For business clients only."
+   }
+  },
+  {
+   "id": "v1-20261212-en-praktijken-services",
+   "anchor": null,
+   "blockName": null,
+   "cards": [
+    {
+     "id": "v1-20261212-en-praktijken-card-1",
+     "icon": null,
+     "title": "You focus on your practice, we on the technology",
+     "description": "Hosting, a secure connection (the padlock in the address bar) and software updates are in one monthly fee, from €19.95 a month excl. VAT. Engine updates are in the monthly fee. Work outside the plan is extra work, agreed in advance.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-en-praktijken-card-2",
+     "icon": null,
+     "title": "Edit texts, rates and team yourself",
+     "description": "A new practitioner, a new location or different opening hours? You edit text, pages and photos yourself in your dashboard. From the Care plan, you review changes on a private preview link first, before they go live.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-en-praktijken-card-3",
+     "icon": null,
+     "title": "The design stays as it was conceived",
+     "description": "We build from your design. Font sizes, spacing and behaviour on mobile are fixed in our foundation, so the design survives the build.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-en-praktijken-card-4",
+     "icon": null,
+     "title": "Help with changes, if you want it",
+     "description": "Growth (€99.95 a month excl. VAT) includes up to 1 hour of changes a month and one dedicated point of contact. Other work is billed as extra work at €95 an hour excl. VAT, agreed in advance.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-en-praktijken-card-5",
+     "icon": null,
+     "title": "Prices in numbers, known up front",
+     "description": "The build costs from €500 excl. VAT. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. The plan does not follow the number of pages, but how much the site stores and how much traffic it draws.",
+     "features": []
+    }
+   ],
+   "blockType": "services",
+   "header": {
+    "eyebrow": null,
+    "title": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v1-20261212-en-praktijken-note",
+   "text": "¹ If you stop within the 36 months (counted from the start date in your quote), you pay an exit amount: the build value in your quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). You keep the website. You always receive your data. See the general terms and your quote.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "note"
+  },
+  {
+   "id": "v1-20261212-en-praktijken-faq",
+   "anchor": null,
+   "blockName": null,
+   "items": [
+    {
+     "id": "v1-20261212-en-praktijken-faq-1",
+     "title": "What does a website for a practice cost?",
+     "body": {
+      "root": {
+       "type": "root",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "text": "The build costs from €500 excl. VAT and scales with complexity; the subscription is then cancellable monthly, with one month's notice. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. Hosting costs from €19.95 a month excl. VAT.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-en-praktijken-faq-2",
+     "title": "Can you connect an appointment module or booking system?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "We look at that case by case. We do not promise a connection in advance: in the conversation we tell you honestly whether it is possible and what it means for the quote.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-en-praktijken-faq-3",
+     "title": "Can the website handle patient data?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "The website is meant as an information website: who you are, what you do, rates, opening hours and contact. We only build a patient file or patient portal if it is agreed in the quote beforehand. A contact form does collect personal data, and you cannot always control what visitors type in a text field. If health data are involved, stricter rules apply (GDPR, article 9) and we discuss up front what is needed. For personal data we process for you we sign a data processing agreement with you, on every plan.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-en-praktijken-faq-4",
+     "title": "Do I need a design of my own?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "No. If you have no designer, we can introduce you to a design studio. You choose. We do not sell design ourselves.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "blockType": "accordion",
+   "header": {
+    "eyebrow": null,
+    "title": null,
+    "subtitle": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v1-20261212-en-praktijken-cta",
+   "eyebrow": "",
+   "title": "A clear quote, no surprises later",
+   "text": "Tell us what your practice needs and we will come back with a quote that states the costs and terms.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "cta",
+   "button": {
+    "label": "Request a quote",
+    "variant": "primary",
+    "type": "internal",
+    "page": 9,
+    "url": null,
+    "anchor": null,
+    "newTab": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Website for your practice · Rinsly",
+  "description": "Rinsly builds and hosts your practice’s website and looks after the technology, from your own design. Prices in numbers. For business clients only.",
+  "image": null,
+  "noindex": true
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:40:32.936Z"
+}

@@ -1,0 +1,1251 @@
+{
+ "id": 2,
+ "slug": "privacy",
+ "title": "Privacy policy",
+ "layout": [
+  {
+   "id": "6b0871a9bb5dd40a0f68b127",
+   "content": {
+    "root": {
+     "type": "root",
+     "format": "",
+     "indent": 0,
+     "version": 1,
+     "direction": "ltr",
+     "children": [
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Last updated: 24 December 2026.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Rinsly takes the protection of your personal data seriously. This privacy policy explains which data we process when you visit our website or contact us, and also when we have measured your company’s website without you having contacted us (see section 7) or approach your business to offer our services (see section 9), for what purpose and on what legal basis, and what rights you have.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "1. Controller",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Rinsly, Kazernestraat 6, 3441 BB Woerden, the Netherlands. Chamber of Commerce (KvK) 85578835. Email: contact@rinsly.com. Rinsly is the controller for the processing of personal data described in this policy.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "2. Data we process",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "bullet",
+       "tag": "ul",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Contact details",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " you provide yourself through the contact form or by email: your name, email address and the content of your message.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Technical data",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " recorded automatically when you visit the site: your IP address, browser type and technical log and usage data.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Website-check data",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " when you use our free website check: the web address you submit, the generated report and an encrypted (hashed) derivative of your IP address. We use that derivative solely to prevent abuse (a daily maximum of checks) and delete it within 24 hours; the report is kept for 90 days. We do not store your full IP address.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "3. Purposes and legal bases",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "We process your data only for the following purposes:",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "bullet",
+       "tag": "ul",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Answering your question or preparing a quote. Basis: performance of, or steps prior to, a contract (art. 6(1)(b) GDPR).",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Securing, maintaining and improving the website, including limiting abuse of the free website check. Basis: our legitimate interest in a secure, well-functioning website (art. 6(1)(f) GDPR).",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Complying with legal obligations, such as tax retention rules. Basis: a legal obligation (art. 6(1)(c) GDPR).",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Registering and managing domain names and complying with the legal obligations that apply to that, as described in section 8. Basis: performance of the contract (art. 6(1)(b) GDPR) and a legal obligation (art. 6(1)(c) GDPR).",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "4. Cookies",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "This website places only functional and strictly necessary cookies required for the site to work and to be secure. No consent is required for these. Should analytics or tracking cookies be introduced in the future, we will ask for your consent first.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "5. Retention",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "We do not keep your data longer than necessary for the purposes above. We keep contact details for as long as needed to handle your enquiry and for a reasonable period afterwards; data subject to a legal retention obligation is kept for the statutory term. Technical logs are kept for a limited period.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "6. Processors and third parties",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "For hosting and running the website we use Cloudflare, Inc., which processes personal data as our processor on our instructions. For the assessments we generate when measuring business websites (see section 7) we also use Anthropic, PBC, which processes the measured data and screenshots as our processor to generate that assessment. We do not sell your data and do not share it with third parties except where necessary for the purposes above or where legally required. For business data we collect ourselves by measuring websites, a separate arrangement applies: we may share it with our partners, under the conditions in section 7. For the processors we use in business outreach, see section 9.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "7. Businesses whose website we measured",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Rinsly measures websites at scale to see how far they sit from current web practice. In doing so we visit publicly accessible websites and record: the web address and company name, the measurement results (five grades and the findings behind them), a screenshot of the public page, and the contact details the business itself has published on that website or in a public register. Where those contact details belong to an individual (a sole trader or freelancer, for instance) they are personal data and this section applies.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "We did not obtain this data from you; we collected it ourselves from public sources.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " That is why we inform you here actively, rather than only on request.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "bullet",
+       "tag": "ul",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Purpose:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " to assess whether the business would benefit from a new or better-maintained website, and to approach it about that, by us or by one of our partners.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Legal basis:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " our legitimate interest, and that of our partners, in business acquisition (art. 6(1)(f) GDPR). We limit ourselves to business contact details and business communication, and process no special categories of personal data.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Automated assessment:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " the measurement results and a screenshot of the website are processed by Anthropic, PBC (the provider of the Claude model) to generate the assessment. This is not automated decision-making with legal effects on you: the assessment only determines whether and how we, or our partners, get in touch, not whether you receive a service or on what terms.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Sharing with partners:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " we may make such an assessment (a “lead”) available to a design studio we work with. That partner may use the data only to approach the business about a website, may not resell or further distribute it, and is an independent controller for its own use.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 5,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Retention:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " we keep an assessment for as long as it is current enough to be useful, and in any event no longer than twelve months after the measurement, unless the business becomes a client.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "You may object to this at any time, and it costs you no more than an email to contact@rinsly.com. On objection we remove the business from our data, stop approaching it, stop making it available to partners, and pass the objection on to any partner that had already received the assessment. The rights in section 11 (access, rectification, erasure) apply in full.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "8. Domain name registration",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "If Rinsly registers, renews or transfers a domain name for a client, Rinsly processes the registrant's registration data: the domain name, the registration date, the name, email address and telephone number of the registrant, and the email address and telephone number of the administrator if those differ from the registrant's. Rinsly is itself the controller for this processing. Article 6 of this policy (processors for the website) does not apply to it.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Purpose: to register and manage the domain name in the client's name, to keep the data accurate and complete, and to comply with articles 49 and 50 of the Cyberbeveiligingswet, including granting access to a legitimate party on a lawful and duly substantiated request.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Legal basis: performance of the contract (art. 6(1)(b) GDPR) and a legal obligation (art. 6(1)(c) GDPR), namely the Cyberbeveiligingswet.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "We share these data with Tucows (OpenSRS) as registrar, with the registry for the extension, and, on a lawful request, with a legitimate party within the meaning of article 50 of the Cyberbeveiligingswet. For as long as a domain name still runs via TransIP, we also share the data with TransIP. Tucows is established outside the European Economic Area (Canada). We transfer data only under appropriate safeguards as referred to in article 46 GDPR, as laid down in the agreement with Tucows.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "We keep these data for as long as the domain name runs and for three years thereafter.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "You may exercise your rights in section 11 via contact@rinsly.com. A request by a legitimate party for access to registration data may also be sent to that address; we answer it at the latest within 72 hours. See further our domain-name policy: /en/domeinnaamregistratie.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "9. Business outreach",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "What we do.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " Rinsly sometimes contacts businesses and design studios to offer our services (website build, hosting and maintenance) or our partner programme. We do so by post, by phone (only business numbers of legal entities, or with your consent), via LinkedIn, and by e-mail ",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "only with your consent",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " or if you are a client.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "Data.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " Business name, legal form, KvK number, business address and phone, website, your name and role as you publish them, your public LinkedIn profile, and notes about our contact (date, channel, outcome, any opt-out).",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "Sources.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " KVK Handelsregister, your own website, public trade directories (e.g. BNO), your public LinkedIn profile, and your reply to our message. We don’t buy e-mail lists.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "Basis.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " Our legitimate interest in informing businesses about our services and approaching design studios about our partner programme (GDPR art. 6(1)(f)); where the law requires it for e-mail or phone, your consent (GDPR art. 6(1)(a) and Dutch Telecommunications Act art. 11.7). You can withdraw consent at any time. We respect the KVK no-advertising-mail flag.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "Retention.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " Businesses that do not become clients are deleted 12 months after our last contact. If you opt out, we keep only what is needed to honour it. Consent and its proof are kept for up to 5 years after our last message.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "Sharing.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " Only with parties working on our instructions (processors), such as our e-mail and hosting provider and the AI and storage services we use. They may use the data only for us. We don’t sell your data. Some processors are established outside the European Economic Area. The safeguards, and how you can obtain a copy of them, are set out in section 10.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "Opt out and your rights.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " You have the right to object at any time to the use of your data for direct marketing (GDPR art. 21(2)); we then stop at once on all channels. E-mail “unsubscribe” to contact@rinsly.com or reply to our message. Access, correction and erasure on request within one month (see also section 11). Data complaints: Autoriteit Persoonsgegevens; complaints about unsolicited commercial messages: ACM.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "10. Transfers outside the EEA",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Some of our processors are established in the United States. That applies to Cloudflare, Inc. (hosting and operation of the website, and our business-outreach facilities) and to Anthropic, PBC (only the website assessments in section 7). Where the AI and storage services in section 9 process personal data outside the European Economic Area, the same applies. Such transfers take place on the basis of an adequacy decision of the European Commission (the EU-US Data Privacy Framework), to the extent the relevant processor is certified under it, and otherwise on the basis of the European Commission’s Standard Contractual Clauses (SCCs) (GDPR Article 46). You can obtain a copy of the safeguards used by e-mailing contact@rinsly.com.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "11. Your rights",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "You have the right to access, rectification, erasure, restriction of processing, objection to processing and data portability. Send your request to contact@rinsly.com; we will respond within the statutory period. If you disagree with how we handle your data, you may lodge a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "12. Security",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "We take appropriate technical and organisational measures to protect your personal data, including encrypted connections (TLS), access control, continuous point-in-time restore of the database (Cloudflare D1 Time Travel) and a nightly backup of media files to separate storage.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "13. Changes",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "We may update this privacy policy from time to time. The current version is always available on this page, with the date of the last change shown at the top.",
+         "version": 1
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "width": "narrow",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "richText",
+   "header": {
+    "eyebrow": "Legal",
+    "title": "Privacy policy",
+    "intro": null
+   }
+  }
+ ],
+ "meta": {
+  "title": "Privacy policy · Rinsly",
+  "description": "Rinsly privacy policy: how we process personal data for hosting, the partner programme and this website.",
+  "image": null,
+  "noindex": true
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:40:04.806Z"
+}

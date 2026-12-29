@@ -1,0 +1,373 @@
+{
+ "id": 5,
+ "slug": "platform",
+ "title": "Platform",
+ "layout": [
+  {
+   "id": "6b087159bb5dd40a0f68b032",
+   "variant": "default",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [],
+   "blockType": "hero",
+   "header": {
+    "eyebrow": "",
+    "title": "Eén engine, al onze sites, één maandbedrag",
+    "intro": "Elke site die wij bouwen is een applicatie op dezelfde geversioneerde engine. Dat is geen technische voorkeur maar de reden dat we veel sites tegelijk kunnen onderhouden zonder dat het onderhoud ontspoort."
+   }
+  },
+  {
+   "id": "6b087159bb5dd40a0f68b03f",
+   "anchor": "stack",
+   "blockName": null,
+   "cards": [
+    {
+     "id": "6b087159bb5dd40a0f68b036",
+     "icon": "IconBrush",
+     "title": "Van design system naar productie",
+     "description": "Wij bouwen vanuit het design system. Lettergroottes, witruimte en gedrag op mobiel liggen vast in onze basis, dus het ontwerp overleeft de bouw.",
+     "features": [
+      {
+       "id": "6b087159bb5dd40a0f68b033",
+       "text": "Moderne techniek met je eigen beheerscherm"
+      },
+      {
+       "id": "6b087159bb5dd40a0f68b034",
+       "text": "Meertalig en toegankelijk"
+      },
+      {
+       "id": "6b087159bb5dd40a0f68b035",
+       "text": "Gecontroleerd voordat het live gaat"
+      }
+     ]
+    },
+    {
+     "id": "6b087159bb5dd40a0f68b03a",
+     "icon": "IconPackages",
+     "title": "Eén geversioneerde engine",
+     "description": "Elke site deelt één engine en houdt zijn eigen ontwerp. Een lek fixen we één keer.",
+     "features": [
+      {
+       "id": "6b087159bb5dd40a0f68b037",
+       "text": "Eén fix, direct uitgerold over al onze sites"
+      },
+      {
+       "id": "6b087159bb5dd40a0f68b038",
+       "text": "Geen wirwar van plug-ins, geen WordPress"
+      },
+      {
+       "id": "6b087159bb5dd40a0f68b039",
+       "text": "Elke site houdt zijn eigen ontwerp"
+      }
+     ]
+    },
+    {
+     "id": "6b087159bb5dd40a0f68b03e",
+     "icon": "IconServer2",
+     "title": "Eén platform, snel overal ter wereld",
+     "description": "Eén omgeving per site, met de database en de media op hetzelfde platform. Geen eigen server waar je wakker van ligt.",
+     "features": [
+      {
+       "id": "6b087159bb5dd40a0f68b03b",
+       "text": "Beveiligde verbinding (het slotje in de adresbalk)"
+      },
+      {
+       "id": "6b087159bb5dd40a0f68b03c",
+       "text": "Back-ups: je inhoud kun je terugzetten naar een eerder moment, en je foto’s en bestanden worden elke nacht gekopieerd"
+      },
+      {
+       "id": "6b087159bb5dd40a0f68b03d",
+       "text": "Vaste opslag- en verkeerslimieten"
+      }
+     ]
+    }
+   ],
+   "blockType": "services",
+   "header": {
+    "eyebrow": "",
+    "title": "Waar het op draait",
+    "intro": null
+   }
+  },
+  {
+   "id": "6b087159bb5dd40a0f68b040",
+   "kind": "oneEngineFleet",
+   "eyebrow": "",
+   "title": "Eén release voor alle sites op de engine",
+   "caption": "Elke site deelt één engine en houdt zijn eigen ontwerp. Een beveiligingsfix maken we één keer en rollen we uit over al onze sites.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "diagram"
+  },
+  {
+   "id": "6b087159bb5dd40a0f68b047",
+   "anchor": "techniek",
+   "blockName": null,
+   "items": [
+    {
+     "id": "6b087159bb5dd40a0f68b041",
+     "title": "Hoe beheer ik mijn site?",
+     "body": {
+      "root": {
+       "type": "root",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "text": "Elke site heeft een volwaardig beheerscherm: je beheert teksten, pagina’s en media zelf. Vanaf Care krijgt elke site daarnaast een eigen voorvertoning, zodat je wijzigingen kunt bekijken vóór ze live gaan. De live site is snel overal ter wereld; publicatie is een bewuste stap, geen automatische sync.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "6b087159bb5dd40a0f68b042",
+     "title": "Waarom geen WordPress?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Omdat elke site bij ons op dezelfde geversioneerde engine draait. Een lek fixen we één keer en rollen we uit over al onze sites. Tien losse WordPress-installaties met elk hun eigen plugins kun je zo niet onderhouden. Daarom is onderhoud daarop óf duur, óf gebeurt het niet.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "6b087159bb5dd40a0f68b043",
+     "title": "Hoe zit het met dagelijkse back-ups en storingen?",
+     "body": {
+      "root": {
+       "type": "root",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "text": "Dagelijkse back-ups horen bij elk pakket, zonder onderscheid: je inhoud kun je terugzetten naar een eerder moment, en je foto’s en bestanden worden elke nacht gekopieerd. Mediabestanden (afbeeldingen, uploads) worden elke nacht naar aparte opslag geback-upt; verwijderde en overschreven bestanden blijven herstelbaar. We draaien op een wereldwijd netwerk en spannen ons in voor goede beschikbaarheid. Externe uptime-monitoring controleert je site dag en nacht en waarschuwt ons als die onbereikbaar is. Dat is geen belofte van een reactie- of hersteltijd. Een gegarandeerde ononderbroken beschikbaarheid bestaat sowieso niet, en wie dat belooft moet je niet vertrouwen. Wil je wél harde reactietijden op papier, dan leggen we dat vast bij Op maat.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "6b087159bb5dd40a0f68b044",
+     "title": "Van wie is de website?",
+     "body": {
+      "root": {
+       "type": "root",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "text": "Van de eindklant: het bedrijf waarvan de website is. De website en alle data zijn en blijven hun eigendom, en dat staat in de overeenkomst tussen Rinsly en die klant.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        },
+        {
+         "type": "paragraph",
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "text": "Heeft een ontwerpstudio de site ontworpen, dan verandert dat niets: de studio wordt daarmee geen eigenaar van de site of van de data van haar klant. Bij beëindiging helpen we de klant met de overdracht van site, data en domein.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "6b087159bb5dd40a0f68b045",
+     "title": "Hoe wordt afwezigheid aangekondigd?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Afwezigheid van Yaron wordt vooraf aangekondigd, zoals bij vakantie, enkele dagen van tevoren. Waar nodig wordt een geschikte vervanger aangesteld.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "6b087159bb5dd40a0f68b046",
+     "title": "Werken jullie ook met een andere techniek?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Niet echt, en dat is een bewuste keuze. De reden dat we veel sites tegelijk kunnen draaien is precies dat ze op één engine staan. Een site op een eigen stack zou dat voordeel weggeven, en dan zijn we een gewone bouwer die per uur factureert.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "blockType": "accordion",
+   "header": {
+    "eyebrow": "",
+    "title": "De techniek, zonder omhaal",
+    "subtitle": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "6b087159bb5dd40a0f68b048",
+   "eyebrow": "",
+   "title": "Vijf rapportcijfers in een halve minuut",
+   "text": "Probeer onze meting op elke URL. Gratis, zonder account.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "cta",
+   "button": {
+    "label": "Gratis websitecheck",
+    "variant": "primary",
+    "type": "external",
+    "page": null,
+    "url": "/check",
+    "anchor": null,
+    "newTab": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Platform: één engine achter onze sites · Rinsly",
+  "description": "Alle websites van Rinsly draaien op één gedeelde basis. Een beveiligingsupdate bouwen we één keer en zetten we direct uit voor elke site.",
+  "image": null,
+  "noindex": false
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:10:17.522Z"
+}

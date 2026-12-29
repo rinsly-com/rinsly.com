@@ -1,0 +1,276 @@
+{
+ "id": 16,
+ "slug": "website-voor-praktijken",
+ "title": "Website voor praktijken",
+ "layout": [
+  {
+   "id": "v1-20261212-nl-praktijken-hero",
+   "variant": "quiet",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [
+    {
+     "id": "v1-20261212-nl-praktijken-hero-btn-1",
+     "label": "Vraag een offerte aan",
+     "variant": "primary",
+     "type": "internal",
+     "page": 9,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    },
+    {
+     "id": "v1-20261212-nl-praktijken-hero-btn-2",
+     "label": "Bekijk de prijzen",
+     "variant": "secondary",
+     "type": "internal",
+     "page": 6,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "hero",
+   "header": {
+    "eyebrow": "",
+    "title": "De website van je praktijk, gebouwd, gehost en bijgehouden.",
+    "intro": "Patiënten zoeken, vergelijken en maken een afspraak. Je website is dan vaak het eerste contact met je praktijk. Rinsly bouwt de site vanuit je eigen ontwerp, host hem en houdt de techniek bij, zodat je je op je praktijk richt. Heb je nog geen ontwerp, dan kunnen we je in contact brengen met een ontwerpstudio: je kiest zelf. Alleen voor zakelijke opdrachtgevers."
+   }
+  },
+  {
+   "id": "v1-20261212-nl-praktijken-services",
+   "anchor": null,
+   "blockName": null,
+   "cards": [
+    {
+     "id": "v1-20261212-nl-praktijken-card-1",
+     "icon": null,
+     "title": "Je richt je op je praktijk, wij op de techniek",
+     "description": "Hosting, een beveiligde verbinding (het slotje in de adresbalk) en software-updates zitten in één maandbedrag, vanaf €19,95 per maand excl. btw. Updates van de engine zitten in het maandbedrag. Werk buiten het abonnement is meerwerk, vooraf afgestemd.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-praktijken-card-2",
+     "icon": null,
+     "title": "Teksten, tarieven en team zelf aanpassen",
+     "description": "Nieuwe behandelaar, nieuwe locatie of andere openingstijden? Je past teksten, pagina’s en foto’s zelf aan in je beheerscherm. Vanaf het pakket Care bekijk je wijzigingen eerst op een besloten voorvertoning, vóór ze live gaan.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-praktijken-card-3",
+     "icon": null,
+     "title": "Het ontwerp blijft zoals het bedacht is",
+     "description": "Wij bouwen vanuit je ontwerp. Lettergroottes, witruimte en gedrag op mobiel liggen vast in onze basis, dus het ontwerp overleeft de bouw.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-praktijken-card-4",
+     "icon": null,
+     "title": "Hulp bij wijzigingen, als je dat wilt",
+     "description": "Growth (€99,95 per maand excl. btw) bevat tot 1 uur wijzigingen per maand en één vast aanspreekpunt. Overig werk is meerwerk tegen €95 per uur excl. btw, vooraf afgestemd.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-praktijken-card-5",
+     "icon": null,
+     "title": "Prijzen in getallen, vooraf bekend",
+     "description": "De bouw kost vanaf €500 excl. btw. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Het pakket volgt niet het aantal pagina’s, maar hoeveel de site opslaat en hoeveel verkeer die trekt.",
+     "features": []
+    }
+   ],
+   "blockType": "services",
+   "header": {
+    "eyebrow": null,
+    "title": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v1-20261212-nl-praktijken-note",
+   "text": "¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je een uitstapbedrag: de bouwwaarde uit je offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "note"
+  },
+  {
+   "id": "v1-20261212-nl-praktijken-faq",
+   "anchor": null,
+   "blockName": null,
+   "items": [
+    {
+     "id": "v1-20261212-nl-praktijken-faq-1",
+     "title": "Wat kost een website voor een praktijk?",
+     "body": {
+      "root": {
+       "type": "root",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "text": "De bouw kost vanaf €500 excl. btw en schaalt met de complexiteit; het abonnement is dan maandelijks opzegbaar, met een opzegtermijn van één maand. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Hosting kost vanaf €19,95 per maand excl. btw.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-nl-praktijken-faq-2",
+     "title": "Kunnen jullie een afsprakenmodule of boekingssysteem koppelen?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Dat bekijken we per situatie. Een koppeling beloven we niet vooraf: in het gesprek zeggen we eerlijk of het kan en wat dat voor de offerte betekent.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-nl-praktijken-faq-3",
+     "title": "Kan de website patiëntgegevens verwerken?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "De website is bedoeld als informatiewebsite: wie je bent, wat je doet, tarieven, openingstijden en contact. Een patiëntdossier of patiëntportaal bouwen we alleen als dat vooraf in de offerte is afgesproken. Een contactformulier verzamelt wel persoonsgegevens, en wat bezoekers in een tekstveld typen kun je niet altijd sturen. Gaat het om gezondheidsgegevens, dan gelden strengere regels (AVG, artikel 9) en bespreken we vooraf wat nodig is. Voor persoonsgegevens die wij voor je verwerken sluiten we een verwerkersovereenkomst met je af, bij elk pakket.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-nl-praktijken-faq-4",
+     "title": "Moet ik zelf een ontwerp hebben?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Nee. Heb je geen ontwerper, dan kunnen we je in contact brengen met een ontwerpstudio. Je kiest zelf. Wij verkopen zelf geen ontwerp.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "blockType": "accordion",
+   "header": {
+    "eyebrow": null,
+    "title": null,
+    "subtitle": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v1-20261212-nl-praktijken-cta",
+   "eyebrow": "",
+   "title": "Een heldere offerte, geen verrassingen achteraf",
+   "text": "Vertel wat je praktijk nodig heeft, dan komen we terug met een offerte waarin de kosten en voorwaarden staan.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "cta",
+   "button": {
+    "label": "Vraag een offerte aan",
+    "variant": "primary",
+    "type": "internal",
+    "page": 9,
+    "url": null,
+    "anchor": null,
+    "newTab": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Website laten bouwen voor je praktijk · Rinsly",
+  "description": "Rinsly bouwt en host de website van je praktijk en houdt de techniek bij. Prijzen in getallen. Alleen voor zakelijke opdrachtgevers.",
+  "image": null,
+  "noindex": true
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:40:32.936Z"
+}

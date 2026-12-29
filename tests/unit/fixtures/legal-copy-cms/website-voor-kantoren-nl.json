@@ -1,0 +1,276 @@
+{
+ "id": 17,
+ "slug": "website-voor-kantoren",
+ "title": "Website voor kantoren",
+ "layout": [
+  {
+   "id": "v1-20261212-nl-kantoren-hero",
+   "variant": "quiet",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [
+    {
+     "id": "v1-20261212-nl-kantoren-hero-btn-1",
+     "label": "Vraag een offerte aan",
+     "variant": "primary",
+     "type": "internal",
+     "page": 9,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    },
+    {
+     "id": "v1-20261212-nl-kantoren-hero-btn-2",
+     "label": "Gratis websitecheck",
+     "variant": "secondary",
+     "type": "external",
+     "page": null,
+     "url": "/check",
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "hero",
+   "header": {
+    "eyebrow": "",
+    "title": "De website van je kantoor, gebouwd en bijgehouden door één partij.",
+    "intro": "Je website is je visitekaartje bij nieuwe klanten, maar niemand in huis wil de techniek bijhouden. Rinsly bouwt de site vanuit je eigen ontwerp, host hem en onderhoudt hem, voor een maandbedrag dat in de offerte staat. Heb je nog geen ontwerp, dan kunnen we je in contact brengen met een ontwerpstudio: je kiest zelf. Alleen voor zakelijke opdrachtgevers."
+   }
+  },
+  {
+   "id": "v1-20261212-nl-kantoren-services",
+   "anchor": null,
+   "blockName": null,
+   "cards": [
+    {
+     "id": "v1-20261212-nl-kantoren-card-1",
+     "icon": null,
+     "title": "Eén partij, één maandbedrag",
+     "description": "Hosting, een beveiligde verbinding (het slotje in de adresbalk) en updates zitten in één maandbedrag, vanaf €19,95 per maand excl. btw. Updates van de engine zitten in het maandbedrag. Werk buiten het abonnement is meerwerk, vooraf afgestemd. De limieten staan vooraf in gigabytes en requests.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-kantoren-card-2",
+     "icon": null,
+     "title": "Geen WordPress-plug-ins",
+     "description": "Onze sites draaien niet op WordPress en gebruiken geen WordPress-plug-ins. Kwetsbaarheden in zulke plug-ins zijn dus niet van toepassing op je site. Een website zonder enig risico bestaat niet: ook onze eigen engine krijgt beveiligingsupdates. In 2025 telde Patchstack 11.334 nieuwe kwetsbaarheden in het WordPress-ecosysteem, 91% daarvan in plug-ins. Een beveiligingsfix maken we één keer en rollen we uit naar alle sites op de engine. (Bron: Patchstack, State of WordPress Security in 2026, bijgewerkt 25 februari 2026, patchstack.com/whitepaper/state-of-wordpress-security-in-2026/.)",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-kantoren-card-3",
+     "icon": null,
+     "title": "Teksten zelf aanpassen, vóór je live gaat",
+     "description": "Je past teksten, pagina’s en foto’s zelf aan in je beheerscherm. Vanaf het pakket Care bekijk je wijzigingen eerst op een besloten voorvertoning, vóór ze live gaan.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-kantoren-card-4",
+     "icon": null,
+     "title": "Wijzigingen: in het pakket of per uur",
+     "description": "Growth (€99,95 per maand excl. btw) bevat tot 1 uur wijzigingen per maand en één vast aanspreekpunt. Overig werk is meerwerk tegen €95 per uur excl. btw, vooraf afgestemd.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-kantoren-card-5",
+     "icon": null,
+     "title": "Jouw gegevens zijn van jou",
+     "description": "Je gegevens krijg je altijd mee. De website en de broncode krijg je mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en je offerte.",
+     "features": []
+    }
+   ],
+   "blockType": "services",
+   "header": {
+    "eyebrow": null,
+    "title": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v1-20261212-nl-kantoren-note",
+   "text": "¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je een uitstapbedrag: de bouwwaarde uit je offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "note"
+  },
+  {
+   "id": "v1-20261212-nl-kantoren-faq",
+   "anchor": null,
+   "blockName": null,
+   "items": [
+    {
+     "id": "v1-20261212-nl-kantoren-faq-1",
+     "title": "Is 36 maanden niet lang?",
+     "body": {
+      "root": {
+       "type": "root",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "text": "Het is een keuze, geen verplichting. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Kies je liever voor betaalde bouw, dan kost de bouw vanaf €500 excl. btw en is het abonnement maandelijks opzegbaar, met een opzegtermijn van één maand.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-nl-kantoren-faq-2",
+     "title": "Wat krijg ik voor €39,95, en wat voor €99,95?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Care (€39,95 per maand excl. btw) is hosting met beveiligings- en CMS-updates voor sites die wij bouwden. Wijzigingen zijn daarbij niet inbegrepen. Growth (€99,95) voegt tot 1 uur wijzigingen per maand en één vast aanspreekpunt toe.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-nl-kantoren-faq-3",
+     "title": "Zit ik vast aan Rinsly?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Dat hangt af van je route. Kies je geen bouwkosten bij 36 maanden hosting, dan geldt een minimumlooptijd van 36 maanden; stop je eerder, dan betaal je een uitstapbedrag naar rato van de resterende maanden, met een maximum van de abonnementsvergoedingen voor die maanden (zie ¹). Betaal je de bouw, dan is het abonnement maandelijks opzegbaar, met een opzegtermijn van één maand. Je gegevens krijg je altijd mee. De website en de broncode krijg je mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en je offerte.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-nl-kantoren-faq-4",
+     "title": "Kunnen we een verwerkersovereenkomst afsluiten?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Ja. Verwerken wij persoonsgegevens voor je, bijvoorbeeld via het CMS of een formulier, dan sluiten we een verwerkersovereenkomst (AVG) met je af, bij elk pakket. Wat daar precies in moet staan, bespreken we in een gesprek.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "blockType": "accordion",
+   "header": {
+    "eyebrow": null,
+    "title": null,
+    "subtitle": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v1-20261212-nl-kantoren-cta",
+   "eyebrow": "",
+   "title": "Een heldere offerte, geen verrassingen achteraf",
+   "text": "Vertel wat je nodig hebt, dan komen we terug met een offerte waarin de kosten en voorwaarden staan. Wil je eerst weten hoe je huidige site ervoor staat? Laat hem gratis meten.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "cta",
+   "button": {
+    "label": "Vraag een offerte aan",
+    "variant": "primary",
+    "type": "internal",
+    "page": 9,
+    "url": null,
+    "anchor": null,
+    "newTab": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Website laten bouwen voor kantoren en adviesbureaus · Rinsly",
+  "description": "Rinsly bouwt en host de website van je kantoor of adviesbureau, voor een maandbedrag dat in de offerte staat. Alleen voor zakelijke opdrachtgevers.",
+  "image": null,
+  "noindex": true
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:40:48.051Z"
+}
