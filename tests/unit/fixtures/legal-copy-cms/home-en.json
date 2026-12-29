@@ -1,0 +1,254 @@
+{
+ "id": 1,
+ "slug": "home",
+ "title": "Rinsly",
+ "layout": [
+  {
+   "id": "v5-20261127-en-home-hero",
+   "eyebrow": "",
+   "title": "We build and host your website.",
+   "sub": "A website we build and maintain. Business clients only.",
+   "variant": "split",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [
+    {
+     "id": "v5-20261127-en-home-hero-b1",
+     "label": "Get a website built",
+     "variant": "primary",
+     "type": "internal",
+     "page": 7,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    },
+    {
+     "id": "v5-20261127-en-home-hero-b2",
+     "label": "For design studios",
+     "variant": "secondary",
+     "type": "internal",
+     "page": 4,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "productHero",
+   "priceChip": {
+    "amount": "Hosting from €19.95",
+    "suffix": "a month, excl. VAT"
+   },
+   "showcase": {
+    "kind": "business",
+    "url": "example.com",
+    "badge": "Build · Hosting · Maintenance",
+    "caption": "Example layout",
+    "showPhone": true,
+    "saveLabel": "Save",
+    "liveLabel": null,
+    "stagingLabel": null
+   }
+  },
+  {
+   "id": "v5-20261127-en-home-doors",
+   "eyebrow": null,
+   "title": null,
+   "anchor": "deuren",
+   "blockName": null,
+   "doors": [
+    {
+     "id": "v5-20261127-en-home-door-1",
+     "label": "",
+     "title": "For design studios",
+     "price": "10%",
+     "priceNote": "base share",
+     "howLine": "",
+     "finePrint": null,
+     "bullets": [
+      {
+       "id": "v5-20261127-en-home-door-1-b-1",
+       "text": "You design"
+      },
+      {
+       "id": "v5-20261127-en-home-door-1-b-2",
+       "text": "We build and host"
+      },
+      {
+       "id": "v5-20261127-en-home-door-1-b-3",
+       "text": "You share in the subscription revenue under the partner terms"
+      }
+     ],
+     "button": {
+      "label": "For design studios",
+      "variant": "secondary",
+      "type": "internal",
+      "page": 4,
+      "url": null,
+      "anchor": null,
+      "newTab": false
+     }
+    },
+    {
+     "id": "v5-20261127-en-home-door-2",
+     "label": "",
+     "title": "Get a website built",
+     "price": "Hosting from €19.95",
+     "priceNote": "a month, excl. VAT",
+     "howLine": "",
+     "finePrint": "No design yet? We can introduce you to a design studio: you choose.",
+     "bullets": [
+      {
+       "id": "v8-20261127-en-home-door-2-b-1",
+       "text": "You manage words and photos yourself in the CMS."
+      },
+      {
+       "id": "v8-20261127-en-home-door-2-b-2",
+       "text": "Security and CMS updates are part of the hosting."
+      }
+     ],
+     "button": {
+      "label": "Request a quote",
+      "variant": "primary",
+      "type": "internal",
+      "page": 9,
+      "url": null,
+      "anchor": null,
+      "newTab": false
+     }
+    }
+   ],
+   "blockType": "doorCards"
+  },
+  {
+   "id": "v5-20261127-en-home-steps",
+   "eyebrow": null,
+   "title": "How it works",
+   "intro": null,
+   "anchor": "zo-werkt-het",
+   "blockName": null,
+   "steps": [
+    {
+     "id": "v5-20261127-en-home-step-1",
+     "label": "",
+     "title": "You tell us what you need.",
+     "text": null,
+     "frameKind": "wireframe"
+    },
+    {
+     "id": "v5-20261127-en-home-step-2",
+     "label": "",
+     "title": "We build it and take it live.",
+     "text": null,
+     "frameKind": "live"
+    },
+    {
+     "id": "v5-20261127-en-home-step-3",
+     "label": "",
+     "title": "We run it",
+     "text": "You manage words and photos yourself in the CMS.",
+     "frameKind": "cms"
+    }
+   ],
+   "blockType": "stepsShowcase"
+  },
+  {
+   "id": "v5-20261127-en-home-trust",
+   "anchor": null,
+   "blockName": null,
+   "items": [
+    {
+     "id": "v5-20261127-en-home-trust-1",
+     "text": "One environment per site, fast everywhere in the world"
+    },
+    {
+     "id": "v5-20261127-en-home-trust-2",
+     "text": "Data processing agreement (GDPR) with every plan"
+    },
+    {
+     "id": "v5-20261127-en-home-trust-3",
+     "text": "You receive your data"
+    },
+    {
+     "id": "v5-20261127-en-home-trust-4",
+     "text": "Business clients only"
+    }
+   ],
+   "blockType": "trustBar"
+  },
+  {
+   "id": "v5-20261127-en-home-faq",
+   "anchor": "faq",
+   "blockName": null,
+   "items": [
+    {
+     "id": "v5-20261127-en-home-faq-dpa",
+     "title": "Is there a data processing agreement?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Yes. Every plan includes a data processing agreement, as the GDPR requires.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "blockType": "accordion",
+   "header": {
+    "eyebrow": null,
+    "title": "FAQ",
+    "subtitle": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v5-20261127-en-home-cta",
+   "eyebrow": null,
+   "title": "Request a quote",
+   "text": "A website we build and maintain. Business clients only.",
+   "anchor": "offerte",
+   "blockName": null,
+   "blockType": "cta",
+   "button": {
+    "label": "Request a quote",
+    "variant": "primary",
+    "type": "internal",
+    "page": 9,
+    "url": null,
+    "anchor": null,
+    "newTab": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Websites built and hosted for businesses · Rinsly",
+  "description": "We build and host business websites for companies and design studios. Hosting from €19.95 a month, excl. VAT.",
+  "image": null,
+  "noindex": false
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:06:48.332Z"
+}

@@ -1,0 +1,1659 @@
+{
+ "id": 3,
+ "slug": "voorwaarden",
+ "title": "Algemene voorwaarden",
+ "layout": [
+  {
+   "id": "6b0871afbb5dd40a0f68b128",
+   "content": {
+    "root": {
+     "type": "root",
+     "format": "",
+     "indent": 0,
+     "version": 1,
+     "direction": "ltr",
+     "children": [
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Laatst bijgewerkt: 24 december 2026.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 1: Definities",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "bullet",
+       "tag": "ul",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, gebruiker van deze algemene voorwaarden.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Opdrachtgever:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " de partij die met Rinsly een overeenkomst aangaat of daartoe een offerte ontvangt.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Diensten:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " het bouwen van websites en/of het verzorgen van hosting en technisch onderhoud, en, indien overeengekomen, het registreren van domeinnamen als wederverkoper, zoals nader omschreven in de offerte of overeenkomst.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Meerwerk:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " werkzaamheden die buiten de overeengekomen Diensten vallen.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 2: Toepasselijkheid",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Deze algemene voorwaarden zijn van toepassing op alle offertes, aanbiedingen en overeenkomsten tussen Rinsly en opdrachtgever.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Afwijkingen gelden alleen als deze schriftelijk zijn overeengekomen.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "De toepasselijkheid van inkoop- of andere voorwaarden van opdrachtgever wordt uitdrukkelijk van de hand gewezen.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Deze voorwaarden zijn gericht op zakelijke opdrachtgevers.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 3: Offertes en totstandkoming",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Offertes en op de website genoemde vanaf-prijzen zijn vrijblijvend en indicatief, tenzij uitdrukkelijk anders vermeld.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Een overeenkomst komt tot stand na schriftelijke aanvaarding of ondertekening door beide partijen.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Kennelijke vergissingen of fouten in een offerte binden Rinsly niet.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 4: Prijzen en betaling",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Alle prijzen zijn zakelijk en exclusief 21% btw.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Facturatie van hosting en onderhoud vindt vooraf plaats, per maand of per jaar, naar keuze van opdrachtgever. Betaling geschiedt binnen 14 dagen na factuurdatum.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Bij niet-tijdige betaling is opdrachtgever van rechtswege in verzuim en is de wettelijke handelsrente en redelijke incassokosten verschuldigd.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly mag de vergoeding jaarlijks per 1 januari aanpassen aan de consumentenprijsindex (CBS). Verdergaande verhogingen worden ten minste één maand vooraf aangekondigd; is opdrachtgever het daarmee niet eens, dan kan zij de overeenkomst opzeggen tegen de ingangsdatum van de verhoging.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 5: Uitvoering",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly voert de Diensten naar beste inzicht en vermogen uit; het betreft een inspanningsverplichting.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Opdrachtgever verstrekt tijdig de informatie, content en toegang die Rinsly redelijkerwijs nodig heeft, en staat in voor de rechtmatigheid van aangeleverde content.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Genoemde termijnen zijn indicatief en niet fataal, tenzij schriftelijk anders overeengekomen.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 6: Hosting en diensten van derden",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "De website wordt gehost op een extern hostingplatform, aan de edge. Op de diensten van die hostingpartij zijn diens eigen voorwaarden van toepassing.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly is niet aansprakelijk voor storingen, wijzigingen of uitval die aan de hostingpartij of andere toeleveranciers zijn toe te rekenen.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 6a: Domeinnamen en DNS",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Registreert of verlengt Rinsly in opdracht van opdrachtgever een domeinnaam, dan treedt Rinsly op als wederverkoper (reseller) van Tucows (OpenSRS), of van een andere registrar die Rinsly daarvoor inzet. Nieuwe registraties lopen via dat wederverkopersaccount. De registrar en het register van de extensie stellen eigen voorwaarden en beleid. Die gelden ook voor opdrachtgever. Rinsly noemt op verzoek de registrar en geeft de voorwaarden door.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "De domeinnaam wordt geregistreerd of verhuisd op naam van opdrachtgever als houder (registrant). Rinsly registreert of verhuist een domeinnaam niet op eigen naam als houder. Voor .nl en andere extensies waarvoor dat verplicht is, kan dat niet anders.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Opdrachtgever verstrekt juiste, volledige en actuele registratiegegevens: de naam van de houder, een e-mailadres en een telefoonnummer waarop de houder bereikbaar is, en, als het beheer van de domeinnaam bij iemand anders ligt, het e-mailadres en telefoonnummer van die beheerder. Wijzigingen geeft opdrachtgever binnen zeven dagen door.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly mag de gegevens van de houder verifiëren of laten verifiëren, onder meer via een bevestigingsmail van de registrar, en mag aanvullend bewijs vragen als de registrar of het register dat verlangt. Opdrachtgever reageert binnen de door de registrar of het register gestelde termijn. Bij niet-bevestiging of onjuiste gegevens kan de domeinnaam worden opgeschort of verwijderd; Rinsly is niet aansprakelijk voor onbereikbaarheid die daaruit voortvloeit.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 5,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Op grond van de Cyberbeveiligingswet verzamelt en bewaart Rinsly de registratiegegevens van domeinnamen en verleent zij op een rechtmatig en gemotiveerd verzoek van een legitieme partij, zoals een opsporingsinstantie, binnen 72 uur toegang tot specifieke gegevens. Zulke verzoeken kunnen worden gericht aan contact@rinsly.com. Gegevens van natuurlijke personen publiceert Rinsly niet. Rinsly verwerkt deze gegevens als verwerkingsverantwoordelijke op grond van een wettelijke verplichting; artikel 11 is hierop niet van toepassing. Zie het domeinnaambeleid en de privacyverklaring op rinsly.com.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 6,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly wijzigt DNS-records alleen in het account bij de registrar of DNS-aanbieder (TransIP, Cloudflare of OpenSRS/Tucows) en alleen op schriftelijke opdracht van opdrachtgever. Rinsly exploiteert zelf geen naamservers en geen openbare DNS-resolver. De DNS-dienst wordt geleverd door die aanbieder; artikel 6 is van overeenkomstige toepassing.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 7,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Bij beëindiging van de overeenkomst blijft de domeinnaam op naam van opdrachtgever. Rinsly verleent redelijke medewerking aan de verhuizing naar een andere registrar; artikel 10 is van overeenkomstige toepassing op die medewerking.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 7: Beschikbaarheid en onderhoud",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly spant zich in voor een goede beschikbaarheid van de website en voert het onderhoud met zorg uit. Rinsly controleert de beschikbaarheid van de website doorlopend met externe uptime-monitoring en krijgt een melding als de website onbereikbaar is. Een specifieke of ononderbroken beschikbaarheid, of een reactie- of hersteltijd, wordt niet gegarandeerd, tenzij daarover in een afzonderlijke service level agreement (SLA) uitdrukkelijk anders is overeengekomen.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "De database van de website heeft doorlopend puntherstel (Cloudflare D1 Time Travel). Mediabestanden worden elke nacht naar aparte opslag geback-upt.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Storingen kunnen per e-mail worden gemeld; Rinsly reageert binnen de in de overeenkomst of SLA genoemde termijn.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Afwezigheid van Yaron Schaeffer wordt vooraf aangekondigd, zoals bij vakantie, enkele dagen van tevoren. Waar nodig wordt een geschikte vervanger aangesteld.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 8: Meerwerk",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Werkzaamheden buiten de overeengekomen Diensten gelden als Meerwerk en worden vooraf afgesproken of op nacalculatie uitgevoerd tegen € 95 per uur (excl. btw).",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 9: Looptijd en opzegging",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Onderhouds- en hostingovereenkomsten met maandelijkse facturatie worden aangegaan voor onbepaalde tijd en zijn maandelijks opzegbaar met een opzegtermijn van één maand. Onderhouds- en hostingovereenkomsten met jaarlijkse facturatie worden aangegaan voor één jaar en worden telkens stilzwijgend met één jaar verlengd, tenzij uiterlijk één maand vóór de verlengingsdatum schriftelijk is opgezegd.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Is de website zonder eenmalige bouwkosten opgeleverd omdat opdrachtgever zich voor een minimumlooptijd heeft verbonden, dan geldt die minimumlooptijd van 36 maanden, tenzij de offerte uitdrukkelijk een andere termijn vermeldt. De minimumlooptijd gaat in op de startdatum die in de offerte staat. De offerte vermeldt ook de bouwwaarde. Na afloop van de minimumlooptijd loopt de overeenkomst door voor onbepaalde tijd en geldt lid 1.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Zegt opdrachtgever de overeenkomst op zodat zij eindigt vóór het einde van de minimumlooptijd, dan betaalt opdrachtgever een uitstapbedrag. Het uitstapbedrag is de bouwwaarde uit de offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de hostingvergoedingen voor die resterende maanden. Resterende maanden zijn de volledige en aangebroken maanden tussen de einddatum van de overeenkomst en het einde van de minimumlooptijd. Het uitstapbedrag is 14 dagen na factuurdatum verschuldigd en wordt gefactureerd bij de beëindiging.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Het uitstapbedrag is niet verschuldigd (a) als de overeenkomst eindigt door ontbinding op grond van lid 6 wegens een tekortkoming van Rinsly, en (b) als opdrachtgever opzegt op grond van artikel 4 lid 4 tegen de ingangsdatum van een verdergaande prijsverhoging.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 5,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Vooruitbetaalde vergoedingen over de periode na de opzegdatum worden naar rato terugbetaald.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 6,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Elke partij kan de overeenkomst met onmiddellijke ingang ontbinden bij een wezenlijke, niet-herstelde tekortkoming van de andere partij of bij diens faillissement of surseance van betaling.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 10: Intellectueel eigendom en overdracht bij beëindiging",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "De gegevens van opdrachtgever (de inhoud van de website en de bijbehorende data) blijven van opdrachtgever. Rinsly geeft deze bij beëindiging altijd mee, ook als er nog een betaling openstaat, in een gangbaar en machineleesbaar formaat.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Zodra opdrachtgever alle openstaande facturen heeft betaald en, bij beëindiging vóór het einde van de minimumlooptijd, ook het uitstapbedrag (artikel 9 lid 3), draagt Rinsly de website en de broncode over aan opdrachtgever. Rinsly draagt dan de auteursrechten over op het voor opdrachtgever gemaakte maatwerk (de specifieke code, inrichting en teksten van de website), met alle bevoegdheden daarvan, waaronder verveelvoudigen, openbaar maken, wijzigen en door derden laten hosten en onderhouden. Deze overdracht geschiedt onder de opschortende voorwaarde van die betaling. Partijen beschouwen dit artikel als de akte voor de levering als bedoeld in artikel 3:95 BW; Rinsly tekent op verzoek van opdrachtgever een afzonderlijke akte.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Door Rinsly gebruikte generieke onderdelen, hulpmiddelen en kennis, waaronder de site-core-engine, blijven aan Rinsly. Rinsly verleent opdrachtgever, na de betaling in lid 2, een niet-exclusieve licentie voor onbepaalde tijd om de generieke onderdelen en de momentopname van de site-core-engine te gebruiken, te wijzigen en te laten hosten, uitsluitend voor de website van opdrachtgever.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rechten van derden, waaronder het ontwerp van een ontwerpstudio, vallen niet onder lid 2. Daarvoor gelden de afspraken tussen opdrachtgever en die derde.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 5,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Bij beëindiging ontvangt opdrachtgever, onder de voorwaarden van lid 1 en 2, de gegevens, de website, de broncode daarvan en een momentopname van de versie van de site-core-engine die de site gebruikte, zodat de broncode bruikbaar blijft. Vanaf beëindiging levert Rinsly geen engine-updates, geen beveiligingsupdates en geen ondersteuning meer. Rinsly verleent redelijke medewerking aan de overdracht van de website, de gegevens en het domein en houdt de omgeving hiervoor nog dertig dagen beschikbaar.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 11: Verwerking van persoonsgegevens",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Voor zover Rinsly bij de Diensten persoonsgegevens verwerkt in opdracht van opdrachtgever, geldt de tussen partijen gesloten verwerkersovereenkomst, die onderdeel uitmaakt van de overeenkomst. De standaard verwerkersovereenkomst van Rinsly staat op https://trust.rinsly.com/dpa/nl.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 12: Aansprakelijkheid",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "De aansprakelijkheid van Rinsly is beperkt tot directe schade en tot ten hoogste het bedrag dat opdrachtgever in de twaalf maanden voorafgaand aan de schadeveroorzakende gebeurtenis uit hoofde van de overeenkomst heeft betaald.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly is niet aansprakelijk voor indirecte schade, waaronder gevolgschade, gederfde omzet en dataverlies dat niet kan worden hersteld via Cloudflare D1 Time Travel of de nachtelijke mediaback-up.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Deze beperkingen gelden niet bij opzet of bewuste roekeloosheid van Rinsly.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 13: Overmacht",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Bij overmacht worden de verplichtingen opgeschort. Onder overmacht valt mede het uitvallen van of storingen bij toeleveranciers, waaronder de hostingpartij.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 14: Geheimhouding",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Partijen houden vertrouwelijke informatie geheim en gebruiken deze uitsluitend voor de uitvoering van de overeenkomst.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 15: Klachten",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Klachten over de Diensten worden binnen bekwame tijd na ontdekking schriftelijk aan Rinsly gemeld, zodat Rinsly gelegenheid heeft deze te verhelpen.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 16: Wijziging van de voorwaarden",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly mag deze algemene voorwaarden wijzigen. Wijzigingen gelden voor lopende overeenkomsten na aankondiging, met inachtneming van een redelijke termijn.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Artikel 17: Toepasselijk recht en geschillen",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Op alle overeenkomsten is Nederlands recht van toepassing.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Geschillen worden voorgelegd aan de bevoegde rechter van de Rechtbank Midden-Nederland.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "width": "narrow",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "richText",
+   "header": {
+    "eyebrow": "Juridisch",
+    "title": "Algemene voorwaarden",
+    "intro": null
+   }
+  }
+ ],
+ "meta": {
+  "title": "Algemene voorwaarden · Rinsly",
+  "description": "Algemene voorwaarden van Rinsly voor webontwikkeling, hosting en het partnerprogramma.",
+  "image": null,
+  "noindex": true
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:39:54.840Z"
+}

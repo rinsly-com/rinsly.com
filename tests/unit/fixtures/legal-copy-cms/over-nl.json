@@ -1,0 +1,190 @@
+{
+ "id": 8,
+ "slug": "over",
+ "title": "Over ons",
+ "layout": [
+  {
+   "id": "6b087189bb5dd40a0f68b0f0",
+   "variant": "quiet",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [],
+   "blockType": "hero",
+   "header": {
+    "eyebrow": "",
+    "title": "Een technisch bedrijf, geen websitebouwer",
+    "intro": "Rinsly is de bouw- en beheerafdeling die ontwerpstudio’s niet hebben. Wij verkopen geen ontwerp. Dat doen onze partners. Wij nemen hun design system en maken er een applicatie van die we daarna blijven draaien."
+   }
+  },
+  {
+   "id": "6b087189bb5dd40a0f68b0f1",
+   "content": {
+    "root": {
+     "type": "root",
+     "version": 1,
+     "format": "",
+     "indent": 0,
+     "direction": "ltr",
+     "children": [
+      {
+       "type": "paragraph",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "text": "Rinsly is één persoon met echte infrastructuur. Dat is eerlijker dan een bedrijfsstem die doet alsof er twaalf mensen achter zitten, en het betekent korte lijnen: je spreekt degene die het bouwt en beheert.",
+         "version": 1,
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "text": "We zeggen ook wat we niet doen: geen ontwerp, geen WordPress, geen mailboxen. En we schrijven grenzen op in gigabytes en requests in plaats van in bijvoeglijke naamwoorden: je weet dus vooraf waar je aan toe bent.",
+         "version": 1,
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": ""
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "text": "Vijf rapportcijfers voor elke site in een halve minuut: probeer de gratis websitecheck op deze site.",
+         "version": 1,
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": ""
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "width": "narrow",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "richText",
+   "header": {
+    "eyebrow": "",
+    "title": "Korte lijnen, harde cijfers",
+    "intro": null
+   }
+  },
+  {
+   "id": "6b087189bb5dd40a0f68b0f4",
+   "alignment": "left",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [
+    {
+     "id": "6b087189bb5dd40a0f68b0f2",
+     "label": "Gratis websitecheck",
+     "variant": "primary",
+     "type": "external",
+     "page": null,
+     "url": "/check",
+     "anchor": null,
+     "newTab": false
+    },
+    {
+     "id": "6b087189bb5dd40a0f68b0f3",
+     "label": "Neem contact op",
+     "variant": "secondary",
+     "type": "internal",
+     "page": 9,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "buttonRow"
+  },
+  {
+   "id": "6b087189bb5dd40a0f68b0fa",
+   "showForm": false,
+   "anchor": "gegevens",
+   "blockName": null,
+   "items": [
+    {
+     "id": "6b087189bb5dd40a0f68b0f5",
+     "kind": "email",
+     "label": "E-mail",
+     "value": "contact@rinsly.com"
+    },
+    {
+     "id": "6b087189bb5dd40a0f68b0f6",
+     "kind": "address",
+     "label": "Adres",
+     "value": "Kazernestraat 6, 3441 BB Woerden"
+    },
+    {
+     "id": "6b087189bb5dd40a0f68b0f7",
+     "kind": "text",
+     "label": "KvK",
+     "value": "85578835"
+    },
+    {
+     "id": "6b087189bb5dd40a0f68b0f8",
+     "kind": "text",
+     "label": "BTW",
+     "value": "NL004117041B25"
+    }
+   ],
+   "buttons": [
+    {
+     "id": "6b087189bb5dd40a0f68b0f9",
+     "label": "Neem contact op",
+     "variant": "primary",
+     "type": "internal",
+     "page": 9,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "contact",
+   "header": {
+    "eyebrow": "",
+    "title": "Bedrijfsgegevens",
+    "intro": "Rinsly, webontwikkeling & hosting."
+   }
+  }
+ ],
+ "meta": {
+  "title": "Over Rinsly: bouw en hosting uit Woerden · Rinsly",
+  "description": "Rinsly is de bouw- en beheerafdeling die ontwerpstudio’s niet hebben. Eén persoon, echte infrastructuur, korte lijnen.",
+  "image": null,
+  "noindex": false
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:10:24.964Z"
+}

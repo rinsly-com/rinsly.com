@@ -1,0 +1,1251 @@
+{
+ "id": 2,
+ "slug": "privacy",
+ "title": "Privacyverklaring",
+ "layout": [
+  {
+   "id": "6b0871a7bb5dd40a0f68b126",
+   "content": {
+    "root": {
+     "type": "root",
+     "format": "",
+     "indent": 0,
+     "version": 1,
+     "direction": "ltr",
+     "children": [
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Laatst bijgewerkt: 24 december 2026.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Rinsly hecht veel waarde aan de bescherming van uw persoonsgegevens. In deze privacyverklaring leggen we uit welke gegevens we verwerken wanneer u onze website bezoekt of contact met ons opneemt, en ook wanneer wij de website van uw bedrijf hebben gemeten zonder dat u zich bij ons had gemeld (zie artikel 7), en ook wanneer wij uw bedrijf zakelijk benaderen (zie artikel 9), met welk doel en op welke grondslag, en welke rechten u heeft.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "1. Verwerkingsverantwoordelijke",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Rinsly, Kazernestraat 6, 3441 BB Woerden. KvK 85578835. E-mail: contact@rinsly.com. Rinsly is de verwerkingsverantwoordelijke voor de in deze verklaring beschreven verwerkingen van persoonsgegevens.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "2. Welke gegevens we verwerken",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "bullet",
+       "tag": "ul",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Contactgegevens",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " die u zelf verstrekt via het contactformulier of per e-mail: uw naam, e-mailadres en de inhoud van uw bericht.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Technische gegevens",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " die automatisch worden vastgelegd wanneer u de site bezoekt: uw IP-adres, browsertype en technische log- en gebruiksgegevens.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Websitecheck-gegevens",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " wanneer u onze gratis websitecheck gebruikt: het door u opgegeven websiteadres, het gegenereerde rapport en een versleutelde (gehashte) afgeleide van uw IP-adres. Die afgeleide gebruiken we uitsluitend om misbruik te voorkomen (maximaal aantal checks per dag) en verwijderen we binnen 24 uur; het rapport bewaren we 90 dagen. Uw volledige IP-adres slaan we niet op.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "3. Doeleinden en grondslagen",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "We verwerken uw gegevens uitsluitend voor de volgende doeleinden:",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "bullet",
+       "tag": "ul",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Het beantwoorden van uw vraag of het opstellen van een offerte. Grondslag: de uitvoering van of stappen voorafgaand aan een overeenkomst (art. 6 lid 1 sub b AVG).",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Het beveiligen, onderhouden en verbeteren van de website, waaronder het beperken van misbruik van de gratis websitecheck. Grondslag: ons gerechtvaardigd belang bij een veilige en goed werkende website (art. 6 lid 1 sub f AVG).",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Het voldoen aan wettelijke verplichtingen, zoals de fiscale bewaarplicht. Grondslag: een wettelijke plicht (art. 6 lid 1 sub c AVG).",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Het registreren en beheren van domeinnamen en het voldoen aan de daarvoor geldende wettelijke verplichtingen, zoals beschreven in artikel 8. Grondslag: de uitvoering van de overeenkomst (art. 6 lid 1 sub b AVG) en een wettelijke plicht (art. 6 lid 1 sub c AVG).",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "4. Cookies",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Deze website plaatst uitsluitend functionele en strikt noodzakelijke cookies die nodig zijn om de site goed te laten werken en te beveiligen. Hiervoor is geen toestemming vereist. Worden er in de toekomst analytische of tracking-cookies geplaatst, dan vragen we daarvoor vooraf uw toestemming.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "5. Bewaartermijnen",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "We bewaren uw gegevens niet langer dan nodig is voor de genoemde doeleinden. Contactgegevens bewaren we zolang dat nodig is om uw vraag af te handelen en gedurende een redelijke periode daarna; gegevens die onder een wettelijke bewaarplicht vallen, bewaren we gedurende de wettelijke termijn. Technische logbestanden bewaren we voor een beperkte periode.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "6. Verwerkers en derden",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Voor de hosting en werking van de website maken we gebruik van Cloudflare, Inc., dat als verwerker in onze opdracht persoonsgegevens verwerkt. Voor de beoordelingen die we bij het meten van bedrijfswebsites opstellen (zie artikel 7) maken we daarnaast gebruik van Anthropic, PBC, dat als verwerker de gemeten gegevens en schermafbeeldingen verwerkt om die beoordeling te genereren. We verkopen de gegevens van websitebezoekers en contactpersonen niet en delen deze niet met derden, behalve wanneer dat noodzakelijk is voor de genoemde doeleinden of wanneer we daartoe wettelijk verplicht zijn. Voor bedrijfsgegevens die wij zelf verzamelen door websites te meten geldt een eigen regeling: die kunnen wij delen met onze partners, onder de voorwaarden in artikel 7. Voor de verwerkers die wij inzetten bij zakelijke benadering, zie artikel 9.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "7. Bedrijven waarvan wij de website hebben gemeten",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Rinsly meet websites op grote schaal om te zien hoe ver ze afstaan van de huidige stand van het web. Daarbij bezoeken we openbaar toegankelijke websites en leggen we vast: het websiteadres en de bedrijfsnaam, de meetresultaten (vijf rapportcijfers en de bevindingen daarachter), een schermafbeelding van de openbare pagina, en de contactgegevens die het bedrijf zelf openbaar op die website of in een openbaar register heeft gepubliceerd. Zijn die contactgegevens die van een persoon: bij een eenmanszaak of zzp’er bijvoorbeeld, dan zijn het persoonsgegevens en geldt deze paragraaf.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "We hebben deze gegevens niet van u gekregen, maar zelf uit openbare bronnen verzameld.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " Daarom informeren wij u hier actief, en niet pas als u het vraagt.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "bullet",
+       "tag": "ul",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Doel:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " beoordelen of het bedrijf gebaat is bij een nieuwe of beter onderhouden website, en het bedrijf daarover benaderen, door ons of door een van onze partners.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Grondslag:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " ons gerechtvaardigd belang bij zakelijke acquisitie en dat van onze partners (art. 6 lid 1 sub f AVG). We beperken ons tot zakelijke contactgegevens en zakelijke communicatie, en verwerken geen bijzondere categorieën persoonsgegevens.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Geautomatiseerde beoordeling:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " de meetresultaten en een schermafbeelding van de website worden verwerkt door Anthropic, PBC (de aanbieder van het Claude-model) om de beoordeling te genereren. Dit betreft geen geautomatiseerde besluitvorming met rechtsgevolgen voor u: de beoordeling bepaalt alleen of en hoe we, of onze partners, contact opnemen, niet of u een dienst krijgt of tegen welke voorwaarden.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Delen met partners:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " wij kunnen zo’n beoordeling (een “lead”) beschikbaar stellen aan een ontwerpstudio waarmee wij samenwerken. Die partner mag de gegevens uitsluitend gebruiken om het bedrijf te benaderen over een website, mag ze niet doorverkopen of verder verspreiden, en is voor dat eigen gebruik zelf verwerkingsverantwoordelijke.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 5,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Bewaartermijn:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " wij bewaren een beoordeling zolang die actueel genoeg is om bruikbaar te zijn en in elk geval niet langer dan twaalf maanden na de meting, tenzij het bedrijf klant wordt.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "U kunt hier op elk moment bezwaar tegen maken, en dat kost u niets meer dan een e-mail aan contact@rinsly.com. Bij bezwaar verwijderen we het bedrijf uit onze gegevens, benaderen we het niet meer, stellen we het niet meer aan partners beschikbaar en geven we het bezwaar door aan partners die de beoordeling al hadden ontvangen. Dezelfde rechten uit artikel 11 (inzage, rectificatie, verwijdering) gelden onverkort.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "8. Domeinnaamregistratie",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Als Rinsly in opdracht van een opdrachtgever een domeinnaam registreert, verlengt of verhuist, verwerkt Rinsly de registratiegegevens van de houder: de domeinnaam, de registratiedatum, de naam, het e-mailadres en het telefoonnummer van de houder, en het e-mailadres en telefoonnummer van de beheerder als die anders zijn dan van de houder. Rinsly is voor deze verwerking zelf verwerkingsverantwoordelijke. Artikel 6 van deze verklaring (verwerkers voor de website) is hierop niet van toepassing.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Doel: de domeinnaam op naam van de opdrachtgever registreren en beheren, de gegevens juist en volledig houden, en voldoen aan de artikelen 49 en 50 van de Cyberbeveiligingswet, waaronder het verlenen van toegang aan een legitieme partij op een rechtmatig en gemotiveerd verzoek.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Grondslag: de uitvoering van de overeenkomst (art. 6 lid 1 sub b AVG) en een wettelijke verplichting (art. 6 lid 1 sub c AVG), namelijk de Cyberbeveiligingswet.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Wij delen deze gegevens met Tucows (OpenSRS) als registrar, met het register van de extensie, en, op een rechtmatig verzoek, met een legitieme partij als bedoeld in artikel 50 van de Cyberbeveiligingswet. Zolang een domeinnaam nog via TransIP loopt, delen wij de gegevens ook met TransIP. Tucows is gevestigd buiten de Europese Economische Ruimte (Canada). Wij geven gegevens alleen door onder passende waarborgen als bedoeld in artikel 46 AVG, zoals vastgelegd in de overeenkomst met Tucows.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Wij bewaren deze gegevens zolang de domeinnaam loopt en daarna drie jaar.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "U kunt uw rechten uit artikel 11 uitoefenen via contact@rinsly.com. Een verzoek van een legitieme partij om toegang tot registratiegegevens kunt u ook naar dat adres sturen; wij beantwoorden het uiterlijk binnen 72 uur. Zie verder ons domeinnaambeleid: /nl/domeinnaamregistratie.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "9. Zakelijke benadering (acquisitie)",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "Wat wij doen.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " Rinsly benadert soms bedrijven en ontwerpstudio’s om onze diensten (bouw, hosting en onderhoud van websites) of ons partnerprogramma aan te bieden. Dat doen wij per post, telefonisch (alleen naar zakelijke nummers van rechtspersonen, of als u ons daarvoor toestemming gaf), via LinkedIn, en per e-mail ",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "alleen als u daarvoor toestemming gaf",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " of klant bij ons bent.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "Welke gegevens.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " Bedrijfsnaam, rechtsvorm, KvK-nummer, zakelijk adres, zakelijk telefoonnummer, website, uw naam en functie zoals u die zakelijk publiceert, uw openbare LinkedIn-profiel, en notities over ons contact (datum, kanaal, uitkomst, eventuele afmelding).",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "Waar wij ze vandaan halen.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " Uit het KVK Handelsregister, van uw eigen website, uit openbare branchelijsten (zoals de BNO-ledenlijst), van uw openbare LinkedIn-profiel en van uw reactie op ons bericht. Wij kopen geen e-maillijsten.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "Grondslag.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " Ons gerechtvaardigd belang om bedrijven over onze diensten te informeren en ontwerpstudio’s voor ons partnerprogramma te benaderen (art. 6 lid 1 sub f AVG), en voor e-mail of telefoon waar de wet dat vraagt: uw toestemming (art. 6 lid 1 sub a AVG en art. 11.7 Telecommunicatiewet). U kunt uw toestemming op elk moment intrekken. Wij respecteren de KVK-aanduiding dat uw adres niet voor reclamepost gebruikt mag worden.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "Hoe lang.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " Gegevens van bedrijven die geen klant worden verwijderen wij 12 maanden na ons laatste contact. Als u zich afmeldt, bewaren wij alleen wat nodig is om u niet opnieuw te benaderen. Een gegeven toestemming en het bewijs daarvan bewaren wij tot 5 jaar na ons laatste bericht.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "Met wie.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " Alleen met partijen die in onze opdracht werken (verwerkers), zoals onze e-mail- en hostingprovider en de AI- en opslagdiensten die wij gebruiken. Zij mogen de gegevens alleen voor ons gebruiken. Wij verkopen uw gegevens niet. Sommige verwerkers zijn gevestigd buiten de Europese Economische Ruimte. De waarborgen daarvoor, en hoe u een kopie daarvan kunt krijgen, staan in artikel 10.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 1,
+         "mode": "normal",
+         "style": "",
+         "text": "Afmelden en uw rechten.",
+         "version": 1
+        },
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": " U heeft te allen tijde het recht om bezwaar te maken tegen het gebruik van uw gegevens voor direct marketing (art. 21 lid 2 AVG); wij stoppen dan direct, via alle kanalen. Afmelden: mail “afmelden” naar contact@rinsly.com of antwoord op ons bericht. U kunt ook inzage, correctie of verwijdering vragen; wij reageren binnen een maand (zie ook artikel 11). Een klacht over uw gegevens kunt u indienen bij de Autoriteit Persoonsgegevens. Over ongevraagde commerciële berichten kunt u ook klagen bij de ACM.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "10. Doorgifte buiten de EER",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Sommige van onze verwerkers zijn gevestigd in de Verenigde Staten. Dat geldt voor Cloudflare, Inc. (hosting en werking van de website, en onze voorzieningen voor zakelijke benadering) en voor Anthropic, PBC (alleen de websitebeoordelingen van artikel 7). Voor zover de AI- en opslagdiensten van artikel 9 persoonsgegevens buiten de Europese Economische Ruimte verwerken, geldt hetzelfde. Die doorgifte vindt plaats op basis van een adequaatheidsbesluit van de Europese Commissie (het EU-VS Data Privacy Framework), voor zover de betreffende verwerker daarvoor is gecertificeerd, en anders op basis van de modelcontractbepalingen (SCC’s) van de Europese Commissie (artikel 46 AVG). Een kopie van de gebruikte waarborgen kunt u opvragen via contact@rinsly.com.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "11. Uw rechten",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "U heeft het recht op inzage, rectificatie, verwijdering, beperking van de verwerking, bezwaar tegen de verwerking en gegevensoverdraagbaarheid. Stuur uw verzoek naar contact@rinsly.com; we reageren binnen de wettelijke termijn. Bent u het niet eens met hoe we met uw gegevens omgaan, dan kunt u een klacht indienen bij de Autoriteit Persoonsgegevens.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "12. Beveiliging",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "We nemen passende technische en organisatorische maatregelen om uw persoonsgegevens te beschermen, waaronder versleutelde verbindingen (TLS), toegangsbeheer, doorlopend puntherstel van de database (Cloudflare D1 Time Travel) en een nachtelijke back-up van mediabestanden naar aparte opslag.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "13. Wijzigingen",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "We kunnen deze privacyverklaring van tijd tot tijd aanpassen. De actuele versie staat altijd op deze pagina, met de datum van de laatste wijziging bovenaan.",
+         "version": 1
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "width": "narrow",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "richText",
+   "header": {
+    "eyebrow": "Juridisch",
+    "title": "Privacyverklaring",
+    "intro": null
+   }
+  }
+ ],
+ "meta": {
+  "title": "Privacyverklaring · Rinsly",
+  "description": "Privacyverklaring van Rinsly: hoe wij persoonsgegevens verwerken bij hosting, het partnerprogramma en deze website.",
+  "image": null,
+  "noindex": true
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:40:04.806Z"
+}

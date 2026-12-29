@@ -1,0 +1,264 @@
+{
+ "id": 1,
+ "slug": "home",
+ "title": "Rinsly",
+ "layout": [
+  {
+   "id": "v5-20261127-nl-home-hero",
+   "eyebrow": "",
+   "title": "Wij bouwen en hosten je website.",
+   "sub": "Een website die wij bouwen en onderhouden. Alleen voor zakelijke opdrachtgevers.",
+   "variant": "split",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [
+    {
+     "id": "v5-20261127-nl-home-hero-b1",
+     "label": "Website laten maken",
+     "variant": "primary",
+     "type": "internal",
+     "page": 7,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    },
+    {
+     "id": "v5-20261127-nl-home-hero-b2",
+     "label": "Voor ontwerpstudio’s",
+     "variant": "secondary",
+     "type": "internal",
+     "page": 4,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "productHero",
+   "priceChip": {
+    "amount": "Hosting vanaf €19,95",
+    "suffix": "per maand, excl. btw"
+   },
+   "showcase": {
+    "kind": "business",
+    "url": "example.nl",
+    "badge": "Bouw · Hosting · Onderhoud",
+    "caption": "Voorbeeldindeling",
+    "showPhone": true,
+    "saveLabel": "Opslaan",
+    "liveLabel": null,
+    "stagingLabel": null
+   }
+  },
+  {
+   "id": "6b1ea02629477c41d6b31fce",
+   "eyebrow": "Gratis prijsvraag van Rinsly uit Woerden",
+   "title": "Wie heeft de ouderwetste bedrijfswebsite?",
+   "detail": "Drie winnaars krijgen het eerste contractjaar van het pakket Care gratis, bij een overeenkomst voor 36 maanden. De inschrijving opent binnenkort.",
+   "buttonLabel": "Lees meer",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "contestBar"
+  },
+  {
+   "id": "v5-20261127-nl-home-doors",
+   "eyebrow": null,
+   "title": null,
+   "anchor": "deuren",
+   "blockName": null,
+   "doors": [
+    {
+     "id": "v5-20261127-nl-home-door-1",
+     "label": "",
+     "title": "Voor ontwerpstudio’s",
+     "price": "10%",
+     "priceNote": "basis van het aandeel",
+     "howLine": "",
+     "finePrint": null,
+     "bullets": [
+      {
+       "id": "v5-20261127-nl-home-door-1-b-1",
+       "text": "Jullie ontwerpen"
+      },
+      {
+       "id": "v5-20261127-nl-home-door-1-b-2",
+       "text": "Wij bouwen en hosten"
+      },
+      {
+       "id": "v5-20261127-nl-home-door-1-b-3",
+       "text": "Jullie delen mee in de abonnementsomzet volgens de partnervoorwaarden"
+      }
+     ],
+     "button": {
+      "label": "Voor ontwerpstudio’s",
+      "variant": "secondary",
+      "type": "internal",
+      "page": 4,
+      "url": null,
+      "anchor": null,
+      "newTab": false
+     }
+    },
+    {
+     "id": "v5-20261127-nl-home-door-2",
+     "label": "",
+     "title": "Website laten maken",
+     "price": "Hosting vanaf €19,95",
+     "priceNote": "per maand, excl. btw",
+     "howLine": "",
+     "finePrint": "Heb je nog geen ontwerp, dan kunnen we je in contact brengen met een ontwerpstudio: je kiest zelf.",
+     "bullets": [
+      {
+       "id": "v8-20261127-nl-home-door-2-b-1",
+       "text": "Teksten en foto’s beheer je zelf in je beheerscherm."
+      },
+      {
+       "id": "v8-20261127-nl-home-door-2-b-2",
+       "text": "Beveiligings- en CMS-updates horen bij de hosting."
+      }
+     ],
+     "button": {
+      "label": "Vraag een offerte aan",
+      "variant": "primary",
+      "type": "internal",
+      "page": 9,
+      "url": null,
+      "anchor": null,
+      "newTab": false
+     }
+    }
+   ],
+   "blockType": "doorCards"
+  },
+  {
+   "id": "v5-20261127-nl-home-steps",
+   "eyebrow": null,
+   "title": "Zo werkt het",
+   "intro": null,
+   "anchor": "zo-werkt-het",
+   "blockName": null,
+   "steps": [
+    {
+     "id": "v5-20261127-nl-home-step-1",
+     "label": "",
+     "title": "Je vertelt wat je nodig hebt.",
+     "text": null,
+     "frameKind": "wireframe"
+    },
+    {
+     "id": "v5-20261127-nl-home-step-2",
+     "label": "",
+     "title": "Wij bouwen het en zetten het live.",
+     "text": null,
+     "frameKind": "live"
+    },
+    {
+     "id": "v5-20261127-nl-home-step-3",
+     "label": "",
+     "title": "Wij draaien het",
+     "text": "Teksten en foto’s beheer je zelf in je beheerscherm.",
+     "frameKind": "cms"
+    }
+   ],
+   "blockType": "stepsShowcase"
+  },
+  {
+   "id": "v5-20261127-nl-home-trust",
+   "anchor": null,
+   "blockName": null,
+   "items": [
+    {
+     "id": "v5-20261127-nl-home-trust-1",
+     "text": "Eén omgeving per site, snel overal ter wereld"
+    },
+    {
+     "id": "v5-20261127-nl-home-trust-2",
+     "text": "Verwerkersovereenkomst (AVG) bij elk pakket"
+    },
+    {
+     "id": "v5-20261127-nl-home-trust-3",
+     "text": "Je gegevens krijg je mee"
+    },
+    {
+     "id": "v5-20261127-nl-home-trust-4",
+     "text": "Alleen voor zakelijke opdrachtgevers"
+    }
+   ],
+   "blockType": "trustBar"
+  },
+  {
+   "id": "v5-20261127-nl-home-faq",
+   "anchor": "faq",
+   "blockName": null,
+   "items": [
+    {
+     "id": "v5-20261127-nl-home-faq-dpa",
+     "title": "Is er een verwerkersovereenkomst?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Ja. Bij elk pakket sluiten we een verwerkersovereenkomst, zoals de AVG vereist.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "blockType": "accordion",
+   "header": {
+    "eyebrow": null,
+    "title": "Veelgestelde vragen",
+    "subtitle": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v5-20261127-nl-home-cta",
+   "eyebrow": null,
+   "title": "Vraag een offerte aan",
+   "text": "Een website die wij bouwen en onderhouden. Alleen voor zakelijke opdrachtgevers.",
+   "anchor": "offerte",
+   "blockName": null,
+   "blockType": "cta",
+   "button": {
+    "label": "Vraag een offerte aan",
+    "variant": "primary",
+    "type": "internal",
+    "page": 9,
+    "url": null,
+    "anchor": null,
+    "newTab": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Websites bouwen en hosten voor bedrijven · Rinsly",
+  "description": "Wij bouwen en hosten zakelijke websites, voor bedrijven en ontwerpstudio’s. Hosting vanaf €19,95 per maand, excl. btw.",
+  "image": null,
+  "noindex": false
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:06:48.332Z"
+}
