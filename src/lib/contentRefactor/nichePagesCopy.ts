@@ -348,7 +348,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
               'Je gegevens krijg je altijd mee. De website en de broncode krijg je mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en je offerte.',
           },
         ],
-        note: '¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je de abonnementsvergoeding van je pakket voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.',
+        note: '¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je een uitstapbedrag: de bouwwaarde uit je offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.',
         faq: [
           {
             q: 'Is 36 maanden niet lang?',
@@ -360,7 +360,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           },
           {
             q: 'Zit ik vast aan Rinsly?',
-            a: 'Dat hangt af van je route. Kies je geen bouwkosten bij 36 maanden hosting, dan geldt een minimumlooptijd van 36 maanden; stop je eerder, dan betaal je de resterende maanden van de minimumlooptijd (zie ¹). Betaal je de bouw, dan is het abonnement bij maandelijkse facturatie maandelijks opzegbaar, met een opzegtermijn van één maand; bij jaarlijkse facturatie geldt een looptijd van één jaar. Je gegevens krijg je altijd mee. De website en de broncode krijg je mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en je offerte.',
+            a: 'Dat hangt af van je route. Kies je geen bouwkosten bij 36 maanden hosting, dan geldt een minimumlooptijd van 36 maanden; stop je eerder, dan betaal je een uitstapbedrag naar rato van de resterende maanden, met een maximum van de abonnementsvergoedingen voor die maanden (zie ¹). Betaal je de bouw, dan is het abonnement bij maandelijkse facturatie maandelijks opzegbaar, met een opzegtermijn van één maand; bij jaarlijkse facturatie geldt een looptijd van één jaar. Je gegevens krijg je altijd mee. De website en de broncode krijg je mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en je offerte.',
           },
           {
             q: 'Kunnen we een verwerkersovereenkomst afsluiten?',
@@ -409,7 +409,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
               'You always receive your data. You receive the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and your quote.',
           },
         ],
-        note: '¹ If you stop within the 36 months (counted from the start date in your quote), you pay the subscription fee of your plan for each remaining month of the minimum term (article 9(2) of the general terms). You keep the website. You always receive your data. See the general terms and your quote.',
+        note: '¹ If you stop within the 36 months (counted from the start date in your quote), you pay an exit amount: the build value in your quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). You keep the website. You always receive your data. See the general terms and your quote.',
         faq: [
           {
             q: 'Isn’t 36 months long?',
@@ -421,7 +421,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           },
           {
             q: 'Am I locked in to Rinsly?',
-            a: "That depends on your route. If you choose no build fee on 36 months of hosting, a minimum term of 36 months applies; if you stop earlier, you pay the remaining months of the minimum term (see ¹). If you pay for the build, the subscription is, if billed monthly, cancellable monthly, with one month's notice; if billed yearly, the term is one year. You always receive your data. You receive the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and your quote.",
+            a: "That depends on your route. If you choose no build fee on 36 months of hosting, a minimum term of 36 months applies; if you stop earlier, you pay an exit amount in proportion to the remaining months, up to a maximum of the subscription fees for those months (see ¹). If you pay for the build, the subscription is, if billed monthly, cancellable monthly, with one month's notice; if billed yearly, the term is one year. You always receive your data. You receive the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and your quote.",
           },
           {
             q: 'Can we sign a data processing agreement?',
