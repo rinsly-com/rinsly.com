@@ -96,6 +96,17 @@ function startDoc(slug: string, l: Locale): PageDoc {
   for (const e of G5.filter((g) => g.slug === slug && g.locale === l && g.itemId !== undefined)) {
     setG5(doc, e, e.from)
   }
+  // The current accp snapshots no longer contain the phone rows this migration removed.
+  if (slug === 'contact') {
+    const block = (doc.layout as unknown[]).filter(isObj).find((b) => b['blockType'] === 'contact')
+    if (!block || !Array.isArray(block['items'])) throw new Error('no contact items')
+    block['items'] = [
+      ...block['items'],
+      l === 'nl'
+        ? { id: '6b087194bb5dd40a0f68b108', kind: 'phone', label: 'Telefoon', value: '+31 6 24118912' }
+        : { id: '6b087195bb5dd40a0f68b10d', kind: 'phone', label: 'Phone', value: '+31 6 24118912' },
+    ]
+  }
   return doc
 }
 

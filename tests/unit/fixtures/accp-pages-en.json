@@ -1184,12 +1184,6 @@
               "kind": "email",
               "label": "E-mail",
               "value": "contact@rinsly.com"
-            },
-            {
-              "id": "6b087195bb5dd40a0f68b10d",
-              "kind": "phone",
-              "label": "Phone",
-              "value": "+31 6 24118912"
             }
           ],
           "buttons": [
@@ -1735,11 +1729,6 @@
                   "included": true
                 },
                 {
-                  "id": "v5-20261127-en-prijzen-plan-4-f2",
-                  "text": "Everything in Growth",
-                  "included": true
-                },
-                {
                   "id": "v5-20261127-en-prijzen-plan-4-f3",
                   "text": "SLA with specified response times, if agreed",
                   "included": true
@@ -1855,6 +1844,27 @@
             {
               "id": "v5-20261127-en-prijzen-faq-indexation",
               "title": "Are prices indexed?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "copy-20261229-en-prijzen-faq-hosting",
+              "title": "What is included in your hosting?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "copy-20261229-en-prijzen-faq-term",
+              "title": "How long is your subscription commitment?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "copy-20261229-en-prijzen-faq-exit",
+              "title": "What if you stop your 36-month subscription early?",
               "body": {
                 "root": "<rich text omitted>"
               }
@@ -2559,6 +2569,27 @@
             {
               "id": "v5-20261127-en-home-faq-dpa",
               "title": "Is there a data processing agreement?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "copy-20261229-en-home-faq-cost",
+              "title": "What does it cost to have your website built?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "copy-20261229-en-home-faq-included",
+              "title": "What is included in the build?",
+              "body": {
+                "root": "<rich text omitted>"
+              }
+            },
+            {
+              "id": "copy-20261229-en-home-faq-ownership",
+              "title": "Who owns your website?",
               "body": {
                 "root": "<rich text omitted>"
               }
