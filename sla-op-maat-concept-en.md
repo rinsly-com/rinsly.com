@@ -12,7 +12,7 @@
 > ("SLA with guaranteed response times", "targeting 99.9% uptime"). The concrete
 > numbers belong only here, in the signed document.
 
-**Parties:** Rinsly (Yaron Schaeffer), Kazernestraat 6, 3441 BB Woerden, KvK 85578835
+**Parties:** Rinsly, Kazernestraat 6, 3441 BB Woerden, the Netherlands, KvK 85578835
 ("Contractor") and `[Client]` ("Client").
 **Belongs to:** the hosting and maintenance agreement concluded between the parties,
 "Op maat" plan. In case of conflict the agreement prevails, except where this SLA

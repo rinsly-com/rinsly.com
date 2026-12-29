@@ -813,8 +813,8 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
         body: richBody(
           t(
             locale,
-            'Afwezigheid van Yaron wordt vooraf aangekondigd, zoals bij vakantie, enkele dagen van tevoren. Waar nodig wordt een geschikte vervanger aangesteld.',
-            'Yaron’s absences are announced in advance, like a holiday, a few days ahead. Where needed, a suitable replacement is appointed.',
+            'Afwezigheid van de eigenaar van Rinsly wordt vooraf aangekondigd, zoals bij vakantie, enkele dagen van tevoren. Waar nodig wordt een geschikte vervanger aangesteld.',
+            'Absences of the owner of Rinsly are announced in advance, like a holiday, a few days ahead. Where needed, a suitable replacement is appointed.',
           ),
         ),
       },
@@ -1647,7 +1647,7 @@ const legalLayout = (eyebrow: string, title: string, nodes: ProseNode[]): Block[
 
 const privacyNodes: Record<Locale, ProseNode[]> = {
   nl: [
-    { p: 'Laatst bijgewerkt: 24 december 2026.' },
+    { p: 'Laatst bijgewerkt: 29 december 2026.' },
     { p: 'Rinsly hecht veel waarde aan de bescherming van uw persoonsgegevens. In deze privacyverklaring leggen we uit welke gegevens we verwerken wanneer u onze website bezoekt of contact met ons opneemt, en ook wanneer wij de website van uw bedrijf hebben gemeten zonder dat u zich bij ons had gemeld (zie artikel 7), en ook wanneer wij uw bedrijf zakelijk benaderen (zie artikel 9), met welk doel en op welke grondslag, en welke rechten u heeft.' },
     { h: '1. Verwerkingsverantwoordelijke' },
     { p: 'Rinsly, Kazernestraat 6, 3441 BB Woerden. KvK 85578835. E-mail: contact@rinsly.com. Rinsly is de verwerkingsverantwoordelijke voor de in deze verklaring beschreven verwerkingen van persoonsgegevens.' },
@@ -1655,7 +1655,7 @@ const privacyNodes: Record<Locale, ProseNode[]> = {
     { ul: [
       '**Contactgegevens** die u zelf verstrekt via het contactformulier of per e-mail: uw naam, e-mailadres en de inhoud van uw bericht.',
       '**Technische gegevens** die automatisch worden vastgelegd wanneer u de site bezoekt: uw IP-adres, browsertype en technische log- en gebruiksgegevens.',
-      '**Websitecheck-gegevens** wanneer u onze gratis websitecheck gebruikt: het door u opgegeven websiteadres, het gegenereerde rapport en een versleutelde (gehashte) afgeleide van uw IP-adres. Die afgeleide gebruiken we uitsluitend om misbruik te voorkomen (maximaal aantal checks per dag) en verwijderen we binnen 24 uur; het rapport bewaren we 90 dagen. Uw volledige IP-adres slaan we niet op.',
+      '**Websitecheck-gegevens** wanneer u onze gratis websitecheck gebruikt: het door u opgegeven websiteadres, het gegenereerde rapport en een versleutelde (gehashte) afgeleide van uw IP-adres. Die afgeleide gebruiken we uitsluitend om misbruik te voorkomen (maximaal aantal checks per dag) en verwijderen we binnen 24 uur; het rapport bewaren we 90 dagen. Uw volledige IP-adres slaan we niet op. Vraagt u via de websitecheck om een persoonlijk voorstel, dan verwerken we ook uw naam en telefoonnummer, alleen om contact met u op te nemen over uw websitecheck.',
     ] },
     { h: '3. Doeleinden en grondslagen' },
     { p: 'We verwerken uw gegevens uitsluitend voor de volgende doeleinden:' },
@@ -1696,7 +1696,7 @@ const privacyNodes: Record<Locale, ProseNode[]> = {
     { p: '**Grondslag.** Ons gerechtvaardigd belang om bedrijven over onze diensten te informeren en ontwerpstudio\u2019s voor ons partnerprogramma te benaderen (art. 6 lid 1 sub f AVG), en voor e-mail of telefoon waar de wet dat vraagt: uw toestemming (art. 6 lid 1 sub a AVG en art. 11.7 Telecommunicatiewet). U kunt uw toestemming op elk moment intrekken. Wij respecteren de KVK-aanduiding dat uw adres niet voor reclamepost gebruikt mag worden.' },
     { p: '**Hoe lang.** Gegevens van bedrijven die geen klant worden verwijderen wij 12 maanden na ons laatste contact. Als u zich afmeldt, bewaren wij alleen wat nodig is om u niet opnieuw te benaderen. Een gegeven toestemming en het bewijs daarvan bewaren wij tot 5 jaar na ons laatste bericht.' },
     { p: '**Met wie.** Alleen met partijen die in onze opdracht werken (verwerkers), zoals onze e-mail- en hostingprovider en de AI- en opslagdiensten die wij gebruiken. Zij mogen de gegevens alleen voor ons gebruiken. Wij verkopen uw gegevens niet. Sommige verwerkers zijn gevestigd buiten de Europese Economische Ruimte. De waarborgen daarvoor, en hoe u een kopie daarvan kunt krijgen, staan in artikel 10.' },
-    { p: '**Afmelden en uw rechten.** U heeft te allen tijde het recht om bezwaar te maken tegen het gebruik van uw gegevens voor direct marketing (art. 21 lid 2 AVG); wij stoppen dan direct, via alle kanalen. Afmelden: mail \u201cafmelden\u201d naar contact@rinsly.com, of antwoord op ons bericht. U kunt ook inzage, correctie of verwijdering vragen; wij reageren binnen een maand (zie ook artikel 11). Een klacht over uw gegevens kunt u indienen bij de Autoriteit Persoonsgegevens. Over ongevraagde commerci\u00eble berichten kunt u ook klagen bij de ACM.' },
+    { p: '**Afmelden en uw rechten.** U heeft te allen tijde het recht om bezwaar te maken tegen het gebruik van uw gegevens voor direct marketing (art. 21 lid 2 AVG); wij stoppen dan direct, via alle kanalen. Afmelden: mail \u201cafmelden\u201d naar contact@rinsly.com of antwoord op ons bericht. U kunt ook inzage, correctie of verwijdering vragen; wij reageren binnen een maand (zie ook artikel 11). Een klacht over uw gegevens kunt u indienen bij de Autoriteit Persoonsgegevens. Over ongevraagde commerci\u00eble berichten kunt u ook klagen bij de ACM.' },
     { h: '10. Doorgifte buiten de EER' },
     { p: 'Sommige van onze verwerkers zijn gevestigd in de Verenigde Staten. Dat geldt voor Cloudflare, Inc. (hosting en werking van de website, en onze voorzieningen voor zakelijke benadering) en voor Anthropic, PBC (alleen de websitebeoordelingen van artikel 7). Voor zover de AI- en opslagdiensten van artikel 9 persoonsgegevens buiten de Europese Economische Ruimte verwerken, geldt hetzelfde. Die doorgifte vindt plaats op basis van een adequaatheidsbesluit van de Europese Commissie (het EU-VS Data Privacy Framework), voor zover de betreffende verwerker daarvoor is gecertificeerd, en anders op basis van de modelcontractbepalingen (SCC\u2019s) van de Europese Commissie (artikel 46 AVG). Een kopie van de gebruikte waarborgen kunt u opvragen via contact@rinsly.com.' },
     { h: '11. Uw rechten' },
@@ -1707,7 +1707,7 @@ const privacyNodes: Record<Locale, ProseNode[]> = {
     { p: 'We kunnen deze privacyverklaring van tijd tot tijd aanpassen. De actuele versie staat altijd op deze pagina, met de datum van de laatste wijziging bovenaan.' },
   ],
   en: [
-    { p: 'Last updated: 24 December 2026.' },
+    { p: 'Last updated: 29 December 2026.' },
     { p: 'Rinsly takes the protection of your personal data seriously. This privacy policy explains which data we process when you visit our website or contact us, and also when we have measured your company’s website without you having contacted us (see section 7) or approach your business to offer our services (see section 9), for what purpose and on what legal basis, and what rights you have.' },
     { h: '1. Controller' },
     { p: 'Rinsly, Kazernestraat 6, 3441 BB Woerden, the Netherlands. Chamber of Commerce (KvK) 85578835. Email: contact@rinsly.com. Rinsly is the controller for the processing of personal data described in this policy.' },
@@ -1715,7 +1715,7 @@ const privacyNodes: Record<Locale, ProseNode[]> = {
     { ul: [
       '**Contact details** you provide yourself through the contact form or by email: your name, email address and the content of your message.',
       '**Technical data** recorded automatically when you visit the site: your IP address, browser type and technical log and usage data.',
-      '**Website-check data** when you use our free website check: the web address you submit, the generated report and an encrypted (hashed) derivative of your IP address. We use that derivative solely to prevent abuse (a daily maximum of checks) and delete it within 24 hours; the report is kept for 90 days. We do not store your full IP address.',
+      '**Website-check data** when you use our free website check: the web address you submit, the generated report and an encrypted (hashed) derivative of your IP address. We use that derivative solely to prevent abuse (a daily maximum of checks) and delete it within 24 hours; the report is kept for 90 days. We do not store your full IP address. If you ask for a personal proposal through the website check, we also process your name and telephone number, only to contact you about your website check.',
     ] },
     { h: '3. Purposes and legal bases' },
     { p: 'We process your data only for the following purposes:' },
@@ -1756,7 +1756,7 @@ const privacyNodes: Record<Locale, ProseNode[]> = {
     { p: '**Basis.** Our legitimate interest in informing businesses about our services and approaching design studios about our partner programme (GDPR art. 6(1)(f)); where the law requires it for e-mail or phone, your consent (GDPR art. 6(1)(a) and Dutch Telecommunications Act art. 11.7). You can withdraw consent at any time. We respect the KVK no-advertising-mail flag.' },
     { p: '**Retention.** Businesses that do not become clients are deleted 12 months after our last contact. If you opt out, we keep only what is needed to honour it. Consent and its proof are kept for up to 5 years after our last message.' },
     { p: '**Sharing.** Only with parties working on our instructions (processors), such as our e-mail and hosting provider and the AI and storage services we use. They may use the data only for us. We don\u2019t sell your data. Some processors are established outside the European Economic Area. The safeguards, and how you can obtain a copy of them, are set out in section 10.' },
-    { p: '**Opt out and your rights.** You have the right to object at any time to the use of your data for direct marketing (GDPR art. 21(2)); we then stop at once on all channels. E-mail \u201cunsubscribe\u201d to contact@rinsly.com, or reply to our message. Access, correction and erasure on request within one month (see also section 11). Data complaints: Autoriteit Persoonsgegevens; complaints about unsolicited commercial messages: ACM.' },
+    { p: '**Opt out and your rights.** You have the right to object at any time to the use of your data for direct marketing (GDPR art. 21(2)); we then stop at once on all channels. E-mail \u201cunsubscribe\u201d to contact@rinsly.com or reply to our message. Access, correction and erasure on request within one month (see also section 11). Data complaints: Autoriteit Persoonsgegevens; complaints about unsolicited commercial messages: ACM.' },
     { h: '10. Transfers outside the EEA' },
     { p: 'Some of our processors are established in the United States. That applies to Cloudflare, Inc. (hosting and operation of the website, and our business-outreach facilities) and to Anthropic, PBC (only the website assessments in section 7). Where the AI and storage services in section 9 process personal data outside the European Economic Area, the same applies. Such transfers take place on the basis of an adequacy decision of the European Commission (the EU-US Data Privacy Framework), to the extent the relevant processor is certified under it, and otherwise on the basis of the European Commission\u2019s Standard Contractual Clauses (SCCs) (GDPR Article 46). You can obtain a copy of the safeguards used by e-mailing contact@rinsly.com.' },
     { h: '11. Your rights' },
@@ -1796,7 +1796,7 @@ const domeinnaamNodes: Record<Locale, ProseNode[]> = {
 
 const voorwaardenNodes: Record<Locale, ProseNode[]> = {
   nl: [
-    { p: 'Laatst bijgewerkt: 24 december 2026.' },
+    { p: 'Laatst bijgewerkt: 29 december 2026.' },
     { h: 'Artikel 1: Definities' },
     { ul: [
       '**Rinsly:** Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835, gebruiker van deze algemene voorwaarden.',
@@ -1850,7 +1850,7 @@ const voorwaardenNodes: Record<Locale, ProseNode[]> = {
       'Rinsly spant zich in voor een goede beschikbaarheid van de website en voert het onderhoud met zorg uit. Rinsly controleert de beschikbaarheid van de website doorlopend met externe uptime-monitoring en krijgt een melding als de website onbereikbaar is. Een specifieke of ononderbroken beschikbaarheid, of een reactie- of hersteltijd, wordt niet gegarandeerd, tenzij daarover in een afzonderlijke service level agreement (SLA) uitdrukkelijk anders is overeengekomen.',
       'De database van de website heeft doorlopend puntherstel (Cloudflare D1 Time Travel). Mediabestanden worden elke nacht naar aparte opslag geback-upt.',
       'Storingen kunnen per e-mail worden gemeld; Rinsly reageert binnen de in de overeenkomst of SLA genoemde termijn.',
-      'Afwezigheid van Yaron Schaeffer wordt vooraf aangekondigd, zoals bij vakantie, enkele dagen van tevoren. Waar nodig wordt een geschikte vervanger aangesteld.',
+      'Afwezigheid van de eigenaar van Rinsly wordt vooraf aangekondigd, zoals bij vakantie, enkele dagen van tevoren. Waar nodig wordt een geschikte vervanger aangesteld.',
     ] },
     { h: 'Artikel 8: Meerwerk' },
     { ol: [
@@ -1906,7 +1906,7 @@ const voorwaardenNodes: Record<Locale, ProseNode[]> = {
     ] },
   ],
   en: [
-    { p: 'Last updated: 24 December 2026.' },
+    { p: 'Last updated: 29 December 2026.' },
     { h: 'Article 1: Definitions' },
     { ul: [
       '**Rinsly:** Rinsly, Kazernestraat 6, 3441 BB Woerden, the Netherlands, KvK 85578835, user of these terms.',
@@ -1960,7 +1960,7 @@ const voorwaardenNodes: Record<Locale, ProseNode[]> = {
       'Rinsly makes reasonable efforts to keep the website available and performs maintenance with care. Rinsly continuously checks the availability of the website with external uptime monitoring and is alerted when the website is unreachable. No specific or uninterrupted availability, and no response or fix time, is guaranteed unless expressly agreed otherwise in a separate service level agreement (SLA).',
       "The website's database has continuous point-in-time restore (Cloudflare D1 Time Travel). Media files are backed up nightly to separate storage.",
       'Incidents may be reported by email; Rinsly responds within the period stated in the agreement or SLA.',
-      'Absences of Yaron Schaeffer are announced in advance, as with a holiday, a few days ahead. Where needed, a suitable replacement is appointed.',
+      'Absences of the owner of Rinsly are announced in advance, as with a holiday, a few days ahead. Where needed, a suitable replacement is appointed.',
     ] },
     { h: 'Article 8: Additional work' },
     { ol: [

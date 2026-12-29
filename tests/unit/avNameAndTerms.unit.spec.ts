@@ -40,12 +40,12 @@ describe('AV name line and art. 9/10 seed (Lawyer verbatim)', () => {
     )
   })
 
-  it('keeps the art. 7 absence notice and the measured-company eenmanszaak line', () => {
+  it('names the owner of Rinsly, not a person, in the art. 7 absence notice, and keeps the measured-company eenmanszaak line', () => {
     expect(seed).toContain(
-      'Afwezigheid van Yaron Schaeffer wordt vooraf aangekondigd, zoals bij vakantie, enkele dagen van tevoren. Waar nodig wordt een geschikte vervanger aangesteld.',
+      'Afwezigheid van de eigenaar van Rinsly wordt vooraf aangekondigd, zoals bij vakantie, enkele dagen van tevoren. Waar nodig wordt een geschikte vervanger aangesteld.',
     )
     expect(seed).toContain(
-      'Absences of Yaron Schaeffer are announced in advance, as with a holiday, a few days ahead. Where needed, a suitable replacement is appointed.',
+      'Absences of the owner of Rinsly are announced in advance, as with a holiday, a few days ahead. Where needed, a suitable replacement is appointed.',
     )
     expect(seed).toContain('bij een eenmanszaak of zzp')
   })
@@ -99,6 +99,68 @@ describe('AV name line and art. 9/10 seed (Lawyer verbatim)', () => {
     )
     expect(seed).not.toContain(
       'Early termination is possible through a buy-out, or the client pays the remaining months of the 36-month term and keeps the website.',
+    )
+  })
+})
+
+
+describe('legal follow-ups of 29 Dec 2026 (Lawyer wording)', () => {
+  const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8')
+
+  it('names the owner of Rinsly in the /platform absence FAQ, NL and EN', () => {
+    expect(seed).toContain(
+      'Afwezigheid van de eigenaar van Rinsly wordt vooraf aangekondigd, zoals bij vakantie, enkele dagen van tevoren. Waar nodig wordt een geschikte vervanger aangesteld.',
+    )
+    expect(seed).toContain(
+      'Absences of the owner of Rinsly are announced in advance, like a holiday, a few days ahead. Where needed, a suitable replacement is appointed.',
+    )
+    expect(seed).not.toContain('Afwezigheid van Yaron')
+    expect(seed).not.toContain('Absences of Yaron Schaeffer')
+  })
+
+  it('dates the T&C and privacy statement 29 december 2026 / 29 December 2026, NL and EN', () => {
+    expect(seed.split("{ p: 'Laatst bijgewerkt: 29 december 2026.' }")).toHaveLength(3)
+    expect(seed.split("{ p: 'Last updated: 29 December 2026.' }")).toHaveLength(3)
+    expect(seed).not.toContain('bijgewerkt: 24 december 2026.')
+    expect(seed).not.toContain('Last updated: 24 December 2026.')
+  })
+
+  it('lists the /check follow-up name and telephone number in privacy section 2', () => {
+    expect(seed).toContain(
+      'Uw volledige IP-adres slaan we niet op. Vraagt u via de websitecheck om een persoonlijk voorstel, dan verwerken we ook uw naam en telefoonnummer, alleen om contact met u op te nemen over uw websitecheck.',
+    )
+    expect(seed).toContain(
+      'We do not store your full IP address. If you ask for a personal proposal through the website check, we also process your name and telephone number, only to contact you about your website check.',
+    )
+  })
+
+  it('matches the Lawyer opt-out sentence in privacy section 9', () => {
+    expect(seed).toContain('naar contact@rinsly.com of antwoord op ons bericht.')
+    expect(seed).toContain('to contact@rinsly.com or reply to our message.')
+    expect(seed).not.toContain('contact@rinsly.com, of antwoord')
+    expect(seed).not.toContain('contact@rinsly.com, or reply')
+  })
+
+  it('qualifies the paid-build hint in the pricing configurator by billing period', () => {
+    const configurator = read('../../src/components/custom/product/PricingConfigurator.tsx')
+    expect(configurator).toContain("buildPaidHint: 'Maandelijks opzegbaar bij maandbetaling'")
+    expect(configurator).toContain("buildPaidHint: 'Cancel monthly if you pay monthly'")
+    expect(configurator).not.toContain('opzegbaar na livegang')
+    expect(configurator).not.toContain('cancelable after launch')
+  })
+
+  it('syncs the niche page source: yearly billing split and the live /voor-ontwerpstudios invoicing card', () => {
+    const niche = read('../../src/lib/contentRefactor/nichePagesCopy.ts')
+    expect(niche.split('bij jaarlijkse facturatie geldt een looptijd van één jaar')).toHaveLength(6)
+    expect(niche.split('if billed yearly, the term is one year')).toHaveLength(6)
+    expect(niche).not.toMatch(/Doorverkoop|Reselling/)
+    expect(niche).toContain("title: 'Rinsly factureert je klant rechtstreeks'")
+    expect(niche).toContain(
+      'Rinsly factureert je klant altijd rechtstreeks en betaalt jouw aandeel uit zodra die factuur betaald is.',
+    )
+    expect(niche).toContain("title: 'Rinsly invoices your client directly'")
+    expect(niche).toContain(
+      'Rinsly always invoices your client directly and pays your share once that invoice is settled.',
     )
   })
 })

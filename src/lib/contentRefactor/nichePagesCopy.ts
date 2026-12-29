@@ -90,7 +90,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
         faq: [
           {
             q: 'Wat kost het, en kunnen we de bouw spreiden?',
-            a: 'De bouw kost vanaf €2.500 excl. btw. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar; het abonnement is dan maandelijks opzegbaar, met een opzegtermijn van één maand. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Hosting kost vanaf €19,95 per maand excl. btw.',
+            a: 'De bouw kost vanaf €2.500 excl. btw. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar; bij maandelijkse facturatie is het abonnement dan maandelijks opzegbaar, met een opzegtermijn van één maand, en bij jaarlijkse facturatie geldt een looptijd van één jaar. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Hosting kost vanaf €19,95 per maand excl. btw.',
           },
           {
             q: 'Kunnen meerdere mensen de site bijhouden?',
@@ -151,7 +151,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
         faq: [
           {
             q: 'What does it cost, and can we spread the build?',
-            a: "The build costs from €2,500 excl. VAT. If you pay for the build, it can be spread over the first year by arrangement; the subscription is then cancellable monthly, with one month's notice. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. Hosting costs from €19.95 a month excl. VAT.",
+            a: "The build costs from €2,500 excl. VAT. If you pay for the build, it can be spread over the first year by arrangement; if billed monthly, the subscription is then cancellable monthly, with one month's notice, and if billed yearly, the term is one year. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. Hosting costs from €19.95 a month excl. VAT.",
           },
           {
             q: 'Can several people maintain the site?',
@@ -221,7 +221,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
         faq: [
           {
             q: 'Wat kost een website voor een praktijk?',
-            a: 'De bouw kost vanaf €2.500 excl. btw en schaalt met de complexiteit; het abonnement is dan maandelijks opzegbaar, met een opzegtermijn van één maand. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Hosting kost vanaf €19,95 per maand excl. btw.',
+            a: 'De bouw kost vanaf €2.500 excl. btw en schaalt met de complexiteit; bij maandelijkse facturatie is het abonnement dan maandelijks opzegbaar, met een opzegtermijn van één maand, en bij jaarlijkse facturatie geldt een looptijd van één jaar. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Hosting kost vanaf €19,95 per maand excl. btw.',
           },
           {
             q: 'Kunnen jullie een afsprakenmodule of boekingssysteem koppelen?',
@@ -282,7 +282,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
         faq: [
           {
             q: 'What does a website for a practice cost?',
-            a: "The build costs from €2,500 excl. VAT and scales with complexity; the subscription is then cancellable monthly, with one month's notice. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. Hosting costs from €19.95 a month excl. VAT.",
+            a: "The build costs from €2,500 excl. VAT and scales with complexity; if billed monthly, the subscription is then cancellable monthly, with one month's notice, and if billed yearly, the term is one year. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. Hosting costs from €19.95 a month excl. VAT.",
           },
           {
             q: 'Can you connect an appointment module or booking system?',
@@ -352,7 +352,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
         faq: [
           {
             q: 'Is 36 maanden niet lang?',
-            a: 'Het is een keuze, geen verplichting. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Kies je liever voor betaalde bouw, dan kost de bouw vanaf €2.500 excl. btw en is het abonnement maandelijks opzegbaar, met een opzegtermijn van één maand.',
+            a: 'Het is een keuze, geen verplichting. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Kies je liever voor betaalde bouw, dan kost de bouw vanaf €2.500 excl. btw; bij maandelijkse facturatie is het abonnement dan maandelijks opzegbaar, met een opzegtermijn van één maand, en bij jaarlijkse facturatie geldt een looptijd van één jaar.',
           },
           {
             q: 'Wat krijg ik voor €39,95, en wat voor €99,95?',
@@ -360,7 +360,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           },
           {
             q: 'Zit ik vast aan Rinsly?',
-            a: 'Dat hangt af van je route. Kies je geen bouwkosten bij 36 maanden hosting, dan geldt een minimumlooptijd van 36 maanden; stop je eerder, dan betaal je de resterende maanden van de minimumlooptijd (zie ¹). Betaal je de bouw, dan is het abonnement maandelijks opzegbaar, met een opzegtermijn van één maand. Je gegevens krijg je altijd mee. De website en de broncode krijg je mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en je offerte.',
+            a: 'Dat hangt af van je route. Kies je geen bouwkosten bij 36 maanden hosting, dan geldt een minimumlooptijd van 36 maanden; stop je eerder, dan betaal je de resterende maanden van de minimumlooptijd (zie ¹). Betaal je de bouw, dan is het abonnement bij maandelijkse facturatie maandelijks opzegbaar, met een opzegtermijn van één maand; bij jaarlijkse facturatie geldt een looptijd van één jaar. Je gegevens krijg je altijd mee. De website en de broncode krijg je mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en je offerte.',
           },
           {
             q: 'Kunnen we een verwerkersovereenkomst afsluiten?',
@@ -413,7 +413,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
         faq: [
           {
             q: 'Isn’t 36 months long?',
-            a: 'It is a choice, not an obligation. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. If you prefer to pay for the build, it costs from €2,500 excl. VAT and the subscription is cancellable monthly, with one month’s notice.',
+            a: 'It is a choice, not an obligation. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. If you prefer to pay for the build, it costs from €2,500 excl. VAT; if billed monthly, the subscription is then cancellable monthly, with one month’s notice, and if billed yearly, the term is one year.',
           },
           {
             q: 'What do I get for €39.95, and what for €99.95?',
@@ -421,7 +421,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           },
           {
             q: 'Am I locked in to Rinsly?',
-            a: "That depends on your route. If you choose no build fee on 36 months of hosting, a minimum term of 36 months applies; if you stop earlier, you pay the remaining months of the minimum term (see ¹). If you pay for the build, the subscription is cancellable monthly, with one month's notice. You always receive your data. You receive the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and your quote.",
+            a: "That depends on your route. If you choose no build fee on 36 months of hosting, a minimum term of 36 months applies; if you stop earlier, you pay the remaining months of the minimum term (see ¹). If you pay for the build, the subscription is, if billed monthly, cancellable monthly, with one month's notice; if billed yearly, the term is one year. You always receive your data. You receive the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and your quote.",
           },
           {
             q: 'Can we sign a data processing agreement?',
@@ -469,9 +469,9 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
               'Elke site is een applicatie op dezelfde geversioneerde engine, geen thema met plug-ins. Een beveiligingsfix maken we één keer en rollen we uit naar alle sites op de engine.',
           },
           {
-            title: 'Jij kiest wie de klant factureert',
+            title: 'Rinsly factureert je klant rechtstreeks',
             description:
-              'Factureert Rinsly, of factureer je zelf: jij kiest. Doorverkoop en eigen branding zijn toegestaan. De overeenkomst voor bouw en hosting loopt tussen Rinsly en de eindklant. Het aandeel en de voorwaarden staan op de partnerpagina.',
+              'Rinsly factureert je klant altijd rechtstreeks en betaalt jouw aandeel uit zodra die factuur betaald is. De overeenkomst voor bouw en hosting loopt tussen Rinsly en de eindklant. Het aandeel en de voorwaarden staan op de partnerpagina.',
           },
           {
             title: 'Prijzen in getallen, vooraf bekend',
@@ -491,7 +491,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           },
           {
             q: 'Wat betaalt mijn klant?',
-            a: 'Hosting vanaf €19,95 per maand (excl. btw). De bouw kost vanaf €2.500 (excl. btw); het abonnement is dan maandelijks opzegbaar met een opzegtermijn van één maand. Kiest de klant het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in de offerte. Wijzigingen buiten de inbegrepen uren zijn meerwerk tegen €95 per uur (excl. btw), vooraf afgestemd.',
+            a: 'Hosting vanaf €19,95 per maand (excl. btw). De bouw kost vanaf €2.500 (excl. btw); bij maandelijkse facturatie is het abonnement dan maandelijks opzegbaar met een opzegtermijn van één maand, bij jaarlijkse facturatie geldt een looptijd van één jaar. Kiest de klant het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in de offerte. Wijzigingen buiten de inbegrepen uren zijn meerwerk tegen €95 per uur (excl. btw), vooraf afgestemd.',
           },
           {
             q: 'Wat krijgt mijn klant mee als het stopt?',
@@ -530,9 +530,9 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
               'Every site is an application on the same versioned engine, not a theme with plug-ins. We make a security fix once and roll it out to all sites on the engine.',
           },
           {
-            title: 'You choose who invoices the client',
+            title: 'Rinsly invoices your client directly',
             description:
-              'Either Rinsly invoices, or you do: your choice. Reselling and your own branding are allowed. The agreement for build and hosting is between Rinsly and the end client. The share and the terms are on the partner page.',
+              'Rinsly always invoices your client directly and pays your share once that invoice is settled. The agreement for build and hosting is between Rinsly and the end client. The share and the terms are on the partner page.',
           },
           {
             title: 'Prices in numbers, known up front',
@@ -552,7 +552,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           },
           {
             q: 'What does my client pay?',
-            a: "Hosting from €19.95 a month (excl. VAT). The build costs from €2,500 (excl. VAT); the subscription is then cancellable monthly, with one month's notice. If the client chooses the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in the quote in advance. Changes beyond the included hours are billed as extra work at €95 an hour (excl. VAT), agreed in advance.",
+            a: "Hosting from €19.95 a month (excl. VAT). The build costs from €2,500 (excl. VAT); if billed monthly, the subscription is then cancellable monthly, with one month's notice, and if billed yearly, the term is one year. If the client chooses the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in the quote in advance. Changes beyond the included hours are billed as extra work at €95 an hour (excl. VAT), agreed in advance.",
           },
           {
             q: 'What does my client receive if it stops?',

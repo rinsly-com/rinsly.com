@@ -11,7 +11,7 @@
 > kwalitatief ("SLA met gegarandeerde reactietijden", "streven naar 99,9% uptime").
 > De concrete getallen horen alleen hier, in het getekende stuk.
 
-**Partijen:** Rinsly (Yaron Schaeffer), Kazernestraat 6, 3441 BB Woerden, KvK 85578835
+**Partijen:** Rinsly, Kazernestraat 6, 3441 BB Woerden, KvK 85578835
 ("Opdrachtnemer") en `[Opdrachtgever]` ("Opdrachtgever").
 **Hoort bij:** de tussen partijen gesloten hosting- en onderhoudsovereenkomst, pakket
 "Op maat". Bij strijdigheid gaat de overeenkomst voor, behalve waar deze SLA daar
