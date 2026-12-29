@@ -69,8 +69,8 @@ importers:
         specifier: 3.90.2
         version: 3.90.2(@types/react@19.3.3)(monaco-editor@0.55.1)(next@16.5.1(@babel/core@7.29.7)(@playwright/test@1.65.2)(@types/node@22.19.9)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(payload@3.90.2(graphql@16.14.2)(typescript@5.7.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.7.3)
       '@rinsly-com/site-core':
-        specifier: 0.50.0
-        version: 0.50.0(88018139df261c523415d836cbff497b)
+        specifier: 0.56.2
+        version: 0.56.2(88018139df261c523415d836cbff497b)
       '@rinsly-com/ui':
         specifier: 0.3.4
         version: 0.3.4(@date-fns/tz@1.2.0)(@types/react@19.3.3)(date-fns@4.1.0)(next@16.5.1(@babel/core@7.29.7)(@playwright/test@1.65.2)(@types/node@22.19.9)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2096,8 +2096,8 @@ packages:
   '@preact/signals-core@1.14.4':
     resolution: {integrity: sha512-HNB6HYeYKhQbJ1aKl+YRjrS4+QWHLKX6qKoUsfS/m0vqzsVaEBiZiaKbG/e+NKk2ch5ALQr/ihWaMHxiCuuWHA==}
 
-  '@rinsly-com/site-core@0.50.0':
-    resolution: {integrity: sha512-34o+TLm0Pdhy4JfoGhSwtMLxQLWpWnzsNsWY+wR15b3LNoORHyPtHGZb3VyHp5Rp/j04YdpAKn0b8GEQTyUQbg==, tarball: https://npm.pkg.github.com/download/@rinsly-com/site-core/0.50.0/1a67c71b5a4ee7e46f0d999a7d4a5aee518829b1}
+  '@rinsly-com/site-core@0.56.2':
+    resolution: {integrity: sha512-x9Bp/qdzy7Z6dG3IYmcuZI+4j8ME5h1frIEWjeAvzzJNK6M38TN0CBZJvibL0+Li3HxxcJgwwhoIsIkRNRXeDg==, tarball: https://npm.pkg.github.com/download/@rinsly-com/site-core/0.56.2/0c694c5f61bc1507658a282af203737b2ad6839c}
     hasBin: true
     peerDependencies:
       '@opennextjs/cloudflare': ~1.20.20
@@ -2447,11 +2447,19 @@ packages:
     peerDependencies:
       react: '>= 16'
 
+  '@tabler/icons-react@3.62.0':
+    resolution: {integrity: sha512-dUnf3UBlla14pFLC6m+Z7ar3ybIRV0bS3XQVmtTORXX63vR5LF2Dy4146ONomirARg+A9ejUUwotosfs/kCczg==}
+    peerDependencies:
+      react: '>= 16'
+
   '@tabler/icons@3.55.0':
     resolution: {integrity: sha512-ngGMQcduaI9os/6YY7tcWaJamGBNSwZXdpPtfuqw+zV42//tb1JFMZNqJoFeXnLQU9EwHqX9UfR9vxUodNKZkg==}
 
   '@tabler/icons@3.57.0':
     resolution: {integrity: sha512-hopwQR9//iYIT/f6eyoDuXRkE2T9HuaX7EnAWytzEXlzCDll4OC676pPLiUsnNwg0WuLO1YHPvkUlDZ3wwE3Ow==}
+
+  '@tabler/icons@3.62.0':
+    resolution: {integrity: sha512-GAnd989Zdn/Vsdddi2qTyMYrAjCcdkU2+Wmct2YCU4VOJEbYO0f4jbK2GnuQLsCFCezcTV/IHe3o8WteVNgSSg==}
 
   '@tailwindcss/node@4.3.5':
     resolution: {integrity: sha512-yT53FzV4ke0cr/BguDxhWMpm5MJu1O2muzk+tKw6lKHjODAsYArBbWwFbJiaksfzFv1tpkO9QHGzmfs1hJT66g==}
@@ -8065,7 +8073,7 @@ snapshots:
 
   '@preact/signals-core@1.14.4': {}
 
-  '@rinsly-com/site-core@0.50.0(88018139df261c523415d836cbff497b)':
+  '@rinsly-com/site-core@0.56.2(88018139df261c523415d836cbff497b)':
     dependencies:
       '@opennextjs/cloudflare': 1.20.20(next@16.5.1(@babel/core@7.29.7)(@playwright/test@1.65.2)(@types/node@22.19.9)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(wrangler@4.171.0(@types/node@22.19.9)(vitest@4.1.12(@types/node@22.19.9)(happy-dom@21.0.4)(jsdom@28.0.0(@noble/hashes@1.8.0))(vite@7.3.8(@types/node@22.19.9)(jiti@2.7.0)(lightningcss@1.33.0)(sass@1.108.2)(terser@5.51.4)(tsx@4.23.15)(yaml@2.9.1))))
       '@payloadcms/db-d1-sqlite': 3.90.2(payload@3.90.2(graphql@16.14.2)(typescript@5.7.3))
@@ -8076,7 +8084,7 @@ snapshots:
       '@payloadcms/translations': 3.90.2
       '@payloadcms/ui': 3.90.2(@types/react@19.3.3)(monaco-editor@0.55.1)(next@16.5.1(@babel/core@7.29.7)(@playwright/test@1.65.2)(@types/node@22.19.9)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(payload@3.90.2(graphql@16.14.2)(typescript@5.7.3))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(typescript@5.7.3)
       '@rinsly-com/ui': 0.3.4(@date-fns/tz@1.2.0)(@types/react@19.3.3)(date-fns@4.1.0)(next@16.5.1(@babel/core@7.29.7)(@playwright/test@1.65.2)(@types/node@22.19.9)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@tabler/icons-react': 3.57.0(react@19.3.1)
+      '@tabler/icons-react': 3.62.0(react@19.3.1)
       graphql: 16.14.2
       gsap: 3.15.1
       next: 16.5.1(@babel/core@7.29.7)(@playwright/test@1.65.2)(@types/node@22.19.9)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2)
@@ -8398,9 +8406,16 @@ snapshots:
       '@tabler/icons': 3.57.0
       react: 19.3.1
 
+  '@tabler/icons-react@3.62.0(react@19.3.1)':
+    dependencies:
+      '@tabler/icons': 3.62.0
+      react: 19.3.1
+
   '@tabler/icons@3.55.0': {}
 
   '@tabler/icons@3.57.0': {}
+
+  '@tabler/icons@3.62.0': {}
 
   '@tailwindcss/node@4.3.5':
     dependencies:
