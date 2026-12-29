@@ -41,7 +41,24 @@ describe('robots.txt policy (accp vs prod)', () => {
   it('allows indexing and includes sitemap only when BUILD_STATIC=true (prod static export)', () => {
     process.env.BUILD_STATIC = 'true'
     const result = robots()
-    expect(result.rules).toEqual({ userAgent: '*', allow: '/' })
+    expect(result.rules).toEqual([
+      { userAgent: '*', allow: '/' },
+      {
+        userAgent: ['GPTBot', 'ClaudeBot', 'CCBot', 'Google-Extended', 'Applebot-Extended'],
+        disallow: '/',
+      },
+      {
+        userAgent: [
+          'OAI-SearchBot',
+          'Claude-SearchBot',
+          'PerplexityBot',
+          'Bingbot',
+          'Googlebot',
+          'ChatGPT-User',
+        ],
+        allow: '/',
+      },
+    ])
     expect(result.sitemap).toBe(`${siteConfig.url}/sitemap.xml`)
     expect(result).not.toHaveProperty('host')
   })
@@ -51,7 +68,24 @@ describe('robots.txt policy (accp vs prod)', () => {
       rules: { userAgent: '*', disallow: '/' },
     })
     expect(buildRobotsConfig({ isStaticExport: true, siteConfig })).toEqual({
-      rules: { userAgent: '*', allow: '/' },
+      rules: [
+        { userAgent: '*', allow: '/' },
+        {
+          userAgent: ['GPTBot', 'ClaudeBot', 'CCBot', 'Google-Extended', 'Applebot-Extended'],
+          disallow: '/',
+        },
+        {
+          userAgent: [
+            'OAI-SearchBot',
+            'Claude-SearchBot',
+            'PerplexityBot',
+            'Bingbot',
+            'Googlebot',
+            'ChatGPT-User',
+          ],
+          allow: '/',
+        },
+      ],
       sitemap: `${siteConfig.url}/sitemap.xml`,
     })
   })

@@ -167,7 +167,24 @@ describe('K-03 robots.txt and /check chrome', () => {
     process.env.BUILD_STATIC = 'true'
     try {
       const r = robots()
-      expect(r.rules).toEqual({ userAgent: '*', allow: '/' })
+      expect(r.rules).toEqual([
+        { userAgent: '*', allow: '/' },
+        {
+          userAgent: ['GPTBot', 'ClaudeBot', 'CCBot', 'Google-Extended', 'Applebot-Extended'],
+          disallow: '/',
+        },
+        {
+          userAgent: [
+            'OAI-SearchBot',
+            'Claude-SearchBot',
+            'PerplexityBot',
+            'Bingbot',
+            'Googlebot',
+            'ChatGPT-User',
+          ],
+          allow: '/',
+        },
+      ])
       expect(r).not.toHaveProperty('host')
       expect(r.sitemap).toBe(`${siteConfig.url}/sitemap.xml`)
     } finally {
