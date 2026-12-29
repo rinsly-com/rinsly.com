@@ -37,6 +37,25 @@ export function applyNonIndexableRobotsHeader(
   }
 }
 
+/** Crawlers used to collect training data. Blocked on the public static site. */
+export const AI_TRAINING_CRAWLERS = [
+  'GPTBot',
+  'ClaudeBot',
+  'CCBot',
+  'Google-Extended',
+  'Applebot-Extended',
+] as const
+
+/** Search and answer crawlers that stay allowed on the public static site. */
+export const SEARCH_CRAWLERS = [
+  'OAI-SearchBot',
+  'Claude-SearchBot',
+  'PerplexityBot',
+  'Bingbot',
+  'Googlebot',
+  'ChatGPT-User',
+] as const
+
 export function buildRobotsConfig(options: {
   isStaticExport: boolean
   siteConfig: Parameters<typeof absoluteUrl>[0]
@@ -48,7 +67,13 @@ export function buildRobotsConfig(options: {
   }
   return {
     // No `Disallow: /check` (plan 003 K-03): crawlers must read /check to see its noindex meta tag.
-    rules: { userAgent: '*', allow: '/' },
+    // Training crawlers are blocked. Search and answer crawlers stay allowed,
+    // including the existing allow-all for every other crawler.
+    rules: [
+      { userAgent: '*', allow: '/' },
+      { userAgent: [...AI_TRAINING_CRAWLERS], disallow: '/' },
+      { userAgent: [...SEARCH_CRAWLERS], allow: '/' },
+    ],
     sitemap: absoluteUrl(options.siteConfig, '/sitemap.xml'),
   }
 }
