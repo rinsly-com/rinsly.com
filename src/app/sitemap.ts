@@ -50,6 +50,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   const pageFlagOn = contestFlagOn(CONTEST_WOERDEN_PAGE_FLAG, readServerEnv())
   const enKinds = new Set<ContestPageKind>()
+  const nlNoindexKinds = new Set<ContestPageKind>()
+  const enNoindexKinds = new Set<ContestPageKind>()
   if (pageFlagOn) {
     for (const kind of Object.keys(CONTEST_PAGES) as ContestPageKind[]) {
       const cmsSlug = CONTEST_PAGES[kind].cmsSlug
@@ -58,9 +60,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         getPageBySlug(config, cmsSlug, 'nl'),
       ])
       if (hasOwnLocaleLayout(en, nl)) enKinds.add(kind)
+      if (nl?.meta?.noindex === true) nlNoindexKinds.add(kind)
+      if (en?.meta?.noindex === true) enNoindexKinds.add(kind)
     }
   }
-  for (const path of contestSitemapPaths({ pageFlagOn, enKinds })) {
+  for (const path of contestSitemapPaths({
+    pageFlagOn,
+    enKinds,
+    nlNoindexKinds,
+    enNoindexKinds,
+  })) {
     entries.push({
       url: absoluteUrl(siteConfig, path),
       changeFrequency: 'weekly',
