@@ -1184,12 +1184,6 @@
               "kind": "email",
               "label": "E-mail",
               "value": "contact@rinsly.com"
-            },
-            {
-              "id": "6b087194bb5dd40a0f68b108",
-              "kind": "phone",
-              "label": "Telefoon",
-              "value": "+31 6 24118912"
             }
           ],
           "buttons": [

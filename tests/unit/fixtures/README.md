@@ -16,6 +16,5 @@ the snapshot.
 (`kvk`, `btw`, `email`, `phone`, `address`, `logo`) are omitted on purpose: the allowlist keeps them closed.
 
 On 29 Dec 2026 the page snapshots were updated from the published accp content only for the FAQ rows
-added and the Op maat bullet removed by migration 20261229_170000_copy_faq_rows_and_op_maat_bullet.
-The rest remains the 22 Dec snapshot; the contact phone rows retained here (and in the allowlist) no longer
-exist on accp and were left out of that scoped change.
+added and the Op maat bullet removed by migration 20261229_170000_copy_faq_rows_and_op_maat_bullet,
+and for the contact phone rows that were deleted from accp. The rest remains the 22 Dec snapshot.

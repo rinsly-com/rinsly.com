@@ -338,6 +338,16 @@ describe('src/contentAllowlist.ts', () => {
     for (const path of removed)
       expect(allowed(path, 'pages', 'collection', pagesFields), path).toBe(false)
   })
+
+  it('refuses the deleted contact phone labels', () => {
+    for (const path of [
+      'layout.6b087194bb5dd40a0f68b10a.items.6b087194bb5dd40a0f68b108.label',
+      'layout.6b087195bb5dd40a0f68b10f.items.6b087195bb5dd40a0f68b10d.label',
+    ]) {
+      expect(allowed(path, 'pages', 'collection', pagesFields), path).toBe(false)
+    }
+  })
+
   it('matches the output regenerated from the committed accp snapshots verbatim', () => {
     const snaps = loadAccpSnapshots()
     const expected = renderModule(
