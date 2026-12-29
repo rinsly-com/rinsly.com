@@ -107,6 +107,10 @@ if (!isStatic) {
     // Bare legal paths cited in older mails and PDFs (audit L-24).
     { source: '/voorwaarden', destination: '/nl/voorwaarden', permanent: true },
     { source: '/privacy', destination: '/nl/privacy', permanent: true },
+    // Bare paths used in internal documents that otherwise 404. Prod static
+    // export mirrors these in scripts/staticRedirects.mjs.
+    { source: '/prijzen', destination: '/nl/prijzen', permanent: true },
+    { source: '/partnerprogramma', destination: '/nl/partnerprogramma', permanent: true },
     // Bare /afmelden is redirected in middleware, not here. OpenNext's
     // routingHandler.handleRedirects would return this 307 before headers()
     // or (in the server function) middleware, dropping no-referrer/no-store.

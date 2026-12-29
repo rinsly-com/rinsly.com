@@ -311,4 +311,9 @@ execFileSync(
   { stdio: 'inherit', cwd: root },
 )
 
+execFileSync(process.execPath, [path.join(root, 'scripts', 'check-sitemap-indexable.mjs'), path.join(root, 'out')], {
+  stdio: 'inherit',
+  cwd: root,
+})
+
 console.log('\n✔ Static site built to ./out')

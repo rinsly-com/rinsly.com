@@ -141,6 +141,19 @@ describe('L-24 bare legal paths', () => {
   })
 })
 
+describe('bare prijzen and partnerprogramma', () => {
+  it('permanently redirects the bare paths to the Dutch pages on accp and static prod', () => {
+    const nextConfig = read('next.config.ts')
+    const lines = staticRedirectLines('nl', ['nl', 'en'])
+    for (const slug of ['prijzen', 'partnerprogramma']) {
+      expect(nextConfig).toContain(`{ source: '/${slug}', destination: '/nl/${slug}', permanent: true }`)
+      const rule = `/${slug}    /nl/${slug}    308`
+      expect(lines).toContain(rule)
+      expect(lines.indexOf(rule)).toBeLessThan(lines.indexOf('/:a/    /:a    308'))
+    }
+  })
+})
+
 describe('T-03 redirects', () => {
   it('sends / to /nl and strips a trailing slash with 308', () => {
     const lines = staticRedirectLines('nl', ['nl', 'en'])

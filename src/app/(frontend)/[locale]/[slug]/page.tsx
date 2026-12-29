@@ -12,6 +12,7 @@ import { excludeHiddenCasesParams, isCasesPublicRouteHidden } from '@/lib/casesP
 import { isContestWoerdenSlug } from '@/lib/contestSlugs'
 import { LOCAL_PAGE_SLUG, buildLocalPageJsonLd } from '@/lib/localPageJsonLd'
 import { buildBreadcrumbJsonLd, withXDefault } from '@/lib/siteJsonLd'
+import { buildPricingServiceJsonLd, pricingPlansFromLayout } from '@/lib/pricingJsonLd'
 import { getPageBySlug } from '@rinsly-com/site-core/lib/pages'
 
 const loadPayload = () => getPayload({ config })
@@ -61,9 +62,18 @@ export default async function Page(props: Parameters<typeof route.Page>[0]) {
   if (locale !== 'nl' && locale !== 'en') return content
   const page = await getPageBySlug(config, slug, locale)
   const breadcrumb = page ? buildBreadcrumbJsonLd(siteConfig.url, locale, slug, page.title) : null
+  const pricing =
+    slug === 'prijzen' && page
+      ? buildPricingServiceJsonLd({
+          siteUrl: siteConfig.url,
+          locale,
+          plans: pricingPlansFromLayout(page.layout),
+        })
+      : null
   return (
     <>
       {breadcrumb && <JsonLd data={breadcrumb} />}
+      {pricing && <JsonLd data={pricing} />}
       {slug === LOCAL_PAGE_SLUG && <JsonLd data={buildLocalPageJsonLd(siteConfig.url, locale)} />}
       {content}
     </>

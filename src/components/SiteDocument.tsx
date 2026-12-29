@@ -9,6 +9,7 @@ import { isStaticBuild } from '@rinsly-com/site-core/lib/contentSnapshot'
 import { getFooter, getHeader } from '@rinsly-com/site-core/lib/globals'
 import { resolveI18n } from '@rinsly-com/site-core/lib/locale'
 import { buildSiteJsonLd } from '@rinsly-com/site-core/lib/structuredData'
+import { unifyOrganizationJsonLd } from '@/lib/siteJsonLd'
 import { siteConfig } from '@/site.config'
 
 import { AppleTouchIconLink } from '../../node_modules/@rinsly-com/site-core/src/lib/appleTouchIconLink'
@@ -86,7 +87,7 @@ export async function SiteDocument(props: {
         <noscript>
           <style dangerouslySetInnerHTML={{ __html: NO_JS_MOTION_RESET }} />
         </noscript>
-        <JsonLd data={buildSiteJsonLd(siteConfig, footer)} />
+        <JsonLd data={unifyOrganizationJsonLd(buildSiteJsonLd(siteConfig, footer), locale)} />
         <SiteAnimator />
         <SiteHeader
           header={header}

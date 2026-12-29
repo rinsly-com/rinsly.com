@@ -16,7 +16,12 @@
 
 export type JsonLdLocale = 'nl' | 'en'
 
-const DESCRIPTION: Record<JsonLdLocale, string> = {
+/**
+ * One organization description per locale, shared by site-core's LocalBusiness
+ * node and this ProfessionalService node (same `@id`). Existing published
+ * wording from this ProfessionalService node; not a new claim.
+ */
+export const ORGANIZATION_DESCRIPTION: Record<JsonLdLocale, string> = {
   nl: 'Rinsly bouwt en host websites voor zakelijke opdrachtgevers.',
   en: 'Rinsly builds and hosts websites for business clients.',
 }
@@ -38,7 +43,7 @@ export function buildProfessionalServiceJsonLd(
     '@id': `${root}/#organization`,
     name: 'Rinsly',
     url: root,
-    description: DESCRIPTION[locale],
+    description: ORGANIZATION_DESCRIPTION[locale],
     vatID: 'NL004117041B25',
     identifier: { '@type': 'PropertyValue', propertyID: 'KvK', value: '85578835' },
     address: {
@@ -84,4 +89,53 @@ export function withXDefault<M extends object>(metadata: M): M {
   const nl = languages?.['nl-NL'] ?? languages?.['nl']
   if (!alternates || !languages || !nl) return metadata
   return { ...metadata, alternates: { ...alternates, languages: { ...languages, 'x-default': nl } } }
+}
+
+const SPLIT_ADDRESS: Record<string, string> = {
+  '@type': 'PostalAddress',
+  streetAddress: 'Kazernestraat 6',
+  postalCode: '3441 BB',
+  addressLocality: 'Woerden',
+  addressCountry: 'NL',
+}
+
+function jsonLdLocale(locale: string): JsonLdLocale {
+  return locale === 'en' ? 'en' : 'nl'
+}
+
+/**
+ * Align site-core's organization node with the ProfessionalService node:
+ * the same per-locale description, and the address split into street,
+ * postal code and city. site-core always writes the Dutch SEO description
+ * and puts the whole footer address in streetAddress. Generated in Core,
+ * corrected here because rinsly.com owns the document shell.
+ *
+ * Does not add legalName, founder or sameAs.
+ */
+export function unifyOrganizationJsonLd(
+  data: Record<string, unknown>,
+  locale: string,
+): Record<string, unknown> {
+  const graph: unknown = data['@graph']
+  if (!Array.isArray(graph)) return data
+  const nodes: unknown[] = graph
+  const description = ORGANIZATION_DESCRIPTION[jsonLdLocale(locale)]
+  return {
+    ...data,
+    '@graph': nodes.map((node) => {
+      if (!node || typeof node !== 'object') return node
+      const record = node as Record<string, unknown>
+      const id = record['@id']
+      if (typeof id !== 'string' || !id.endsWith('/#organization')) return node
+      const address = record['address']
+      let nextAddress = address
+      if (address && typeof address === 'object') {
+        const street = (address as { streetAddress?: unknown }).streetAddress
+        if (typeof street === 'string' && street.includes('Kazernestraat 6')) {
+          nextAddress = { ...SPLIT_ADDRESS }
+        }
+      }
+      return { ...record, description, address: nextAddress }
+    }),
+  }
 }

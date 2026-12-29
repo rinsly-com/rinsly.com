@@ -168,4 +168,23 @@ describe('contestSitemapPaths', () => {
       expect(PLACEHOLDER_NOINDEX_SLUGS.has(slug)).toBe(false)
     }
   })
+
+  it('drops contest URLs whose published document is noindex', () => {
+    expect(
+      contestSitemapPaths({
+        pageFlagOn: true,
+        enKinds: new Set(['landing', 'terms', 'privacy']),
+        nlNoindexKinds: new Set(['landing', 'terms', 'privacy']),
+        enNoindexKinds: new Set(['landing', 'terms', 'privacy']),
+      }),
+    ).toEqual([])
+    expect(
+      contestSitemapPaths({
+        pageFlagOn: true,
+        enKinds: new Set(['landing']),
+        nlNoindexKinds: new Set(['terms']),
+        enNoindexKinds: new Set(['landing']),
+      }),
+    ).toEqual(['/nl/prijsvraag', '/nl/prijsvraag/privacy'])
+  })
 })
