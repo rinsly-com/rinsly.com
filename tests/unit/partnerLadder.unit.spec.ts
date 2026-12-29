@@ -167,10 +167,10 @@ describe('partner programme seed copy, single invoicing model', () => {
     const seed = readFileSync(new URL('../../scripts/seed.ts', import.meta.url), 'utf8')
     expect(seed).not.toMatch(setupB)
     expect(seed).toContain(
-      'Rinsly factureert de eindklant de lijstprijs en betaalt de commissie uit zodra die factuur betaald is. De overeenkomst loopt tussen Rinsly en de eindklant.',
+      'Rinsly stuurt je klant rechtstreeks de factuur tegen de normale prijs.',
     )
     expect(seed).toContain(
-      'Rinsly invoices the end client at list and pays the commission once that invoice is settled. The agreement runs between Rinsly and the end client.',
+      'Rinsly invoices your client directly at the standard price.',
     )
   })
 })
@@ -179,15 +179,15 @@ describe('Phase 1 audit seed fixes (24 Dec 2026)', () => {
   const seed = readFileSync(new URL('../../scripts/seed.ts', import.meta.url), 'utf8')
 
   it('drops "Doorverkoop" from the /partnerprogramma reselling FAQ (SM-C03 / B-05)', () => {
-    expect(seed).toContain("'Ja. Je mag je eigen naam en branding gebruiken. Rinsly factureert de eindklant.'")
-    expect(seed).toContain("'Yes. You can use your own name and branding. Rinsly invoices the end client.'")
+    expect(seed).toContain('Nee. Rinsly stuurt je klant altijd rechtstreeks de factuur')
+    expect(seed).toContain('No. Rinsly always invoices your client directly')
     expect(seed).not.toContain('Doorverkoop en eigen branding zijn toegestaan, en je mag')
     expect(seed).not.toContain('Reselling and your own branding are allowed, and you may')
   })
 
   it('seeds the 10% base in the /partnerprogramma FAQ "Wat kost het mij?" (SM-C06)', () => {
-    expect(seed).toContain("'De basis van het aandeel is 10%. Eenmalige bouwkosten en meerwerk worden niet gedeeld.'")
-    expect(seed).toContain("'The base of the share is 10%. One-off build fees and extra work are not shared.'")
+    expect(seed).toContain('Je ontvangt standaard 10% van de abonnementsbedragen')
+    expect(seed).toContain('You receive a standard 10% of the subscription payments')
     expect(seed).not.toMatch(/aandeel is 0%|share is 0%/)
   })
 
@@ -224,8 +224,8 @@ describe('Phase 1 audit seed fixes (24 Dec 2026)', () => {
   })
 
   it('drops "of gefactureerd" from the /platform ownership FAQ seed (SM-M03)', () => {
-    expect(seed).toContain('Heeft een ontwerpstudio de site ontworpen, dan verandert dat niets')
-    expect(seed).toContain('If a design studio designed the site, that changes nothing')
+    expect(seed).toContain('Voor het ontwerp van een ontwerpstudio gelden de afspraken tussen de klant en die studio.')
+    expect(seed).toContain('For a design made by a design studio, the agreements between the client and that studio apply.')
     expect(seed).not.toMatch(/ontworpen of gefactureerd|designed or invoiced/)
   })
 

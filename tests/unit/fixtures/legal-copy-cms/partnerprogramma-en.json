@@ -1,0 +1,391 @@
+{
+ "id": 4,
+ "slug": "partnerprogramma",
+ "title": "Partner programme",
+ "layout": [
+  {
+   "id": "v5-20261127-en-partner-hero",
+   "eyebrow": "",
+   "title": "You design. Rinsly builds and hosts.",
+   "sub": "You can earn a share of the recurring subscription revenue, under the partner terms.",
+   "variant": "split",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [
+    {
+     "id": "v5-20261127-en-partner-hero-b1",
+     "label": "Book a partner call",
+     "variant": "primary",
+     "type": "internal",
+     "page": 9,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    },
+    {
+     "id": "v5-20261127-en-partner-hero-b2",
+     "label": "Pricing",
+     "variant": "secondary",
+     "type": "internal",
+     "page": 6,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "productHero",
+   "priceChip": {
+    "amount": "10%",
+    "suffix": "base share"
+   },
+   "showcase": {
+    "kind": "studio",
+    "url": "studio.example.com",
+    "badge": "Rinsly invoices your client directly.",
+    "caption": "Example layout",
+    "showPhone": false,
+    "saveLabel": null,
+    "liveLabel": null,
+    "stagingLabel": null
+   }
+  },
+  {
+   "id": "v5-20261127-en-partner-ladder",
+   "eyebrow": "",
+   "title": "The share: a fixed ladder",
+   "intro": null,
+   "footnote": "The percentages apply to recurring subscription revenue excl. VAT, under the partner terms. First line and sales are added only while that rung applies. Volume counts from five paying attributed end clients. The maximum of all rungs together is 35%.",
+   "anchor": "ladder",
+   "blockName": null,
+   "rungs": [
+    {
+     "id": "v5-20261127-en-partner-rung-1",
+     "name": "Base",
+     "percent": "10%",
+     "text": "Every attributed, paying site."
+    },
+    {
+     "id": "v5-20261127-en-partner-rung-2",
+     "name": "First line",
+     "percent": "+10%",
+     "text": "Added only while that rung applies."
+    },
+    {
+     "id": "v5-20261127-en-partner-rung-3",
+     "name": "Sales",
+     "percent": "+10%",
+     "text": "Added only while that rung applies."
+    },
+    {
+     "id": "v5-20261127-en-partner-rung-4",
+     "name": "Volume",
+     "percent": "+5%",
+     "text": "From five paying attributed end clients."
+    }
+   ],
+   "blockType": "ladderSteps"
+  },
+  {
+   "id": "v5-20261127-en-partner-steps",
+   "eyebrow": "",
+   "title": "How the partnership works",
+   "intro": null,
+   "anchor": "hoe",
+   "blockName": null,
+   "steps": [
+    {
+     "id": "v5-20261127-en-partner-step-1",
+     "label": "",
+     "title": "You design",
+     "text": "We don’t sell design. Our partners do.",
+     "frameKind": "wireframe"
+    },
+    {
+     "id": "v5-20261127-en-partner-step-2",
+     "label": "",
+     "title": "We build and launch",
+     "text": "We turn it into a real application on our engine and take it live. The client’s agreement is with Rinsly.",
+     "frameKind": "live"
+    },
+    {
+     "id": "v5-20261127-en-partner-step-3",
+     "label": "",
+     "title": "We run it",
+     "text": "Fast, secure hosting, security and CMS updates, and rollout to all sites on the engine.",
+     "frameKind": "cms"
+    }
+   ],
+   "blockType": "stepsShowcase"
+  },
+  {
+   "id": "6b08714bbb5dd40a0f68b027",
+   "eyebrow": "",
+   "title": "What would you earn from it?",
+   "intro": "Pick a plan, drag the number of clients and tick what you would take on. The rate and your share follow along.",
+   "footnote": "This is an indication, not an offer.",
+   "anchor": "rekenen",
+   "blockName": null,
+   "blockType": "revenueCalculator"
+  },
+  {
+   "id": "6b08714bbb5dd40a0f68b029",
+   "kind": "invoicingRoutes",
+   "eyebrow": "",
+   "title": "How invoicing works",
+   "caption": "Rinsly invoices your client directly at list price and pays your share once that invoice is settled. The agreement always runs between Rinsly and your client.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "diagram"
+  },
+  {
+   "id": "6b08714bbb5dd40a0f68b030",
+   "anchor": "faq",
+   "blockName": null,
+   "items": [
+    {
+     "id": "6b08714bbb5dd40a0f68b02f",
+     "title": "What does it cost me?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "The base share is 10%. One-off build fees and extra work are not shared.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v5-20261127-en-partner-faq-basis",
+     "title": "What is the percentage calculated on?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "The base is 10% of recurring subscription revenue excl. VAT: the amount Rinsly has actually received on a settled invoice for an attributed, paying site, after payment-provider fees. One-off build fees and extra work are not shared.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "6b08714bbb5dd40a0f68b02b",
+     "title": "Aren’t you my competitor?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "No: we don’t sell design. If a client comes to us needing a designer, we refer them to a partner. We need you to exist: a hosting company with nothing to host is nothing.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "6b08714bbb5dd40a0f68b02c",
+     "title": "I build websites myself. Is this for me?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Honestly, less so. This works when building isn’t what you want to be doing: when it’s the part that eats your week and doesn’t pay like design does. If you like building, keep building.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "6b08714bbb5dd40a0f68b02d",
+     "title": "What if you disappear?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "The client owns the site and the data. That is contractual, not a promise.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "6b08714bbb5dd40a0f68b02e",
+     "title": "Can I sell it as my own service?",
+     "body": {
+      "root": {
+       "type": "root",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "text": "Not by default. Rinsly always invoices your client directly and the agreement runs between Rinsly and your client. An exception is only possible after legal review.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "blockType": "accordion",
+   "header": {
+    "eyebrow": "",
+    "title": "FAQ",
+    "subtitle": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "6b08714bbb5dd40a0f68b031",
+   "eyebrow": null,
+   "title": "Book a partner call",
+   "text": "Tell us what you make and how you deliver it today. If it doesn’t fit, we’ll say so.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "cta",
+   "button": {
+    "label": "Book a partner call",
+    "variant": "primary",
+    "type": "internal",
+    "page": 9,
+    "url": null,
+    "anchor": null,
+    "newTab": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Partner programme for design studios · Rinsly",
+  "description": "You design, Rinsly builds and hosts your client's website. Earn a recurring share starting from 10% of subscription revenue, under the partner terms.",
+  "image": null,
+  "noindex": false
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:12:40.340Z"
+}

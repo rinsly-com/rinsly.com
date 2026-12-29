@@ -1,0 +1,190 @@
+{
+ "id": 8,
+ "slug": "over",
+ "title": "About",
+ "layout": [
+  {
+   "id": "6b08718bbb5dd40a0f68b0fb",
+   "variant": "quiet",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [],
+   "blockType": "hero",
+   "header": {
+    "eyebrow": "",
+    "title": "A technical company, not a website maker",
+    "intro": "Rinsly is the build-and-run department design studios don’t have. We don’t sell design: our partners do that. We take their design system and turn it into an application that we then keep running."
+   }
+  },
+  {
+   "id": "6b08718bbb5dd40a0f68b0fc",
+   "content": {
+    "root": {
+     "type": "root",
+     "format": "",
+     "indent": 0,
+     "version": 1,
+     "direction": "ltr",
+     "children": [
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Rinsly is one person with real infrastructure. That is more honest than a company voice pretending twelve people are behind it, and it means short lines: you speak to the person who builds and runs it.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "We are equally clear about what we don’t do: no design, no WordPress, no mailboxes. And we write limits down in gigabytes and requests rather than in adjectives, so you know up front where you stand.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Five grades for any site in half a minute: try the free website check on this site.",
+         "version": 1
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "width": "narrow",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "richText",
+   "header": {
+    "eyebrow": "",
+    "title": "Short lines, hard numbers",
+    "intro": null
+   }
+  },
+  {
+   "id": "6b08718bbb5dd40a0f68b0ff",
+   "alignment": "left",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [
+    {
+     "id": "6b08718bbb5dd40a0f68b0fd",
+     "label": "Free website check",
+     "variant": "primary",
+     "type": "external",
+     "page": null,
+     "url": "/check",
+     "anchor": null,
+     "newTab": false
+    },
+    {
+     "id": "6b08718bbb5dd40a0f68b0fe",
+     "label": "Get in touch",
+     "variant": "secondary",
+     "type": "internal",
+     "page": 9,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "buttonRow"
+  },
+  {
+   "id": "6b08718bbb5dd40a0f68b105",
+   "showForm": false,
+   "anchor": "gegevens",
+   "blockName": null,
+   "items": [
+    {
+     "id": "6b08718bbb5dd40a0f68b100",
+     "kind": "email",
+     "label": "E-mail",
+     "value": "contact@rinsly.com"
+    },
+    {
+     "id": "6b08718bbb5dd40a0f68b101",
+     "kind": "address",
+     "label": "Address",
+     "value": "Kazernestraat 6, 3441 BB Woerden"
+    },
+    {
+     "id": "6b08718bbb5dd40a0f68b102",
+     "kind": "text",
+     "label": "KvK",
+     "value": "85578835"
+    },
+    {
+     "id": "6b08718bbb5dd40a0f68b103",
+     "kind": "text",
+     "label": "VAT",
+     "value": "NL004117041B25"
+    }
+   ],
+   "buttons": [
+    {
+     "id": "6b08718bbb5dd40a0f68b104",
+     "label": "Get in touch",
+     "variant": "primary",
+     "type": "internal",
+     "page": 9,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "contact",
+   "header": {
+    "eyebrow": "",
+    "title": "Company details",
+    "intro": "Rinsly, web development & hosting."
+   }
+  }
+ ],
+ "meta": {
+  "title": "About Rinsly: build and hosting from Woerden · Rinsly",
+  "description": "Rinsly is the build-and-run department design studios don’t have. One person, real infrastructure, short lines.",
+  "image": null,
+  "noindex": false
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:10:24.964Z"
+}

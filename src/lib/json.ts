@@ -1,6 +1,10 @@
 import type { PayloadRequest } from 'payload'
 import { z } from 'zod'
 
+// Zod v4's JIT probe calls Function("") when the module loads. A CSP without
+// 'unsafe-eval' reports that as a violation even though Zod catches the throw.
+z.config({ jitless: true })
+
 import { checkDetectedSignalsSchema } from './checkPreview'
 
 /** Coerce a JSON value the way the public forms always did, without stringifying objects. */

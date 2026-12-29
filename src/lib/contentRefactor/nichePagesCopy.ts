@@ -63,7 +63,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           {
             title: 'Het ontwerp blijft zoals het bedacht is',
             description:
-              'Wij bouwen vanuit het design system van je ontwerper. Type-scale, spacing, responsive gedrag en motion zitten in de engine, dus het ontwerp overleeft de bouw.',
+              'We bouwen vanuit het ontwerp van je ontwerper. Onze software legt lettergroottes, tussenruimte en de weergave op mobiel vast, zodat je website eruitziet zoals hij is ontworpen.',
           },
           {
             title: 'Teksten, pagina’s en beeld zelf beheren',
@@ -73,7 +73,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           {
             title: 'Kosten in getallen, vooraf in de offerte',
             description:
-              'Hosting vanaf €19,95 per maand excl. btw, met limieten in gigabytes en requests. De bouw kost vanaf €2.500 excl. btw en kan in overleg gespreid worden over het eerste jaar. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte.',
+              'Hosting vanaf €19,95 per maand excl. btw, met vaste limieten voor opslag en verkeer. De bouw kost vanaf €500 excl. btw en kan in overleg gespreid worden over het eerste jaar. Kies je voor minimaal 36 maanden hosting, dan betaal je €0 voor de bouw. Dat kan bij elk pakket.¹ Extra functies of koppelingen op maat zetten we vooraf in je offerte.',
           },
           {
             title: 'Je eigen ontwerper kan blijven',
@@ -81,28 +81,28 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
               'Werk je met een ontwerper of studio? Dan bouwen wij hun ontwerp. Zij kunnen als partner met ons samenwerken. De overeenkomst voor bouw en hosting loopt tussen Rinsly en je organisatie.',
           },
           {
-            title: 'Eén engine, geen plug-ins',
+            title: 'Alle websites op dezelfde software',
             description:
-              'Elke site is een applicatie op dezelfde geversioneerde engine, geen thema met plug-ins. Een beveiligingsfix maken we één keer en rollen we uit naar alle sites op de engine.',
+              'We bouwen elke website met dezelfde software van Rinsly, zonder WordPress-plug-ins. Een beveiligingsprobleem lossen we één keer op voor alle websites.',
           },
         ],
-        note: '¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je de abonnementsvergoeding van je pakket voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.',
+        note: '¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je een uitstapbedrag: de bouwwaarde uit je offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). We dragen de website en de code die we speciaal voor jou maakten aan je over zodra je alle openstaande facturen en het uitstapbedrag hebt betaald. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.',
         faq: [
           {
             q: 'Wat kost het, en kunnen we de bouw spreiden?',
-            a: 'De bouw kost vanaf €2.500 excl. btw. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar; het abonnement is dan maandelijks opzegbaar, met een opzegtermijn van één maand. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Hosting kost vanaf €19,95 per maand excl. btw.',
+            a: 'De bouw kost vanaf €500 excl. btw. In overleg kun je een betaalde bouw gespreid betalen over het eerste jaar. Betaal je voor de bouw en betaal je per maand, dan kun je opzeggen met één maand opzegtermijn. Betaal je per jaar, dan loopt je abonnement een jaar. Zeg je niet uiterlijk één maand voor de verlenging schriftelijk op, dan wordt het met een jaar verlengd. Kies je voor minimaal 36 maanden hosting, dan betaal je €0 voor de bouw. Dat kan bij elk pakket.¹ Extra functies of koppelingen op maat zetten we vooraf in je offerte. Hosting kost vanaf €19,95 per maand excl. btw.',
           },
           {
             q: 'Kunnen meerdere mensen de site bijhouden?',
-            a: 'Het CMS is bedoeld voor wie teksten en media bijhoudt zonder technische kennis. Hoeveel mensen toegang krijgen, leggen we vast in de offerte.',
+            a: 'Je beheerscherm is bedoeld voor wie teksten en foto’s bijhoudt zonder technische kennis. Hoeveel mensen toegang krijgen, leggen we vast in de offerte.',
           },
           {
             q: 'We hebben al een ontwerper. Kunnen jullie dat bouwen?',
-            a: 'Ja. Je ontwerper levert het ontwerp of design system aan, wij bouwen en hosten het. Welke bestanden en formaten we aankunnen, bespreken we in het eerste gesprek. Heb je nog geen ontwerp, dan kunnen we je in contact brengen met een ontwerpstudio: je kiest zelf.',
+            a: 'Ja. Je ontwerper levert het ontwerp aan. Wij bouwen en hosten de website. Welke bestanden en formaten we aankunnen, bespreken we in het eerste gesprek. Heb je nog geen ontwerp, dan kunnen we je in contact brengen met een ontwerpstudio: je kiest zelf.',
           },
           {
             q: 'Wat krijgen we mee als we stoppen?',
-            a: 'Je gegevens krijg je altijd mee. De website en de broncode krijg je mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en je offerte.',
+            a: 'Je gegevens krijg je altijd mee. De website en de code die we speciaal voor jou maakten, dragen we aan je over zodra je alle openstaande facturen en een eventueel uitstapbedrag hebt betaald. Algemene onderdelen van Rinsly mag je daarna blijven gebruiken voor je website. Zie de algemene voorwaarden en je offerte.',
           },
         ],
         ctaEyebrow: 'Aan de slag',
@@ -124,7 +124,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           {
             title: 'The design stays as it was conceived',
             description:
-              'We build from your designer’s design system. Type scale, spacing, responsive behaviour and motion live in the engine, so the design survives the build.',
+              'We build from your designer’s work. Our software sets the font sizes, spacing and mobile layout, so your website looks the way it was designed.',
           },
           {
             title: 'Manage texts, pages and images yourself',
@@ -134,7 +134,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           {
             title: 'Costs in numbers, in the quote up front',
             description:
-              'Hosting from €19.95 a month excl. VAT, with limits in gigabytes and requests. The build costs from €2,500 excl. VAT and can be spread over the first year by arrangement. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance.',
+              'Hosting from €19.95 a month excl. VAT, with fixed limits for storage and traffic. The build costs from €500 excl. VAT and can be spread over the first year by arrangement. If you choose hosting for at least 36 months, you pay €0 for the build. This is available on every plan.¹ We list additional features or custom integrations in your quote in advance.',
           },
           {
             title: 'Your own designer can stay',
@@ -142,28 +142,28 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
               'Do you work with a designer or a studio? Then we build their design. They can work with us as a partner. The agreement for build and hosting is between Rinsly and your organisation.',
           },
           {
-            title: 'One engine, no plug-ins',
+            title: 'All websites on the same software',
             description:
-              'Every site is an application on the same versioned engine, not a theme with plug-ins. We make a security fix once and roll it out to all sites on the engine.',
+              'We build every website with the same Rinsly software, without WordPress plug-ins. We fix a security problem once for every website.',
           },
         ],
-        note: '¹ If you stop within the 36 months (counted from the start date in your quote), you pay the subscription fee of your plan for each remaining month of the minimum term (article 9(2) of the general terms). You keep the website. You always receive your data. See the general terms and your quote.',
+        note: '¹ If you stop within the 36 months (counted from the start date in your quote), you pay an exit amount: the build value in your quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). We transfer the website and the code we made specifically for you once you have paid all outstanding invoices and the exit amount. You always receive your data. See the general terms and your quote.',
         faq: [
           {
             q: 'What does it cost, and can we spread the build?',
-            a: "The build costs from €2,500 excl. VAT. If you pay for the build, it can be spread over the first year by arrangement; the subscription is then cancellable monthly, with one month's notice. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. Hosting costs from €19.95 a month excl. VAT.",
+            a: "The build costs from €500 excl. VAT. By arrangement, you can spread payment for the build over the first year. If you pay for the build and pay monthly, you can cancel with one month’s notice. If you pay yearly, your subscription runs for one year. Unless you cancel in writing at least one month before renewal, it renews for another year. If you choose hosting for at least 36 months, you pay €0 for the build. This is available on every plan.¹ We list additional features or custom integrations in your quote in advance. Hosting costs from €19.95 a month excl. VAT.",
           },
           {
             q: 'Can several people maintain the site?',
-            a: 'The CMS is meant for people who maintain texts and media without technical knowledge. How many people get access, we put in the quote.',
+            a: 'Your dashboard is meant for people who maintain texts and media without technical knowledge. How many people get access, we put in the quote.',
           },
           {
             q: 'We already have a designer. Can you build that?',
-            a: 'Yes. Your designer supplies the design or design system, we build and host it. We go through which files and formats we can work with in the first conversation. No design yet? We can introduce you to a design studio: you choose.',
+            a: 'Yes. Your designer supplies the design. We build and host the website. We go through which files and formats we can work with in the first conversation. No design yet? We can introduce you to a design studio: you choose.',
           },
           {
             q: 'What do we receive if we stop?',
-            a: 'You always receive your data. You receive the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and your quote.',
+            a: 'You always receive your data. We transfer the website and the code we made specifically for you once you have paid all outstanding invoices and any exit amount. You can then keep using Rinsly’s general components for your website. See the general terms and your quote.',
           },
         ],
         ctaEyebrow: 'Get started',
@@ -194,7 +194,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           {
             title: 'Je richt je op je praktijk, wij op de techniek',
             description:
-              'Hosting, SSL, beveiligings- en CMS-updates zitten in één maandbedrag, vanaf €19,95 per maand excl. btw. Updates van de engine zitten in het maandbedrag. Werk buiten het abonnement is meerwerk, vooraf afgestemd.',
+              'Hosting, een beveiligde verbinding (het slotje in de adresbalk) en software-updates zitten in één maandbedrag, vanaf €19,95 per maand excl. btw. Updates van onze software zitten in het maandbedrag. Werk buiten het abonnement is meerwerk, vooraf afgestemd.',
           },
           {
             title: 'Teksten, tarieven en team zelf aanpassen',
@@ -214,14 +214,14 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           {
             title: 'Prijzen in getallen, vooraf bekend',
             description:
-              'De bouw kost vanaf €2.500 excl. btw. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Het pakket volgt niet het aantal pagina’s, maar hoeveel de site opslaat en hoeveel verkeer die trekt.',
+              'De bouw kost vanaf €500 excl. btw. Kies je voor minimaal 36 maanden hosting, dan betaal je €0 voor de bouw. Dat kan bij elk pakket.¹ Extra functies of koppelingen op maat zetten we vooraf in je offerte. Het pakket volgt niet het aantal pagina’s, maar hoeveel de site opslaat en hoeveel verkeer die trekt.',
           },
         ],
-        note: '¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je de abonnementsvergoeding van je pakket voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.',
+        note: '¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je een uitstapbedrag: de bouwwaarde uit je offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). We dragen de website en de code die we speciaal voor jou maakten aan je over zodra je alle openstaande facturen en het uitstapbedrag hebt betaald. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.',
         faq: [
           {
             q: 'Wat kost een website voor een praktijk?',
-            a: 'De bouw kost vanaf €2.500 excl. btw en schaalt met de complexiteit; het abonnement is dan maandelijks opzegbaar, met een opzegtermijn van één maand. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Hosting kost vanaf €19,95 per maand excl. btw.',
+            a: 'De bouw kost vanaf €500 excl. btw en de eindprijs staat in je offerte. Betaal je voor de bouw en betaal je per maand, dan kun je opzeggen met één maand opzegtermijn. Betaal je per jaar, dan loopt je abonnement een jaar. Zeg je niet uiterlijk één maand voor de verlenging schriftelijk op, dan wordt het met een jaar verlengd. Kies je voor minimaal 36 maanden hosting, dan betaal je €0 voor de bouw. Dat kan bij elk pakket.¹ Extra functies of koppelingen op maat zetten we vooraf in je offerte. Hosting kost vanaf €19,95 per maand excl. btw.',
           },
           {
             q: 'Kunnen jullie een afsprakenmodule of boekingssysteem koppelen?',
@@ -255,7 +255,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           {
             title: 'You focus on your practice, we on the technology',
             description:
-              'Hosting, SSL, security and CMS updates are in one monthly fee, from €19.95 a month excl. VAT. Engine updates are in the monthly fee. Work outside the plan is extra work, agreed in advance.',
+              'Hosting, a secure connection (the padlock in the address bar) and software updates are in one monthly fee, from €19.95 a month excl. VAT. Updates to our software are included in the monthly fee. Work outside the plan is extra work, agreed in advance.',
           },
           {
             title: 'Edit texts, rates and team yourself',
@@ -275,14 +275,14 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           {
             title: 'Prices in numbers, known up front',
             description:
-              'The build costs from €2,500 excl. VAT. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. The plan does not follow the number of pages, but how much the site stores and how much traffic it draws.',
+              'The build costs from €500 excl. VAT. If you choose hosting for at least 36 months, you pay €0 for the build. This is available on every plan.¹ We list additional features or custom integrations in your quote in advance. The plan does not follow the number of pages, but how much the site stores and how much traffic it draws.',
           },
         ],
-        note: '¹ If you stop within the 36 months (counted from the start date in your quote), you pay the subscription fee of your plan for each remaining month of the minimum term (article 9(2) of the general terms). You keep the website. You always receive your data. See the general terms and your quote.',
+        note: '¹ If you stop within the 36 months (counted from the start date in your quote), you pay an exit amount: the build value in your quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). We transfer the website and the code we made specifically for you once you have paid all outstanding invoices and the exit amount. You always receive your data. See the general terms and your quote.',
         faq: [
           {
             q: 'What does a website for a practice cost?',
-            a: "The build costs from €2,500 excl. VAT and scales with complexity; the subscription is then cancellable monthly, with one month's notice. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. Hosting costs from €19.95 a month excl. VAT.",
+            a: "The build costs from €500 excl. VAT and the final price is stated in your quote. If you pay for the build and pay monthly, you can cancel with one month’s notice. If you pay yearly, your subscription runs for one year. Unless you cancel in writing at least one month before renewal, it renews for another year. If you choose hosting for at least 36 months, you pay €0 for the build. This is available on every plan.¹ We list additional features or custom integrations in your quote in advance. Hosting costs from €19.95 a month excl. VAT.",
           },
           {
             q: 'Can you connect an appointment module or booking system?',
@@ -325,12 +325,12 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           {
             title: 'Eén partij, één maandbedrag',
             description:
-              'Hosting, SSL en updates zitten in één maandbedrag, vanaf €19,95 per maand excl. btw. Updates van de engine zitten in het maandbedrag. Werk buiten het abonnement is meerwerk, vooraf afgestemd. De limieten staan vooraf in gigabytes en requests.',
+              'Hosting, een beveiligde verbinding (het slotje in de adresbalk) en updates zitten in één maandbedrag, vanaf €19,95 per maand excl. btw. Updates van onze software zitten in het maandbedrag. Werk buiten het abonnement is meerwerk, vooraf afgestemd. De limieten voor opslag en verkeer staan vooraf in cijfers op de pagina met prijzen.',
           },
           {
             title: 'Geen WordPress-plug-ins',
             description:
-              'Onze sites draaien niet op WordPress en gebruiken geen WordPress-plug-ins. Kwetsbaarheden in zulke plug-ins zijn dus niet van toepassing op je site. Een website zonder enig risico bestaat niet: ook onze eigen engine krijgt beveiligingsupdates. In 2025 telde Patchstack 11.334 nieuwe kwetsbaarheden in het WordPress-ecosysteem, 91% daarvan in plug-ins. Een beveiligingsfix maken we één keer en rollen we uit naar alle sites op de engine. (Bron: Patchstack, State of WordPress Security in 2026, bijgewerkt 25 februari 2026, patchstack.com/whitepaper/state-of-wordpress-security-in-2026/.)',
+              'Onze sites draaien niet op WordPress en gebruiken geen WordPress-plug-ins. Kwetsbaarheden in zulke plug-ins zijn dus niet van toepassing op je site. Een website zonder enig risico bestaat niet: ook onze eigen software krijgt beveiligingsupdates. In 2025 telde Patchstack 11.334 nieuwe kwetsbaarheden in het WordPress-ecosysteem, 91% daarvan in plug-ins. Een beveiligingsprobleem lossen we één keer op voor alle websites. (Bron: Patchstack, State of WordPress Security in 2026, bijgewerkt 25 februari 2026, patchstack.com/whitepaper/state-of-wordpress-security-in-2026/.)',
           },
           {
             title: 'Teksten zelf aanpassen, vóór je live gaat',
@@ -345,26 +345,26 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           {
             title: 'Jouw gegevens zijn van jou',
             description:
-              'Je gegevens krijg je altijd mee. De website en de broncode krijg je mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en je offerte.',
+              'Je gegevens krijg je altijd mee. De website en de code die we speciaal voor jou maakten, dragen we aan je over zodra je alle openstaande facturen en een eventueel uitstapbedrag hebt betaald. Algemene onderdelen van Rinsly mag je daarna blijven gebruiken voor je website. Zie de algemene voorwaarden en je offerte.',
           },
         ],
-        note: '¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je de abonnementsvergoeding van je pakket voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.',
+        note: '¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je een uitstapbedrag: de bouwwaarde uit je offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). We dragen de website en de code die we speciaal voor jou maakten aan je over zodra je alle openstaande facturen en het uitstapbedrag hebt betaald. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.',
         faq: [
           {
             q: 'Is 36 maanden niet lang?',
-            a: 'Het is een keuze, geen verplichting. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Kies je liever voor betaalde bouw, dan kost de bouw vanaf €2.500 excl. btw en is het abonnement maandelijks opzegbaar, met een opzegtermijn van één maand.',
+            a: 'Het is een keuze, geen verplichting. Kies je voor minimaal 36 maanden hosting, dan betaal je €0 voor de bouw. Dat kan bij elk pakket.¹ Extra functies of koppelingen op maat zetten we vooraf in je offerte. Kies je liever voor betaalde bouw, dan kost de bouw vanaf €500 excl. btw. Betaal je voor de bouw en betaal je per maand, dan kun je opzeggen met één maand opzegtermijn. Betaal je per jaar, dan loopt je abonnement een jaar. Zeg je niet uiterlijk één maand voor de verlenging schriftelijk op, dan wordt het met een jaar verlengd.',
           },
           {
             q: 'Wat krijg ik voor €39,95, en wat voor €99,95?',
-            a: 'Care (€39,95 per maand excl. btw) is hosting met beveiligings- en CMS-updates voor sites die wij bouwden. Wijzigingen zijn daarbij niet inbegrepen. Growth (€99,95) voegt tot 1 uur wijzigingen per maand en één vast aanspreekpunt toe.',
+            a: 'Care (€39,95 per maand excl. btw) is hosting met updates voor de beveiliging en je beheerscherm voor sites die wij bouwden. Wijzigingen zijn daarbij niet inbegrepen. Growth (€99,95) voegt tot 1 uur wijzigingen per maand en één vast aanspreekpunt toe.',
           },
           {
             q: 'Zit ik vast aan Rinsly?',
-            a: 'Dat hangt af van je route. Kies je geen bouwkosten bij 36 maanden hosting, dan geldt een minimumlooptijd van 36 maanden; stop je eerder, dan betaal je de resterende maanden van de minimumlooptijd (zie ¹). Betaal je de bouw, dan is het abonnement maandelijks opzegbaar, met een opzegtermijn van één maand. Je gegevens krijg je altijd mee. De website en de broncode krijg je mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en je offerte.',
+            a: 'Dat hangt af van je route. Kies je geen bouwkosten bij 36 maanden hosting, dan geldt een minimumlooptijd van 36 maanden; stop je eerder, dan betaal je een uitstapbedrag. Je betaalt een deel van de bouwwaarde uit je offerte, naar verhouding van de maanden die nog over zijn, en nooit meer dan de hosting voor die maanden (zie ¹). Betaal je voor de bouw en betaal je per maand, dan kun je opzeggen met één maand opzegtermijn. Betaal je per jaar, dan loopt je abonnement een jaar. Zeg je niet uiterlijk één maand voor de verlenging schriftelijk op, dan wordt het met een jaar verlengd. Je gegevens krijg je altijd mee. De website en de code die we speciaal voor jou maakten, dragen we aan je over zodra je alle openstaande facturen en een eventueel uitstapbedrag hebt betaald. Algemene onderdelen van Rinsly mag je daarna blijven gebruiken voor je website. Zie de algemene voorwaarden en je offerte.',
           },
           {
             q: 'Kunnen we een verwerkersovereenkomst afsluiten?',
-            a: 'Ja. Verwerken wij persoonsgegevens voor je, bijvoorbeeld via het CMS of een formulier, dan sluiten we een verwerkersovereenkomst (AVG) met je af, bij elk pakket. Wat daar precies in moet staan, bespreken we in een gesprek.',
+            a: 'Ja. Verwerken wij persoonsgegevens voor je, bijvoorbeeld via je beheerscherm of een formulier, dan sluiten we een verwerkersovereenkomst (AVG) met je af, bij elk pakket. Wat daar precies in moet staan, bespreken we in een gesprek.',
           },
         ],
         ctaEyebrow: 'Aan de slag',
@@ -386,12 +386,12 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           {
             title: 'One party, one monthly fee',
             description:
-              'Hosting, SSL and updates are in one monthly fee, from €19.95 a month excl. VAT. Engine updates are in the monthly fee. Work outside the plan is extra work, agreed in advance. The limits are stated up front in gigabytes and requests.',
+              'Hosting, a secure connection (the padlock in the address bar) and updates are in one monthly fee, from €19.95 a month excl. VAT. Updates to our software are included in the monthly fee. Work outside the plan is extra work, agreed in advance. The storage and traffic limits are stated up front in figures on the pricing page.',
           },
           {
             title: 'No WordPress plug-ins',
             description:
-              'Our sites do not run on WordPress and use no WordPress plug-ins. Vulnerabilities in such plug-ins therefore do not apply to your site. A website with no risk at all does not exist: our own engine also receives security updates. In 2025 Patchstack counted 11,334 new vulnerabilities in the WordPress ecosystem, 91% of them in plug-ins. We make a security fix once and roll it out to all sites on the engine. (Source: Patchstack, State of WordPress Security in 2026, updated 25 February 2026, patchstack.com/whitepaper/state-of-wordpress-security-in-2026/.)',
+              'Our sites do not run on WordPress and use no WordPress plug-ins. Vulnerabilities in such plug-ins therefore do not apply to your site. A website with no risk at all does not exist: our own software also receives security updates. In 2025 Patchstack counted 11,334 new vulnerabilities in the WordPress ecosystem, 91% of them in plug-ins. We fix a security problem once for every website. (Source: Patchstack, State of WordPress Security in 2026, updated 25 February 2026, patchstack.com/whitepaper/state-of-wordpress-security-in-2026/.)',
           },
           {
             title: 'Edit your texts yourself, before you go live',
@@ -406,26 +406,26 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           {
             title: 'Your data is yours',
             description:
-              'You always receive your data. You receive the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and your quote.',
+              'You always receive your data. We transfer the website and the code we made specifically for you once you have paid all outstanding invoices and any exit amount. You can then keep using Rinsly’s general components for your website. See the general terms and your quote.',
           },
         ],
-        note: '¹ If you stop within the 36 months (counted from the start date in your quote), you pay the subscription fee of your plan for each remaining month of the minimum term (article 9(2) of the general terms). You keep the website. You always receive your data. See the general terms and your quote.',
+        note: '¹ If you stop within the 36 months (counted from the start date in your quote), you pay an exit amount: the build value in your quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). We transfer the website and the code we made specifically for you once you have paid all outstanding invoices and the exit amount. You always receive your data. See the general terms and your quote.',
         faq: [
           {
             q: 'Isn’t 36 months long?',
-            a: 'It is a choice, not an obligation. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. If you prefer to pay for the build, it costs from €2,500 excl. VAT and the subscription is cancellable monthly, with one month’s notice.',
+            a: 'It is a choice, not an obligation. If you choose hosting for at least 36 months, you pay €0 for the build. This is available on every plan.¹ We list additional features or custom integrations in your quote in advance. If you prefer to pay for the build, it costs from €500 excl. VAT. If you pay for the build and pay monthly, you can cancel with one month’s notice. If you pay yearly, your subscription runs for one year. Unless you cancel in writing at least one month before renewal, it renews for another year.',
           },
           {
             q: 'What do I get for €39.95, and what for €99.95?',
-            a: 'Care (€39.95 a month excl. VAT) is hosting with security and CMS updates for sites we built. Changes are not included. Growth (€99.95) adds up to 1 hour of changes a month and one dedicated point of contact.',
+            a: 'Care (€39.95 a month excl. VAT) is hosting with updates to security and your dashboard for sites we built. Changes are not included. Growth (€99.95) adds up to 1 hour of changes a month and one dedicated point of contact.',
           },
           {
             q: 'Am I locked in to Rinsly?',
-            a: "That depends on your route. If you choose no build fee on 36 months of hosting, a minimum term of 36 months applies; if you stop earlier, you pay the remaining months of the minimum term (see ¹). If you pay for the build, the subscription is cancellable monthly, with one month's notice. You always receive your data. You receive the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and your quote.",
+            a: "That depends on your route. If you choose no build fee on 36 months of hosting, a minimum term of 36 months applies; if you stop earlier, you pay an exit amount. You pay part of the build value in your quote, in proportion to the months remaining, and never more than the hosting for those months (see ¹). If you pay for the build and pay monthly, you can cancel with one month’s notice. If you pay yearly, your subscription runs for one year. Unless you cancel in writing at least one month before renewal, it renews for another year. You always receive your data. We transfer the website and the code we made specifically for you once you have paid all outstanding invoices and any exit amount. You can then keep using Rinsly’s general components for your website. See the general terms and your quote.",
           },
           {
             q: 'Can we sign a data processing agreement?',
-            a: 'Yes. If we process personal data for you, for example through the CMS or a form, we sign a data processing agreement (GDPR) with you, on every plan. We discuss what exactly it needs to cover in a conversation.',
+            a: 'Yes. If we process personal data for you, for example through your dashboard or a form, we sign a data processing agreement (GDPR) with you, on every plan. We discuss what exactly it needs to cover in a conversation.',
           },
         ],
         ctaEyebrow: 'Get started',
@@ -450,7 +450,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
         eyebrow: 'Voor ontwerpstudio’s en freelance ontwerpers',
         title: 'Jij ontwerpt. Wij bouwen en hosten de website van je klant.',
         intro:
-          'Vraagt een klant wie de website bouwt en host? Dan hoef jij geen developer te zoeken en geen hosting te regelen. Jij levert het ontwerp of design system aan, Rinsly bouwt het als applicatie en draait het daarna: hosting, beveiligings- en CMS-updates. Jij kunt meeverdienen aan het abonnement, volgens de partnervoorwaarden.',
+          'Vraagt een klant wie de website bouwt en host? Dan hoef jij geen developer te zoeken en geen hosting te regelen. Jij levert je ontwerp aan, in elk programma dat je gebruikt. Rinsly bouwt de website, houdt hem online en voert de updates uit. Jij kunt meeverdienen aan het abonnement, volgens de partnervoorwaarden.',
         buttons: ['Vraag een partnergesprek aan', 'Bekijk het partnerprogramma'],
         cards: [
           {
@@ -459,27 +459,27 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
               'Bouw, hosting en updates zijn ons werk. Je hoeft geen developer te zoeken en geen hosting of updates zelf te regelen.',
           },
           {
-            title: 'Van design system naar productie',
+            title: 'Van jouw ontwerp naar een werkende website',
             description:
-              'Wij bouwen vanuit je design system. Type-scale, spacing, responsive gedrag en motion zitten in de engine, dus het ontwerp overleeft de bouw.',
+              'We bouwen vanuit je ontwerp. Onze software legt lettergroottes, tussenruimte en de weergave op mobiel vast, zodat de website eruitziet zoals hij is ontworpen.',
           },
           {
-            title: 'Eén engine, geen plug-ins',
+            title: 'Alle websites op dezelfde software',
             description:
-              'Elke site is een applicatie op dezelfde geversioneerde engine, geen thema met plug-ins. Een beveiligingsfix maken we één keer en rollen we uit naar alle sites op de engine.',
+              'We bouwen elke website met dezelfde software van Rinsly, zonder WordPress-plug-ins. Een beveiligingsprobleem lossen we één keer op voor alle websites.',
           },
           {
-            title: 'Jij kiest wie de klant factureert',
+            title: 'Rinsly factureert je klant rechtstreeks',
             description:
-              'Factureert Rinsly, of factureer je zelf: jij kiest. Doorverkoop en eigen branding zijn toegestaan. De overeenkomst voor bouw en hosting loopt tussen Rinsly en de eindklant. Het aandeel en de voorwaarden staan op de partnerpagina.',
+              'Rinsly factureert je klant altijd rechtstreeks en betaalt jouw aandeel uit zodra die factuur betaald is. De overeenkomst voor bouw en hosting loopt tussen Rinsly en de eindklant. Het aandeel en de voorwaarden staan op de partnerpagina.',
           },
           {
             title: 'Prijzen in getallen, vooraf bekend',
             description:
-              'Je klant betaalt voor hosting vanaf €19,95 per maand (One-pager), €39,95 (Care) of €99,95 (Growth), excl. btw. De bouw kost vanaf €2.500 excl. btw. Kiest de klant het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in de offerte. Limieten staan in gigabytes en requests, niet in bijvoeglijke naamwoorden.',
+              'Je klant betaalt voor hosting vanaf €19,95 per maand (One-pager), €39,95 (Care) of €99,95 (Growth), excl. btw. De bouw kost vanaf €500 excl. btw. Kiest de klant voor minimaal 36 maanden hosting, dan betaalt de klant €0 voor de bouw. Dat kan bij elk pakket.¹ Extra functies of koppelingen op maat zetten we vooraf in de offerte. Elk pakket vermeldt hoeveel de website kan opslaan en hoeveel verkeer is inbegrepen.',
           },
         ],
-        note: '¹ Stopt de klant binnen de 36 maanden (gerekend vanaf de startdatum in de offerte), dan betaalt de klant de abonnementsvergoeding van het pakket voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden). De klant behoudt de website. De gegevens krijgt de klant altijd mee. Zie de algemene voorwaarden en de offerte.',
+        note: '¹ Stopt de klant binnen de 36 maanden (gerekend vanaf de startdatum in de offerte), dan betaalt de klant een uitstapbedrag: de bouwwaarde uit de offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). We dragen de website en de code die we speciaal voor de klant maakten over zodra de klant alle openstaande facturen en het uitstapbedrag heeft betaald. De gegevens krijgt de klant altijd mee. Zie de algemene voorwaarden en de offerte.',
         faq: [
           {
             q: 'Neemt Rinsly mijn klant over?',
@@ -487,15 +487,15 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           },
           {
             q: 'Wat moet ik aanleveren?',
-            a: 'Jullie leveren het ontwerp of design system aan. Welke bestanden en formaten we aankunnen, bespreken we in het eerste gesprek.',
+            a: 'Je kunt je ontwerp aanleveren uit elk programma dat je gebruikt. Welke bestanden en formaten we aankunnen, bespreken we in het eerste gesprek.',
           },
           {
             q: 'Wat betaalt mijn klant?',
-            a: 'Hosting vanaf €19,95 per maand (excl. btw). De bouw kost vanaf €2.500 (excl. btw); het abonnement is dan maandelijks opzegbaar met een opzegtermijn van één maand. Kiest de klant het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in de offerte. Wijzigingen buiten de inbegrepen uren zijn meerwerk tegen €95 per uur (excl. btw), vooraf afgestemd.',
+            a: 'Hosting vanaf €19,95 per maand (excl. btw). De bouw kost vanaf €500 excl. btw. Betaalt de klant voor de bouw en per maand, dan kan de klant opzeggen met één maand opzegtermijn. Betaalt de klant per jaar, dan loopt het abonnement een jaar. Zegt de klant niet uiterlijk één maand voor de verlenging schriftelijk op, dan wordt het abonnement met een jaar verlengd. Kiest de klant voor minimaal 36 maanden hosting, dan betaalt de klant €0 voor de bouw. Dat kan bij elk pakket.¹ Extra functies of koppelingen op maat zetten we vooraf in de offerte. Wijzigingen buiten de inbegrepen uren zijn meerwerk tegen €95 per uur (excl. btw), vooraf afgestemd.',
           },
           {
             q: 'Wat krijgt mijn klant mee als het stopt?',
-            a: 'De klant krijgt de gegevens altijd mee. De website en de broncode krijgt de klant mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en de offerte.',
+            a: 'De klant krijgt de gegevens altijd mee. De website en de code die we speciaal voor de klant maakten, dragen we over zodra de klant alle openstaande facturen en een eventueel uitstapbedrag heeft betaald. Algemene onderdelen van Rinsly mag de klant daarna blijven gebruiken voor zijn website. Zie de algemene voorwaarden en de offerte.',
           },
         ],
         ctaEyebrow: 'Aan de slag',
@@ -511,7 +511,7 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
         eyebrow: 'For design studios and freelance designers',
         title: 'You design. We build and host your client’s website.',
         intro:
-          'Does a client ask who builds and hosts the website? Then you do not have to find a developer or arrange hosting. You supply the design or design system, Rinsly builds it as an application and runs it afterwards: hosting, security and CMS updates. You can earn a share of the subscription, under the partner terms.',
+          'Does a client ask who builds and hosts the website? Then you do not have to find a developer or arrange hosting. You supply your design, made in any tool you use. Rinsly builds the website, keeps it online and carries out the updates. You can earn a share of the subscription, under the partner terms.',
         buttons: ['Request a partner conversation', 'See the partner programme'],
         cards: [
           {
@@ -520,27 +520,27 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
               'Build, hosting and updates are our job. You do not have to find a developer or arrange hosting or updates yourself.',
           },
           {
-            title: 'From design system to production',
+            title: 'From your design to a working website',
             description:
-              'We build from your design system. Type scale, spacing, responsive behaviour and motion live in the engine, so the design survives the build.',
+              'We build from your design. Our software sets the font sizes, spacing and mobile layout, so the website looks the way it was designed.',
           },
           {
-            title: 'One engine, no plug-ins',
+            title: 'All websites on the same software',
             description:
-              'Every site is an application on the same versioned engine, not a theme with plug-ins. We make a security fix once and roll it out to all sites on the engine.',
+              'We build every website with the same Rinsly software, without WordPress plug-ins. We fix a security problem once for every website.',
           },
           {
-            title: 'You choose who invoices the client',
+            title: 'Rinsly invoices your client directly',
             description:
-              'Either Rinsly invoices, or you do: your choice. Reselling and your own branding are allowed. The agreement for build and hosting is between Rinsly and the end client. The share and the terms are on the partner page.',
+              'Rinsly always invoices your client directly and pays your share once that invoice is settled. The agreement for build and hosting is between Rinsly and the end client. The share and the terms are on the partner page.',
           },
           {
             title: 'Prices in numbers, known up front',
             description:
-              'Your client pays for hosting from €19.95 a month (One-pager), €39.95 (Care) or €99.95 (Growth), excl. VAT. The build costs from €2,500 excl. VAT. If the client chooses the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in the quote in advance. Limits are written in gigabytes and requests, not in adjectives.',
+              'Your client pays for hosting from €19.95 a month (One-pager), €39.95 (Care) or €99.95 (Growth), excl. VAT. The build costs from €500 excl. VAT. If the client chooses hosting for at least 36 months, the client pays €0 for the build. This is available on every plan.¹ We list additional features or custom integrations in the quote in advance. Each plan lists how much the website can store and how much traffic is included.',
           },
         ],
-        note: '¹ If the client stops within the 36 months (counted from the start date in the quote), the client pays the subscription fee of the plan for each remaining month of the minimum term (article 9(2) of the general terms). The client keeps the website. The client always receives the data. See the general terms and the quote.',
+        note: '¹ If the client stops within the 36 months (counted from the start date in the quote), the client pays an exit amount: the build value in the quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). We transfer the website and the code we made specifically for the client once the client has paid all outstanding invoices and the exit amount. The client always receives the data. See the general terms and the quote.',
         faq: [
           {
             q: 'Does Rinsly take over my client?',
@@ -548,15 +548,15 @@ export const NICHE_PAGES: readonly NichePageDef[] = [
           },
           {
             q: 'What do I have to supply?',
-            a: 'You supply the design or design system. We go through which files and formats we can work with in the first conversation.',
+            a: 'You can supply your design from any tool you use. We go through which files and formats we can work with in the first conversation.',
           },
           {
             q: 'What does my client pay?',
-            a: "Hosting from €19.95 a month (excl. VAT). The build costs from €2,500 (excl. VAT); the subscription is then cancellable monthly, with one month's notice. If the client chooses the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in the quote in advance. Changes beyond the included hours are billed as extra work at €95 an hour (excl. VAT), agreed in advance.",
+            a: "Hosting from €19.95 a month (excl. VAT). The build costs from €500 excl. VAT. If the client pays for the build and pays monthly, the client can cancel with one month’s notice. If the client pays yearly, the subscription runs for one year. Unless the client cancels in writing at least one month before renewal, the subscription renews for another year. If the client chooses hosting for at least 36 months, the client pays €0 for the build. This is available on every plan.¹ We list additional features or custom integrations in the quote in advance. Changes beyond the included hours are billed as extra work at €95 an hour (excl. VAT), agreed in advance.",
           },
           {
             q: 'What does my client receive if it stops?',
-            a: 'The client always receives the data. The client receives the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and the quote.',
+            a: 'The client always receives the data. We transfer the website and the code we made specifically for the client once the client has paid all outstanding invoices and any exit amount. The client can then keep using Rinsly’s general components for that website. See the general terms and the quote.',
           },
         ],
         ctaEyebrow: 'Get started',

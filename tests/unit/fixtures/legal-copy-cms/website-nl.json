@@ -1,0 +1,258 @@
+{
+ "id": 7,
+ "slug": "website",
+ "title": "Website bij Rinsly",
+ "layout": [
+  {
+   "id": "6b087172bb5dd40a0f68b0b7",
+   "variant": "offset",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [
+    {
+     "id": "6b087172bb5dd40a0f68b0b6",
+     "label": "Vraag een offerte aan",
+     "variant": "primary",
+     "type": "internal",
+     "page": 9,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "hero",
+   "header": {
+    "eyebrow": "",
+    "title": "Een website voor je bedrijf, gebouwd en bijgehouden door Rinsly",
+    "intro": "Rinsly bouwt en host websites voor bedrijven. Je krijgt dezelfde techniek, vaste maandprijzen en duidelijke afspraken als klanten van een ontwerpstudio. Alleen voor zakelijke opdrachtgevers."
+   }
+  },
+  {
+   "id": "6b087172bb5dd40a0f68b0c1",
+   "anchor": "wat",
+   "blockName": null,
+   "cards": [
+    {
+     "id": "6b087172bb5dd40a0f68b0ba",
+     "icon": "IconCode",
+     "title": "Gebouwd, niet in elkaar geklikt",
+     "description": "Je site wordt een echte applicatie op ons platform: geen thema met twintig plug-ins die elkaar in de weg zitten.",
+     "features": [
+      {
+       "id": "6b087172bb5dd40a0f68b0b8",
+       "text": "Volwaardig CMS, zelf te beheren"
+      },
+      {
+       "id": "6b087172bb5dd40a0f68b0b9",
+       "text": "Snel, ook op een telefoon"
+      }
+     ]
+    },
+    {
+     "id": "6b087172bb5dd40a0f68b0bd",
+     "icon": "IconServer2",
+     "title": "Hosting en onderhoud inbegrepen",
+     "description": "Eén maandbedrag voor hosting, een beveiligde verbinding (het slotje in de adresbalk), back-ups (je inhoud kun je terugzetten naar een eerder moment, en je foto’s en bestanden worden elke nacht gekopieerd) en updates. Geen losse rekeningen voor een plugin-update.",
+     "features": [
+      {
+       "id": "6b087172bb5dd40a0f68b0bb",
+       "text": "Vaste limieten, vooraf bekend"
+      },
+      {
+       "id": "6b087172bb5dd40a0f68b0bc",
+       "text": "Voorvertoning vóór elke livegang (vanaf Care)"
+      }
+     ]
+    },
+    {
+     "id": "6b087172bb5dd40a0f68b0c0",
+     "icon": "IconUsers",
+     "title": "Nog geen ontwerper?",
+     "description": "Wij ontwerpen zelf niet. Heb je geen ontwerper, dan brengen we je in contact met een van onze partners: daar kies je zelf uit.",
+     "features": [
+      {
+       "id": "6b087172bb5dd40a0f68b0be",
+       "text": "Vrijblijvend doorverwezen"
+      },
+      {
+       "id": "6b087172bb5dd40a0f68b0bf",
+       "text": "Of lever je eigen ontwerp aan"
+      }
+     ]
+    }
+   ],
+   "blockType": "services",
+   "header": {
+    "eyebrow": "",
+    "title": "Een site die blijft werken",
+    "intro": null
+   }
+  },
+  {
+   "id": "6b087172bb5dd40a0f68b0c2",
+   "content": {
+    "root": {
+     "type": "root",
+     "version": 1,
+     "format": "",
+     "indent": 0,
+     "direction": "ltr",
+     "children": [
+      {
+       "type": "list",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "listitem",
+         "value": 1,
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "children": [
+          {
+           "type": "text",
+           "text": "Je vertelt wat je nodig hebt. Wij zeggen wat het kost: vanaf €500 excl. btw voor de bouw, met hosting die bij maandelijkse betaling maandelijks opzegbaar is (bij jaarlijkse betaling geldt een looptijd van één jaar), of gratis bouw als je je drie jaar vastlegt.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "value": 2,
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "children": [
+          {
+           "type": "text",
+           "text": "Er komt een ontwerp: van je eigen ontwerper, van een partner van ons, of op basis van wat je aanlevert.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "value": 3,
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "children": [
+          {
+           "type": "text",
+           "text": "Wij bouwen het en zetten het live, inclusief domein en e-mailrouting.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "value": 4,
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "children": [
+          {
+           "type": "text",
+           "text": "Daarna draaien wij het. Je beheert de teksten en foto’s zelf in je beheerscherm; het technische deel hoef je nooit aan te raken.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "width": "wide",
+   "anchor": "hoe",
+   "blockName": null,
+   "blockType": "richText",
+   "header": {
+    "eyebrow": "",
+    "title": "Van eerste gesprek tot live",
+    "intro": null
+   }
+  },
+  {
+   "id": "6b087172bb5dd40a0f68b0c5",
+   "alignment": "left",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [
+    {
+     "id": "6b087172bb5dd40a0f68b0c3",
+     "label": "Bekijk de prijzen",
+     "variant": "primary",
+     "type": "internal",
+     "page": 6,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    },
+    {
+     "id": "6b087172bb5dd40a0f68b0c4",
+     "label": "Gratis websitecheck",
+     "variant": "secondary",
+     "type": "external",
+     "page": null,
+     "url": "/check",
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "buttonRow"
+  },
+  {
+   "id": "6b087172bb5dd40a0f68b0c6",
+   "eyebrow": "",
+   "title": "Klaar om online te gaan?",
+   "text": "Vertel ons over je project, dan laten we je eerlijk weten of en hoe het past.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "cta",
+   "button": {
+    "label": "Neem contact op",
+    "variant": "primary",
+    "type": "internal",
+    "page": 9,
+    "url": null,
+    "anchor": null,
+    "newTab": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Website laten maken en onderhouden · Rinsly",
+  "description": "Een bedrijfswebsite die wij bouwen, hosten en bijhouden. Zelf teksten en foto's aanpassen, zonder gedoe met updates of plug-ins. Vaste maandprijs.",
+  "image": null,
+  "noindex": false
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:12:27.712Z"
+}

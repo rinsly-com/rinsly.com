@@ -47,6 +47,9 @@ export function staticRedirectLines(defaultLocale, locales) {
     // Bare legal paths cited in older mails and PDFs (audit L-24).
     `/voorwaarden    /${defaultLocale}/voorwaarden    308`,
     `/privacy    /${defaultLocale}/privacy    308`,
+    // Bare paths used in internal documents (BUSINESS.md) that otherwise 404.
+    `/prijzen    /${defaultLocale}/prijzen    308`,
+    `/partnerprogramma    /${defaultLocale}/partnerprogramma    308`,
     // Same idea as /partner: a typable shortcut. The locale route itself is
     // not in this export (it is stashed and zone-routed to rinsly-accp).
     `/afmelden    /${defaultLocale}/afmelden    302`,

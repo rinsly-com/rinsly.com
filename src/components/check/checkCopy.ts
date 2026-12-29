@@ -82,8 +82,8 @@ export const CHECK_COPY = {
       mockupSecondaryCta: 'Bekijk diensten',
       mockupCardLabels: [
         { title: 'Direct vindbaar', body: 'Heldere structuur voor bezoekers en zoekmachines.' },
-        { title: 'Zonder plug-in-gedoe', body: 'U past teksten zelf aan via een schoon visueel CMS.' },
-        { title: 'Volledig beheerd', body: 'Nachtelijke back-ups + point-in-time restore inbegrepen.' },
+        { title: 'Zonder plug-in-gedoe', body: 'U past teksten zelf aan via een overzichtelijk beheerscherm.' },
+        { title: 'Volledig beheerd', body: 'Elke nacht een kopie van uw foto’s; inhoud kunt u terugzetten.' },
       ] as const,
       gradesHeading: 'Gemeten rapportcijfers',
       unreachableHeading: 'Site niet bereikbaar',
@@ -201,8 +201,8 @@ export const CHECK_COPY = {
       mockupSecondaryCta: 'View services',
       mockupCardLabels: [
         { title: 'Built to be found', body: 'Clean structure for both visitors and search engines.' },
-        { title: 'No plug-in hassle', body: 'Edit text and images yourself in a clean visual CMS.' },
-        { title: 'Fully managed', body: 'Nightly backups + point-in-time restore included.' },
+        { title: 'No plug-in hassle', body: 'Edit text and images yourself in a clear dashboard.' },
+        { title: 'Fully managed', body: 'Your photos are copied every night; you can restore your content.' },
       ] as const,
       gradesHeading: 'Measured scores',
       unreachableHeading: 'Site not reachable',

@@ -1,0 +1,1659 @@
+{
+ "id": 3,
+ "slug": "voorwaarden",
+ "title": "Terms & conditions",
+ "layout": [
+  {
+   "id": "6b0871b0bb5dd40a0f68b129",
+   "content": {
+    "root": {
+     "type": "root",
+     "format": "",
+     "indent": 0,
+     "version": 1,
+     "direction": "ltr",
+     "children": [
+      {
+       "type": "paragraph",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "textFormat": 0,
+       "textStyle": "",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Last updated: 24 December 2026.",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 1: Definitions",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "bullet",
+       "tag": "ul",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " Rinsly, Kazernestraat 6, 3441 BB Woerden, the Netherlands, KvK 85578835, user of these terms.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Client:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " the party entering into an agreement with Rinsly or receiving a quote for that purpose.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Services:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " building websites and/or providing hosting and technical maintenance and, where agreed, registering domain names as a reseller, as further described in the quote or agreement.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 1,
+           "mode": "normal",
+           "style": "",
+           "text": "Additional work:",
+           "version": 1
+          },
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": " work falling outside the agreed Services.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 2: Applicability",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "These terms apply to all quotes, offers and agreements between Rinsly and the client.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Deviations apply only where agreed in writing.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "The applicability of the client's purchasing or other terms is expressly rejected.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "These terms are intended for business clients.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 3: Quotes and formation",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Quotes and any \"from\" prices stated on the website are without obligation and indicative, unless expressly stated otherwise.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "An agreement is formed upon written acceptance or signature by both parties.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Obvious mistakes or errors in a quote do not bind Rinsly.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 4: Prices and payment",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "All prices are for business clients and exclude 21% VAT.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Hosting and maintenance are invoiced in advance, monthly or annually, at the client’s choice. Payment is due within 14 days of the invoice date.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "On late payment the client is in default by operation of law and owes the statutory commercial interest and reasonable collection costs.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly may adjust the fee annually on 1 January in line with the Dutch consumer price index (CBS). Increases beyond that are announced at least one month in advance; if the client does not agree, it may terminate the agreement as at the effective date of the increase.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 5: Performance",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly performs the Services to the best of its insight and ability; this is a best-efforts obligation.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "The client provides, in good time, the information, content and access Rinsly reasonably needs, and warrants the lawfulness of content it supplies.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Stated deadlines are indicative and not strict, unless agreed otherwise in writing.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 6: Hosting and third-party services",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "The website is hosted on an external hosting platform, at the edge. That provider's own terms apply to its services.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly is not liable for outages, changes or downtime attributable to the hosting provider or other suppliers.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 6a: Domain names and DNS",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "If Rinsly registers or renews a domain name for the client, Rinsly acts as a reseller of Tucows (OpenSRS), or of another registrar that Rinsly uses for that purpose. New registrations run through that reseller account. The registrar and the registry for the extension set their own terms and policies. Those also bind the client. On request, Rinsly names the registrar and passes on the terms.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "The domain name is registered or transferred in the client's name as the registrant (houder). Rinsly does not register or transfer a domain name in its own name as registrant. For .nl, and for other extensions that require it, no other arrangement is allowed.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "The client provides accurate, complete and current registration data: the registrant's name, an email address and a telephone number at which the registrant can be reached, and, if someone else administers the domain name, that administrator's email address and telephone number. The client reports changes within seven days.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly may verify the registrant's data, or have them verified, including through a confirmation email from the registrar, and may ask for further evidence if the registrar or the registry requires it. The client responds within the period set by the registrar or the registry. If the data are not confirmed or are incorrect, the domain name may be suspended or deleted; Rinsly is not liable for unavailability that follows from that.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 5,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Under the Cyberbeveiligingswet, Rinsly collects and keeps the domain-name registration data and, on a lawful and duly substantiated request by a legitimate party, such as a law-enforcement authority, grants access to specific data within 72 hours. Such requests may be sent to contact@rinsly.com. Rinsly does not publish data of natural persons. Rinsly processes these data as a controller on the basis of a legal obligation; article 11 does not apply to this processing. See the domain-name policy and the privacy statement on rinsly.com.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 6,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly changes DNS records only in the account at the registrar or DNS provider (TransIP, Cloudflare or OpenSRS/Tucows) and only on the client's written instruction. Rinsly does not itself operate name servers or a public DNS resolver. The DNS service is provided by that provider; article 6 applies accordingly.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 7,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "When the agreement ends, the domain name remains in the client's name. Rinsly gives reasonable cooperation in transferring it to another registrar; article 10 applies accordingly to that cooperation.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 7: Availability and maintenance",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly makes reasonable efforts to keep the website available and performs maintenance with care. Rinsly continuously checks the availability of the website with external uptime monitoring and is alerted when the website is unreachable. No specific or uninterrupted availability, and no response or fix time, is guaranteed unless expressly agreed otherwise in a separate service level agreement (SLA).",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "The website's database has continuous point-in-time restore (Cloudflare D1 Time Travel). Media files are backed up nightly to separate storage.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Incidents may be reported by email; Rinsly responds within the period stated in the agreement or SLA.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Absences of Yaron Schaeffer are announced in advance, as with a holiday, a few days ahead. Where needed, a suitable replacement is appointed.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 8: Additional work",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Work outside the agreed Services counts as additional work and is agreed in advance or carried out on a time-and-materials basis at € 95 per hour (excl. VAT).",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 9: Term and termination",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Maintenance and hosting agreements billed monthly are entered into for an indefinite term and are cancellable monthly with one month's notice. Maintenance and hosting agreements billed yearly are entered into for one year and are each time tacitly renewed for one year, unless cancelled in writing at least one month before the renewal date.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Where the website was delivered without a one-off build fee because the client committed to a minimum term, that minimum term of 36 months applies, unless the quote expressly states another period. The minimum term starts on the start date stated in the quote. The quote also states the build value. After the minimum term the agreement continues for an indefinite period and paragraph 1 applies.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "If the client terminates the agreement so that it ends before the end of the minimum term, the client pays an exit amount. The exit amount is the build value in the quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the hosting fees for those remaining months. Remaining months are the full and started months between the end date of the agreement and the end of the minimum term. The exit amount is due 14 days after the invoice date and is invoiced on termination.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "The exit amount is not due (a) if the agreement ends by dissolution under paragraph 6 because of a breach by Rinsly, and (b) if the client terminates under article 4 paragraph 4, effective on the date of a further price increase.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 5,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Fees prepaid for the period after the termination date are refunded pro rata.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 6,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Either party may terminate the agreement with immediate effect in the event of a material, uncured breach by the other party or its bankruptcy or suspension of payment.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 10: Intellectual property and transfer on termination",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "The client's data (the content of the website and the associated data) remain the client's. On termination Rinsly always hands them over, even if a payment is still outstanding, in a common, machine-readable format.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Once the client has paid all outstanding invoices and, on termination before the end of the minimum term, also the exit amount (article 9 paragraph 3), Rinsly transfers the website and the source code to the client. Rinsly then transfers the copyright in the work made for the client (the specific code, set-up and texts of the website), with all the powers it carries, including reproducing, making public, modifying and having third parties host and maintain it. This transfer is made under the suspensive condition of that payment. The parties regard this article as the deed of delivery within the meaning of article 3:95 of the Dutch Civil Code; at the client's request Rinsly signs a separate deed.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Generic components, tools and know-how used by Rinsly, including the site-core engine, remain with Rinsly. After the payment in paragraph 2, Rinsly grants the client a non-exclusive licence for an indefinite period to use, modify and have hosted the generic components and the snapshot of the site-core engine, solely for the client's website.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 4,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rights of third parties, including the design of a design studio, are not covered by paragraph 2. The arrangements between the client and that third party apply to them.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 5,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "On termination the client receives, subject to paragraphs 1 and 2, the data, the website, its source code and a snapshot of the site-core engine version the site used, so the source stays usable. From termination Rinsly provides no further engine updates, security updates or support. Rinsly gives reasonable assistance with the transfer of the website, the data and the domain and keeps the environment available for a further thirty days.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 11: Processing of personal data",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Where Rinsly processes personal data on the client's instructions as part of the Services, the data-processing agreement concluded between the parties applies and forms part of the agreement. Rinsly’s standard data processing agreement is available at https://trust.rinsly.com/dpa/en.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 12: Liability",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly's liability is limited to direct damage and to at most the amount the client paid under the agreement in the twelve months preceding the event causing the damage.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly is not liable for indirect damage, including consequential loss, lost revenue and data loss that cannot be recovered via Cloudflare D1 Time Travel or the nightly media backup.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 3,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "These limitations do not apply in the event of intent or deliberate recklessness on Rinsly's part.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 13: Force majeure",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "In the event of force majeure the obligations are suspended. Force majeure includes the failure of or disruptions at suppliers, including the hosting provider.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 14: Confidentiality",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "The parties keep confidential information secret and use it only to perform the agreement.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 15: Complaints",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Complaints about the Services are reported to Rinsly in writing within a reasonable time of discovery, so that Rinsly has the opportunity to remedy them.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 16: Changes to these terms",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Rinsly may amend these terms. Changes apply to ongoing agreements after announcement, observing a reasonable period.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "type": "heading",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "tag": "h2",
+       "children": [
+        {
+         "type": "text",
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "Article 17: Governing law and disputes",
+         "version": 1
+        }
+       ]
+      },
+      {
+       "type": "list",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "listType": "number",
+       "tag": "ol",
+       "start": 1,
+       "children": [
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 1,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "All agreements are governed by Dutch law.",
+           "version": 1
+          }
+         ]
+        },
+        {
+         "type": "listitem",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "value": 2,
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Disputes are submitted to the competent court of the District Court of Midden-Nederland (Rechtbank Midden-Nederland).",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "width": "narrow",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "richText",
+   "header": {
+    "eyebrow": "Legal",
+    "title": "Terms & conditions",
+    "intro": null
+   }
+  }
+ ],
+ "meta": {
+  "title": "Terms & conditions · Rinsly",
+  "description": "Rinsly terms and conditions for web development, hosting and the partner programme.",
+  "image": null,
+  "noindex": true
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:39:54.840Z"
+}

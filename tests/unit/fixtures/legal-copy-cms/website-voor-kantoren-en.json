@@ -1,0 +1,276 @@
+{
+ "id": 17,
+ "slug": "website-voor-kantoren",
+ "title": "Website for firms",
+ "layout": [
+  {
+   "id": "v1-20261212-en-kantoren-hero",
+   "variant": "quiet",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [
+    {
+     "id": "v1-20261212-en-kantoren-hero-btn-1",
+     "label": "Request a quote",
+     "variant": "primary",
+     "type": "internal",
+     "page": 9,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    },
+    {
+     "id": "v1-20261212-en-kantoren-hero-btn-2",
+     "label": "Free website check",
+     "variant": "secondary",
+     "type": "external",
+     "page": null,
+     "url": "/check",
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "hero",
+   "header": {
+    "eyebrow": "",
+    "title": "Your firm’s website, built and maintained by one party.",
+    "intro": "Your website is your calling card with new clients, but nobody in-house wants to look after the technology. Rinsly builds the site from your own design, hosts it and maintains it, for a monthly fee stated in your quote. No design yet? We can introduce you to a design studio: you choose. For business clients only."
+   }
+  },
+  {
+   "id": "v1-20261212-en-kantoren-services",
+   "anchor": null,
+   "blockName": null,
+   "cards": [
+    {
+     "id": "v1-20261212-en-kantoren-card-1",
+     "icon": null,
+     "title": "One party, one monthly fee",
+     "description": "Hosting, a secure connection (the padlock in the address bar) and updates are in one monthly fee, from €19.95 a month excl. VAT. Engine updates are in the monthly fee. Work outside the plan is extra work, agreed in advance. The limits are stated up front in gigabytes and requests.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-en-kantoren-card-2",
+     "icon": null,
+     "title": "No WordPress plug-ins",
+     "description": "Our sites do not run on WordPress and use no WordPress plug-ins. Vulnerabilities in such plug-ins therefore do not apply to your site. A website with no risk at all does not exist: our own engine also receives security updates. In 2025 Patchstack counted 11,334 new vulnerabilities in the WordPress ecosystem, 91% of them in plug-ins. We make a security fix once and roll it out to all sites on the engine. (Source: Patchstack, State of WordPress Security in 2026, updated 25 February 2026, patchstack.com/whitepaper/state-of-wordpress-security-in-2026/.)",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-en-kantoren-card-3",
+     "icon": null,
+     "title": "Edit your texts yourself, before you go live",
+     "description": "You edit text, pages and photos yourself in your dashboard. From the Care plan upwards, you review changes on a private preview link before they go live.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-en-kantoren-card-4",
+     "icon": null,
+     "title": "Changes: in the plan or by the hour",
+     "description": "Growth (€99.95 a month excl. VAT) includes up to 1 hour of changes a month and one dedicated point of contact. Other work is billed as extra work at €95 an hour excl. VAT, agreed in advance.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-en-kantoren-card-5",
+     "icon": null,
+     "title": "Your data is yours",
+     "description": "You always receive your data. You receive the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and your quote.",
+     "features": []
+    }
+   ],
+   "blockType": "services",
+   "header": {
+    "eyebrow": null,
+    "title": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v1-20261212-en-kantoren-note",
+   "text": "¹ If you stop within the 36 months (counted from the start date in your quote), you pay an exit amount: the build value in your quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). You keep the website. You always receive your data. See the general terms and your quote.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "note"
+  },
+  {
+   "id": "v1-20261212-en-kantoren-faq",
+   "anchor": null,
+   "blockName": null,
+   "items": [
+    {
+     "id": "v1-20261212-en-kantoren-faq-1",
+     "title": "Isn’t 36 months long?",
+     "body": {
+      "root": {
+       "type": "root",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "text": "It is a choice, not an obligation. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. If you prefer to pay for the build, it costs from €500 excl. VAT and the subscription is cancellable monthly, with one month’s notice.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-en-kantoren-faq-2",
+     "title": "What do I get for €39.95, and what for €99.95?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Care (€39.95 a month excl. VAT) is hosting with security and CMS updates for sites we built. Changes are not included. Growth (€99.95) adds up to 1 hour of changes a month and one dedicated point of contact.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-en-kantoren-faq-3",
+     "title": "Am I locked in to Rinsly?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "That depends on your route. If you choose no build fee on 36 months of hosting, a minimum term of 36 months applies; if you stop earlier, you pay an exit amount in proportion to the remaining months, up to a maximum of the subscription fees for those months (see ¹). If you pay for the build, the subscription is cancellable monthly, with one month's notice. You always receive your data. You receive the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and your quote.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-en-kantoren-faq-4",
+     "title": "Can we sign a data processing agreement?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Yes. If we process personal data for you, for example through the CMS or a form, we sign a data processing agreement (GDPR) with you, on every plan. We discuss what exactly it needs to cover in a conversation.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "blockType": "accordion",
+   "header": {
+    "eyebrow": null,
+    "title": null,
+    "subtitle": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v1-20261212-en-kantoren-cta",
+   "eyebrow": "",
+   "title": "A clear quote, no surprises later",
+   "text": "Tell us what you need and we will come back with a quote that states the costs and terms. Want to know first how your current site is doing? Have it measured for free.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "cta",
+   "button": {
+    "label": "Request a quote",
+    "variant": "primary",
+    "type": "internal",
+    "page": 9,
+    "url": null,
+    "anchor": null,
+    "newTab": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Website for firms and advisory practices · Rinsly",
+  "description": "Rinsly builds and hosts the website of your firm or advisory practice, for a monthly fee stated in your quote. For business clients only.",
+  "image": null,
+  "noindex": true
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:40:48.051Z"
+}

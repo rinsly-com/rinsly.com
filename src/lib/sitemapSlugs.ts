@@ -46,17 +46,28 @@ export const SITEMAP_EXCLUDED_SLUGS = new Set([
 
 const CONTEST_KINDS = Object.keys(CONTEST_PAGES) as ContestPageKind[]
 
-/** Public contest paths to list in sitemap.xml. Empty while the page flag is off. */
+/**
+ * Public contest paths to list in sitemap.xml. Empty while the page flag is off.
+ *
+ * A contest URL is listed only when that locale's published document is
+ * indexable. While the page flag is off the contest routes force noindex, so
+ * nothing is listed. While the flag is on, the document's own meta.noindex
+ * decides, which is the same source the contest page metadata uses.
+ */
 export function contestSitemapPaths(opts: {
   pageFlagOn: boolean
   enKinds?: ReadonlySet<ContestPageKind>
+  nlNoindexKinds?: ReadonlySet<ContestPageKind>
+  enNoindexKinds?: ReadonlySet<ContestPageKind>
 }): string[] {
   if (!opts.pageFlagOn) return []
   const en = opts.enKinds ?? new Set<ContestPageKind>()
+  const nlNoindex = opts.nlNoindexKinds ?? new Set<ContestPageKind>()
+  const enNoindex = opts.enNoindexKinds ?? new Set<ContestPageKind>()
   const paths: string[] = []
   for (const kind of CONTEST_KINDS) {
-    paths.push(contestPath(kind, 'nl'))
-    if (en.has(kind)) paths.push(contestPath(kind, 'en'))
+    if (!nlNoindex.has(kind)) paths.push(contestPath(kind, 'nl'))
+    if (en.has(kind) && !enNoindex.has(kind)) paths.push(contestPath(kind, 'en'))
   }
   return paths
 }

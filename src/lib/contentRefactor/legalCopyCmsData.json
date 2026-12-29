@@ -1,0 +1,1930 @@
+[
+ {
+  "id": "legal-1",
+  "slug": "voorwaarden",
+  "locale": "nl",
+  "blockId": "6b0871afbb5dd40a0f68b128",
+  "kind": "node",
+  "from": "Afwezigheid van Yaron Schaeffer wordt vooraf aangekondigd, zoals bij vakantie, enkele dagen van tevoren. Waar nodig wordt een geschikte vervanger aangesteld.",
+  "to": "Afwezigheid van de eigenaar van Rinsly wordt vooraf aangekondigd, zoals bij vakantie, enkele dagen van tevoren. Waar nodig wordt een geschikte vervanger aangesteld.",
+  "path": [
+   "content"
+  ]
+ },
+ {
+  "id": "legal-2",
+  "slug": "voorwaarden",
+  "locale": "nl",
+  "blockId": "6b0871afbb5dd40a0f68b128",
+  "kind": "date",
+  "from": "Laatst bijgewerkt: 24 december 2026.",
+  "to": "Laatst bijgewerkt: 29 december 2026.",
+  "path": [
+   "content"
+  ]
+ },
+ {
+  "id": "legal-3",
+  "slug": "voorwaarden",
+  "locale": "en",
+  "blockId": "6b0871b0bb5dd40a0f68b129",
+  "kind": "node",
+  "from": "Absences of Yaron Schaeffer are announced in advance, as with a holiday, a few days ahead. Where needed, a suitable replacement is appointed.",
+  "to": "Absences of the owner of Rinsly are announced in advance, as with a holiday, a few days ahead. Where needed, a suitable replacement is appointed.",
+  "path": [
+   "content"
+  ]
+ },
+ {
+  "id": "legal-4",
+  "slug": "voorwaarden",
+  "locale": "en",
+  "blockId": "6b0871b0bb5dd40a0f68b129",
+  "kind": "date",
+  "from": "Last updated: 24 December 2026.",
+  "to": "Last updated: 29 December 2026.",
+  "path": [
+   "content"
+  ]
+ },
+ {
+  "id": "legal-5",
+  "slug": "privacy",
+  "locale": "nl",
+  "blockId": "6b0871a7bb5dd40a0f68b126",
+  "kind": "node",
+  "from": " wanneer u onze gratis websitecheck gebruikt: het door u opgegeven websiteadres, het gegenereerde rapport en een versleutelde (gehashte) afgeleide van uw IP-adres. Die afgeleide gebruiken we uitsluitend om misbruik te voorkomen (maximaal aantal checks per dag) en verwijderen we binnen 24 uur; het rapport bewaren we 90 dagen. Uw volledige IP-adres slaan we niet op.",
+  "to": " wanneer u onze gratis websitecheck gebruikt: het door u opgegeven websiteadres, het gegenereerde rapport en een versleutelde (gehashte) afgeleide van uw IP-adres. Die afgeleide gebruiken we uitsluitend om misbruik te voorkomen (maximaal aantal checks per dag) en verwijderen we binnen 24 uur; het rapport bewaren we 90 dagen. Uw volledige IP-adres slaan we niet op. Vraagt u via de websitecheck om een persoonlijk voorstel, dan verwerken we ook uw naam en telefoonnummer, alleen om contact met u op te nemen over uw websitecheck.",
+  "path": [
+   "content"
+  ]
+ },
+ {
+  "id": "legal-6",
+  "slug": "privacy",
+  "locale": "nl",
+  "blockId": "6b0871a7bb5dd40a0f68b126",
+  "kind": "date",
+  "from": "Laatst bijgewerkt: 24 december 2026.",
+  "to": "Laatst bijgewerkt: 29 december 2026.",
+  "path": [
+   "content"
+  ]
+ },
+ {
+  "id": "legal-7",
+  "slug": "privacy",
+  "locale": "en",
+  "blockId": "6b0871a9bb5dd40a0f68b127",
+  "kind": "node",
+  "from": " when you use our free website check: the web address you submit, the generated report and an encrypted (hashed) derivative of your IP address. We use that derivative solely to prevent abuse (a daily maximum of checks) and delete it within 24 hours; the report is kept for 90 days. We do not store your full IP address.",
+  "to": " when you use our free website check: the web address you submit, the generated report and an encrypted (hashed) derivative of your IP address. We use that derivative solely to prevent abuse (a daily maximum of checks) and delete it within 24 hours; the report is kept for 90 days. We do not store your full IP address. If you ask for a personal proposal through the website check, we also process your name and telephone number, only to contact you about your website check.",
+  "path": [
+   "content"
+  ]
+ },
+ {
+  "id": "legal-8",
+  "slug": "privacy",
+  "locale": "en",
+  "blockId": "6b0871a9bb5dd40a0f68b127",
+  "kind": "date",
+  "from": "Last updated: 24 December 2026.",
+  "to": "Last updated: 29 December 2026.",
+  "path": [
+   "content"
+  ]
+ },
+ {
+  "id": "legal-9",
+  "slug": "platform",
+  "locale": "nl",
+  "blockId": "6b087159bb5dd40a0f68b047",
+  "kind": "node",
+  "from": "Afwezigheid van Yaron wordt vooraf aangekondigd, zoals bij vakantie, enkele dagen van tevoren. Waar nodig wordt een geschikte vervanger aangesteld.",
+  "to": "Afwezigheid van de eigenaar van Rinsly wordt vooraf aangekondigd, zoals bij vakantie, enkele dagen van tevoren. Waar nodig wordt een geschikte vervanger aangesteld.",
+  "path": [
+   "items",
+   "6b087159bb5dd40a0f68b045",
+   "body"
+  ]
+ },
+ {
+  "id": "legal-10",
+  "slug": "platform",
+  "locale": "en",
+  "blockId": "6b08715bbb5dd40a0f68b05e",
+  "kind": "node",
+  "from": "Yaron’s absences are announced in advance, like a holiday, a few days ahead. Where needed, a suitable replacement is appointed.",
+  "to": "Absences of the owner of Rinsly are announced in advance, like a holiday, a few days ahead. Where needed, a suitable replacement is appointed.",
+  "path": [
+   "items",
+   "6b08715bbb5dd40a0f68b05c",
+   "body"
+  ]
+ },
+ {
+  "id": "copy-1",
+  "slug": "partnerprogramma",
+  "locale": "nl",
+  "blockId": "6b087147bb5dd40a0f68aff6",
+  "path": [
+   "items",
+   "6b087147bb5dd40a0f68aff4",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Standaard niet. Rinsly factureert je klant altijd rechtstreeks en de overeenkomst loopt tussen Rinsly en je klant. Een uitzondering kan alleen na juridische beoordeling.",
+  "to": "Nee. Rinsly stuurt je klant altijd rechtstreeks de factuur en je klant heeft een overeenkomst met Rinsly. Je blijft wel het aanspreekpunt van je klant voor het ontwerp. Je kunt zeggen dat de website bij Rinsly wordt gehost."
+ },
+ {
+  "id": "copy-1",
+  "slug": "partnerprogramma",
+  "locale": "en",
+  "blockId": "6b08714bbb5dd40a0f68b030",
+  "path": [
+   "items",
+   "6b08714bbb5dd40a0f68b02e",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Not by default. Rinsly always invoices your client directly and the agreement runs between Rinsly and your client. An exception is only possible after legal review.",
+  "to": "No. Rinsly always invoices your client directly, and your client has an agreement with Rinsly. You remain your client’s contact for the design. You can say that the website is hosted by Rinsly."
+ },
+ {
+  "id": "copy-2.1",
+  "slug": "partnerprogramma",
+  "locale": "nl",
+  "blockId": "6b087147bb5dd40a0f68aff6",
+  "path": [
+   "items",
+   "6b087147bb5dd40a0f68aff5",
+   "title"
+  ],
+  "kind": "plain",
+  "from": "Wat kost het mij?",
+  "to": "Wat verdien ik als partner?"
+ },
+ {
+  "id": "copy-2.1",
+  "slug": "partnerprogramma",
+  "locale": "en",
+  "blockId": "6b08714bbb5dd40a0f68b030",
+  "path": [
+   "items",
+   "6b08714bbb5dd40a0f68b02f",
+   "title"
+  ],
+  "kind": "plain",
+  "from": "What does it cost me?",
+  "to": "What do I earn as a partner?"
+ },
+ {
+  "id": "copy-2.2",
+  "slug": "partnerprogramma",
+  "locale": "nl",
+  "blockId": "6b087147bb5dd40a0f68aff6",
+  "path": [
+   "items",
+   "6b087147bb5dd40a0f68aff5",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "De basis van het aandeel is 10%. Eenmalige bouwkosten en meerwerk worden niet gedeeld.",
+  "to": "Je ontvangt standaard 10% van de abonnementsbedragen die Rinsly van je klant heeft ontvangen, exclusief btw en na aftrek van de kosten van de betaaldienst. Je aandeel kan oplopen tot 35%. Je klant betaalt rechtstreeks aan Rinsly. Over eenmalige bouwkosten, extra werk of een uitstapbedrag krijg je geen aandeel, tenzij dat schriftelijk is afgesproken."
+ },
+ {
+  "id": "copy-2.2",
+  "slug": "partnerprogramma",
+  "locale": "en",
+  "blockId": "6b08714bbb5dd40a0f68b030",
+  "path": [
+   "items",
+   "6b08714bbb5dd40a0f68b02f",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "The base share is 10%. One-off build fees and extra work are not shared.",
+  "to": "You receive a standard 10% of the subscription payments Rinsly has received from your client, excluding VAT and after deducting payment provider fees. Your share can go up to 35%. Your client pays Rinsly directly. You receive no share of one-off build fees, additional work or an exit amount, unless agreed in writing."
+ },
+ {
+  "id": "copy-3.1",
+  "slug": "partnerprogramma",
+  "locale": "nl",
+  "blockId": "v5-20261127-nl-partner-ladder",
+  "path": [
+   "rungs",
+   "v5-20261127-nl-partner-rung-1",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "Elke toegeschreven, betalende site.",
+  "to": "Je ontvangt dit voor elke betalende klant die je hebt aangebracht."
+ },
+ {
+  "id": "copy-3.1",
+  "slug": "partnerprogramma",
+  "locale": "en",
+  "blockId": "v5-20261127-en-partner-ladder",
+  "path": [
+   "rungs",
+   "v5-20261127-en-partner-rung-1",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "Every attributed, paying site.",
+  "to": "You receive this for every paying client you have brought in."
+ },
+ {
+  "id": "copy-3.2",
+  "slug": "partnerprogramma",
+  "locale": "nl",
+  "blockId": "v5-20261127-nl-partner-ladder",
+  "path": [
+   "rungs",
+   "v5-20261127-nl-partner-rung-2",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "Komt er alleen bij als die trede loopt.",
+  "to": "Je kiest zelf of je het eerste aanspreekpunt van je klant bent. De klant neemt dan contact met jou op, jij stuurt zijn vraag aan ons door en Rinsly heeft geen direct contact met de klant. Je klant moet hiervoor toestemming geven en je tekent met ons een afspraak over het verwerken van persoonsgegevens."
+ },
+ {
+  "id": "copy-3.2",
+  "slug": "partnerprogramma",
+  "locale": "en",
+  "blockId": "v5-20261127-en-partner-ladder",
+  "path": [
+   "rungs",
+   "v5-20261127-en-partner-rung-2",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "Added only while that rung applies.",
+  "to": "You choose whether to be your client’s first point of contact. Your client then contacts you, you pass their request on to us, and Rinsly has no direct contact with the client. Your client must consent to this, and you sign an agreement with us on processing personal data."
+ },
+ {
+  "id": "copy-3.3",
+  "slug": "partnerprogramma",
+  "locale": "nl",
+  "blockId": "v5-20261127-nl-partner-ladder",
+  "path": [
+   "rungs",
+   "v5-20261127-nl-partner-rung-3",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "Komt er alleen bij als die trede loopt.",
+  "to": "Je kiest zelf of je het abonnement aan je klant verkoopt. Dit geldt als je klant daarvoor een overeenkomst met Rinsly heeft gesloten."
+ },
+ {
+  "id": "copy-3.3",
+  "slug": "partnerprogramma",
+  "locale": "en",
+  "blockId": "v5-20261127-en-partner-ladder",
+  "path": [
+   "rungs",
+   "v5-20261127-en-partner-rung-3",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "Added only while that rung applies.",
+  "to": "You choose whether to sell the subscription to your client. This applies once your client has signed an agreement with Rinsly for it."
+ },
+ {
+  "id": "copy-3.4",
+  "slug": "partnerprogramma",
+  "locale": "nl",
+  "blockId": "v5-20261127-nl-partner-ladder",
+  "path": [
+   "rungs",
+   "v5-20261127-nl-partner-rung-4",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "Vanaf vijf betalende toegeschreven eindklanten.",
+  "to": "Vanaf vijf betalende klanten die je hebt aangebracht."
+ },
+ {
+  "id": "copy-3.4",
+  "slug": "partnerprogramma",
+  "locale": "en",
+  "blockId": "v5-20261127-en-partner-ladder",
+  "path": [
+   "rungs",
+   "v5-20261127-en-partner-rung-4",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "From five paying attributed end clients.",
+  "to": "From five paying clients that you have brought in."
+ },
+ {
+  "id": "copy-4",
+  "slug": "partnerprogramma",
+  "locale": "nl",
+  "blockId": "v5-20261127-nl-partner-ladder",
+  "path": [
+   "footnote"
+  ],
+  "kind": "plain",
+  "from": "De percentages gelden over de doorlopende abonnementsomzet exclusief btw, volgens de partnervoorwaarden. Eerste lijn en verkoop komen er alleen bij als die trede loopt. Volume telt vanaf vijf betalende toegeschreven eindklanten. Het maximum van alle treden samen is 35%.",
+  "to": "We berekenen je aandeel over de abonnementsbedragen die Rinsly daadwerkelijk heeft ontvangen, exclusief btw en na aftrek van de kosten van de betaaldienst. De percentages voor eerste lijn en verkoop krijg je zolang je die rol vervult. Vanaf vijf betalende klanten die je hebt aangebracht, komt er 5% bij. Je ontvangt samen maximaal 35%."
+ },
+ {
+  "id": "copy-4",
+  "slug": "partnerprogramma",
+  "locale": "en",
+  "blockId": "v5-20261127-en-partner-ladder",
+  "path": [
+   "footnote"
+  ],
+  "kind": "plain",
+  "from": "The percentages apply to recurring subscription revenue excl. VAT, under the partner terms. First line and sales are added only while that rung applies. Volume counts from five paying attributed end clients. The maximum of all rungs together is 35%.",
+  "to": "We calculate your share on the subscription payments Rinsly has actually received, excluding VAT and after deducting payment provider fees. You receive the percentages for first-line support and sales for as long as you fulfil those roles. From five paying clients that you have brought in, you receive an additional 5%. The maximum in total is 35%."
+ },
+ {
+  "id": "copy-5",
+  "slug": "partnerprogramma",
+  "locale": "nl",
+  "blockId": "6b087147bb5dd40a0f68afef",
+  "path": [
+   "caption"
+  ],
+  "kind": "plain",
+  "from": "Rinsly factureert je klant rechtstreeks tegen de lijstprijs en betaalt jouw vergoeding uit zodra die factuur betaald is. De overeenkomst loopt altijd tussen Rinsly en je klant.",
+  "to": "Rinsly stuurt je klant rechtstreeks de factuur tegen de normale prijs. Nadat je klant heeft betaald, betaalt Rinsly jouw aandeel uit. Betaalt je klant per maand, dan ontvang je je aandeel per maand. Betaalt je klant per jaar, dan ontvang je je aandeel voor dat jaar in één keer. Je ontvangt dit zolang je klant blijft en je aan de voorwaarden voor je percentage voldoet. De overeenkomst loopt altijd tussen Rinsly en je klant."
+ },
+ {
+  "id": "copy-5",
+  "slug": "partnerprogramma",
+  "locale": "en",
+  "blockId": "6b08714bbb5dd40a0f68b029",
+  "path": [
+   "caption"
+  ],
+  "kind": "plain",
+  "from": "Rinsly invoices your client directly at list price and pays your share once that invoice is settled. The agreement always runs between Rinsly and your client.",
+  "to": "Rinsly invoices your client directly at the standard price. After your client has paid, Rinsly pays your share. If your client pays monthly, you receive your share monthly. If your client pays yearly, you receive your share for that year in one payment. You receive this for as long as your client stays and you meet the conditions for your percentage. The agreement always runs between Rinsly and your client."
+ },
+ {
+  "id": "copy-6",
+  "slug": "platform",
+  "locale": "nl",
+  "blockId": "6b087159bb5dd40a0f68b047",
+  "path": [
+   "items",
+   "6b087159bb5dd40a0f68b044",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Van de eindklant: het bedrijf waarvan de website is. De website en alle data zijn en blijven hun eigendom, en dat staat in de overeenkomst tussen Rinsly en die klant.\nHeeft een ontwerpstudio de site ontworpen, dan verandert dat niets: de studio wordt daarmee geen eigenaar van de site of van de data van haar klant. Bij beëindiging helpen we de klant met de overdracht van site, data en domein.",
+  "to": "De teksten, foto’s en andere gegevens van de klant blijven van de klant. Die krijgt de klant altijd mee bij beëindiging, ook als er nog een betaling openstaat. Zodra de klant alle openstaande facturen en een eventueel uitstapbedrag heeft betaald, draagt Rinsly de website en de code die we speciaal voor die klant maakten aan hem over.\nRinsly blijft eigenaar van de algemene onderdelen die al onze websites gebruiken. Na die betaling mag de klant die onderdelen onbeperkt in de tijd blijven gebruiken en aanpassen, alleen voor zijn eigen website, ook bij een andere hostingpartij. Voor het ontwerp van een ontwerpstudio gelden de afspraken tussen de klant en die studio. Als de klant stopt, helpen we met de overdracht van de website, de gegevens en de domeinnaam. Na beëindiging levert Rinsly geen updates of ondersteuning meer. Lees artikel 10 van de algemene voorwaarden."
+ },
+ {
+  "id": "copy-6",
+  "slug": "platform",
+  "locale": "en",
+  "blockId": "6b08715bbb5dd40a0f68b05e",
+  "path": [
+   "items",
+   "6b08715bbb5dd40a0f68b05b",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "The end client’s: the business whose website it is. The website and all its data are and remain their property, and that is in the agreement between Rinsly and that client.\nIf a design studio designed the site, that changes nothing: it does not make the studio the owner of the site or of their client’s data. On termination we help the client transfer the site, data and domain.",
+  "to": "The client’s text, photos and other data remain the client’s. The client always receives them on termination, even if a payment is still outstanding. Once the client has paid all outstanding invoices and any exit amount, Rinsly transfers the website and the code we made specifically for that client.\nRinsly remains the owner of the general components used by all our websites. After that payment, the client may keep using and adapting those components for an indefinite period, only for its own website, including with another hosting provider. For a design made by a design studio, the agreements between the client and that studio apply. When the client stops, we help transfer the website, data and domain name. After termination, Rinsly no longer provides updates or support. Read article 10 of the general terms."
+ },
+ {
+  "id": "copy-7",
+  "slug": "partnerprogramma",
+  "locale": "nl",
+  "blockId": "6b087147bb5dd40a0f68aff6",
+  "path": [
+   "items",
+   "6b087147bb5dd40a0f68aff3",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "De klant is eigenaar van de site en de data. Dat is contractueel, geen belofte.",
+  "to": "Je klant krijgt zijn teksten, foto’s en andere gegevens altijd mee, ook als er nog een betaling openstaat. Zodra je klant alle openstaande facturen en een eventueel uitstapbedrag heeft betaald, draagt Rinsly de website en de code die we speciaal voor je klant maakten over. Je klant mag dan ook de algemene onderdelen van Rinsly blijven gebruiken voor die website. Dit staat in artikel 10 van de algemene voorwaarden."
+ },
+ {
+  "id": "copy-7",
+  "slug": "partnerprogramma",
+  "locale": "en",
+  "blockId": "6b08714bbb5dd40a0f68b030",
+  "path": [
+   "items",
+   "6b08714bbb5dd40a0f68b02d",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "The client owns the site and the data. That is contractual, not a promise.",
+  "to": "Your client always receives its text, photos and other data, even if a payment is still outstanding. Once your client has paid all outstanding invoices and any exit amount, Rinsly transfers the website and the code we made specifically for your client. Your client may then also keep using Rinsly’s general components for that website. This is set out in article 10 of the general terms."
+ },
+ {
+  "id": "copy-8",
+  "slug": "website",
+  "locale": "nl",
+  "blockId": "6b087172bb5dd40a0f68b0c2",
+  "path": [
+   "content"
+  ],
+  "kind": "rich",
+  "from": "Je vertelt wat je nodig hebt. Wij zeggen wat het kost: vanaf €500 excl. btw voor de bouw, met hosting die bij maandelijkse betaling maandelijks opzegbaar is (bij jaarlijkse betaling geldt een looptijd van één jaar), of gratis bouw als je je drie jaar vastlegt.\nEr komt een ontwerp: van je eigen ontwerper, van een partner van ons, of op basis van wat je aanlevert.\nWij bouwen het en zetten het live, inclusief domein en e-mailrouting.\nDaarna draaien wij het. Je beheert de teksten en foto’s zelf in je beheerscherm; het technische deel hoef je nooit aan te raken.",
+  "to": "Je vertelt wat je nodig hebt. Wij zeggen wat het kost: vanaf €500 excl. btw voor de bouw. Betaal je voor de bouw en betaal je per maand, dan kun je opzeggen met één maand opzegtermijn. Betaal je per jaar, dan loopt je abonnement een jaar. Neem je minimaal 36 maanden hosting, dan betaal je €0 voor de bouw. Dat kan bij elk pakket.\nEr komt een ontwerp: van je eigen ontwerper, van een partner van ons, of op basis van wat je aanlevert.\nWij bouwen de website en zetten hem live. De kosten van één gewone domeinnaam voor je website zitten in je hosting. Wil je een extra of bijzondere domeinnaam, dan staat dat in je offerte. We zorgen er ook voor dat e-mail aan je domeinnaam wordt doorgestuurd. Rinsly levert zelf geen mailboxen.\nDaarna draaien wij het. Je beheert de teksten en foto’s zelf in je eigen beheerscherm; het technische deel hoef je nooit aan te raken."
+ },
+ {
+  "id": "copy-8",
+  "slug": "website",
+  "locale": "en",
+  "blockId": "6b087175bb5dd40a0f68b0d3",
+  "path": [
+   "content"
+  ],
+  "kind": "rich",
+  "from": "You tell us what you need. We tell you what it costs: from €500 excl. VAT for the build with hosting that is cancellable monthly when you pay monthly (paying yearly means a one-year term), or a free build if you commit to three years.\nA design appears: from your own designer, from one of our partners, or based on what you supply.\nWe build it and take it live, domain and email routing included.\nAfter that we run it. You manage the words and pictures yourself in the CMS; you never have to touch the technical part.",
+  "to": "You tell us what you need. We tell you what it costs: from €500 excl. VAT for the build. If you pay for the build and pay monthly, you can cancel with one month’s notice. If you pay yearly, your subscription runs for one year. If you take hosting for at least 36 months, you pay €0 for the build. This is available on every plan.\nA design appears: from your own designer, from one of our partners, or based on what you supply.\nWe build the website and take it live. The cost of one standard domain name for your website is included in your hosting. If you want an extra or special domain name, that is stated in your quote. We also make sure email to your domain name is forwarded. Rinsly does not provide mailboxes itself.\nAfter that we run it. You manage the text and photos yourself in your own dashboard; you never have to touch the technical part."
+ },
+ {
+  "id": "copy-9",
+  "slug": "prijzen",
+  "locale": "nl",
+  "blockId": "6b087164bb5dd40a0f68b062",
+  "path": [
+   "text"
+  ],
+  "kind": "plain",
+  "from": "De bouw kost vanaf €500 excl. btw. Daarna betaal je voor hosting per maand of per jaar. Betaal je per maand, dan is het abonnement maandelijks opzegbaar met één maand opzegtermijn. Betaal je per jaar, dan geldt een looptijd van één jaar en zeg je uiterlijk één maand voor de verlenging op. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar. Alle prijzen exclusief 21% btw. Een betaalde bouw schaalt met de complexiteit.",
+  "to": "De bouw kost vanaf €500 excl. btw. Daarna betaal je voor hosting per maand of per jaar. Betaal je per maand, dan is het abonnement maandelijks opzegbaar met één maand opzegtermijn. Betaal je per jaar, dan geldt een looptijd van één jaar en zeg je uiterlijk één maand voor de verlenging op. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar. De kosten van één gewone domeinnaam voor je website zitten in je hosting. Rinsly levert zelf geen mailboxen. Alle prijzen zijn exclusief 21% btw. De eindprijs van de bouw hangt af van je website en staat in je offerte."
+ },
+ {
+  "id": "copy-9",
+  "slug": "prijzen",
+  "locale": "en",
+  "blockId": "6b087167bb5dd40a0f68b08d",
+  "path": [
+   "text"
+  ],
+  "kind": "plain",
+  "from": "The build starts from €500 excl. VAT. After that, you pay for hosting monthly or yearly. If you pay monthly, the subscription is cancellable monthly with one month’s notice. If you pay yearly, the term is one year and you cancel at least one month before renewal. A paid build can, by arrangement, be spread over the first year. All prices excl. 21% VAT. A paid build scales with complexity.",
+  "to": "Building starts at €500 excl. VAT. After that, you pay for hosting monthly or yearly. If you pay monthly, the subscription is cancellable monthly with one month’s notice. If you pay yearly, the term is one year and you cancel at least one month before renewal. A paid build can, by arrangement, be spread over the first year. The cost of one standard domain name for your website is included in your hosting. Rinsly does not provide mailboxes itself. All prices exclude 21% VAT. The final build price depends on your website and is stated in your quote."
+ },
+ {
+  "id": "copy-10.1",
+  "slug": "website-voor-cultuur",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-cultuur-services",
+  "path": [
+   "cards",
+   "v1-20261212-nl-cultuur-card-3",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Hosting vanaf €19,95 per maand excl. btw, met limieten in gigabytes en requests. De bouw kost vanaf €500 excl. btw en kan in overleg gespreid worden over het eerste jaar. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte.",
+  "to": "Hosting vanaf €19,95 per maand excl. btw, met vaste limieten voor opslag en verkeer. De bouw kost vanaf €500 excl. btw en kan in overleg gespreid worden over het eerste jaar. Kies je voor minimaal 36 maanden hosting, dan betaal je €0 voor de bouw. Dat kan bij elk pakket.¹ Extra functies of koppelingen op maat zetten we vooraf in je offerte."
+ },
+ {
+  "id": "copy-10.1",
+  "slug": "website-voor-cultuur",
+  "locale": "en",
+  "blockId": "v1-20261212-en-cultuur-services",
+  "path": [
+   "cards",
+   "v1-20261212-en-cultuur-card-3",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Hosting from €19.95 a month excl. VAT, with limits in gigabytes and requests. The build costs from €500 excl. VAT and can be spread over the first year by arrangement. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance.",
+  "to": "Hosting from €19.95 a month excl. VAT, with fixed limits for storage and traffic. The build costs from €500 excl. VAT and can be spread over the first year by arrangement. If you choose hosting for at least 36 months, you pay €0 for the build. This is available on every plan.¹ We list additional features or custom integrations in your quote in advance."
+ },
+ {
+  "id": "copy-10.2",
+  "slug": "website-voor-cultuur",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-cultuur-faq",
+  "path": [
+   "items",
+   "v1-20261212-nl-cultuur-faq-1",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "De bouw kost vanaf €500 excl. btw. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar; het abonnement is dan maandelijks opzegbaar, met een opzegtermijn van één maand. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Hosting kost vanaf €19,95 per maand excl. btw.",
+  "to": "De bouw kost vanaf €500 excl. btw. In overleg kun je een betaalde bouw gespreid betalen over het eerste jaar. Betaal je voor de bouw en betaal je per maand, dan kun je opzeggen met één maand opzegtermijn. Betaal je per jaar, dan loopt je abonnement een jaar. Zeg je niet uiterlijk één maand voor de verlenging schriftelijk op, dan wordt het met een jaar verlengd. Kies je voor minimaal 36 maanden hosting, dan betaal je €0 voor de bouw. Dat kan bij elk pakket.¹ Extra functies of koppelingen op maat zetten we vooraf in je offerte. Hosting kost vanaf €19,95 per maand excl. btw."
+ },
+ {
+  "id": "copy-10.2",
+  "slug": "website-voor-cultuur",
+  "locale": "en",
+  "blockId": "v1-20261212-en-cultuur-faq",
+  "path": [
+   "items",
+   "v1-20261212-en-cultuur-faq-1",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "The build costs from €500 excl. VAT. If you pay for the build, it can be spread over the first year by arrangement; the subscription is then cancellable monthly, with one month's notice. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. Hosting costs from €19.95 a month excl. VAT.",
+  "to": "The build costs from €500 excl. VAT. By arrangement, you can spread payment for the build over the first year. If you pay for the build and pay monthly, you can cancel with one month’s notice. If you pay yearly, your subscription runs for one year. Unless you cancel in writing at least one month before renewal, it renews for another year. If you choose hosting for at least 36 months, you pay €0 for the build. This is available on every plan.¹ We list additional features or custom integrations in your quote in advance. Hosting costs from €19.95 a month excl. VAT."
+ },
+ {
+  "id": "copy-10.3",
+  "slug": "website-voor-cultuur",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-cultuur-faq",
+  "path": [
+   "items",
+   "v1-20261212-nl-cultuur-faq-4",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Je gegevens krijg je altijd mee. De website en de broncode krijg je mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en je offerte.",
+  "to": "Je gegevens krijg je altijd mee. De website en de code die we speciaal voor jou maakten, dragen we aan je over zodra je alle openstaande facturen en een eventueel uitstapbedrag hebt betaald. Algemene onderdelen van Rinsly mag je daarna blijven gebruiken voor je website. Zie de algemene voorwaarden en je offerte."
+ },
+ {
+  "id": "copy-10.3",
+  "slug": "website-voor-cultuur",
+  "locale": "en",
+  "blockId": "v1-20261212-en-cultuur-faq",
+  "path": [
+   "items",
+   "v1-20261212-en-cultuur-faq-4",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "You always receive your data. You receive the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and your quote.",
+  "to": "You always receive your data. We transfer the website and the code we made specifically for you once you have paid all outstanding invoices and any exit amount. You can then keep using Rinsly’s general components for your website. See the general terms and your quote."
+ },
+ {
+  "id": "copy-11.1",
+  "slug": "website-voor-praktijken",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-praktijken-services",
+  "path": [
+   "cards",
+   "v1-20261212-nl-praktijken-card-5",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "De bouw kost vanaf €500 excl. btw. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Het pakket volgt niet het aantal pagina’s, maar hoeveel de site opslaat en hoeveel verkeer die trekt.",
+  "to": "De bouw kost vanaf €500 excl. btw. Kies je voor minimaal 36 maanden hosting, dan betaal je €0 voor de bouw. Dat kan bij elk pakket.¹ Extra functies of koppelingen op maat zetten we vooraf in je offerte. Het pakket volgt niet het aantal pagina’s, maar hoeveel de site opslaat en hoeveel verkeer die trekt."
+ },
+ {
+  "id": "copy-11.1",
+  "slug": "website-voor-praktijken",
+  "locale": "en",
+  "blockId": "v1-20261212-en-praktijken-services",
+  "path": [
+   "cards",
+   "v1-20261212-en-praktijken-card-5",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "The build costs from €500 excl. VAT. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. The plan does not follow the number of pages, but how much the site stores and how much traffic it draws.",
+  "to": "The build costs from €500 excl. VAT. If you choose hosting for at least 36 months, you pay €0 for the build. This is available on every plan.¹ We list additional features or custom integrations in your quote in advance. The plan does not follow the number of pages, but how much the site stores and how much traffic it draws."
+ },
+ {
+  "id": "copy-11.2",
+  "slug": "website-voor-praktijken",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-praktijken-faq",
+  "path": [
+   "items",
+   "v1-20261212-nl-praktijken-faq-1",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "De bouw kost vanaf €500 excl. btw en schaalt met de complexiteit; het abonnement is dan maandelijks opzegbaar, met een opzegtermijn van één maand. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Hosting kost vanaf €19,95 per maand excl. btw.",
+  "to": "De bouw kost vanaf €500 excl. btw en de eindprijs staat in je offerte. Betaal je voor de bouw en betaal je per maand, dan kun je opzeggen met één maand opzegtermijn. Betaal je per jaar, dan loopt je abonnement een jaar. Zeg je niet uiterlijk één maand voor de verlenging schriftelijk op, dan wordt het met een jaar verlengd. Kies je voor minimaal 36 maanden hosting, dan betaal je €0 voor de bouw. Dat kan bij elk pakket.¹ Extra functies of koppelingen op maat zetten we vooraf in je offerte. Hosting kost vanaf €19,95 per maand excl. btw."
+ },
+ {
+  "id": "copy-11.2",
+  "slug": "website-voor-praktijken",
+  "locale": "en",
+  "blockId": "v1-20261212-en-praktijken-faq",
+  "path": [
+   "items",
+   "v1-20261212-en-praktijken-faq-1",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "The build costs from €500 excl. VAT and scales with complexity; the subscription is then cancellable monthly, with one month's notice. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. Hosting costs from €19.95 a month excl. VAT.",
+  "to": "The build costs from €500 excl. VAT and the final price is stated in your quote. If you pay for the build and pay monthly, you can cancel with one month’s notice. If you pay yearly, your subscription runs for one year. Unless you cancel in writing at least one month before renewal, it renews for another year. If you choose hosting for at least 36 months, you pay €0 for the build. This is available on every plan.¹ We list additional features or custom integrations in your quote in advance. Hosting costs from €19.95 a month excl. VAT."
+ },
+ {
+  "id": "copy-12.1",
+  "slug": "website-voor-kantoren",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-kantoren-services",
+  "path": [
+   "cards",
+   "v1-20261212-nl-kantoren-card-5",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Je gegevens krijg je altijd mee. De website en de broncode krijg je mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en je offerte.",
+  "to": "Je gegevens krijg je altijd mee. De website en de code die we speciaal voor jou maakten, dragen we aan je over zodra je alle openstaande facturen en een eventueel uitstapbedrag hebt betaald. Algemene onderdelen van Rinsly mag je daarna blijven gebruiken voor je website. Zie de algemene voorwaarden en je offerte."
+ },
+ {
+  "id": "copy-12.1",
+  "slug": "website-voor-kantoren",
+  "locale": "en",
+  "blockId": "v1-20261212-en-kantoren-services",
+  "path": [
+   "cards",
+   "v1-20261212-en-kantoren-card-5",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "You always receive your data. You receive the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and your quote.",
+  "to": "You always receive your data. We transfer the website and the code we made specifically for you once you have paid all outstanding invoices and any exit amount. You can then keep using Rinsly’s general components for your website. See the general terms and your quote."
+ },
+ {
+  "id": "copy-12.2",
+  "slug": "website-voor-kantoren",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-kantoren-faq",
+  "path": [
+   "items",
+   "v1-20261212-nl-kantoren-faq-1",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Het is een keuze, geen verplichting. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Kies je liever voor betaalde bouw, dan kost de bouw vanaf €500 excl. btw en is het abonnement maandelijks opzegbaar, met een opzegtermijn van één maand.",
+  "to": "Het is een keuze, geen verplichting. Kies je voor minimaal 36 maanden hosting, dan betaal je €0 voor de bouw. Dat kan bij elk pakket.¹ Extra functies of koppelingen op maat zetten we vooraf in je offerte. Kies je liever voor betaalde bouw, dan kost de bouw vanaf €500 excl. btw. Betaal je voor de bouw en betaal je per maand, dan kun je opzeggen met één maand opzegtermijn. Betaal je per jaar, dan loopt je abonnement een jaar. Zeg je niet uiterlijk één maand voor de verlenging schriftelijk op, dan wordt het met een jaar verlengd."
+ },
+ {
+  "id": "copy-12.2",
+  "slug": "website-voor-kantoren",
+  "locale": "en",
+  "blockId": "v1-20261212-en-kantoren-faq",
+  "path": [
+   "items",
+   "v1-20261212-en-kantoren-faq-1",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "It is a choice, not an obligation. If you choose the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in your quote in advance. If you prefer to pay for the build, it costs from €500 excl. VAT and the subscription is cancellable monthly, with one month’s notice.",
+  "to": "It is a choice, not an obligation. If you choose hosting for at least 36 months, you pay €0 for the build. This is available on every plan.¹ We list additional features or custom integrations in your quote in advance. If you prefer to pay for the build, it costs from €500 excl. VAT. If you pay for the build and pay monthly, you can cancel with one month’s notice. If you pay yearly, your subscription runs for one year. Unless you cancel in writing at least one month before renewal, it renews for another year."
+ },
+ {
+  "id": "copy-12.3",
+  "slug": "website-voor-kantoren",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-kantoren-faq",
+  "path": [
+   "items",
+   "v1-20261212-nl-kantoren-faq-3",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Dat hangt af van je route. Kies je geen bouwkosten bij 36 maanden hosting, dan geldt een minimumlooptijd van 36 maanden; stop je eerder, dan betaal je een uitstapbedrag naar rato van de resterende maanden, met een maximum van de abonnementsvergoedingen voor die maanden (zie ¹). Betaal je de bouw, dan is het abonnement maandelijks opzegbaar, met een opzegtermijn van één maand. Je gegevens krijg je altijd mee. De website en de broncode krijg je mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en je offerte.",
+  "to": "Dat hangt af van je route. Kies je geen bouwkosten bij 36 maanden hosting, dan geldt een minimumlooptijd van 36 maanden; stop je eerder, dan betaal je een uitstapbedrag. Je betaalt een deel van de bouwwaarde uit je offerte, naar verhouding van de maanden die nog over zijn, en nooit meer dan de hosting voor die maanden (zie ¹). Betaal je voor de bouw en betaal je per maand, dan kun je opzeggen met één maand opzegtermijn. Betaal je per jaar, dan loopt je abonnement een jaar. Zeg je niet uiterlijk één maand voor de verlenging schriftelijk op, dan wordt het met een jaar verlengd. Je gegevens krijg je altijd mee. De website en de code die we speciaal voor jou maakten, dragen we aan je over zodra je alle openstaande facturen en een eventueel uitstapbedrag hebt betaald. Algemene onderdelen van Rinsly mag je daarna blijven gebruiken voor je website. Zie de algemene voorwaarden en je offerte."
+ },
+ {
+  "id": "copy-12.3",
+  "slug": "website-voor-kantoren",
+  "locale": "en",
+  "blockId": "v1-20261212-en-kantoren-faq",
+  "path": [
+   "items",
+   "v1-20261212-en-kantoren-faq-3",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "That depends on your route. If you choose no build fee on 36 months of hosting, a minimum term of 36 months applies; if you stop earlier, you pay an exit amount in proportion to the remaining months, up to a maximum of the subscription fees for those months (see ¹). If you pay for the build, the subscription is cancellable monthly, with one month's notice. You always receive your data. You receive the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and your quote.",
+  "to": "That depends on your route. If you choose no build fee on 36 months of hosting, a minimum term of 36 months applies; if you stop earlier, you pay an exit amount. You pay part of the build value in your quote, in proportion to the months remaining, and never more than the hosting for those months (see ¹). If you pay for the build and pay monthly, you can cancel with one month’s notice. If you pay yearly, your subscription runs for one year. Unless you cancel in writing at least one month before renewal, it renews for another year. You always receive your data. We transfer the website and the code we made specifically for you once you have paid all outstanding invoices and any exit amount. You can then keep using Rinsly’s general components for your website. See the general terms and your quote."
+ },
+ {
+  "id": "copy-13.1",
+  "slug": "voor-ontwerpstudios",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-ontwerpstudios-services",
+  "path": [
+   "cards",
+   "v1-20261212-nl-ontwerpstudios-card-5",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Je klant betaalt voor hosting vanaf €19,95 per maand (One-pager), €39,95 (Care) of €99,95 (Growth), excl. btw. De bouw kost vanaf €500 excl. btw. Kiest de klant het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in de offerte. Limieten staan in gigabytes en requests, niet in bijvoeglijke naamwoorden.",
+  "to": "Je klant betaalt voor hosting vanaf €19,95 per maand (One-pager), €39,95 (Care) of €99,95 (Growth), excl. btw. De bouw kost vanaf €500 excl. btw. Kiest de klant voor minimaal 36 maanden hosting, dan betaalt de klant €0 voor de bouw. Dat kan bij elk pakket.¹ Extra functies of koppelingen op maat zetten we vooraf in de offerte. Elk pakket vermeldt hoeveel de website kan opslaan en hoeveel verkeer is inbegrepen."
+ },
+ {
+  "id": "copy-13.1",
+  "slug": "voor-ontwerpstudios",
+  "locale": "en",
+  "blockId": "v1-20261212-en-ontwerpstudios-services",
+  "path": [
+   "cards",
+   "v1-20261212-en-ontwerpstudios-card-5",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Your client pays for hosting from €19.95 a month (One-pager), €39.95 (Care) or €99.95 (Growth), excl. VAT. The build costs from €500 excl. VAT. If the client chooses the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in the quote in advance. Limits are written in gigabytes and requests, not in adjectives.",
+  "to": "Your client pays for hosting from €19.95 a month (One-pager), €39.95 (Care) or €99.95 (Growth), excl. VAT. The build costs from €500 excl. VAT. If the client chooses hosting for at least 36 months, the client pays €0 for the build. This is available on every plan.¹ We list additional features or custom integrations in the quote in advance. Each plan lists how much the website can store and how much traffic is included."
+ },
+ {
+  "id": "copy-13.2",
+  "slug": "voor-ontwerpstudios",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-ontwerpstudios-faq",
+  "path": [
+   "items",
+   "v1-20261212-nl-ontwerpstudios-faq-3",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Hosting vanaf €19,95 per maand (excl. btw). De bouw kost vanaf €500 excl. btw; het abonnement is dan maandelijks opzegbaar met een opzegtermijn van één maand. Kiest de klant het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in de offerte. Wijzigingen buiten de inbegrepen uren zijn meerwerk tegen €95 per uur (excl. btw), vooraf afgestemd.",
+  "to": "Hosting vanaf €19,95 per maand (excl. btw). De bouw kost vanaf €500 excl. btw. Betaalt de klant voor de bouw en per maand, dan kan de klant opzeggen met één maand opzegtermijn. Betaalt de klant per jaar, dan loopt het abonnement een jaar. Zegt de klant niet uiterlijk één maand voor de verlenging schriftelijk op, dan wordt het abonnement met een jaar verlengd. Kiest de klant voor minimaal 36 maanden hosting, dan betaalt de klant €0 voor de bouw. Dat kan bij elk pakket.¹ Extra functies of koppelingen op maat zetten we vooraf in de offerte. Wijzigingen buiten de inbegrepen uren zijn meerwerk tegen €95 per uur (excl. btw), vooraf afgestemd."
+ },
+ {
+  "id": "copy-13.2",
+  "slug": "voor-ontwerpstudios",
+  "locale": "en",
+  "blockId": "v1-20261212-en-ontwerpstudios-faq",
+  "path": [
+   "items",
+   "v1-20261212-en-ontwerpstudios-faq-3",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Hosting from €19.95 a month (excl. VAT). The build costs from €500 excl. VAT; the subscription is then cancellable monthly, with one month's notice. If the client chooses the One-pager or Care hosting plan with a minimum term of 36 months, we charge no build fee for a business site or a brochure site within the plan limits (One-pager: 36 × €19.95 = €718.20; Care: 36 × €39.95 = €1,438.20 in hosting fees, excl. VAT, at the current rate).¹ A One-pager cannot be a webshop. For a webshop we charge no build fee only on Care, Growth or Custom, also with a minimum term of 36 months and within the plan limits.¹ A webshop comes with additional costs; those are stated in the quote in advance. Changes beyond the included hours are billed as extra work at €95 an hour (excl. VAT), agreed in advance.",
+  "to": "Hosting from €19.95 a month (excl. VAT). The build costs from €500 excl. VAT. If the client pays for the build and pays monthly, the client can cancel with one month’s notice. If the client pays yearly, the subscription runs for one year. Unless the client cancels in writing at least one month before renewal, the subscription renews for another year. If the client chooses hosting for at least 36 months, the client pays €0 for the build. This is available on every plan.¹ We list additional features or custom integrations in the quote in advance. Changes beyond the included hours are billed as extra work at €95 an hour (excl. VAT), agreed in advance."
+ },
+ {
+  "id": "copy-13.3",
+  "slug": "voor-ontwerpstudios",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-ontwerpstudios-faq",
+  "path": [
+   "items",
+   "v1-20261212-nl-ontwerpstudios-faq-4",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "De klant krijgt de gegevens altijd mee. De website en de broncode krijgt de klant mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en de offerte.",
+  "to": "De klant krijgt de gegevens altijd mee. De website en de code die we speciaal voor de klant maakten, dragen we over zodra de klant alle openstaande facturen en een eventueel uitstapbedrag heeft betaald. Algemene onderdelen van Rinsly mag de klant daarna blijven gebruiken voor zijn website. Zie de algemene voorwaarden en de offerte."
+ },
+ {
+  "id": "copy-13.3",
+  "slug": "voor-ontwerpstudios",
+  "locale": "en",
+  "blockId": "v1-20261212-en-ontwerpstudios-faq",
+  "path": [
+   "items",
+   "v1-20261212-en-ontwerpstudios-faq-4",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "The client always receives the data. The client receives the website and the source code once all outstanding invoices have been paid, including any remaining months of the minimum term. See the general terms and the quote.",
+  "to": "The client always receives the data. We transfer the website and the code we made specifically for the client once the client has paid all outstanding invoices and any exit amount. The client can then keep using Rinsly’s general components for that website. See the general terms and the quote."
+ },
+ {
+  "id": "copy-14.1",
+  "slug": "website-voor-cultuur",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-cultuur-note",
+  "path": [
+   "text"
+  ],
+  "kind": "plain",
+  "from": "¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je een uitstapbedrag: de bouwwaarde uit je offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.",
+  "to": "¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je een uitstapbedrag: de bouwwaarde uit je offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). We dragen de website en de code die we speciaal voor jou maakten aan je over zodra je alle openstaande facturen en het uitstapbedrag hebt betaald. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte."
+ },
+ {
+  "id": "copy-14.1",
+  "slug": "website-voor-cultuur",
+  "locale": "en",
+  "blockId": "v1-20261212-en-cultuur-note",
+  "path": [
+   "text"
+  ],
+  "kind": "plain",
+  "from": "¹ If you stop within the 36 months (counted from the start date in your quote), you pay an exit amount: the build value in your quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). You keep the website. You always receive your data. See the general terms and your quote.",
+  "to": "¹ If you stop within the 36 months (counted from the start date in your quote), you pay an exit amount: the build value in your quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). We transfer the website and the code we made specifically for you once you have paid all outstanding invoices and the exit amount. You always receive your data. See the general terms and your quote."
+ },
+ {
+  "id": "copy-14.2",
+  "slug": "website-voor-praktijken",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-praktijken-note",
+  "path": [
+   "text"
+  ],
+  "kind": "plain",
+  "from": "¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je een uitstapbedrag: de bouwwaarde uit je offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.",
+  "to": "¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je een uitstapbedrag: de bouwwaarde uit je offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). We dragen de website en de code die we speciaal voor jou maakten aan je over zodra je alle openstaande facturen en het uitstapbedrag hebt betaald. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte."
+ },
+ {
+  "id": "copy-14.2",
+  "slug": "website-voor-praktijken",
+  "locale": "en",
+  "blockId": "v1-20261212-en-praktijken-note",
+  "path": [
+   "text"
+  ],
+  "kind": "plain",
+  "from": "¹ If you stop within the 36 months (counted from the start date in your quote), you pay an exit amount: the build value in your quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). You keep the website. You always receive your data. See the general terms and your quote.",
+  "to": "¹ If you stop within the 36 months (counted from the start date in your quote), you pay an exit amount: the build value in your quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). We transfer the website and the code we made specifically for you once you have paid all outstanding invoices and the exit amount. You always receive your data. See the general terms and your quote."
+ },
+ {
+  "id": "copy-14.3",
+  "slug": "website-voor-kantoren",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-kantoren-note",
+  "path": [
+   "text"
+  ],
+  "kind": "plain",
+  "from": "¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je een uitstapbedrag: de bouwwaarde uit je offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.",
+  "to": "¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je een uitstapbedrag: de bouwwaarde uit je offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). We dragen de website en de code die we speciaal voor jou maakten aan je over zodra je alle openstaande facturen en het uitstapbedrag hebt betaald. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte."
+ },
+ {
+  "id": "copy-14.3",
+  "slug": "website-voor-kantoren",
+  "locale": "en",
+  "blockId": "v1-20261212-en-kantoren-note",
+  "path": [
+   "text"
+  ],
+  "kind": "plain",
+  "from": "¹ If you stop within the 36 months (counted from the start date in your quote), you pay an exit amount: the build value in your quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). You keep the website. You always receive your data. See the general terms and your quote.",
+  "to": "¹ If you stop within the 36 months (counted from the start date in your quote), you pay an exit amount: the build value in your quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). We transfer the website and the code we made specifically for you once you have paid all outstanding invoices and the exit amount. You always receive your data. See the general terms and your quote."
+ },
+ {
+  "id": "copy-14.4",
+  "slug": "voor-ontwerpstudios",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-ontwerpstudios-note",
+  "path": [
+   "text"
+  ],
+  "kind": "plain",
+  "from": "¹ Stopt de klant binnen de 36 maanden (gerekend vanaf de startdatum in de offerte), dan betaalt de klant een uitstapbedrag: de bouwwaarde uit de offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). De klant behoudt de website. De gegevens krijgt de klant altijd mee. Zie de algemene voorwaarden en de offerte.",
+  "to": "¹ Stopt de klant binnen de 36 maanden (gerekend vanaf de startdatum in de offerte), dan betaalt de klant een uitstapbedrag: de bouwwaarde uit de offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). We dragen de website en de code die we speciaal voor de klant maakten over zodra de klant alle openstaande facturen en het uitstapbedrag heeft betaald. De gegevens krijgt de klant altijd mee. Zie de algemene voorwaarden en de offerte."
+ },
+ {
+  "id": "copy-14.4",
+  "slug": "voor-ontwerpstudios",
+  "locale": "en",
+  "blockId": "v1-20261212-en-ontwerpstudios-note",
+  "path": [
+   "text"
+  ],
+  "kind": "plain",
+  "from": "¹ If the client stops within the 36 months (counted from the start date in the quote), the client pays an exit amount: the build value in the quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). The client keeps the website. The client always receives the data. See the general terms and the quote.",
+  "to": "¹ If the client stops within the 36 months (counted from the start date in the quote), the client pays an exit amount: the build value in the quote × the number of remaining months of the minimum term ÷ 36, up to a maximum of the subscription fees for those remaining months (article 9(3) of the general terms). We transfer the website and the code we made specifically for the client once the client has paid all outstanding invoices and the exit amount. The client always receives the data. See the general terms and the quote."
+ },
+ {
+  "id": "copy-23.1",
+  "slug": "platform",
+  "locale": "nl",
+  "blockId": "6b087159bb5dd40a0f68b032",
+  "path": [
+   "header",
+   "title"
+  ],
+  "kind": "plain",
+  "from": "Eén engine, al onze sites, één maandbedrag",
+  "to": "Al onze websites draaien op dezelfde software voor één maandbedrag"
+ },
+ {
+  "id": "copy-23.1",
+  "slug": "platform",
+  "locale": "en",
+  "blockId": "6b08715bbb5dd40a0f68b049",
+  "path": [
+   "header",
+   "title"
+  ],
+  "kind": "plain",
+  "from": "One engine, every site, one monthly fee",
+  "to": "All our websites run on the same software for one monthly fee"
+ },
+ {
+  "id": "copy-23.2",
+  "slug": "platform",
+  "locale": "nl",
+  "blockId": "6b087159bb5dd40a0f68b032",
+  "path": [
+   "header",
+   "intro"
+  ],
+  "kind": "plain",
+  "from": "Elke site die wij bouwen is een applicatie op dezelfde geversioneerde engine. Dat is geen technische voorkeur maar de reden dat we veel sites tegelijk kunnen onderhouden zonder dat het onderhoud ontspoort.",
+  "to": "We bouwen elke website met dezelfde software van Rinsly. Daardoor kunnen we al onze websites tegelijk onderhouden en verbeteren."
+ },
+ {
+  "id": "copy-23.2",
+  "slug": "platform",
+  "locale": "en",
+  "blockId": "6b08715bbb5dd40a0f68b049",
+  "path": [
+   "header",
+   "intro"
+  ],
+  "kind": "plain",
+  "from": "Every site we build is an application on the same versioned engine. That is not a technical preference but the reason we can maintain many sites at once without maintenance running away from us.",
+  "to": "We build every website with the same Rinsly software. That lets us maintain and improve all our websites at the same time."
+ },
+ {
+  "id": "copy-24.1",
+  "slug": "platform",
+  "locale": "nl",
+  "blockId": "6b087159bb5dd40a0f68b03f",
+  "path": [
+   "cards",
+   "6b087159bb5dd40a0f68b036",
+   "title"
+  ],
+  "kind": "plain",
+  "from": "Van design system naar productie",
+  "to": "Van jouw ontwerp naar een werkende website"
+ },
+ {
+  "id": "copy-24.1",
+  "slug": "platform",
+  "locale": "en",
+  "blockId": "6b08715bbb5dd40a0f68b056",
+  "path": [
+   "cards",
+   "6b08715bbb5dd40a0f68b04d",
+   "title"
+  ],
+  "kind": "plain",
+  "from": "From design system to production",
+  "to": "From your design to a working website"
+ },
+ {
+  "id": "copy-24.2",
+  "slug": "platform",
+  "locale": "nl",
+  "blockId": "6b087159bb5dd40a0f68b03f",
+  "path": [
+   "cards",
+   "6b087159bb5dd40a0f68b036",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Wij bouwen vanuit het design system. Lettergroottes, witruimte en gedrag op mobiel liggen vast in onze basis, dus het ontwerp overleeft de bouw.",
+  "to": "We bouwen vanuit je ontwerp. Onze software legt lettergroottes, tussenruimte en de weergave op mobiel vast, zodat je website eruitziet zoals hij is ontworpen."
+ },
+ {
+  "id": "copy-24.2",
+  "slug": "platform",
+  "locale": "en",
+  "blockId": "6b08715bbb5dd40a0f68b056",
+  "path": [
+   "cards",
+   "6b08715bbb5dd40a0f68b04d",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "We build from the design system. Font sizes, spacing and behaviour on mobile are fixed in our foundation, so the design survives the build.",
+  "to": "We build from your design. Our software sets the font sizes, spacing and mobile layout, so your website looks the way it was designed."
+ },
+ {
+  "id": "copy-24.3",
+  "slug": "platform",
+  "locale": "nl",
+  "blockId": "6b087159bb5dd40a0f68b03f",
+  "path": [
+   "cards",
+   "6b087159bb5dd40a0f68b03a",
+   "title"
+  ],
+  "kind": "plain",
+  "from": "Eén geversioneerde engine",
+  "to": "Eén verbetering voor alle websites"
+ },
+ {
+  "id": "copy-24.3",
+  "slug": "platform",
+  "locale": "en",
+  "blockId": "6b08715bbb5dd40a0f68b056",
+  "path": [
+   "cards",
+   "6b08715bbb5dd40a0f68b051",
+   "title"
+  ],
+  "kind": "plain",
+  "from": "One versioned engine",
+  "to": "One improvement for every website"
+ },
+ {
+  "id": "copy-24.4",
+  "slug": "platform",
+  "locale": "nl",
+  "blockId": "6b087159bb5dd40a0f68b03f",
+  "path": [
+   "cards",
+   "6b087159bb5dd40a0f68b03a",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Elke site deelt één engine en houdt zijn eigen ontwerp. Een lek fixen we één keer.",
+  "to": "Al onze websites gebruiken dezelfde software en houden elk hun eigen ontwerp. Een beveiligingsprobleem lossen we één keer op voor alle websites."
+ },
+ {
+  "id": "copy-24.4",
+  "slug": "platform",
+  "locale": "en",
+  "blockId": "6b08715bbb5dd40a0f68b056",
+  "path": [
+   "cards",
+   "6b08715bbb5dd40a0f68b051",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Every site shares one engine and keeps its own design. A vulnerability is fixed once.",
+  "to": "All our websites use the same software and each keeps its own design. We fix a security problem once for every website."
+ },
+ {
+  "id": "copy-24.5",
+  "slug": "platform",
+  "locale": "nl",
+  "blockId": "6b087159bb5dd40a0f68b03f",
+  "path": [
+   "cards",
+   "6b087159bb5dd40a0f68b03e",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Eén omgeving per site, met de database en de media op hetzelfde platform. Geen eigen server waar je wakker van ligt.",
+  "to": "Elke website heeft zijn eigen omgeving. Daar bewaren we je teksten, foto’s en bestanden. Je hoeft zelf geen server te beheren."
+ },
+ {
+  "id": "copy-24.5",
+  "slug": "platform",
+  "locale": "en",
+  "blockId": "6b08715bbb5dd40a0f68b056",
+  "path": [
+   "cards",
+   "6b08715bbb5dd40a0f68b055",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "One environment per site, with the database and the media on the same platform. No server of your own to lie awake about.",
+  "to": "Each website has its own environment. That is where we store your text, photos and files. You don’t have to manage a server yourself."
+ },
+ {
+  "id": "copy-24.6",
+  "slug": "platform",
+  "locale": "nl",
+  "blockId": "6b087159bb5dd40a0f68b040",
+  "path": [
+   "title"
+  ],
+  "kind": "plain",
+  "from": "Eén release voor alle sites op de engine",
+  "to": "Eén update voor al onze websites"
+ },
+ {
+  "id": "copy-24.6",
+  "slug": "platform",
+  "locale": "en",
+  "blockId": "6b08715bbb5dd40a0f68b057",
+  "path": [
+   "title"
+  ],
+  "kind": "plain",
+  "from": "One release for all sites on the engine",
+  "to": "One update for all our websites"
+ },
+ {
+  "id": "copy-24.7",
+  "slug": "platform",
+  "locale": "nl",
+  "blockId": "6b087159bb5dd40a0f68b040",
+  "path": [
+   "caption"
+  ],
+  "kind": "plain",
+  "from": "Elke site deelt één engine en houdt zijn eigen ontwerp. Een beveiligingsfix maken we één keer en rollen we uit over al onze sites.",
+  "to": "Al onze websites gebruiken dezelfde software en houden elk hun eigen ontwerp. Een beveiligingsverbetering maken we één keer en voeren we door op alle websites."
+ },
+ {
+  "id": "copy-24.7",
+  "slug": "platform",
+  "locale": "en",
+  "blockId": "6b08715bbb5dd40a0f68b057",
+  "path": [
+   "caption"
+  ],
+  "kind": "plain",
+  "from": "Every site shares one engine and keeps its own design. A security fix is made once and rolled out to every site.",
+  "to": "All our websites use the same software and each keeps its own design. We make a security improvement once and apply it to every website."
+ },
+ {
+  "id": "copy-25.1",
+  "slug": "platform",
+  "locale": "nl",
+  "blockId": "6b087159bb5dd40a0f68b047",
+  "path": [
+   "items",
+   "6b087159bb5dd40a0f68b041",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Elke site heeft een volwaardig beheerscherm: je beheert teksten, pagina’s en media zelf. Vanaf Care krijgt elke site daarnaast een eigen voorvertoning, zodat je wijzigingen kunt bekijken vóór ze live gaan. De live site is snel overal ter wereld; publicatie is een bewuste stap, geen automatische sync.",
+  "to": "Elke site heeft een volwaardig beheerscherm: je beheert teksten, pagina’s en foto’s zelf. Vanaf Care krijgt elke site daarnaast een eigen voorvertoning, zodat je wijzigingen kunt bekijken vóór ze live gaan. Je website laadt snel voor bezoekers over de hele wereld. Je wijzigingen komen pas online als je ze zelf publiceert."
+ },
+ {
+  "id": "copy-25.1",
+  "slug": "platform",
+  "locale": "en",
+  "blockId": "6b08715bbb5dd40a0f68b05e",
+  "path": [
+   "items",
+   "6b08715bbb5dd40a0f68b058",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Every site has a full dashboard: you manage words, pages and media yourself. From Care, each site also gets its own preview, so you can review changes before they go live. The live site is fast everywhere in the world; publishing is a deliberate step, not an automatic sync.",
+  "to": "Every site has a full dashboard: you manage text, pages and photos yourself. From Care, each site also gets its own preview, so you can review changes before they go live. Your website loads quickly for visitors around the world. Your changes only go online when you publish them yourself."
+ },
+ {
+  "id": "copy-25.2",
+  "slug": "platform",
+  "locale": "nl",
+  "blockId": "6b087159bb5dd40a0f68b047",
+  "path": [
+   "items",
+   "6b087159bb5dd40a0f68b042",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Omdat elke site bij ons op dezelfde geversioneerde engine draait. Een lek fixen we één keer en rollen we uit over al onze sites. Tien losse WordPress-installaties met elk hun eigen plugins kun je zo niet onderhouden. Daarom is onderhoud daarop óf duur, óf gebeurt het niet.",
+  "to": "Omdat al onze websites dezelfde software gebruiken. Een beveiligingsprobleem lossen we één keer op voor alle websites. Tien losse WordPress-installaties met elk hun eigen plugins kun je zo niet onderhouden. Daarom is onderhoud daarop óf duur, óf gebeurt het niet."
+ },
+ {
+  "id": "copy-25.2",
+  "slug": "platform",
+  "locale": "en",
+  "blockId": "6b08715bbb5dd40a0f68b05e",
+  "path": [
+   "items",
+   "6b08715bbb5dd40a0f68b059",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Because every site here runs on the same versioned engine. A vulnerability is fixed once and rolled out to every site. Ten separate WordPress installs, each with its own plugins, cannot be maintained that way, which is why maintenance on them is either expensive or simply not happening.",
+  "to": "Because all our websites use the same software. We fix a security problem once for every website. Ten separate WordPress installs, each with its own plugins, cannot be maintained that way, which is why maintenance on them is either expensive or simply not happening."
+ },
+ {
+  "id": "copy-25.3",
+  "slug": "platform",
+  "locale": "nl",
+  "blockId": "6b087159bb5dd40a0f68b047",
+  "path": [
+   "items",
+   "6b087159bb5dd40a0f68b046",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Niet echt, en dat is een bewuste keuze. De reden dat we veel sites tegelijk kunnen draaien is precies dat ze op één engine staan. Een site op een eigen stack zou dat voordeel weggeven, en dan zijn we een gewone bouwer die per uur factureert.",
+  "to": "Niet echt, en dat is een bewuste keuze. We kunnen veel websites tegelijk onderhouden omdat ze allemaal dezelfde software gebruiken. Als we voor één website andere techniek gebruiken, verliezen we dat voordeel."
+ },
+ {
+  "id": "copy-25.3",
+  "slug": "platform",
+  "locale": "en",
+  "blockId": "6b08715bbb5dd40a0f68b05e",
+  "path": [
+   "items",
+   "6b08715bbb5dd40a0f68b05d",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Not really, and that is deliberate. The reason we can run many sites at once is precisely that they share one engine. A site on its own stack would give that away, and then we would be an ordinary builder invoicing by the hour.",
+  "to": "Not really, and that is a deliberate choice. We can maintain many websites at the same time because they all use the same software. If we used different technology for one website, we would lose that advantage."
+ },
+ {
+  "id": "copy-25.4",
+  "slug": "platform",
+  "locale": "nl",
+  "blockId": "6b087159bb5dd40a0f68b047",
+  "path": [
+   "items",
+   "6b087159bb5dd40a0f68b043",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Dagelijkse back-ups horen bij elk pakket, zonder onderscheid: je inhoud kun je terugzetten naar een eerder moment, en je foto’s en bestanden worden elke nacht gekopieerd. Mediabestanden (afbeeldingen, uploads) worden elke nacht naar aparte opslag geback-upt; verwijderde en overschreven bestanden blijven herstelbaar. We draaien op een wereldwijd netwerk en spannen ons in voor goede beschikbaarheid. Externe uptime-monitoring controleert je site dag en nacht en waarschuwt ons als die onbereikbaar is. Dat is geen belofte van een reactie- of hersteltijd. Een gegarandeerde ononderbroken beschikbaarheid bestaat sowieso niet, en wie dat belooft moet je niet vertrouwen. Wil je wél harde reactietijden op papier, dan leggen we dat vast bij Op maat.",
+  "to": "Dagelijkse back-ups horen bij elk pakket, zonder onderscheid: je inhoud kun je terugzetten naar een eerder moment, en je foto’s en bestanden worden elke nacht gekopieerd. Mediabestanden (afbeeldingen, uploads) worden elke nacht naar aparte opslag geback-upt; verwijderde en overschreven bestanden blijven herstelbaar. We draaien op een wereldwijd netwerk en spannen ons in voor goede beschikbaarheid. Een aparte controledienst controleert je website dag en nacht en waarschuwt ons als die onbereikbaar is. Dat is geen belofte van een reactie- of hersteltijd. Een gegarandeerde ononderbroken beschikbaarheid bestaat sowieso niet, en wie dat belooft moet je niet vertrouwen. Wil je wél harde reactietijden op papier, dan leggen we dat vast bij Op maat."
+ },
+ {
+  "id": "copy-25.4",
+  "slug": "platform",
+  "locale": "en",
+  "blockId": "6b08715bbb5dd40a0f68b05e",
+  "path": [
+   "items",
+   "6b08715bbb5dd40a0f68b05a",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Daily backups come with every plan, with no distinction: your content can be restored to an earlier moment, and your photos and files are copied every night. Media files (images, uploads) are backed up nightly to separate storage; deleted and overwritten files remain recoverable. We run on a global network and work hard for good availability. External uptime monitoring checks your site around the clock and alerts us when it goes down. That is not a promised response or fix time. A guaranteed uninterrupted availability does not exist regardless, and anyone promising it should not be trusted. If you do want hard response times on paper, that is agreed in writing on the Custom plan.",
+  "to": "Daily backups come with every plan, with no distinction: your content can be restored to an earlier moment, and your photos and files are copied every night. Media files (images, uploads) are backed up nightly to separate storage; deleted and overwritten files remain recoverable. We run on a global network and work hard for good availability. A separate monitoring service checks your website around the clock and alerts us when it goes down. That is not a promised response or fix time. A guaranteed uninterrupted availability does not exist regardless, and anyone promising it should not be trusted. If you do want hard response times on paper, that is agreed in writing on the Custom plan."
+ },
+ {
+  "id": "copy-26.1",
+  "slug": "partnerprogramma",
+  "locale": "nl",
+  "blockId": "v5-20261127-nl-partner-steps",
+  "path": [
+   "steps",
+   "v5-20261127-nl-partner-step-2",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "Wij maken er een echte applicatie van op onze engine en zetten die live. De klant sluit de overeenkomst bij Rinsly.",
+  "to": "Wij maken van jouw ontwerp een website en zetten die live. De klant sluit de overeenkomst bij Rinsly."
+ },
+ {
+  "id": "copy-26.1",
+  "slug": "partnerprogramma",
+  "locale": "en",
+  "blockId": "v5-20261127-en-partner-steps",
+  "path": [
+   "steps",
+   "v5-20261127-en-partner-step-2",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "We turn it into a real application on our engine and take it live. The client’s agreement is with Rinsly.",
+  "to": "We turn your design into a website and take it live. The client’s agreement is with Rinsly."
+ },
+ {
+  "id": "copy-26.2",
+  "slug": "partnerprogramma",
+  "locale": "nl",
+  "blockId": "v5-20261127-nl-partner-steps",
+  "path": [
+   "steps",
+   "v5-20261127-nl-partner-step-3",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "Snelle, veilige hosting, beveiligings- en CMS-updates, en uitrol naar alle sites op de engine.",
+  "to": "Snelle, veilige hosting en updates, die we voor al onze websites tegelijk uitvoeren."
+ },
+ {
+  "id": "copy-26.2",
+  "slug": "partnerprogramma",
+  "locale": "en",
+  "blockId": "v5-20261127-en-partner-steps",
+  "path": [
+   "steps",
+   "v5-20261127-en-partner-step-3",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "Fast, secure hosting, security and CMS updates, and rollout to all sites on the engine.",
+  "to": "Fast, secure hosting and updates, which we carry out for all our websites at the same time."
+ },
+ {
+  "id": "copy-26.3",
+  "slug": "over",
+  "locale": "nl",
+  "blockId": "6b087189bb5dd40a0f68b0f0",
+  "path": [
+   "header",
+   "intro"
+  ],
+  "kind": "plain",
+  "from": "Rinsly is de bouw- en beheerafdeling die ontwerpstudio’s niet hebben. Wij verkopen geen ontwerp. Dat doen onze partners. Wij nemen hun design system en maken er een applicatie van die we daarna blijven draaien.",
+  "to": "Rinsly bouwt en onderhoudt websites voor ontwerpstudio’s die dat zelf niet doen. Wij verkopen geen ontwerp. Dat doen onze partners. Wij bouwen hun ontwerp als website en zorgen dat die blijft werken."
+ },
+ {
+  "id": "copy-26.3",
+  "slug": "over",
+  "locale": "en",
+  "blockId": "6b08718bbb5dd40a0f68b0fb",
+  "path": [
+   "header",
+   "intro"
+  ],
+  "kind": "plain",
+  "from": "Rinsly is the build-and-run department design studios don’t have. We don’t sell design: our partners do that. We take their design system and turn it into an application that we then keep running.",
+  "to": "Rinsly builds and maintains websites for design studios that don’t do this themselves. We don’t sell design: our partners do that. We build their design as a website and keep it running."
+ },
+ {
+  "id": "copy-26.4",
+  "slug": "over",
+  "locale": "nl",
+  "blockId": "6b087189bb5dd40a0f68b0f1",
+  "path": [
+   "content"
+  ],
+  "kind": "rich",
+  "from": "Rinsly is één persoon met echte infrastructuur. Dat is eerlijker dan een bedrijfsstem die doet alsof er twaalf mensen achter zitten, en het betekent korte lijnen: je spreekt degene die het bouwt en beheert.\nWe zeggen ook wat we niet doen: geen ontwerp, geen WordPress, geen mailboxen. En we schrijven grenzen op in gigabytes en requests in plaats van in bijvoeglijke naamwoorden: je weet dus vooraf waar je aan toe bent.\nVijf rapportcijfers voor elke site in een halve minuut: probeer de gratis websitecheck op deze site.",
+  "to": "Rinsly is één persoon met echte infrastructuur. Dat is eerlijker dan een bedrijfsstem die doet alsof er twaalf mensen achter zitten, en het betekent korte lijnen: je spreekt degene die het bouwt en beheert.\nWe zeggen ook wat we niet doen: geen ontwerp, geen WordPress, geen mailboxen. En we schrijven de limieten voor opslag en verkeer in cijfers op: je weet dus vooraf waar je aan toe bent.\nVijf rapportcijfers voor elke site in een halve minuut: probeer de gratis websitecheck op deze site."
+ },
+ {
+  "id": "copy-26.4",
+  "slug": "over",
+  "locale": "en",
+  "blockId": "6b08718bbb5dd40a0f68b0fc",
+  "path": [
+   "content"
+  ],
+  "kind": "rich",
+  "from": "Rinsly is one person with real infrastructure. That is more honest than a company voice pretending twelve people are behind it, and it means short lines: you speak to the person who builds and runs it.\nWe are equally clear about what we don’t do: no design, no WordPress, no mailboxes. And we write limits down in gigabytes and requests rather than in adjectives, so you know up front where you stand.\nFive grades for any site in half a minute: try the free website check on this site.",
+  "to": "Rinsly is one person with real infrastructure. That is more honest than a company voice pretending twelve people are behind it, and it means short lines: you speak to the person who builds and runs it.\nWe are equally clear about what we don’t do: no design, no WordPress, no mailboxes. And we write down the limits for storage and traffic in figures, so you know up front where you stand.\nFive grades for any site in half a minute: try the free website check on this site."
+ },
+ {
+  "id": "copy-26.5",
+  "slug": "website",
+  "locale": "nl",
+  "blockId": "6b087172bb5dd40a0f68b0c1",
+  "path": [
+   "cards",
+   "6b087172bb5dd40a0f68b0ba",
+   "features",
+   "6b087172bb5dd40a0f68b0b8",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "Volwaardig CMS, zelf te beheren",
+  "to": "Een eigen beheerscherm om je website aan te passen"
+ },
+ {
+  "id": "copy-26.5",
+  "slug": "website",
+  "locale": "en",
+  "blockId": "6b087175bb5dd40a0f68b0d2",
+  "path": [
+   "cards",
+   "6b087175bb5dd40a0f68b0cb",
+   "features",
+   "6b087175bb5dd40a0f68b0c9",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "A real CMS you manage yourself",
+  "to": "Your own dashboard to edit your website"
+ },
+ {
+  "id": "copy-27",
+  "slug": "prijzen",
+  "locale": "nl",
+  "blockId": "v5-20261127-nl-prijzen-plans",
+  "path": [
+   "limitsNote"
+  ],
+  "kind": "plain",
+  "from": "Over een limiet? Dan melden we dat vooraf en kies je: bijbetalen per eenheid (€1 per extra GB media, €5 per extra GB database, €2 per extra miljoen requests per maand) of een pakket omhoog.",
+  "to": "Over een limiet? Dan melden we dat vooraf en kies je: bijbetalen per eenheid (€1 per extra GB voor foto’s en bestanden, €5 per extra GB voor teksten en pagina’s, €2 per extra miljoen keer dat je website wordt opgevraagd per maand) of een pakket omhoog."
+ },
+ {
+  "id": "copy-27",
+  "slug": "prijzen",
+  "locale": "en",
+  "blockId": "v5-20261127-en-prijzen-plans",
+  "path": [
+   "limitsNote"
+  ],
+  "kind": "plain",
+  "from": "Over a limit? We tell you in advance and you choose: pay per unit (€1 per extra GB of media, €5 per extra GB of database, €2 per extra million requests a month) or move up a plan.",
+  "to": "Over a limit? We tell you in advance and you choose: pay per unit (€1 per extra GB for photos and files, €5 per extra GB for text and pages, €2 per extra million requests to your website a month) or move up a plan."
+ },
+ {
+  "id": "copy-28.1",
+  "slug": "home",
+  "locale": "nl",
+  "blockId": "v5-20261127-nl-home-doors",
+  "path": [
+   "doors",
+   "v5-20261127-nl-home-door-2",
+   "bullets",
+   "v8-20261127-nl-home-door-2-b-2",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "Beveiligings- en CMS-updates horen bij de hosting.",
+  "to": "Updates voor de beveiliging en je beheerscherm horen bij de hosting."
+ },
+ {
+  "id": "copy-28.1",
+  "slug": "home",
+  "locale": "en",
+  "blockId": "v5-20261127-en-home-doors",
+  "path": [
+   "doors",
+   "v5-20261127-en-home-door-2",
+   "bullets",
+   "v8-20261127-en-home-door-2-b-2",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "Security and CMS updates are part of the hosting.",
+  "to": "Security updates and updates to your dashboard are part of the hosting."
+ },
+ {
+  "id": "copy-28.2",
+  "slug": "home",
+  "locale": "nl",
+  "blockId": "v5-20261127-nl-home-doors",
+  "path": [
+   "doors",
+   "v5-20261127-nl-home-door-2",
+   "bullets",
+   "v8-20261127-nl-home-door-2-b-1",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "Teksten en foto’s beheer je zelf in je beheerscherm.",
+  "to": "Teksten en foto’s beheer je zelf in je beheerscherm."
+ },
+ {
+  "id": "copy-28.2",
+  "slug": "home",
+  "locale": "en",
+  "blockId": "v5-20261127-en-home-doors",
+  "path": [
+   "doors",
+   "v5-20261127-en-home-door-2",
+   "bullets",
+   "v8-20261127-en-home-door-2-b-1",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "You manage words and photos yourself in the CMS.",
+  "to": "You manage text and photos yourself in your own dashboard."
+ },
+ {
+  "id": "copy-28.3",
+  "slug": "home",
+  "locale": "nl",
+  "blockId": "v5-20261127-nl-home-steps",
+  "path": [
+   "steps",
+   "v5-20261127-nl-home-step-3",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "Teksten en foto’s beheer je zelf in je beheerscherm.",
+  "to": "Teksten en foto’s beheer je zelf in je beheerscherm."
+ },
+ {
+  "id": "copy-28.3",
+  "slug": "home",
+  "locale": "en",
+  "blockId": "v5-20261127-en-home-steps",
+  "path": [
+   "steps",
+   "v5-20261127-en-home-step-3",
+   "text"
+  ],
+  "kind": "plain",
+  "from": "You manage words and photos yourself in the CMS.",
+  "to": "You manage text and photos yourself in your own dashboard."
+ },
+ {
+  "id": "copy-29.1",
+  "slug": "voor-ontwerpstudios",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-ontwerpstudios-hero",
+  "path": [
+   "header",
+   "intro"
+  ],
+  "kind": "plain",
+  "from": "Vraagt een klant wie de website bouwt en host? Dan hoef jij geen developer te zoeken en geen hosting te regelen. Jij levert het ontwerp of design system aan, Rinsly bouwt het als applicatie en draait het daarna: hosting, beveiligings- en CMS-updates. Jij kunt meeverdienen aan het abonnement, volgens de partnervoorwaarden.",
+  "to": "Vraagt een klant wie de website bouwt en host? Dan hoef jij geen developer te zoeken en geen hosting te regelen. Jij levert je ontwerp aan, in elk programma dat je gebruikt. Rinsly bouwt de website, houdt hem online en voert de updates uit. Jij kunt meeverdienen aan het abonnement, volgens de partnervoorwaarden."
+ },
+ {
+  "id": "copy-29.1",
+  "slug": "voor-ontwerpstudios",
+  "locale": "en",
+  "blockId": "v1-20261212-en-ontwerpstudios-hero",
+  "path": [
+   "header",
+   "intro"
+  ],
+  "kind": "plain",
+  "from": "Does a client ask who builds and hosts the website? Then you do not have to find a developer or arrange hosting. You supply the design or design system, Rinsly builds it as an application and runs it afterwards: hosting, security and CMS updates. You can earn a share of the subscription, under the partner terms.",
+  "to": "Does a client ask who builds and hosts the website? Then you do not have to find a developer or arrange hosting. You supply your design, made in any tool you use. Rinsly builds the website, keeps it online and carries out the updates. You can earn a share of the subscription, under the partner terms."
+ },
+ {
+  "id": "copy-29.2",
+  "slug": "voor-ontwerpstudios",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-ontwerpstudios-services",
+  "path": [
+   "cards",
+   "v1-20261212-nl-ontwerpstudios-card-2",
+   "title"
+  ],
+  "kind": "plain",
+  "from": "Van design system naar productie",
+  "to": "Van jouw ontwerp naar een werkende website"
+ },
+ {
+  "id": "copy-29.2",
+  "slug": "voor-ontwerpstudios",
+  "locale": "en",
+  "blockId": "v1-20261212-en-ontwerpstudios-services",
+  "path": [
+   "cards",
+   "v1-20261212-en-ontwerpstudios-card-2",
+   "title"
+  ],
+  "kind": "plain",
+  "from": "From design system to production",
+  "to": "From your design to a working website"
+ },
+ {
+  "id": "copy-29.3",
+  "slug": "voor-ontwerpstudios",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-ontwerpstudios-services",
+  "path": [
+   "cards",
+   "v1-20261212-nl-ontwerpstudios-card-2",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Wij bouwen vanuit je design system. Lettergroottes, witruimte en gedrag op mobiel liggen vast in onze basis, dus het ontwerp overleeft de bouw.",
+  "to": "We bouwen vanuit je ontwerp. Onze software legt lettergroottes, tussenruimte en de weergave op mobiel vast, zodat de website eruitziet zoals hij is ontworpen."
+ },
+ {
+  "id": "copy-29.3",
+  "slug": "voor-ontwerpstudios",
+  "locale": "en",
+  "blockId": "v1-20261212-en-ontwerpstudios-services",
+  "path": [
+   "cards",
+   "v1-20261212-en-ontwerpstudios-card-2",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "We build from your design system. Font sizes, spacing and behaviour on mobile are fixed in our foundation, so the design survives the build.",
+  "to": "We build from your design. Our software sets the font sizes, spacing and mobile layout, so the website looks the way it was designed."
+ },
+ {
+  "id": "copy-29.4",
+  "slug": "voor-ontwerpstudios",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-ontwerpstudios-services",
+  "path": [
+   "cards",
+   "v1-20261212-nl-ontwerpstudios-card-3",
+   "title"
+  ],
+  "kind": "plain",
+  "from": "Eén engine, geen plug-ins",
+  "to": "Alle websites op dezelfde software"
+ },
+ {
+  "id": "copy-29.4",
+  "slug": "voor-ontwerpstudios",
+  "locale": "en",
+  "blockId": "v1-20261212-en-ontwerpstudios-services",
+  "path": [
+   "cards",
+   "v1-20261212-en-ontwerpstudios-card-3",
+   "title"
+  ],
+  "kind": "plain",
+  "from": "One engine, no plug-ins",
+  "to": "All websites on the same software"
+ },
+ {
+  "id": "copy-29.5",
+  "slug": "voor-ontwerpstudios",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-ontwerpstudios-services",
+  "path": [
+   "cards",
+   "v1-20261212-nl-ontwerpstudios-card-3",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Elke site is een applicatie op dezelfde geversioneerde engine, geen thema met plug-ins. Een beveiligingsfix maken we één keer en rollen we uit naar alle sites op de engine.",
+  "to": "We bouwen elke website met dezelfde software van Rinsly, zonder WordPress-plug-ins. Een beveiligingsprobleem lossen we één keer op voor alle websites."
+ },
+ {
+  "id": "copy-29.5",
+  "slug": "voor-ontwerpstudios",
+  "locale": "en",
+  "blockId": "v1-20261212-en-ontwerpstudios-services",
+  "path": [
+   "cards",
+   "v1-20261212-en-ontwerpstudios-card-3",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Every site is an application on the same versioned engine, not a theme with plug-ins. We make a security fix once and roll it out to all sites on the engine.",
+  "to": "We build every website with the same Rinsly software, without WordPress plug-ins. We fix a security problem once for every website."
+ },
+ {
+  "id": "copy-29.6",
+  "slug": "voor-ontwerpstudios",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-ontwerpstudios-faq",
+  "path": [
+   "items",
+   "v1-20261212-nl-ontwerpstudios-faq-2",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Jullie leveren het ontwerp of design system aan. Welke bestanden en formaten we aankunnen, bespreken we in het eerste gesprek.",
+  "to": "Je kunt je ontwerp aanleveren uit elk programma dat je gebruikt. Welke bestanden en formaten we aankunnen, bespreken we in het eerste gesprek."
+ },
+ {
+  "id": "copy-29.6",
+  "slug": "voor-ontwerpstudios",
+  "locale": "en",
+  "blockId": "v1-20261212-en-ontwerpstudios-faq",
+  "path": [
+   "items",
+   "v1-20261212-en-ontwerpstudios-faq-2",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "You supply the design or design system. We go through which files and formats we can work with in the first conversation.",
+  "to": "You can supply your design from any tool you use. We go through which files and formats we can work with in the first conversation."
+ },
+ {
+  "id": "copy-29.7",
+  "slug": "website-voor-kantoren",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-kantoren-services",
+  "path": [
+   "cards",
+   "v1-20261212-nl-kantoren-card-1",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Hosting, een beveiligde verbinding (het slotje in de adresbalk) en updates zitten in één maandbedrag, vanaf €19,95 per maand excl. btw. Updates van de engine zitten in het maandbedrag. Werk buiten het abonnement is meerwerk, vooraf afgestemd. De limieten staan vooraf in gigabytes en requests.",
+  "to": "Hosting, een beveiligde verbinding (het slotje in de adresbalk) en updates zitten in één maandbedrag, vanaf €19,95 per maand excl. btw. Updates van onze software zitten in het maandbedrag. Werk buiten het abonnement is meerwerk, vooraf afgestemd. De limieten voor opslag en verkeer staan vooraf in cijfers op de pagina met prijzen."
+ },
+ {
+  "id": "copy-29.7",
+  "slug": "website-voor-kantoren",
+  "locale": "en",
+  "blockId": "v1-20261212-en-kantoren-services",
+  "path": [
+   "cards",
+   "v1-20261212-en-kantoren-card-1",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Hosting, a secure connection (the padlock in the address bar) and updates are in one monthly fee, from €19.95 a month excl. VAT. Engine updates are in the monthly fee. Work outside the plan is extra work, agreed in advance. The limits are stated up front in gigabytes and requests.",
+  "to": "Hosting, a secure connection (the padlock in the address bar) and updates are in one monthly fee, from €19.95 a month excl. VAT. Updates to our software are included in the monthly fee. Work outside the plan is extra work, agreed in advance. The storage and traffic limits are stated up front in figures on the pricing page."
+ },
+ {
+  "id": "copy-29.8",
+  "slug": "website-voor-kantoren",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-kantoren-services",
+  "path": [
+   "cards",
+   "v1-20261212-nl-kantoren-card-2",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Onze sites draaien niet op WordPress en gebruiken geen WordPress-plug-ins. Kwetsbaarheden in zulke plug-ins zijn dus niet van toepassing op je site. Een website zonder enig risico bestaat niet: ook onze eigen engine krijgt beveiligingsupdates. In 2025 telde Patchstack 11.334 nieuwe kwetsbaarheden in het WordPress-ecosysteem, 91% daarvan in plug-ins. Een beveiligingsfix maken we één keer en rollen we uit naar alle sites op de engine. (Bron: Patchstack, State of WordPress Security in 2026, bijgewerkt 25 februari 2026, patchstack.com/whitepaper/state-of-wordpress-security-in-2026/.)",
+  "to": "Onze sites draaien niet op WordPress en gebruiken geen WordPress-plug-ins. Kwetsbaarheden in zulke plug-ins zijn dus niet van toepassing op je site. Een website zonder enig risico bestaat niet: ook onze eigen software krijgt beveiligingsupdates. In 2025 telde Patchstack 11.334 nieuwe kwetsbaarheden in het WordPress-ecosysteem, 91% daarvan in plug-ins. Een beveiligingsprobleem lossen we één keer op voor alle websites. (Bron: Patchstack, State of WordPress Security in 2026, bijgewerkt 25 februari 2026, patchstack.com/whitepaper/state-of-wordpress-security-in-2026/.)"
+ },
+ {
+  "id": "copy-29.8",
+  "slug": "website-voor-kantoren",
+  "locale": "en",
+  "blockId": "v1-20261212-en-kantoren-services",
+  "path": [
+   "cards",
+   "v1-20261212-en-kantoren-card-2",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Our sites do not run on WordPress and use no WordPress plug-ins. Vulnerabilities in such plug-ins therefore do not apply to your site. A website with no risk at all does not exist: our own engine also receives security updates. In 2025 Patchstack counted 11,334 new vulnerabilities in the WordPress ecosystem, 91% of them in plug-ins. We make a security fix once and roll it out to all sites on the engine. (Source: Patchstack, State of WordPress Security in 2026, updated 25 February 2026, patchstack.com/whitepaper/state-of-wordpress-security-in-2026/.)",
+  "to": "Our sites do not run on WordPress and use no WordPress plug-ins. Vulnerabilities in such plug-ins therefore do not apply to your site. A website with no risk at all does not exist: our own software also receives security updates. In 2025 Patchstack counted 11,334 new vulnerabilities in the WordPress ecosystem, 91% of them in plug-ins. We fix a security problem once for every website. (Source: Patchstack, State of WordPress Security in 2026, updated 25 February 2026, patchstack.com/whitepaper/state-of-wordpress-security-in-2026/.)"
+ },
+ {
+  "id": "copy-29.9",
+  "slug": "website-voor-kantoren",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-kantoren-faq",
+  "path": [
+   "items",
+   "v1-20261212-nl-kantoren-faq-2",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Care (€39,95 per maand excl. btw) is hosting met beveiligings- en CMS-updates voor sites die wij bouwden. Wijzigingen zijn daarbij niet inbegrepen. Growth (€99,95) voegt tot 1 uur wijzigingen per maand en één vast aanspreekpunt toe.",
+  "to": "Care (€39,95 per maand excl. btw) is hosting met updates voor de beveiliging en je beheerscherm voor sites die wij bouwden. Wijzigingen zijn daarbij niet inbegrepen. Growth (€99,95) voegt tot 1 uur wijzigingen per maand en één vast aanspreekpunt toe."
+ },
+ {
+  "id": "copy-29.9",
+  "slug": "website-voor-kantoren",
+  "locale": "en",
+  "blockId": "v1-20261212-en-kantoren-faq",
+  "path": [
+   "items",
+   "v1-20261212-en-kantoren-faq-2",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Care (€39.95 a month excl. VAT) is hosting with security and CMS updates for sites we built. Changes are not included. Growth (€99.95) adds up to 1 hour of changes a month and one dedicated point of contact.",
+  "to": "Care (€39.95 a month excl. VAT) is hosting with updates to security and your dashboard for sites we built. Changes are not included. Growth (€99.95) adds up to 1 hour of changes a month and one dedicated point of contact."
+ },
+ {
+  "id": "copy-29.10",
+  "slug": "website-voor-kantoren",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-kantoren-faq",
+  "path": [
+   "items",
+   "v1-20261212-nl-kantoren-faq-4",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Ja. Verwerken wij persoonsgegevens voor je, bijvoorbeeld via het CMS of een formulier, dan sluiten we een verwerkersovereenkomst (AVG) met je af, bij elk pakket. Wat daar precies in moet staan, bespreken we in een gesprek.",
+  "to": "Ja. Verwerken wij persoonsgegevens voor je, bijvoorbeeld via je beheerscherm of een formulier, dan sluiten we een verwerkersovereenkomst (AVG) met je af, bij elk pakket. Wat daar precies in moet staan, bespreken we in een gesprek."
+ },
+ {
+  "id": "copy-29.10",
+  "slug": "website-voor-kantoren",
+  "locale": "en",
+  "blockId": "v1-20261212-en-kantoren-faq",
+  "path": [
+   "items",
+   "v1-20261212-en-kantoren-faq-4",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Yes. If we process personal data for you, for example through the CMS or a form, we sign a data processing agreement (GDPR) with you, on every plan. We discuss what exactly it needs to cover in a conversation.",
+  "to": "Yes. If we process personal data for you, for example through your dashboard or a form, we sign a data processing agreement (GDPR) with you, on every plan. We discuss what exactly it needs to cover in a conversation."
+ },
+ {
+  "id": "copy-29.11",
+  "slug": "website-voor-praktijken",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-praktijken-services",
+  "path": [
+   "cards",
+   "v1-20261212-nl-praktijken-card-1",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Hosting, een beveiligde verbinding (het slotje in de adresbalk) en software-updates zitten in één maandbedrag, vanaf €19,95 per maand excl. btw. Updates van de engine zitten in het maandbedrag. Werk buiten het abonnement is meerwerk, vooraf afgestemd.",
+  "to": "Hosting, een beveiligde verbinding (het slotje in de adresbalk) en software-updates zitten in één maandbedrag, vanaf €19,95 per maand excl. btw. Updates van onze software zitten in het maandbedrag. Werk buiten het abonnement is meerwerk, vooraf afgestemd."
+ },
+ {
+  "id": "copy-29.11",
+  "slug": "website-voor-praktijken",
+  "locale": "en",
+  "blockId": "v1-20261212-en-praktijken-services",
+  "path": [
+   "cards",
+   "v1-20261212-en-praktijken-card-1",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Hosting, a secure connection (the padlock in the address bar) and software updates are in one monthly fee, from €19.95 a month excl. VAT. Engine updates are in the monthly fee. Work outside the plan is extra work, agreed in advance.",
+  "to": "Hosting, a secure connection (the padlock in the address bar) and software updates are in one monthly fee, from €19.95 a month excl. VAT. Updates to our software are included in the monthly fee. Work outside the plan is extra work, agreed in advance."
+ },
+ {
+  "id": "copy-29.12",
+  "slug": "website-voor-cultuur",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-cultuur-services",
+  "path": [
+   "cards",
+   "v1-20261212-nl-cultuur-card-1",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Wij bouwen vanuit het design system van je ontwerper. Lettergroottes, witruimte en gedrag op mobiel liggen vast in onze basis, dus het ontwerp overleeft de bouw.",
+  "to": "We bouwen vanuit het ontwerp van je ontwerper. Onze software legt lettergroottes, tussenruimte en de weergave op mobiel vast, zodat je website eruitziet zoals hij is ontworpen."
+ },
+ {
+  "id": "copy-29.12",
+  "slug": "website-voor-cultuur",
+  "locale": "en",
+  "blockId": "v1-20261212-en-cultuur-services",
+  "path": [
+   "cards",
+   "v1-20261212-en-cultuur-card-1",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "We build from your designer’s design system. Font sizes, spacing and behaviour on mobile are fixed in our foundation, so the design survives the build.",
+  "to": "We build from your designer’s work. Our software sets the font sizes, spacing and mobile layout, so your website looks the way it was designed."
+ },
+ {
+  "id": "copy-29.13",
+  "slug": "website-voor-cultuur",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-cultuur-services",
+  "path": [
+   "cards",
+   "v1-20261212-nl-cultuur-card-5",
+   "title"
+  ],
+  "kind": "plain",
+  "from": "Eén engine, geen plug-ins",
+  "to": "Alle websites op dezelfde software"
+ },
+ {
+  "id": "copy-29.13",
+  "slug": "website-voor-cultuur",
+  "locale": "en",
+  "blockId": "v1-20261212-en-cultuur-services",
+  "path": [
+   "cards",
+   "v1-20261212-en-cultuur-card-5",
+   "title"
+  ],
+  "kind": "plain",
+  "from": "One engine, no plug-ins",
+  "to": "All websites on the same software"
+ },
+ {
+  "id": "copy-29.14",
+  "slug": "website-voor-cultuur",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-cultuur-services",
+  "path": [
+   "cards",
+   "v1-20261212-nl-cultuur-card-5",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Elke site is een applicatie op dezelfde geversioneerde engine, geen thema met plug-ins. Een beveiligingsfix maken we één keer en rollen we uit naar alle sites op de engine.",
+  "to": "We bouwen elke website met dezelfde software van Rinsly, zonder WordPress-plug-ins. Een beveiligingsprobleem lossen we één keer op voor alle websites."
+ },
+ {
+  "id": "copy-29.14",
+  "slug": "website-voor-cultuur",
+  "locale": "en",
+  "blockId": "v1-20261212-en-cultuur-services",
+  "path": [
+   "cards",
+   "v1-20261212-en-cultuur-card-5",
+   "description"
+  ],
+  "kind": "plain",
+  "from": "Every site is an application on the same versioned engine, not a theme with plug-ins. We make a security fix once and roll it out to all sites on the engine.",
+  "to": "We build every website with the same Rinsly software, without WordPress plug-ins. We fix a security problem once for every website."
+ },
+ {
+  "id": "copy-29.15",
+  "slug": "website-voor-cultuur",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-cultuur-faq",
+  "path": [
+   "items",
+   "v1-20261212-nl-cultuur-faq-2",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Het CMS is bedoeld voor wie teksten en media bijhoudt zonder technische kennis. Hoeveel mensen toegang krijgen, leggen we vast in de offerte.",
+  "to": "Je beheerscherm is bedoeld voor wie teksten en foto’s bijhoudt zonder technische kennis. Hoeveel mensen toegang krijgen, leggen we vast in de offerte."
+ },
+ {
+  "id": "copy-29.15",
+  "slug": "website-voor-cultuur",
+  "locale": "en",
+  "blockId": "v1-20261212-en-cultuur-faq",
+  "path": [
+   "items",
+   "v1-20261212-en-cultuur-faq-2",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "The CMS is meant for people who maintain texts and media without technical knowledge. How many people get access, we put in the quote.",
+  "to": "Your dashboard is meant for people who maintain texts and media without technical knowledge. How many people get access, we put in the quote."
+ },
+ {
+  "id": "copy-29.16",
+  "slug": "website-voor-cultuur",
+  "locale": "nl",
+  "blockId": "v1-20261212-nl-cultuur-faq",
+  "path": [
+   "items",
+   "v1-20261212-nl-cultuur-faq-3",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Ja. Je ontwerper levert het ontwerp of design system aan, wij bouwen en hosten het. Welke bestanden en formaten we aankunnen, bespreken we in het eerste gesprek. Heb je nog geen ontwerp, dan kunnen we je in contact brengen met een ontwerpstudio: je kiest zelf.",
+  "to": "Ja. Je ontwerper levert het ontwerp aan. Wij bouwen en hosten de website. Welke bestanden en formaten we aankunnen, bespreken we in het eerste gesprek. Heb je nog geen ontwerp, dan kunnen we je in contact brengen met een ontwerpstudio: je kiest zelf."
+ },
+ {
+  "id": "copy-29.16",
+  "slug": "website-voor-cultuur",
+  "locale": "en",
+  "blockId": "v1-20261212-en-cultuur-faq",
+  "path": [
+   "items",
+   "v1-20261212-en-cultuur-faq-3",
+   "body"
+  ],
+  "kind": "rich",
+  "from": "Yes. Your designer supplies the design or design system, we build and host it. We go through which files and formats we can work with in the first conversation. No design yet? We can introduce you to a design studio: you choose.",
+  "to": "Yes. Your designer supplies the design. We build and host the website. We go through which files and formats we can work with in the first conversation. No design yet? We can introduce you to a design studio: you choose."
+ }
+]

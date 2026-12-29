@@ -1,0 +1,276 @@
+{
+ "id": 15,
+ "slug": "website-voor-cultuur",
+ "title": "Website voor cultuur",
+ "layout": [
+  {
+   "id": "v1-20261212-nl-cultuur-hero",
+   "variant": "quiet",
+   "anchor": null,
+   "blockName": null,
+   "buttons": [
+    {
+     "id": "v1-20261212-nl-cultuur-hero-btn-1",
+     "label": "Vraag een offerte aan",
+     "variant": "primary",
+     "type": "internal",
+     "page": 9,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    },
+    {
+     "id": "v1-20261212-nl-cultuur-hero-btn-2",
+     "label": "Bekijk de prijzen",
+     "variant": "secondary",
+     "type": "internal",
+     "page": 6,
+     "url": null,
+     "anchor": null,
+     "newTab": false
+    }
+   ],
+   "blockType": "hero",
+   "header": {
+    "eyebrow": "",
+    "title": "Een website die meebeweegt met je programma.",
+    "intro": "Een nieuw seizoen, een nieuwe editie, een nieuwe huisstijl: de website moet mee. Rinsly bouwt de site vanuit het ontwerp van je ontwerper, host hem en houdt de techniek bij. Je team past teksten, pagina’s en beeld zelf aan in je eigen beheerscherm. Alleen voor zakelijke opdrachtgevers."
+   }
+  },
+  {
+   "id": "v1-20261212-nl-cultuur-services",
+   "anchor": null,
+   "blockName": null,
+   "cards": [
+    {
+     "id": "v1-20261212-nl-cultuur-card-1",
+     "icon": null,
+     "title": "Het ontwerp blijft zoals het bedacht is",
+     "description": "Wij bouwen vanuit het design system van je ontwerper. Lettergroottes, witruimte en gedrag op mobiel liggen vast in onze basis, dus het ontwerp overleeft de bouw.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-cultuur-card-2",
+     "icon": null,
+     "title": "Teksten, pagina’s en beeld zelf beheren",
+     "description": "Je past teksten, pagina’s en foto’s zelf aan in je beheerscherm. Vanaf het pakket Care bekijk je wijzigingen eerst op een besloten voorvertoning, vóór ze live gaan.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-cultuur-card-3",
+     "icon": null,
+     "title": "Kosten in getallen, vooraf in de offerte",
+     "description": "Hosting vanaf €19,95 per maand excl. btw, met limieten in gigabytes en requests. De bouw kost vanaf €500 excl. btw en kan in overleg gespreid worden over het eerste jaar. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-cultuur-card-4",
+     "icon": null,
+     "title": "Je eigen ontwerper kan blijven",
+     "description": "Werk je met een ontwerper of studio? Dan bouwen wij hun ontwerp. Zij kunnen als partner met ons samenwerken. De overeenkomst voor bouw en hosting loopt tussen Rinsly en je organisatie.",
+     "features": []
+    },
+    {
+     "id": "v1-20261212-nl-cultuur-card-5",
+     "icon": null,
+     "title": "Eén engine, geen plug-ins",
+     "description": "Elke site is een applicatie op dezelfde geversioneerde engine, geen thema met plug-ins. Een beveiligingsfix maken we één keer en rollen we uit naar alle sites op de engine.",
+     "features": []
+    }
+   ],
+   "blockType": "services",
+   "header": {
+    "eyebrow": null,
+    "title": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v1-20261212-nl-cultuur-note",
+   "text": "¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je een uitstapbedrag: de bouwwaarde uit je offerte × het aantal resterende maanden van de minimumlooptijd ÷ 36, met een maximum van de abonnementsvergoedingen voor die resterende maanden (artikel 9 lid 3 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "note"
+  },
+  {
+   "id": "v1-20261212-nl-cultuur-faq",
+   "anchor": null,
+   "blockName": null,
+   "items": [
+    {
+     "id": "v1-20261212-nl-cultuur-faq-1",
+     "title": "Wat kost het, en kunnen we de bouw spreiden?",
+     "body": {
+      "root": {
+       "type": "root",
+       "version": 1,
+       "format": "",
+       "indent": 0,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "version": 1,
+         "format": "",
+         "indent": 0,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "text": "De bouw kost vanaf €500 excl. btw. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar; het abonnement is dan maandelijks opzegbaar, met een opzegtermijn van één maand. Kies je het hostingabonnement One-pager of Care met een minimumlooptijd van 36 maanden, dan rekenen we geen bouwkosten voor een bedrijfssite of brochuresite binnen de pakketgrenzen (One-pager: 36 × €19,95 = €718,20; Care: 36 × €39,95 = €1.438,20 aan hostingkosten, excl. btw, bij het huidige tarief).¹ Een One-pager kan geen webshop zijn. Voor een webshop rekenen we alleen geen bouwkosten bij Care, Growth of Op maat, eveneens met een minimumlooptijd van 36 maanden en binnen de pakketgrenzen.¹ Voor een webshop komen er extra kosten bij; die staan vooraf in je offerte. Hosting kost vanaf €19,95 per maand excl. btw.",
+           "version": 1,
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": ""
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-nl-cultuur-faq-2",
+     "title": "Kunnen meerdere mensen de site bijhouden?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Het CMS is bedoeld voor wie teksten en media bijhoudt zonder technische kennis. Hoeveel mensen toegang krijgen, leggen we vast in de offerte.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-nl-cultuur-faq-3",
+     "title": "We hebben al een ontwerper. Kunnen jullie dat bouwen?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Ja. Je ontwerper levert het ontwerp of design system aan, wij bouwen en hosten het. Welke bestanden en formaten we aankunnen, bespreken we in het eerste gesprek. Heb je nog geen ontwerp, dan kunnen we je in contact brengen met een ontwerpstudio: je kiest zelf.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "v1-20261212-nl-cultuur-faq-4",
+     "title": "Wat krijgen we mee als we stoppen?",
+     "body": {
+      "root": {
+       "type": "root",
+       "format": "",
+       "indent": 0,
+       "version": 1,
+       "direction": "ltr",
+       "children": [
+        {
+         "type": "paragraph",
+         "format": "",
+         "indent": 0,
+         "version": 1,
+         "direction": "ltr",
+         "textFormat": 0,
+         "textStyle": "",
+         "children": [
+          {
+           "type": "text",
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "Je gegevens krijg je altijd mee. De website en de broncode krijg je mee zodra alle openstaande facturen zijn betaald, inclusief eventuele resterende maanden van de minimumlooptijd. Zie de algemene voorwaarden en je offerte.",
+           "version": 1
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ],
+   "blockType": "accordion",
+   "header": {
+    "eyebrow": null,
+    "title": null,
+    "subtitle": null,
+    "intro": null
+   }
+  },
+  {
+   "id": "v1-20261212-nl-cultuur-cta",
+   "eyebrow": "",
+   "title": "Een heldere offerte, geen verrassingen achteraf",
+   "text": "Vertel wat je organisatie nodig heeft en wie het ontwerp maakt, dan komen we terug met een offerte waarin de kosten en voorwaarden staan.",
+   "anchor": null,
+   "blockName": null,
+   "blockType": "cta",
+   "button": {
+    "label": "Vraag een offerte aan",
+    "variant": "primary",
+    "type": "internal",
+    "page": 9,
+    "url": null,
+    "anchor": null,
+    "newTab": false
+   }
+  }
+ ],
+ "meta": {
+  "title": "Website voor podia, festivals en ensembles · Rinsly",
+  "description": "Rinsly bouwt en host de website van je organisatie vanuit het ontwerp van je ontwerper. Teksten en media pas je zelf aan. Prijzen in getallen.",
+  "image": null,
+  "noindex": true
+ },
+ "_status": "published",
+ "updatedAt": "2026-12-24T11:40:17.615Z"
+}
