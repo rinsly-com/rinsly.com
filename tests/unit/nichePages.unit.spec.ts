@@ -8,6 +8,7 @@ import type { Payload } from 'payload'
 import { describe, expect, it, vi } from 'vitest'
 
 import { contentAllowlist } from '@/contentAllowlist'
+import g5Data from '../../src/lib/contentRefactor/phase1LegalG5Data.json'
 import { type Json, plainText } from '../../src/lib/contentRefactor/edit'
 import {
   NICHE_LOCALES,
@@ -138,8 +139,8 @@ describe('niche pages: what the migration builds', () => {
     }
   })
 
-  it('footnote ¹ is the monthly rule (AV art. 9 lid 2), never the old exit formula', () => {
-    for (const def of NICHE_PAGES) {
+  it('footnote ¹ of cultuur, praktijken and ontwerpstudios is the monthly rule that G5 later replaces', () => {
+    for (const def of NICHE_PAGES.filter((p) => p.key !== 'kantoren')) {
       const nl = def.copy.nl.note
       const en = def.copy.en.note
       expect(nl.startsWith('¹ ')).toBe(true)
@@ -154,7 +155,7 @@ describe('niche pages: what the migration builds', () => {
       }
     }
     // Lawyer-approved je form on the three client pages; studios in the klant/client form.
-    for (const def of NICHE_PAGES.slice(0, 3)) {
+    for (const def of NICHE_PAGES.slice(0, 2)) {
       expect(def.copy.nl.note).toBe(
         '¹ Stop je binnen de 36 maanden (gerekend vanaf de startdatum in je offerte), dan betaal je de abonnementsvergoeding van je pakket voor elke resterende maand van de minimumlooptijd (artikel 9 lid 2 van de algemene voorwaarden). Je behoudt de website. Je gegevens krijg je altijd mee. Zie de algemene voorwaarden en je offerte.',
       )
@@ -162,6 +163,37 @@ describe('niche pages: what the migration builds', () => {
     expect(NICHE_PAGES[3]?.copy.nl.note.startsWith('¹ Stopt de klant binnen de 36 maanden')).toBe(
       true,
     )
+  })
+
+  it('kantoren carries the G5 buyout wording in FAQ 3 and its footnote, with the yearly-billing split', () => {
+    const def = NICHE_PAGES.find((p) => p.key === 'kantoren')!
+    const cases = {
+      nl: {
+        buyout:
+          'stop je eerder, dan betaal je een uitstapbedrag naar rato van de resterende maanden, met een maximum van de abonnementsvergoedingen voor die maanden (zie ¹).',
+        old: 'stop je eerder, dan betaal je de resterende maanden van de minimumlooptijd',
+        yearly:
+          'Betaal je de bouw, dan is het abonnement bij maandelijkse facturatie maandelijks opzegbaar, met een opzegtermijn van één maand; bij jaarlijkse facturatie geldt een looptijd van één jaar.',
+      },
+      en: {
+        buyout:
+          'if you stop earlier, you pay an exit amount in proportion to the remaining months, up to a maximum of the subscription fees for those months (see ¹).',
+        old: 'if you stop earlier, you pay the remaining months of the minimum term',
+        yearly:
+          "If you pay for the build, the subscription is, if billed monthly, cancellable monthly, with one month's notice; if billed yearly, the term is one year.",
+      },
+    } as const
+    for (const locale of ['nl', 'en'] as const) {
+      const answer = def.copy[locale].faq[2].a
+      expect(answer, locale).toContain(cases[locale].buyout)
+      expect(answer, locale).toContain(cases[locale].yearly)
+      expect(answer, locale).not.toContain(cases[locale].old)
+
+      const faq = g5Data.g5.find((g) => g.id === 'G5-kantoren-faq3-' + locale)!
+      expect(plainText(faq.to), locale).toContain(cases[locale].buyout)
+      const note = g5Data.g5.find((g) => g.id === 'G5-kantoren-' + locale)!
+      expect(def.copy[locale].note, locale).toBe(note.to)
+    }
   })
 
   it('NL client copy uses je, never u/uw', () => {
