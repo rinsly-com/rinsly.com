@@ -295,4 +295,20 @@ writeFileSync(
 assertNoContestStaticOutput(path.join(root, 'out'))
 assertNoEditorStaticOutput(path.join(root, 'out'))
 
+// internet.nl checks need a CSP without 'unsafe-inline' and a text/plain
+// security.txt. This must follow the _headers write above, which it rewrites.
+execFileSync(
+  'pnpm',
+  [
+    'exec',
+    'rinsly',
+    'strict-static',
+    '--origin',
+    'https://rinsly.com',
+    '--contact',
+    'https://rinsly.com/nl/contact',
+  ],
+  { stdio: 'inherit', cwd: root },
+)
+
 console.log('\n✔ Static site built to ./out')
