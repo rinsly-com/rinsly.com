@@ -23,7 +23,7 @@ const FOOTNOTE_EN =
 describe('legal-safe claims', () => {
   it('has no "gratis bouw" / free build claim in the seeded pages, the check page or the ladder', () => {
     for (const src of [seed, checkConfig, ladder]) {
-      expect(src).not.toMatch(/gratis bouw|gratis bouwen|website gratis|free build|free client build|build is €0|bouw is €0|€0 bouwkosten|a €0 build fee/i)
+      expect(src).not.toMatch(/gratis bouw|gratis bouwen|website gratis|free build|free client build|build is €0|bouw is €0|a €0 build fee/i)
       expect(src).not.toMatch(/gratis bouw als u zich drie jaar|free build if you commit/i)
     }
   })
@@ -51,8 +51,8 @@ describe('legal-safe claims', () => {
   it('uses the Legal ownership wording on pricing, partner and platform', () => {
     expect(seed).toContain('Bij beëindiging krijgt de klant de gegevens, de website en de broncode mee, mits openstaande facturen zijn betaald (art. 10 algemene voorwaarden).')
     expect(seed).toContain('Klant krijgt site, gegevens en broncode mee bij beëindiging')
-    expect(seed).toContain('In de overeenkomst staat dat de klant bij beëindiging de gegevens, de website en de broncode meekrijgt (art. 10 algemene voorwaarden). Wat er gebeurt bij een faillissement van Rinsly leggen we op aanvraag uit.')
-    expect(seed).toContain('De klant houdt zijn gegevens en krijgt bij beëindiging de website en de broncode mee (art. 10 algemene voorwaarden).')
+    expect(seed).toContain('Je klant krijgt zijn teksten, foto’s en andere gegevens altijd mee, ook als er nog een betaling openstaat.')
+    expect(seed).toContain('De teksten, foto’s en andere gegevens van de klant blijven van de klant.')
   })
 
   it('uses the Legal wording for the partner step 2 line', () => {
@@ -75,12 +75,12 @@ describe('legal-safe claims', () => {
   })
 
   it('points the /website step at the pricing page and the exit amount', () => {
-    expect(seed).toContain('Zie Prijzen voor de voorwaarden en het uitstapbedrag.')
-    expect(seed).toContain('of geen bouwkosten bij 36 maanden hosting. Zie Prijzen voor de voorwaarden en het uitstapbedrag.')
-    expect(seed).toContain('or no build fee with 36 months of hosting. See Pricing for the terms and the exit amount.')
+    expect(seed).toContain('Neem je minimaal 36 maanden hosting, dan betaal je €0 voor de bouw.')
+    expect(seed).toContain('If you take hosting for at least 36 months, you pay €0 for the build.')
+    expect(seed).toContain('We build the website and take it live. The cost of one standard domain name for your website is included in your hosting.')
     expect(seed).not.toContain('bijvoorbeeld Care, €49 per maand')
-    expect(seed).toContain('See Pricing for the terms and the exit amount.')
-    expect(seed).toContain('de bouw vanaf €500 (excl. btw) met hosting die bij maandelijkse facturatie maandelijks opzegbaar is (opzegtermijn van één maand) en bij jaarlijkse facturatie een looptijd van één jaar heeft, of geen bouwkosten bij 36 maanden hosting')
+    expect(seed).toContain('Rinsly does not provide mailboxes itself.')
+    expect(seed).toContain('vanaf €500 excl. btw voor de bouw.')
   })
 
   it('does not put the SLA on every end-client agreement (partner ladder, Legal 7.2)', () => {

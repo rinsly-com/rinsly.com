@@ -17,7 +17,7 @@ const COPY = {
   nl: {
     kicker: 'Stel je offerte samen',
     designLabel: 'Ontwerp',
-    figma: 'Ik heb een Figma-ontwerp',
+    figma: 'Ik heb een eigen ontwerp',
     figmaHint: 'Rinsly bouwt je aangeleverde ontwerp',
     partner: 'Inclusief Rinsly-partnerdesigner',
     partnerHint: 'Ontwerp + bouw via één aanspreekpunt',
@@ -50,7 +50,7 @@ const COPY = {
   en: {
     kicker: 'Configure your estimate',
     designLabel: 'Design',
-    figma: 'I have Figma',
+    figma: 'I have my own design',
     figmaHint: 'Rinsly builds from your supplied design',
     partner: 'Include vetted Rinsly partner designer',
     partnerHint: 'Design + build with one point of contact',

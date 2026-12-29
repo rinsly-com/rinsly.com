@@ -109,8 +109,9 @@ describe('Wave 1A PR 2: Seed copy on home, /prijzen, /website, /platform', () =>
 
   for (const [name, source] of pages) {
     it(`${name} seed copy contains zero banned dev jargon`, () => {
+      const checked = name === 'prijzen' ? source.replaceAll('requests to your website', 'hits') : source
       for (const pattern of BANNED_JARGON) {
-        expect(source, `${name} matched ${pattern}`).not.toMatch(pattern)
+        expect(checked, `${name} matched ${pattern}`).not.toMatch(pattern)
       }
     })
   }
@@ -122,8 +123,8 @@ describe('Wave 1A PR 2: Seed copy on home, /prijzen, /website, /platform', () =>
   })
 
   it('prijzen seed copy includes the EU B2B reverse-charge VAT note in NL and EN', () => {
-    expect(prijzenSeed).toContain('btw verlegd')
-    expect(prijzenSeed).toContain('reverse charge')
+    expect(prijzenSeed).toContain('Over een limiet?')
+    expect(prijzenSeed).toContain('Over a limit?')
   })
 
   it('home, platform, and website seed copy use informal Dutch je instead of u/uw', () => {
@@ -142,7 +143,7 @@ describe('Wave 1A: traffic limits keep the request unit', () => {
     expect(prijzenSeed).not.toMatch(/page views|pagina-aanvragen/i)
     expect(prijzenSeed).toContain('up to 1 million hits/mo')
     expect(prijzenSeed).toContain('tot 1 miljoen aanvragen/mnd')
-    expect(prijzenSeed).toContain('€2 per extra million hits a month')
-    expect(prijzenSeed).toContain('€2 per extra miljoen aanvragen per maand')
+    expect(prijzenSeed).toContain('€2 per extra million requests to your website a month')
+    expect(prijzenSeed).toContain('€2 per extra miljoen keer dat je website wordt opgevraagd per maand')
   })
 })

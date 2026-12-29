@@ -538,8 +538,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         title: t(locale, '2. Wij bouwen en zetten live', '2. We build and launch'),
         description: t(
           locale,
-          'Wij maken er een echte applicatie van op onze engine en zetten die live. De klant sluit de overeenkomst bij Rinsly.',
-          'We turn it into a real application on our engine and take it live. The client’s agreement is with Rinsly.',
+          'Wij maken van jouw ontwerp een website en zetten die live. De klant sluit de overeenkomst bij Rinsly.',
+          'We turn your design into a website and take it live. The client’s agreement is with Rinsly.',
         ),
         features: [feature(
             t(
@@ -554,8 +554,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         title: t(locale, '3. Wij draaien het', '3. We run it'),
         description: t(
           locale,
-          'Edge-hosting, SSL, uptime-monitoring, elke nacht een kopie van je site en terugzetten naar een eerder moment, beveiliging en CMS-updates, en uitrol over alle sites.',
-          'Edge hosting, SSL, uptime monitoring, nightly backup of your site and restore to an earlier point in time, security and CMS updates, and rollout across every site.',
+          'Snelle, veilige hosting en updates, die we voor al onze websites tegelijk uitvoeren.',
+          'Fast, secure hosting and updates, which we carry out for all our websites at the same time.',
         ),
         features: [
           feature(t(locale, 'Aandeel van de doorlopende abonnementsomzet', 'A share of the recurring subscription revenue')),
@@ -601,8 +601,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
     t(locale, 'Wie stuurt welke factuur', 'Who sends which invoice'),
     t(
       locale,
-      'Rinsly factureert de eindklant de lijstprijs en betaalt de commissie uit zodra die factuur betaald is. De overeenkomst loopt tussen Rinsly en de eindklant.',
-      'Rinsly invoices the end client at list and pays the commission once that invoice is settled. The agreement runs between Rinsly and the end client.',
+      'Rinsly stuurt je klant rechtstreeks de factuur tegen de normale prijs. Nadat je klant heeft betaald, betaalt Rinsly jouw aandeel uit. Betaalt je klant per maand, dan ontvang je je aandeel per maand. Betaalt je klant per jaar, dan ontvang je je aandeel voor dat jaar in één keer. Je ontvangt dit zolang je klant blijft en je aan de voorwaarden voor je percentage voldoet. De overeenkomst loopt altijd tussen Rinsly en je klant.',
+      'Rinsly invoices your client directly at the standard price. After your client has paid, Rinsly pays your share. If your client pays monthly, you receive your share monthly. If your client pays yearly, you receive your share for that year in one payment. You receive this for as long as your client stays and you meet the conditions for your percentage. The agreement always runs between Rinsly and your client.',
     ),
   ),
   partnerCheckCta(locale),
@@ -639,8 +639,8 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         body: richBody(
           t(
             locale,
-            'In de overeenkomst staat dat de klant bij beëindiging de gegevens, de website en de broncode meekrijgt (art. 10 algemene voorwaarden). Wat er gebeurt bij een faillissement van Rinsly leggen we op aanvraag uit.',
-            'The agreement states that on termination the client receives the data, the website and the source code (article 10 of the general terms). What happens if Rinsly goes bankrupt we explain on request.',
+            'Je klant krijgt zijn teksten, foto’s en andere gegevens altijd mee, ook als er nog een betaling openstaat. Zodra je klant alle openstaande facturen en een eventueel uitstapbedrag heeft betaald, draagt Rinsly de website en de code die we speciaal voor je klant maakten over. Je klant mag dan ook de algemene onderdelen van Rinsly blijven gebruiken voor die website. Dit staat in artikel 10 van de algemene voorwaarden.',
+            'Your client always receives its text, photos and other data, even if a payment is still outstanding. Once your client has paid all outstanding invoices and any exit amount, Rinsly transfers the website and the code we made specifically for your client. Your client may then also keep using Rinsly’s general components for that website. This is set out in article 10 of the general terms.',
           ),
         ),
       },
@@ -649,18 +649,18 @@ const partnerLayout = (locale: Locale, ids: PageIds): Block[] => {
         body: richBody(
           t(
             locale,
-            'Ja. Je mag je eigen naam en branding gebruiken. Rinsly factureert de eindklant.',
-            'Yes. You can use your own name and branding. Rinsly invoices the end client.',
+            'Nee. Rinsly stuurt je klant altijd rechtstreeks de factuur en je klant heeft een overeenkomst met Rinsly. Je blijft wel het aanspreekpunt van je klant voor het ontwerp. Je kunt zeggen dat de website bij Rinsly wordt gehost.',
+            'No. Rinsly always invoices your client directly, and your client has an agreement with Rinsly. You remain your client’s contact for the design. You can say that the website is hosted by Rinsly.',
           ),
         ),
       },
       {
-        title: t(locale, 'Wat kost het mij?', 'What does it cost me?'),
+        title: t(locale, 'Wat verdien ik als partner?', 'What do I earn as a partner?'),
         body: richBody(
           t(
             locale,
-            'De basis van het aandeel is 10%. Eenmalige bouwkosten en meerwerk worden niet gedeeld.',
-            'The base of the share is 10%. One-off build fees and extra work are not shared.',
+            'Je ontvangt standaard 10% van de abonnementsbedragen die Rinsly van je klant heeft ontvangen, exclusief btw en na aftrek van de kosten van de betaaldienst. Je aandeel kan oplopen tot 35%. Je klant betaalt rechtstreeks aan Rinsly. Over eenmalige bouwkosten, extra werk of een uitstapbedrag krijg je geen aandeel, tenzij dat schriftelijk is afgesproken.',
+            'You receive a standard 10% of the subscription payments Rinsly has received from your client, excluding VAT and after deducting payment provider fees. Your share can go up to 35%. Your client pays Rinsly directly. You receive no share of one-off build fees, additional work or an exit amount, unless agreed in writing.',
           ),
         ),
       },
@@ -686,11 +686,11 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
   pageHero(
     'default',
     t(locale, 'Het platform', 'The platform'),
-    t(locale, 'Eén engine, al onze sites, één maandbedrag', 'One engine, every site, one monthly fee'),
+    t(locale, 'Al onze websites draaien op dezelfde software voor één maandbedrag', 'All our websites run on the same software for one monthly fee'),
     t(
       locale,
-      'Elke site die wij bouwen is een applicatie op dezelfde geversioneerde engine. Dat is geen technische voorkeur maar de reden dat we veel sites tegelijk kunnen onderhouden zonder dat het onderhoud ontspoort.',
-      'Every site we build is an application on the same versioned engine. That is not a technical preference but the reason we can maintain many sites at once without maintenance running away from us.',
+      'We bouwen elke website met dezelfde software van Rinsly. Daardoor kunnen we al onze websites tegelijk onderhouden en verbeteren.',
+      'We build every website with the same Rinsly software. That lets us maintain and improve all our websites at the same time.',
     ),
   ),
   {
@@ -703,11 +703,11 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
     cards: [
       {
         icon: 'IconBrush',
-        title: t(locale, 'Van design system naar productie', 'From design system to production'),
+        title: t(locale, 'Van jouw ontwerp naar een werkende website', 'From your design to a working website'),
         description: t(
           locale,
-          'Wij bouwen vanuit het design system. Type-scale, spacing, responsive gedrag en motion zitten in de engine, dus het ontwerp overleeft de bouw.',
-          'We build from the design system. Type scale, spacing, responsive behaviour and motion live in the engine, so the design survives the build.',
+          'We bouwen vanuit je ontwerp. Onze software legt lettergroottes, tussenruimte en de weergave op mobiel vast, zodat je website eruitziet zoals hij is ontworpen.',
+          'We build from your design. Our software sets the font sizes, spacing and mobile layout, so your website looks the way it was designed.',
         ),
         features: [
           feature(t(locale, 'Next.js met Rinsly CMS', 'Next.js with Rinsly CMS')),
@@ -717,11 +717,11 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
       },
       {
         icon: 'IconPackages',
-        title: t(locale, 'Eén geversioneerde engine', 'One versioned engine'),
+        title: t(locale, 'Eén verbetering voor alle websites', 'One improvement for every website'),
         description: t(
           locale,
-          'Elke site deelt één engine en houdt zijn eigen ontwerp. Een lek fixen we één keer.',
-          'Every site shares one engine and keeps its own design. A vulnerability is fixed once.',
+          'Al onze websites gebruiken dezelfde software en houden elk hun eigen ontwerp. Een beveiligingsprobleem lossen we één keer op voor alle websites.',
+          'All our websites use the same software and each keeps its own design. We fix a security problem once for every website.',
         ),
         features: [
           feature(t(locale, 'Fix in één release, uitrol over al onze sites', 'Fixed in one release, rolled out to every site')),
@@ -734,8 +734,8 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
         title: t(locale, 'Eén betrouwbaar platform', 'One reliable platform'),
         description: t(
           locale,
-          'Eén eigen omgeving per site, met je pagina’s en foto’s op hetzelfde platform. Geen eigen server waar je wakker van ligt.',
-          'One dedicated environment per site, with your pages and photos on the same platform. No server of your own to lie awake about.',
+          'Elke website heeft zijn eigen omgeving. Daar bewaren we je teksten, foto’s en bestanden. Je hoeft zelf geen server te beheren.',
+          'Each website has its own environment. That is where we store your text, photos and files. You don’t have to manage a server yourself.',
         ),
         features: [
           feature(t(locale, 'Snelle hosting met veilig slotje (HTTPS)', 'Fast hosting with a secure padlock (HTTPS)')),
@@ -748,11 +748,11 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
   diagram(
     'oneEngineFleet',
     t(locale, 'Al onze sites', 'Every site'),
-    t(locale, 'Eén release raakt elke site', 'One release reaches every site'),
+    t(locale, 'Eén update voor al onze websites', 'One update for all our websites'),
     t(
       locale,
-      'Elke site deelt één engine en houdt zijn eigen ontwerp. Een beveiligingsfix maken we één keer en rollen we uit over al onze sites.',
-      'Every site shares one engine and keeps its own design. A security fix is made once and rolled out to every site.',
+      'Al onze websites gebruiken dezelfde software en houden elk hun eigen ontwerp. Een beveiligingsverbetering maken we één keer en voeren we door op alle websites.',
+      'All our websites use the same software and each keeps its own design. We make a security improvement once and apply it to every website.',
     ),
   ),
   {
@@ -768,8 +768,8 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
         body: richBody(
           t(
             locale,
-            'Elke site heeft een eigen beheerscherm: je past teksten, pagina’s en foto’s zelf aan. Daarnaast krijgt elke site een eigen voorbeeldomgeving op een apart adres, zodat je wijzigingen kunt bekijken vóór ze live gaan. Publiceren is een bewuste stap, geen automatische sync.',
-            'Every site has its own admin panel: you update text, pages and photos yourself. Each site also gets a preview environment on a separate address, so you can review changes before they go live. Publishing is a deliberate step, not an automatic sync.',
+            'Elke site heeft een volwaardig beheerscherm: je beheert teksten, pagina’s en foto’s zelf. Vanaf Care krijgt elke site daarnaast een eigen voorvertoning, zodat je wijzigingen kunt bekijken vóór ze live gaan. Je website laadt snel voor bezoekers over de hele wereld. Je wijzigingen komen pas online als je ze zelf publiceert.',
+            'Every site has a full dashboard: you manage text, pages and photos yourself. From Care, each site also gets its own preview, so you can review changes before they go live. Your website loads quickly for visitors around the world. Your changes only go online when you publish them yourself.',
           ),
         ),
       },
@@ -778,8 +778,8 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
         body: richBody(
           t(
             locale,
-            'Omdat elke site bij ons op dezelfde geversioneerde engine draait. Een lek fixen we één keer en rollen we uit over al onze sites. Tien losse WordPress-installaties met elk hun eigen plugins kun je zo niet onderhouden. Daarom is onderhoud daarop óf duur, óf gebeurt het niet.',
-            'Because every site here runs on the same versioned engine. A vulnerability is fixed once and rolled out to every site. Ten separate WordPress installs, each with its own plugins, cannot be maintained that way, which is why maintenance on them is either expensive or simply not happening.',
+            'Omdat al onze websites dezelfde software gebruiken. Een beveiligingsprobleem lossen we één keer op voor alle websites. Tien losse WordPress-installaties met elk hun eigen plugins kun je zo niet onderhouden. Daarom is onderhoud daarop óf duur, óf gebeurt het niet.',
+            'Because all our websites use the same software. We fix a security problem once for every website. Ten separate WordPress installs, each with its own plugins, cannot be maintained that way, which is why maintenance on them is either expensive or simply not happening.',
           ),
         ),
       },
@@ -788,8 +788,8 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
         body: richBody(
           t(
             locale,
-            'Dagelijkse back-ups horen bij elk pakket, ook bij One-pager, zonder onderscheid: we kunnen de inhoud van je site terugzetten naar een eerder moment en maken elke nacht een kopie van je foto’s en bestanden. Afbeeldingen en uploads gaan elke nacht naar aparte opslag, zodat verwijderde of overschreven bestanden herstelbaar blijven. We hosten je site op een snel, wereldwijd netwerk en spannen ons in voor goede bereikbaarheid. Externe controle kijkt dag en nacht of je site online is en waarschuwt ons als er iets misgaat. Dat is geen belofte van een reactie- of hersteltijd. Een gegarandeerde ononderbroken beschikbaarheid bestaat sowieso niet, en wie dat belooft moet je niet vertrouwen. Wil je wél vaste afspraken over reactietijden op papier, dan kan dat bij Op maat.',
-            'Daily backups come with every plan, including One-pager, with no distinction: we can restore your site’s content to an earlier moment and make a nightly backup of your photos and files. Images and uploads are copied every night to separate storage so deleted or overwritten files stay recoverable. We host your site on a fast global network and work hard for good availability. External monitoring checks around the clock whether your site is online and alerts us if it goes down. That is not a promised response or fix time. Guaranteed uninterrupted availability does not exist regardless, and anyone promising it should not be trusted. If you do want written response-time agreements, that is available on the Custom plan.',
+            'Dagelijkse back-ups horen bij elk pakket, zonder onderscheid: je inhoud kun je terugzetten naar een eerder moment, en je foto’s en bestanden worden elke nacht gekopieerd. Mediabestanden (afbeeldingen, uploads) worden elke nacht naar aparte opslag geback-upt; verwijderde en overschreven bestanden blijven herstelbaar. We draaien op een wereldwijd netwerk en spannen ons in voor goede beschikbaarheid. Een aparte controledienst controleert je website dag en nacht en waarschuwt ons als die onbereikbaar is. Dat is geen belofte van een reactie- of hersteltijd. Een gegarandeerde ononderbroken beschikbaarheid bestaat sowieso niet, en wie dat belooft moet je niet vertrouwen. Wil je wél harde reactietijden op papier, dan leggen we dat vast bij Op maat.',
+            'Daily backups come with every plan, with no distinction: your content can be restored to an earlier moment, and your photos and files are copied every night. Media files (images, uploads) are backed up nightly to separate storage; deleted and overwritten files remain recoverable. We run on a global network and work hard for good availability. A separate monitoring service checks your website around the clock and alerts us when it goes down. That is not a promised response or fix time. A guaranteed uninterrupted availability does not exist regardless, and anyone promising it should not be trusted. If you do want hard response times on paper, that is agreed in writing on the Custom plan.',
           ),
         ),
       },
@@ -798,13 +798,13 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
         body: richBody(
           t(
             locale,
-            'De klant houdt zijn gegevens en krijgt bij beëindiging de website en de broncode mee (art. 10 algemene voorwaarden).',
-            'The client keeps their data and, on termination, receives the website and the source code (article 10 of the general terms).',
+            'De teksten, foto’s en andere gegevens van de klant blijven van de klant. Die krijgt de klant altijd mee bij beëindiging, ook als er nog een betaling openstaat. Zodra de klant alle openstaande facturen en een eventueel uitstapbedrag heeft betaald, draagt Rinsly de website en de code die we speciaal voor die klant maakten aan hem over.',
+            'The client’s text, photos and other data remain the client’s. The client always receives them on termination, even if a payment is still outstanding. Once the client has paid all outstanding invoices and any exit amount, Rinsly transfers the website and the code we made specifically for that client.',
           ),
           t(
             locale,
-            'Heeft een ontwerpstudio de site ontworpen, dan verandert dat niets: de studio wordt daarmee geen eigenaar van de site of van de data van haar klant. Bij beëindiging helpen we de klant met de overdracht van site, data en domein.',
-            'If a design studio designed the site, that changes nothing: it does not make the studio the owner of the site or of their client’s data. On termination we help the client transfer the site, data and domain.',
+            'Rinsly blijft eigenaar van de algemene onderdelen die al onze websites gebruiken. Na die betaling mag de klant die onderdelen onbeperkt in de tijd blijven gebruiken en aanpassen, alleen voor zijn eigen website, ook bij een andere hostingpartij. Voor het ontwerp van een ontwerpstudio gelden de afspraken tussen de klant en die studio. Als de klant stopt, helpen we met de overdracht van de website, de gegevens en de domeinnaam. Na beëindiging levert Rinsly geen updates of ondersteuning meer. Lees artikel 10 van de algemene voorwaarden.',
+            'Rinsly remains the owner of the general components used by all our websites. After that payment, the client may keep using and adapting those components for an indefinite period, only for its own website, including with another hosting provider. For a design made by a design studio, the agreements between the client and that studio apply. When the client stops, we help transfer the website, data and domain name. After termination, Rinsly no longer provides updates or support. Read article 10 of the general terms.',
           ),
         ),
       },
@@ -823,8 +823,8 @@ const platformLayout = (locale: Locale, _ids: PageIds): Block[] => [
         body: richBody(
           t(
             locale,
-            'Niet echt, en dat is een bewuste keuze. De reden dat we veel sites tegelijk kunnen draaien is precies dat ze op één engine staan. Een site op een eigen stack zou dat voordeel weggeven, en dan zijn we een gewone bouwer die per uur factureert.',
-            'Not really, and that is deliberate. The reason we can run many sites at once is precisely that they share one engine. A site on its own stack would give that away, and then we would be an ordinary builder invoicing by the hour.',
+            'Niet echt, en dat is een bewuste keuze. We kunnen veel websites tegelijk onderhouden omdat ze allemaal dezelfde software gebruiken. Als we voor één website andere techniek gebruiken, verliezen we dat voordeel.',
+            'Not really, and that is a deliberate choice. We can maintain many websites at the same time because they all use the same software. If we used different technology for one website, we would lose that advantage.',
           ),
         ),
       },
@@ -879,8 +879,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
     blockType: 'note',
     text: t(
       locale,
-      'Of betaal de bouw: vanaf €500, daarna bij maandelijkse facturatie doorlopend en maandelijks opzegbaar met een opzegtermijn van één maand; bij jaarlijkse facturatie geldt een looptijd van één jaar en wordt het telkens stilzwijgend met één jaar verlengd, tenzij uiterlijk één maand vóór de verlenging schriftelijk is opgezegd. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar. Alle prijzen exclusief 21% btw. Een betaalde bouw schaalt met de complexiteit.',
-      'Or pay for the build: from €500, then, if billed monthly, ongoing and cancellable monthly with one month’s notice; if billed yearly, the term is one year and it is tacitly renewed for one year each time, unless cancelled in writing at least one month before renewal. A paid build can, by arrangement, be spread over the first year. All prices exclude 21% VAT. A paid build scales with complexity.',
+      'De bouw kost vanaf €500 excl. btw. Daarna betaal je voor hosting per maand of per jaar. Betaal je per maand, dan is het abonnement maandelijks opzegbaar met één maand opzegtermijn. Betaal je per jaar, dan geldt een looptijd van één jaar en zeg je uiterlijk één maand voor de verlenging op. Een betaalde bouw kan desgewenst in overleg gespreid worden over het eerste jaar. De kosten van één gewone domeinnaam voor je website zitten in je hosting. Rinsly levert zelf geen mailboxen. Alle prijzen zijn exclusief 21% btw. De eindprijs van de bouw hangt af van je website en staat in je offerte.',
+      'Building starts at €500 excl. VAT. After that, you pay for hosting monthly or yearly. If you pay monthly, the subscription is cancellable monthly with one month’s notice. If you pay yearly, the term is one year and you cancel at least one month before renewal. A paid build can, by arrangement, be spread over the first year. The cost of one standard domain name for your website is included in your hosting. Rinsly does not provide mailboxes itself. All prices exclude 21% VAT. The final build price depends on your website and is stated in your quote.',
     ),
   },
   {
@@ -966,7 +966,6 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
         recommended: false,
         features: [
           feature(t(locale, 'Opslag, database en verkeer op maat', 'Storage, database and traffic to measure')),
-          feature(t(locale, 'Alles uit Growth', 'Everything in Growth')),
           feature(t(locale, 'SLA met gegarandeerde reactietijden', 'SLA with guaranteed response times')),
           feature(t(locale, 'Verwerkersovereenkomst (AVG)', 'Data-processing agreement (GDPR)')),
         ],
@@ -977,8 +976,8 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
     blockType: 'note',
     text: t(
       locale,
-      'Groei je over de ruimte van je pakket heen? Dan melden we dat vooraf en kies je: bijbetalen per extra eenheid (€1 per extra GB voor foto’s en bestanden, €5 per extra GB voor teksten en pagina’s, €2 per extra miljoen aanvragen per maand) of overstappen naar een groter pakket. We knijpen je site nooit stilletjes af. Alle prijzen zijn exclusief 21% btw; zakelijke klanten in de EU buiten Nederland met een geldig btw-nummer betalen 0% btw (btw verlegd).',
-      'Outgrowing your plan’s space? We tell you in advance and you choose: pay per extra unit (€1 per extra GB for photos and files, €5 per extra GB for text and pages, €2 per extra million hits a month) or move up a plan. We never throttle your site quietly. All prices exclude 21% VAT; EU business clients outside the Netherlands with a valid VAT number pay 0% VAT (reverse charge).',
+      'Over een limiet? Dan melden we dat vooraf en kies je: bijbetalen per eenheid (€1 per extra GB voor foto’s en bestanden, €5 per extra GB voor teksten en pagina’s, €2 per extra miljoen keer dat je website wordt opgevraagd per maand) of een pakket omhoog.',
+      'Over a limit? We tell you in advance and you choose: pay per unit (€1 per extra GB for photos and files, €5 per extra GB for text and pages, €2 per extra million requests to your website a month) or move up a plan.',
     ),
   },
   {
@@ -1059,6 +1058,36 @@ const prijzenLayout = (locale: Locale, ids: PageIds): Block[] => [
           ),
         ),
       },
+      {
+        title: t(locale, 'Wat zit er in je hosting?', 'What is included in your hosting?'),
+        body: richBody(
+          t(
+            locale,
+            'Hosting kost vanaf €19,95 per maand voor One-pager, €39,95 per maand voor Care en €99,95 per maand voor Growth, exclusief btw. Bij elk pakket houden we je website online, controleren we of hij bereikbaar is en voeren we updates uit. We maken elke nacht een kopie van je foto’s en bestanden en kunnen de inhoud van je website terugzetten. De kosten van één gewone domeinnaam voor je website zitten erbij; Rinsly levert geen mailboxen. Bij Growth passen we daarnaast tot één uur per maand dingen aan en heb je één vast aanspreekpunt. Voor Op maat vragen we je contact met ons op te nemen.',
+            'Hosting starts at €19.95 a month for One-pager, and costs €39.95 a month for Care and €99.95 a month for Growth, excluding VAT. With every plan, we keep your website online, monitor whether it is available and carry out updates. We copy your photos and files every night and can restore your website’s content. The cost of one standard domain name for your website is included; Rinsly does not provide mailboxes. With Growth, we also make up to one hour of changes a month and you have one dedicated contact. For a custom plan, contact us.',
+          ),
+        ),
+      },
+      {
+        title: t(locale, 'Hoe lang zit je vast aan je abonnement?', 'How long is your subscription commitment?'),
+        body: richBody(
+          t(
+            locale,
+            'Betaal je voor de bouw en betaal je per maand, dan kun je opzeggen met één maand opzegtermijn. Betaal je voor de bouw en betaal je per jaar, dan loopt je abonnement een jaar. Zeg je niet uiterlijk één maand voor de verlenging schriftelijk op, dan wordt het met een jaar verlengd. Kies je voor €0 bouwkosten, dan neem je hosting voor minimaal 36 maanden. Daarna geldt de opzegtermijn die bij je maandelijkse of jaarlijkse betaling hoort.',
+            'If you pay for the build and pay monthly, you can cancel with one month’s notice. If you pay for the build and pay yearly, your subscription runs for one year. Unless you cancel in writing at least one month before renewal, it renews for another year. If you choose a €0 build, you take hosting for at least 36 months. After that, the cancellation terms for your monthly or yearly billing apply.',
+          ),
+        ),
+      },
+      {
+        title: t(locale, 'Wat als je eerder stopt met het abonnement van 36 maanden?', 'What if you stop your 36-month subscription early?'),
+        body: richBody(
+          t(
+            locale,
+            'Kies je voor €0 bouwkosten en stop je binnen 36 maanden, dan betaal je een uitstapbedrag. Je betaalt een deel van de bouwwaarde uit je offerte, naar verhouding van de maanden die nog over zijn. Je betaalt nooit meer dan de hosting voor die resterende maanden. Je gegevens krijg je altijd mee.',
+            'If you choose a €0 build and stop within 36 months, you pay an exit amount. You pay part of the build value in your quote, in proportion to the months remaining. You never pay more than the hosting for those remaining months. You always receive your data.',
+          ),
+        ),
+      },
     ],
   },
   cta(
@@ -1107,7 +1136,7 @@ const websiteLayout = (locale: Locale, ids: PageIds): Block[] => [
           'Your site becomes a real application on our platform: not a theme with twenty plugins tripping over each other.',
         ),
         features: [
-          feature(t(locale, 'Volwaardig CMS, zelf te beheren', 'A real CMS you manage yourself')),
+          feature(t(locale, 'Een eigen beheerscherm om je website aan te passen', 'Your own dashboard to edit your website')),
           feature(t(locale, 'Snel, ook op een telefoon', 'Fast, on a phone too')),
         ],
       },
@@ -1151,18 +1180,18 @@ const websiteLayout = (locale: Locale, ids: PageIds): Block[] => [
       locale === 'nl'
         ? [
             { ol: [
-              'Je vertelt wat je nodig hebt. Wij zeggen wat het kost: de bouw vanaf €500 (excl. btw) met hosting die bij maandelijkse facturatie maandelijks opzegbaar is (opzegtermijn van één maand) en bij jaarlijkse facturatie een looptijd van één jaar heeft, of geen bouwkosten bij 36 maanden hosting. Zie Prijzen voor de voorwaarden en het uitstapbedrag.',
+              'Je vertelt wat je nodig hebt. Wij zeggen wat het kost: vanaf €500 excl. btw voor de bouw. Betaal je voor de bouw en betaal je per maand, dan kun je opzeggen met één maand opzegtermijn. Betaal je per jaar, dan loopt je abonnement een jaar. Neem je minimaal 36 maanden hosting, dan betaal je €0 voor de bouw. Dat kan bij elk pakket.',
               'Er komt een ontwerp: van je eigen ontwerper, van een partner van ons, of op basis van wat je aanlevert.',
-              'Wij bouwen het en zetten het live, inclusief domein en e-mailrouting.',
-              'Daarna draaien wij het. Je past teksten en foto’s zelf aan in je beheerscherm; het technische deel hoef je nooit aan te raken.',
+              'Wij bouwen de website en zetten hem live. De kosten van één gewone domeinnaam voor je website zitten in je hosting. Wil je een extra of bijzondere domeinnaam, dan staat dat in je offerte. We zorgen er ook voor dat e-mail aan je domeinnaam wordt doorgestuurd. Rinsly levert zelf geen mailboxen.',
+              'Daarna draaien wij het. Je beheert de teksten en foto’s zelf in je eigen beheerscherm; het technische deel hoef je nooit aan te raken.',
             ] },
           ]
         : [
             { ol: [
-              'You tell us what you need. We tell you what it costs: the build from €500 (excl. VAT) with hosting that is cancellable monthly when billed monthly (one month’s notice) and has a one-year term when billed yearly, or no build fee with 36 months of hosting. See Pricing for the terms and the exit amount.',
+              'You tell us what you need. We tell you what it costs: from €500 excl. VAT for the build. If you pay for the build and pay monthly, you can cancel with one month’s notice. If you pay yearly, your subscription runs for one year. If you take hosting for at least 36 months, you pay €0 for the build. This is available on every plan.',
               'A design appears: from your own designer, from one of our partners, or based on what you supply.',
-              'We build it and take it live, domain and email routing included.',
-              'After that we run it. You manage the words and pictures yourself in the CMS; you never have to touch the technical part.',
+              'We build the website and take it live. The cost of one standard domain name for your website is included in your hosting. If you want an extra or special domain name, that is stated in your quote. We also make sure email to your domain name is forwarded. Rinsly does not provide mailboxes itself.',
+              'After that we run it. You manage the text and photos yourself in your own dashboard; you never have to touch the technical part.',
             ] },
           ],
     ),
@@ -1299,8 +1328,8 @@ const overLayout = (locale: Locale, ids: PageIds): Block[] => [
     t(locale, 'Een technisch bedrijf, geen websitebouwer', 'A technical company, not a website maker'),
     t(
       locale,
-      'Rinsly is de bouw- en beheerafdeling die ontwerpstudio’s niet hebben. Wij verkopen geen ontwerp. Dat doen onze partners. Wij nemen hun design system en maken er een applicatie van die we daarna blijven draaien.',
-      'Rinsly is the build-and-run department design studios don’t have. We don’t sell design: our partners do that. We take their design system and turn it into an application that we then keep running.',
+      'Rinsly bouwt en onderhoudt websites voor ontwerpstudio’s die dat zelf niet doen. Wij verkopen geen ontwerp. Dat doen onze partners. Wij bouwen hun ontwerp als website en zorgen dat die blijft werken.',
+      'Rinsly builds and maintains websites for design studios that don’t do this themselves. We don’t sell design: our partners do that. We build their design as a website and keep it running.',
     ),
   ),
   {
@@ -1313,13 +1342,13 @@ const overLayout = (locale: Locale, ids: PageIds): Block[] => [
     content: richBody(
       t(
         locale,
-        'Rinsly is één persoon met echte infrastructuur. Dat is eerlijker dan een bedrijfsstem die doet alsof er twaalf mensen achter zitten, en het betekent korte lijnen: u spreekt degene die het bouwt en beheert.',
+        'Rinsly is één persoon met echte infrastructuur. Dat is eerlijker dan een bedrijfsstem die doet alsof er twaalf mensen achter zitten, en het betekent korte lijnen: je spreekt degene die het bouwt en beheert.',
         'Rinsly is one person with real infrastructure. That is more honest than a company voice pretending twelve people are behind it, and it means short lines: you speak to the person who builds and runs it.',
       ),
       t(
         locale,
-        'We zeggen ook wat we niet doen: geen ontwerp, geen WordPress, geen mailboxen. En we schrijven grenzen op in gigabytes en requests in plaats van in bijvoeglijke naamwoorden: u weet dus vooraf waar u aan toe bent.',
-        'We are equally clear about what we don’t do: no design, no WordPress, no mailboxes. And we write limits down in gigabytes and requests rather than in adjectives, so you know up front where you stand.',
+        'We zeggen ook wat we niet doen: geen ontwerp, geen WordPress, geen mailboxen. En we schrijven de limieten voor opslag en verkeer in cijfers op: je weet dus vooraf waar je aan toe bent.',
+        'We are equally clear about what we don’t do: no design, no WordPress, no mailboxes. And we write down the limits for storage and traffic in figures, so you know up front where you stand.',
       ),
       t(
         locale,

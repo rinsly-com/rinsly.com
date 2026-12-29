@@ -23,7 +23,7 @@ describe('pricing page build routes', () => {
 
   it('puts the no-build-fee route before the paid alternative, and both before the plans', () => {
     const free = layout.indexOf("t(locale, 'Geen bouwkosten bij 36 maanden hosting', 'No build fee on 36 months of hosting')")
-    const paid = layout.indexOf('betaal de bouw: vanaf €500')
+    const paid = layout.indexOf('De bouw kost vanaf €500 excl. btw.')
 
     expect(free).toBeGreaterThan(-1)
     expect(paid).toBeGreaterThan(free)
@@ -38,8 +38,8 @@ describe('pricing page build routes', () => {
     expect(layout).toContain('Daarna is het abonnement bij maandelijkse facturatie maandelijks opzegbaar, met een opzegtermijn van één maand; bij jaarlijkse facturatie geldt een looptijd van één jaar en wordt het telkens stilzwijgend met één jaar verlengd, tenzij uiterlijk één maand vóór de verlenging schriftelijk is opgezegd.')
     expect(layout).toContain('Alleen voor zakelijke opdrachtgevers.')
     expect(layout).toContain('from €500')
-    expect(layout).toContain('daarna bij maandelijkse facturatie doorlopend en maandelijks opzegbaar met een opzegtermijn van één maand; bij jaarlijkse facturatie geldt een looptijd van één jaar en wordt het telkens stilzwijgend met één jaar verlengd, tenzij uiterlijk één maand vóór de verlenging schriftelijk is opgezegd.')
-    expect(layout).toContain('then, if billed monthly, ongoing and cancellable monthly with one month’s notice; if billed yearly, the term is one year and it is tacitly renewed for one year each time, unless cancelled in writing at least one month before renewal.')
+    expect(layout).toContain('Betaal je per maand, dan is het abonnement maandelijks opzegbaar met één maand opzegtermijn.')
+    expect(layout).toContain('If you pay monthly, the subscription is cancellable monthly with one month’s notice.')
     expect(layout).toContain('Alle prijzen exclusief 21% btw.')
     expect(layout).toContain('All prices exclude 21% VAT.')
   })
@@ -48,7 +48,7 @@ describe('pricing page build routes', () => {
     const note = layout.indexOf("blockType: 'note'")
     expect(note).toBeGreaterThan(-1)
     expect(note).toBeLessThan(tiers)
-    expect(layout.slice(note, tiers)).toContain('betaal de bouw: vanaf €500')
+    expect(layout.slice(note, tiers)).toContain('De bouw kost vanaf €500 excl. btw.')
     expect(layout).toContain('voor een bedrijfs- of brochuresite binnen de pakketgrenzen')
     expect(layout).toContain('business or brochure site within the plan limits')
     expect(layout).toContain('gespreid worden over het eerste jaar')

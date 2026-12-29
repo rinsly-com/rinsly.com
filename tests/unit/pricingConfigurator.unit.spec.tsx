@@ -250,7 +250,7 @@ describe('PricingCards Design + Build configurator UI', () => {
     const { container } = render(<PricingCards locale="nl" plans={nlPlans} />)
 
     const designGroup = within(container).getByRole('radiogroup', { name: /ontwerp/i })
-    const figmaRadio = within(designGroup).getByRole('radio', { name: /figma/i })
+    const figmaRadio = within(designGroup).getByRole('radio', { name: /eigen ontwerp/i })
     const partnerRadio = within(designGroup).getByRole('radio', { name: /partnerdesigner/i })
 
     expect(figmaRadio.getAttribute('aria-checked')).toBe('true')
@@ -278,11 +278,11 @@ describe('PricingCards Design + Build configurator UI', () => {
     expect(configPanel?.textContent).not.toMatch(/\b(u|uw)\b/i)
   })
 
-  it('toggles between I have Figma and Include vetted Rinsly partner designer in English and supports keyboard navigation', () => {
+  it('toggles between I have my own design and Include vetted Rinsly partner designer in English and supports keyboard navigation', () => {
     const { container } = render(<PricingCards locale="en" plans={enPlans} />)
 
     const designGroup = within(container).getByRole('radiogroup', { name: /design/i })
-    const figmaRadio = within(designGroup).getByRole('radio', { name: /i have figma/i })
+    const figmaRadio = within(designGroup).getByRole('radio', { name: /i have my own design/i })
     const partnerRadio = within(designGroup).getByRole('radio', { name: /vetted rinsly partner designer/i })
 
     expect(figmaRadio.getAttribute('aria-checked')).toBe('true')

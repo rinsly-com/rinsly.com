@@ -151,8 +151,8 @@ describe('legal follow-ups of 29 Dec 2026 (Lawyer wording)', () => {
 
   it('syncs the niche page source: yearly billing split and the live /voor-ontwerpstudios invoicing card', () => {
     const niche = read('../../src/lib/contentRefactor/nichePagesCopy.ts')
-    expect(niche.split('bij jaarlijkse facturatie geldt een looptijd van één jaar')).toHaveLength(6)
-    expect(niche.split('if billed yearly, the term is one year')).toHaveLength(6)
+    expect(niche).toContain('Betaal je per jaar, dan loopt je abonnement een jaar.')
+    expect(niche).toContain('If you pay yearly, your subscription runs for one year.')
     expect(niche).not.toMatch(/Doorverkoop|Reselling/)
     expect(niche).toContain("title: 'Rinsly factureert je klant rechtstreeks'")
     expect(niche).toContain(

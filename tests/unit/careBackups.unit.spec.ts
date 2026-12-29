@@ -61,8 +61,8 @@ describe('Care daily backups', () => {
   })
 
   it('says the platform FAQ includes them on every plan, One-pager too', () => {
-    expect(seed).toContain('Dagelijkse back-ups horen bij elk pakket, ook bij One-pager, zonder onderscheid')
-    expect(seed).toContain('Daily backups come with every plan, including One-pager, with no distinction')
+    expect(seed).toContain('Dagelijkse back-ups horen bij elk pakket, zonder onderscheid')
+    expect(seed).toContain('Daily backups come with every plan, with no distinction')
     expect(seed).not.toContain('Wekelijkse back-ups')
     expect(seed).not.toContain('Weekly backups')
   })
