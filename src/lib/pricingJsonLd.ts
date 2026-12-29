@@ -12,7 +12,7 @@ export type PricingPlanFields = {
   priceNote?: string | null
 }
 
-const EURO = /€\s*([0-9]{1,3}(?:[.,][0-9]{3})*(?:[.,][0-9]{2})|[0-9]+(?:[.,][0-9]{2})?)/
+const EURO = /€\s*([0-9]{1,3}(?:[.,][0-9]{3})+(?:[.,][0-9]{2})?|[0-9]+(?:[.,][0-9]{2})?)/
 
 /** Parse a displayed euro amount ("€19,95", "€1.099,45", "€1,099.45") to a decimal string. */
 export function parseEuroAmount(text: string | null | undefined): string | null {
