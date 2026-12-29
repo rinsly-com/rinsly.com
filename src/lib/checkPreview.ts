@@ -1,5 +1,9 @@
 import { z } from 'zod'
 
+// Zod v4's JIT probe calls Function("") when the module loads. A CSP without
+// 'unsafe-eval' reports that as a violation even though Zod catches the throw.
+z.config({ jitless: true })
+
 export type CheckPreviewLocale = 'nl' | 'en'
 
 export type CheckGradeKey = 'moderniteit' | 'snelheid' | 'mobiel' | 'vindbaarheid' | 'veiligheid'
