@@ -9,6 +9,7 @@ import {
   hashContestRecipient,
   isUniqueConstraintError,
 } from '../lib/contestIp'
+import { contestSubmissionAllowed } from '../lib/contestRateLimit'
 import { emailDomainMismatch } from '../lib/contestEmailDomain'
 import { purgeExpiredAttempts, purgeExpiredPending } from '../lib/contestPurge'
 import { absoluteUrl } from '@rinsly-com/site-core/lib/siteUrl'
@@ -164,6 +165,9 @@ export const actieInzendingHandler: PayloadHandler = async (req: PayloadRequest)
 
   const ipHash = await hashContestIp(ip, secret)
   const recipientHash = await hashContestRecipient(entry.email, secret)
+  if (!(await contestSubmissionAllowed({ req, env, ipHash, recipientHash }))) {
+    return json({ ok: false, error: 'rate_limited' }, 429)
+  }
   let attemptId: number | string | undefined
   try {
     // Reserve first, then count including our own row (Security M-1): the row
