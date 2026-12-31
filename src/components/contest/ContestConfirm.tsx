@@ -78,6 +78,9 @@ export function ContestConfirm({ copy }: { copy: ContestVerifyPageCopy }) {
           headers: { 'content-type': 'application/json', accept: 'application/json' },
           body: JSON.stringify({ token }),
         })
+        // A rate limit rejects the request before the token is read: keep the
+        // confirm view, with the button disabled because no details loaded.
+        if (res.status === 429) return
         const body: unknown = await res.json()
         const found = res.ok ? readDetails(body) : null
         if (life.cancelled) return
@@ -105,6 +108,10 @@ export function ContestConfirm({ copy }: { copy: ContestVerifyPageCopy }) {
         headers: { 'content-type': 'application/json', accept: 'application/json' },
         body: JSON.stringify({ token: forToken }),
       })
+      if (res.status === 429) {
+        apply(forToken, { busy: false })
+        return
+      }
       const body: unknown = await res.json()
       const result =
         body && typeof body === 'object' && 'result' in body ? body.result : undefined
