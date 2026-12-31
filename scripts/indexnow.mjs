@@ -9,54 +9,20 @@
 import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 
+import { inspectSitemap, readSitemapLocations } from './sitemap-indexability.mjs'
+
 export const INDEXNOW_KEY = '022265b21d05bd2ba0bbfb4ef3c28e78'
 export const INDEXNOW_HOST = 'rinsly.com'
 export const INDEXNOW_ENDPOINT = 'https://api.indexnow.org/indexnow'
 export const INDEXNOW_KEY_LOCATION = `https://rinsly.com/${INDEXNOW_KEY}.txt`
 
-function htmlFileFor(outDir, pathname) {
-  const clean = pathname.replace(/\/+$/, '') || '/'
-  if (clean === '/') return path.join(outDir, 'index.html')
-  const rel = clean.replace(/^\//, '')
-  for (const file of [path.join(outDir, rel, 'index.html'), path.join(outDir, `${rel}.html`)]) {
-    if (existsSync(file)) return file
-  }
-  return null
-}
-
-function isNoindex(html) {
-  const tags = html.match(/<meta\s+[^>]*name=["']robots["'][^>]*>/gi) ?? []
-  return tags.some((tag) => /noindex/i.test(tag))
-}
-
-function canonicalHref(html) {
-  const tag = html.match(/<link\s+[^>]*rel=["']canonical["'][^>]*>/i)?.[0]
-  return tag?.match(/href=["']([^"']+)["']/i)?.[1] ?? null
-}
-
 /** Indexable canonical production URLs from out/sitemap.xml. */
 export function indexNowUrls(outDir) {
-  const sitemapPath = path.join(outDir, 'sitemap.xml')
-  if (!existsSync(sitemapPath)) return []
-  const xml = readFileSync(sitemapPath, 'utf8')
-  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1].trim())
+  const locations = readSitemapLocations(outDir)
+  if (locations === null) return []
   const urls = []
-  for (const loc of locs) {
-    let url
-    try {
-      url = new URL(loc)
-    } catch {
-      continue
-    }
-    if (url.protocol !== 'https:' || url.hostname !== INDEXNOW_HOST) continue
-    if (url.search || url.hash) continue
-    const file = htmlFileFor(outDir, url.pathname)
-    if (!file) continue
-    const html = readFileSync(file, 'utf8')
-    if (isNoindex(html)) continue
-    const canonical = canonicalHref(html)
-    if (canonical && canonical !== loc) continue
-    urls.push(loc)
+  for (const { loc, problems } of inspectSitemap(outDir, locations, { allowCustomPort: true })) {
+    if (problems.length === 0) urls.push(loc)
   }
   return urls
 }
