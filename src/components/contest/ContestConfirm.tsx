@@ -8,6 +8,10 @@ import { contestDisplayValue, contestTokenFromHash, type ContestVerifyPageCopy }
 export const CONTEST_VERIFY_PATH = '/api/actie-inzending/bevestigen'
 export const CONTEST_DETAILS_PATH = '/api/actie-inzending/details'
 
+// Seven retries, ten seconds apart, outlast the 60-second rate limit window.
+const DETAILS_RETRY_DELAY_MS = 10_000
+const DETAILS_MAX_RETRIES = 7
+
 type Details = { kvk: string; website: string }
 
 function readDetails(body: unknown): Details | null {
@@ -71,7 +75,10 @@ export function ContestConfirm({ copy }: { copy: ContestVerifyPageCopy }) {
   useEffect(() => {
     if (!token) return
     const life = { cancelled: false }
-    void (async () => {
+    let retries = 0
+    let retryTimer: number | undefined
+    const isCurrent = () => !life.cancelled && contestTokenFromHash(window.location.hash) === token
+    const lookup = async () => {
       try {
         const res = await fetch(`${API_BASE}${CONTEST_DETAILS_PATH}`, {
           method: 'POST',
@@ -80,7 +87,16 @@ export function ContestConfirm({ copy }: { copy: ContestVerifyPageCopy }) {
         })
         // A rate limit rejects the request before the token is read: keep the
         // confirm view, with the button disabled because no details loaded.
-        if (res.status === 429) return
+        if (res.status === 429) {
+          if (isCurrent() && retries < DETAILS_MAX_RETRIES) {
+            retries += 1
+            retryTimer = window.setTimeout(() => {
+              retryTimer = undefined
+              if (isCurrent()) void lookup()
+            }, DETAILS_RETRY_DELAY_MS)
+          }
+          return
+        }
         const body: unknown = await res.json()
         const found = res.ok ? readDetails(body) : null
         if (life.cancelled) return
@@ -89,9 +105,11 @@ export function ContestConfirm({ copy }: { copy: ContestVerifyPageCopy }) {
       } catch {
         if (!life.cancelled) apply(token, { outcome: 'invalid' })
       }
-    })()
+    }
+    void lookup()
     return () => {
       life.cancelled = true
+      window.clearTimeout(retryTimer)
     }
     // `apply` only reads refs and the setter: it is stable in effect.
     // eslint-disable-next-line react-hooks/exhaustive-deps

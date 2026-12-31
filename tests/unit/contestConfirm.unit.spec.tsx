@@ -216,6 +216,178 @@ describe('ContestConfirm (static-export confirm page, Security F1 / L-2 / M-4)',
       expect(calls(fetchMock).map(([url]) => url)).toEqual(['/api/actie-inzending/details'])
     })
 
+    describe('details retry', () => {
+      afterEach(() => {
+        vi.useRealTimers()
+      })
+
+      const advance = async (ms: number) => {
+        await act(async () => {
+          await vi.advanceTimersByTimeAsync(ms)
+        })
+      }
+      const changeHash = async (hash: string) => {
+        await act(async () => {
+          window.location.hash = hash
+          window.dispatchEvent(new HashChangeEvent('hashchange'))
+          await vi.advanceTimersByTimeAsync(0)
+        })
+      }
+      const button = () =>
+        screen.getByRole<HTMLButtonElement>('button', { name: 'Bevestig mijn inzending' })
+      const requestedTokens = (fetchMock: { mock: { calls: unknown[][] } }) =>
+        calls(fetchMock).map(([url, init]) => [
+          url,
+          (JSON.parse(String(init.body)) as { token: string }).token,
+        ])
+
+      async function start(fetchMock: unknown) {
+        window.location.hash = '#token=abc123'
+        vi.stubGlobal('fetch', fetchMock)
+        const ContestConfirm = await load('')
+        vi.useFakeTimers()
+        hydrate(<ContestConfirm copy={copy} />)
+        await advance(0)
+      }
+
+      it.each([3, 7])(
+        'retries a rate-limited details lookup and confirms after retry %i succeeds',
+        async (successAt) => {
+          let lookups = 0
+          const fetchMock = vi.fn((url: string) => {
+            if (!url.endsWith('/details')) return response({ ok: true, result: 'ok' })
+            lookups += 1
+            return lookups <= successAt
+              ? limited()
+              : response({ ok: true, result: 'ok', entry: DETAILS })
+          })
+          await start(fetchMock)
+          for (let retry = 1; retry <= successAt; retry += 1) {
+            expect(screen.getByTestId('contest-confirm-confirm')).toBeTruthy()
+            expect(screen.queryByText('Niet geldig')).toBeNull()
+            expect(button().disabled).toBe(true)
+            await advance(9_999)
+            expect(fetchMock).toHaveBeenCalledTimes(retry)
+            await advance(1)
+            expect(fetchMock).toHaveBeenCalledTimes(retry + 1)
+          }
+          expect(screen.getByTestId('contest-confirm-details').textContent).toContain(
+            'Bakkerij Voorbeeld',
+          )
+          expect(button().disabled).toBe(false)
+          await advance(120_000)
+          expect(fetchMock).toHaveBeenCalledTimes(successAt + 1)
+          expect(calls(fetchMock).every(([url]) => url === '/api/actie-inzending/details')).toBe(
+            true,
+          )
+          fireEvent.click(button())
+          await advance(0)
+          expect(screen.getByTestId('contest-confirm-ok')).toBeTruthy()
+        },
+      )
+
+      it('stops after a bounded number of retries without showing invalid, and a new token starts again', async () => {
+        let nextLookups = 0
+        const fetchMock = vi.fn((_url: string, init: RequestInit) => {
+          const token = (JSON.parse(String(init.body)) as { token: string }).token
+          if (token === 'next') nextLookups += 1
+          if (token === 'next' && nextLookups > 4) {
+            return response({
+              ok: true,
+              result: 'ok',
+              entry: { kvk: 'Tweede BV', website: DETAILS.website },
+            })
+          }
+          return limited()
+        })
+        await start(fetchMock)
+        await advance(70_000)
+        expect(fetchMock).toHaveBeenCalledTimes(8)
+        expect(screen.getByTestId('contest-confirm-confirm')).toBeTruthy()
+        expect(screen.queryByText('Niet geldig')).toBeNull()
+        expect(button().disabled).toBe(true)
+        await advance(300_000)
+        expect(fetchMock).toHaveBeenCalledTimes(8)
+        expect(screen.queryByText('Niet geldig')).toBeNull()
+
+        await changeHash('#token=next')
+        await advance(40_000)
+        expect(screen.getByText('Tweede BV')).toBeTruthy()
+        expect(button().disabled).toBe(false)
+        expect(requestedTokens(fetchMock).slice(8)).toEqual(
+          Array.from({ length: 5 }, () => ['/api/actie-inzending/details', 'next']),
+        )
+      })
+
+      it.each(['unmount', 'token change', 'token removal'])(
+        'stops a pending details retry on %s',
+        async (action) => {
+          const fetchMock = vi.fn((_url: string, init: RequestInit) => {
+            const token = (JSON.parse(String(init.body)) as { token: string }).token
+            return token === 'next'
+              ? response({
+                  ok: true,
+                  result: 'ok',
+                  entry: { kvk: 'Tweede BV', website: DETAILS.website },
+                })
+              : limited()
+          })
+          await start(fetchMock)
+          expect(fetchMock).toHaveBeenCalledTimes(1)
+          if (action === 'unmount') {
+            act(() => roots.pop()!.unmount())
+          } else {
+            await changeHash(action === 'token change' ? '#token=next' : '#')
+          }
+          const before = fetchMock.mock.calls.length
+          await advance(120_000)
+          expect(fetchMock).toHaveBeenCalledTimes(before)
+          expect(requestedTokens(fetchMock)).toEqual(
+            action === 'token change'
+              ? [
+                  ['/api/actie-inzending/details', 'abc123'],
+                  ['/api/actie-inzending/details', 'next'],
+                ]
+              : [['/api/actie-inzending/details', 'abc123']],
+          )
+          if (action === 'token change') expect(screen.getByText('Tweede BV')).toBeTruthy()
+        },
+      )
+
+      it.each(['unmount', 'token change'])(
+        'does not schedule a retry when an in-flight lookup returns 429 after %s',
+        async (action) => {
+          let release!: () => void
+          const gate = new Promise<void>((resolve) => {
+            release = resolve
+          })
+          const fetchMock = vi.fn(async (_url: string, init: RequestInit) => {
+            const token = (JSON.parse(String(init.body)) as { token: string }).token
+            if (token === 'next') {
+              return response({
+                ok: true,
+                result: 'ok',
+                entry: { kvk: 'Tweede BV', website: DETAILS.website },
+              })
+            }
+            await gate
+            return limited()
+          })
+          await start(fetchMock)
+          if (action === 'unmount') act(() => roots.pop()!.unmount())
+          else await changeHash('#token=next')
+          await act(async () => {
+            release()
+            await gate
+          })
+          const before = fetchMock.mock.calls.length
+          await advance(120_000)
+          expect(fetchMock).toHaveBeenCalledTimes(before)
+          if (action === 'token change') expect(screen.getByText('Tweede BV')).toBeTruthy()
+        },
+      )
+    })
+
     it('keeps the confirm view and allows a retry when confirming returns 429', async () => {
       window.location.hash = '#token=abc123'
       let confirmations = 0
