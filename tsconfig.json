@@ -30,6 +30,9 @@
       ],
       "@payload-config": [
         "./src/payload.config.ts"
+      ],
+      "@open-next/worker": [
+        "./.open-next/worker.js"
       ]
     },
     "target": "ES2022"

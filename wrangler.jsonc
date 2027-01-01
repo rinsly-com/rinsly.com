@@ -20,7 +20,7 @@
   // ===========================================================================
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "rinsly-accp",
-  "main": ".open-next/worker.js",
+  "main": "src/worker.ts",
   "compatibility_date": "2025-08-15",
   "compatibility_flags": [
     // Enable Node.js APIs in the Worker runtime.
