@@ -85,17 +85,25 @@ function watchBody(
   const reader = response.body.getReader()
   clearTimeout(timer)
   let idle: ReturnType<typeof setTimeout> | undefined
+  let startedReading = false
   const arm = () => {
     if (idle) clearTimeout(idle)
     idle = setTimeout(() => {
       deadline.abort(timeoutReason())
+      if (!startedReading) {
+        void reader.cancel('outbound timeout').catch(() => undefined)
+        onTimeout()
+        onDone()
+      }
     }, timeoutMs)
   }
   const stop = () => {
     if (idle) clearTimeout(idle)
   }
+  arm()
   const body = new ReadableStream<Uint8Array>({
     async pull(controller) {
+      startedReading = true
       arm()
       try {
         const chunk = await readOrAbort(reader, deadline.signal)
