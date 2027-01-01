@@ -50,10 +50,14 @@ async function readOrAbort(
   reader: ReadableStreamDefaultReader<Uint8Array>,
   signal: AbortSignal,
 ): Promise<ReadableStreamReadResult<Uint8Array>> {
-  if (signal.aborted) throw timeoutReason()
+  if (signal.aborted) {
+    await reader.cancel('outbound timeout').catch(() => undefined)
+    throw timeoutReason()
+  }
   let onAbort: (() => void) | undefined
   const aborted = new Promise<never>((_, reject) => {
     onAbort = () => {
+      void reader.cancel('outbound timeout').catch(() => undefined)
       reject(timeoutReason())
     }
     signal.addEventListener('abort', onAbort)
@@ -69,6 +73,7 @@ function watchBody(
   response: Response,
   deadline: AbortController,
   timer: ReturnType<typeof setTimeout>,
+  timeoutMs: number,
   onTimeout: () => void,
   onDone: () => void,
 ): Response {
@@ -78,26 +83,39 @@ function watchBody(
     return response
   }
   const reader = response.body.getReader()
+  clearTimeout(timer)
+  let idle: ReturnType<typeof setTimeout> | undefined
+  const arm = () => {
+    if (idle) clearTimeout(idle)
+    idle = setTimeout(() => {
+      deadline.abort(timeoutReason())
+    }, timeoutMs)
+  }
+  const stop = () => {
+    if (idle) clearTimeout(idle)
+  }
   const body = new ReadableStream<Uint8Array>({
     async pull(controller) {
+      arm()
       try {
         const chunk = await readOrAbort(reader, deadline.signal)
+        stop()
+        if (deadline.signal.aborted) throw timeoutReason()
         if (chunk.done) {
-          clearTimeout(timer)
           onDone()
           controller.close()
           return
         }
         controller.enqueue(chunk.value)
       } catch (error) {
-        clearTimeout(timer)
+        stop()
         if (deadline.signal.aborted) onTimeout()
         onDone()
         controller.error(error)
       }
     },
     cancel(reason) {
-      clearTimeout(timer)
+      stop()
       onDone()
       return reader.cancel(reason)
     },
@@ -137,7 +155,7 @@ export function wrapFetch(original: typeof fetch, timeoutMs = OUTBOUND_TIMEOUT_M
       const requestSignal = typeof Request !== 'undefined' && input instanceof Request ? input.signal : undefined
       const signal = requestSignal ? AbortSignal.any([requestSignal, deadline.signal]) : deadline.signal
       const response = await original(input, { ...init, signal })
-      return watchBody(response, deadline, timer, logOnce, finishStep)
+      return watchBody(response, deadline, timer, timeoutMs, logOnce, finishStep)
     } catch (error) {
       clearTimeout(timer)
       if (deadline.signal.aborted) logOnce()
@@ -244,7 +262,7 @@ function wrapBinding(binding: object, kind: 'r2' | 'kv' | 'fetcher', timeoutMs: 
           return Promise.race([run, aborted]).then(
             (result) => {
               if (result instanceof Response) {
-                return watchBody(result, deadline, timer, logOnce, finishStep)
+                return watchBody(result, deadline, timer, timeoutMs, logOnce, finishStep)
               }
               clearTimeout(timer)
               finishStep()

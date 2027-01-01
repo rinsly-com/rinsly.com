@@ -92,7 +92,8 @@ export function pushStep(timing: RequestTiming | undefined, step: string): { ste
 export function popStep(timing: RequestTiming | undefined, entry: { step: string; since: number } | null): void {
   if (!timing || !entry) return
   const index = timing.activeSteps.lastIndexOf(entry)
-  if (index >= 0) timing.activeSteps.splice(index, 1)
+  if (index < 0) return
+  timing.activeSteps.splice(index, 1)
   refreshStep(timing)
 }
 
