@@ -1,6 +1,7 @@
 import type { PayloadHandler, PayloadRequest } from 'payload'
 
 import { getRuntime } from '../lib/bindings'
+import { contestTokenRequestAllowed } from '../lib/contestRateLimit'
 import { contestIpHmacSecret } from '../lib/contestIp'
 import { CONTEST_WOERDEN_KEY } from '../lib/contestWoerden'
 import { contestDisplayValue, hashContestVerifyToken, isPendingEntry } from '../lib/contestVerify'
@@ -25,6 +26,10 @@ export const actieInzendingDetailsHandler: PayloadHandler = async (req: PayloadR
   const { env } = await getRuntime()
   const secret = contestIpHmacSecret(env)
   if (!secret) return json({ ok: false, error: 'misconfigured' }, 503)
+
+  if (!(await contestTokenRequestAllowed(req, env, secret))) {
+    return json({ ok: false, error: 'rate_limited' }, 429)
+  }
 
   const raw = (await readToken(req))?.trim() ?? ''
   if (!raw) return json({ ok: true, result: 'invalid' })
