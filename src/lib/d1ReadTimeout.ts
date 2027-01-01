@@ -3,7 +3,8 @@ import {
   SLOW_STEP_MS,
   currentTiming,
   logTiming,
-  setStep,
+  popStep,
+  pushStep,
 } from './requestTiming'
 
 /**
@@ -226,9 +227,8 @@ async function timed(
   timeoutMs: number,
 ): Promise<unknown> {
   const timing = currentTiming()
-  const previousStep = timing?.step
   if (timing && timing.firstD1At === null) timing.firstD1At = Date.now()
-  setStep(timing, kind)
+  const stepEntry = pushStep(timing, kind)
   const started = Date.now()
   try {
     if (!readOnly) {
@@ -246,7 +246,7 @@ async function timed(
     if (timing && ms >= SLOW_STEP_MS) {
       logTiming({ kind: 'slow-step', rid: timing.rid, path: timing.path, step: kind, method, ms })
     }
-    setStep(timing, previousStep === kind || previousStep === undefined ? 'handler' : previousStep)
+    popStep(timing, stepEntry)
   }
 }
 

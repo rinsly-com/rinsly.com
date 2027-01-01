@@ -138,3 +138,45 @@ describe('outbound timeout', () => {
     expect(logs.filter((l) => l['kind'] === 'outbound-timeout')).toMatchObject([{ call: 'cache-read' }])
   })
 })
+
+describe('outbound body and caller deadlines', () => {
+  it('aborts a fetch whose body stalls after the headers', async () => {
+    const hangingBody = (() =>
+      Promise.resolve(
+        new Response(
+          new ReadableStream({
+            start() {
+              return undefined
+            },
+          }),
+        ),
+      )) as typeof fetch
+    const res = await wrapFetch(hangingBody, 1000)('https://cdn.rinsly.com/media/photo.jpg')
+    const body = res.body
+    if (!body) throw new Error('missing body')
+    const reader = body.getReader()
+    const settled = reader.read().then(
+      () => 'resolved',
+      (error: unknown) => error,
+    )
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(await settled).toBeInstanceOf(DOMException)
+    expect(logs.filter((l) => l['kind'] === 'outbound-timeout')).toHaveLength(1)
+  })
+
+  it('leaves a fetch that already has a caller signal on that signal', async () => {
+    let seen: AbortSignal | undefined
+    const slow = ((_input: unknown, init?: RequestInit) => {
+      seen = init?.signal ?? undefined
+      return new Promise<Response>(() => undefined)
+    }) as typeof fetch
+    const controller = new AbortController()
+    void wrapFetch(slow, 1000)('https://www.googleapis.com/pagespeedonline/v5/runPagespeed', {
+      signal: controller.signal,
+    })
+    await vi.advanceTimersByTimeAsync(5000)
+    expect(seen).toBe(controller.signal)
+    expect(controller.signal.aborted).toBe(false)
+    expect(logs.filter((l) => l['kind'] === 'outbound-timeout')).toHaveLength(0)
+  })
+})

@@ -1,4 +1,4 @@
-import { SLOW_STEP_MS, currentTiming, logTiming, setStep } from './requestTiming'
+import { SLOW_STEP_MS, currentTiming, logTiming, popStep, pushStep } from './requestTiming'
 
 /**
  * Outbound calls on the render path (media and CDN fetches, Turnstile, R2
@@ -42,28 +42,107 @@ function fetchTarget(input: unknown): string {
   }
 }
 
+function callerSignal(init?: RequestInit): AbortSignal | undefined {
+  return init?.signal ?? undefined
+}
+
+async function readOrAbort(
+  reader: ReadableStreamDefaultReader<Uint8Array>,
+  signal: AbortSignal,
+): Promise<ReadableStreamReadResult<Uint8Array>> {
+  if (signal.aborted) throw timeoutReason()
+  let onAbort: (() => void) | undefined
+  const aborted = new Promise<never>((_, reject) => {
+    onAbort = () => {
+      reject(timeoutReason())
+    }
+    signal.addEventListener('abort', onAbort)
+  })
+  try {
+    return await Promise.race([reader.read(), aborted])
+  } finally {
+    if (onAbort) signal.removeEventListener('abort', onAbort)
+  }
+}
+
+function watchBody(
+  response: Response,
+  deadline: AbortController,
+  timer: ReturnType<typeof setTimeout>,
+  onTimeout: () => void,
+  onDone: () => void,
+): Response {
+  if (!response.body) {
+    clearTimeout(timer)
+    onDone()
+    return response
+  }
+  const reader = response.body.getReader()
+  const body = new ReadableStream<Uint8Array>({
+    async pull(controller) {
+      try {
+        const chunk = await readOrAbort(reader, deadline.signal)
+        if (chunk.done) {
+          clearTimeout(timer)
+          onDone()
+          controller.close()
+          return
+        }
+        controller.enqueue(chunk.value)
+      } catch (error) {
+        clearTimeout(timer)
+        if (deadline.signal.aborted) onTimeout()
+        onDone()
+        controller.error(error)
+      }
+    },
+    cancel(reason) {
+      clearTimeout(timer)
+      onDone()
+      return reader.cancel(reason)
+    },
+  })
+  return new Response(body, response)
+}
+
 export function wrapFetch(original: typeof fetch, timeoutMs = OUTBOUND_TIMEOUT_MS): typeof fetch {
   const wrapped = (async (input: RequestInfo | URL, init?: RequestInit) => {
     const timing = currentTiming()
-    const previous = timing?.step
-    setStep(timing, 'outbound-fetch')
+    const stepEntry = pushStep(timing, 'outbound-fetch')
     const started = Date.now()
+    const target = fetchTarget(input)
+    const caller = callerSignal(init)
+    const finishStep = () => {
+      logSlow('outbound-fetch', target, Date.now() - started)
+      popStep(timing, stepEntry)
+    }
+    if (caller) {
+      try {
+        return await original(input, init)
+      } finally {
+        finishStep()
+      }
+    }
     const deadline = new AbortController()
     const timer = setTimeout(() => {
       deadline.abort(timeoutReason())
     }, timeoutMs)
-    const caller = init?.signal ?? (input instanceof Request ? input.signal : undefined)
-    const signal = caller ? AbortSignal.any([caller, deadline.signal]) : deadline.signal
-    const target = fetchTarget(input)
+    let logged = false
+    const logOnce = () => {
+      if (logged) return
+      logged = true
+      logFired('fetch', target, timeoutMs, Date.now() - started)
+    }
     try {
-      return await original(input, { ...init, signal })
+      const requestSignal = typeof Request !== 'undefined' && input instanceof Request ? input.signal : undefined
+      const signal = requestSignal ? AbortSignal.any([requestSignal, deadline.signal]) : deadline.signal
+      const response = await original(input, { ...init, signal })
+      return watchBody(response, deadline, timer, logOnce, finishStep)
     } catch (error) {
-      if (deadline.signal.aborted && !(caller?.aborted ?? false)) logFired('fetch', target, timeoutMs, Date.now() - started)
-      throw error
-    } finally {
       clearTimeout(timer)
-      logSlow('outbound-fetch', target, Date.now() - started)
-      setStep(timing, previous ?? 'handler')
+      if (deadline.signal.aborted) logOnce()
+      finishStep()
+      throw error
     }
   }) as typeof fetch
   return wrapped
@@ -79,8 +158,7 @@ export function installFetchTimeout(timeoutMs = OUTBOUND_TIMEOUT_MS): void {
 
 async function withDeadline<T>(kind: string, target: string, timeoutMs: number, run: () => Promise<T>): Promise<T> {
   const timing = currentTiming()
-  const previous = timing?.step
-  setStep(timing, kind)
+  const stepEntry = pushStep(timing, kind)
   const started = Date.now()
   let timer: ReturnType<typeof setTimeout> | undefined
   const deadline = new Promise<never>((_, reject) => {
@@ -98,7 +176,7 @@ async function withDeadline<T>(kind: string, target: string, timeoutMs: number, 
   } finally {
     if (timer) clearTimeout(timer)
     logSlow(kind, target, Date.now() - started)
-    setStep(timing, previous ?? 'handler')
+    popStep(timing, stepEntry)
   }
 }
 
@@ -131,15 +209,29 @@ function wrapBinding(binding: object, kind: 'r2' | 'kv' | 'fetcher', timeoutMs: 
               Promise.resolve(Reflect.apply(value as (...a: unknown[]) => unknown, target, args)),
             )
           }
+          const started = Date.now()
+          const timing = currentTiming()
+          const stepEntry = pushStep(timing, call)
+          const targetName = fetchTarget(args[0])
+          const finishStep = () => {
+            logSlow(call, targetName, Date.now() - started)
+            popStep(timing, stepEntry)
+          }
+          const init = args[1] && typeof args[1] === 'object' ? (args[1] as RequestInit) : undefined
+          const caller = callerSignal(init)
+          if (caller) {
+            return Promise.resolve(Reflect.apply(value as (...a: unknown[]) => unknown, target, args)).finally(finishStep)
+          }
           const deadline = new AbortController()
           const timer = setTimeout(() => {
             deadline.abort(timeoutReason())
           }, timeoutMs)
-          const started = Date.now()
-          const timing = currentTiming()
-          const previous = timing?.step
-          setStep(timing, call)
-          const targetName = fetchTarget(args[0])
+          let logged = false
+          const logOnce = () => {
+            if (logged) return
+            logged = true
+            logFired(call, targetName, timeoutMs, Date.now() - started)
+          }
           const run = Promise.resolve(
             Reflect.apply(value as (...a: unknown[]) => unknown, target, withFetchSignal(args, deadline.signal)),
           )
@@ -151,16 +243,17 @@ function wrapBinding(binding: object, kind: 'r2' | 'kv' | 'fetcher', timeoutMs: 
           })
           return Promise.race([run, aborted]).then(
             (result) => {
+              if (result instanceof Response) {
+                return watchBody(result, deadline, timer, logOnce, finishStep)
+              }
               clearTimeout(timer)
-              logSlow(call, targetName, Date.now() - started)
-              setStep(timing, previous ?? 'handler')
+              finishStep()
               return result
             },
             (error: unknown) => {
               clearTimeout(timer)
-              if (deadline.signal.aborted) logFired(call, targetName, timeoutMs, Date.now() - started)
-              logSlow(call, targetName, Date.now() - started)
-              setStep(timing, previous ?? 'handler')
+              if (deadline.signal.aborted) logOnce()
+              finishStep()
               throw error
             },
           )

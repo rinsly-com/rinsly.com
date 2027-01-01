@@ -11,6 +11,7 @@ export type RequestTiming = {
   cold: boolean
   step: string
   stepSince: number
+  activeSteps: { step: string; since: number }[]
   firstD1At: number | null
   d1Reads: number
   d1ReadMs: number
@@ -45,6 +46,7 @@ export function newRequestTiming(rid: string, path: string): RequestTiming {
     cold: isolateRequests === 1,
     step: 'handler',
     stepSince: now,
+    activeSteps: [],
     firstD1At: null,
     d1Reads: 0,
     d1ReadMs: 0,
@@ -62,10 +64,36 @@ export function logTiming(fields: Record<string, unknown>): void {
   console.log(JSON.stringify({ evt: 'accp-timing', ...fields }))
 }
 
+function refreshStep(timing: RequestTiming): void {
+  const current = timing.activeSteps.at(-1)
+  if (!current) {
+    timing.step = 'handler'
+    return
+  }
+  timing.step = current.step
+  timing.stepSince = current.since
+}
+
 export function setStep(timing: RequestTiming | undefined, step: string): void {
   if (!timing) return
+  timing.activeSteps = []
   timing.step = step
   timing.stepSince = Date.now()
+}
+
+export function pushStep(timing: RequestTiming | undefined, step: string): { step: string; since: number } | null {
+  if (!timing) return null
+  const entry = { step, since: Date.now() }
+  timing.activeSteps.push(entry)
+  refreshStep(timing)
+  return entry
+}
+
+export function popStep(timing: RequestTiming | undefined, entry: { step: string; since: number } | null): void {
+  if (!timing || !entry) return
+  const index = timing.activeSteps.lastIndexOf(entry)
+  if (index >= 0) timing.activeSteps.splice(index, 1)
+  refreshStep(timing)
 }
 
 export function startWatchdog(timing: RequestTiming): void {

@@ -77,11 +77,11 @@ function trackBody(response: Response, timing: RequestTiming): Response {
   const body = new ReadableStream<Uint8Array>({
     start(controller) {
       controllerRef = controller
-      arm()
     },
     async pull(controller) {
       controllerRef = controller
       setStep(timing, 'response-stream')
+      arm()
       try {
         const chunk = await reader.read()
         if (chunk.done) {
@@ -90,7 +90,7 @@ function trackBody(response: Response, timing: RequestTiming): Response {
           controller.close()
           return
         }
-        arm()
+        stop()
         controller.enqueue(chunk.value)
       } catch (error) {
         stop()
